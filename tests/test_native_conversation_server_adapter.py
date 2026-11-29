@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import closing
 from pathlib import Path
 from random import Random
 
@@ -484,6 +485,28 @@ def test_temporal_session_cache_tracks_new_turns_and_clears_on_format(tmp_path):
         assert service.resolve(query=query, session_id=sessions[-1]).status == "UNRESOLVED"
     finally:
         service.close()
+
+
+def test_temporal_cache_expands_cutoff_in_arrival_order_after_reopen(tmp_path):
+    library = _native_library()
+    session = "out-of-order"
+    with closing(_native_service(tmp_path, library)) as service:
+        latest = service.ingest(role="user", text="A fonte Vega fornece 48 volts.", order=60, session_id=session)
+        earlier = service.ingest(role="user", text="A fonte Vega fornece 12 volts.", order=10, session_id=session)
+        service.ingest(role="user", text="A fonte Vega fornece 48 volts", order=60, session_id=session)
+        service.flush()
+
+    with closing(_native_service(tmp_path, library)) as service:
+        query = "Qual era a tensão da fonte Vega na ordem {}?"
+        assert service.resolve(query=query.format(5), session_id=session).status == "UNRESOLVED"
+        assert service.resolve(query=query.format(25), session_id=session).memory_ids == (earlier.memory_ids[0],)
+        assert service.resolve(query=query.format(70), session_id=session).memory_ids == (latest.memory_ids[0],)
+
+        late_arrival = service.ingest(
+            role="user", text="A fonte Vega fornece 24 volts.", order=20, session_id=session,
+        )
+        assert service.resolve(query=query.format(25), session_id=session).memory_ids == (late_arrival.memory_ids[0],)
+        assert service.resolve(query=query.format(70), session_id=session).memory_ids == (latest.memory_ids[0],)
 
 
 @pytest.mark.parametrize("seed", range(6))

@@ -17,6 +17,7 @@
 
 #include <ctype.h>
 #include <errno.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -43,17 +44,23 @@ typedef struct memory_index_slot {
     unsigned char occupied;
 } memory_index_slot;
 
-typedef struct temporal_observation {
-    memoria_relation relation;
+typedef struct temporal_candidate {
     size_t turn_index;
-} temporal_observation;
+    /* Zero is unparsed, SIZE_MAX is not an observation, otherwise one-based. */
+    size_t attribute_slot;
+} temporal_candidate;
 
 typedef struct temporal_session {
     const char *namespace_id;
-    temporal_observation *observations;
+    temporal_candidate *candidates;
     size_t count;
     size_t capacity;
     size_t processed_turns;
+    memoria_relation *attributes;
+    size_t attribute_count;
+    size_t attribute_capacity;
+    long prepared_through;
+    size_t prepared_count;
 } temporal_session;
 
 typedef struct temporal_history {
@@ -1234,30 +1241,31 @@ static temporal_session *temporal_history_add_session(temporal_history *history,
     return session;
 }
 
-static int temporal_session_append(temporal_session *session, size_t turn_index,
-                                   const memoria_relation *relation) {
+static int temporal_session_add_candidate(temporal_session *session, size_t turn_index) {
     if (session->count == session->capacity) {
         size_t capacity = session->capacity ? session->capacity * 2u : 8u;
-        if (!capacity || capacity > SIZE_MAX / sizeof(*session->observations)) return 0;
-        temporal_observation *rows = realloc(session->observations, capacity * sizeof(*rows));
+        if (!capacity || capacity > SIZE_MAX / sizeof(*session->candidates)) return 0;
+        temporal_candidate *rows = realloc(session->candidates, capacity * sizeof(*rows));
         if (!rows) return 0;
-        session->observations = rows;
+        session->candidates = rows;
         session->capacity = capacity;
     }
-    session->observations[session->count++] = (temporal_observation){*relation, turn_index};
+    session->candidates[session->count++] = (temporal_candidate){.turn_index = turn_index};
     return 1;
 }
 
 static void temporal_history_clear(temporal_history *history) {
-    for (size_t i = 0; i < history->capacity; ++i) free(history->sessions[i].observations);
+    for (size_t i = 0; i < history->capacity; ++i) {
+        free(history->sessions[i].candidates);
+        free(history->sessions[i].attributes);
+    }
     free(history->sessions);
     *history = (temporal_history){0};
 }
 
-/* Build only the requested session and resume from the last processed turn.
- * Use original text for older BDRs and keep arrival order for tie handling. */
+/* Keep the requested session's candidates in arrival order for tie handling. */
 static int temporal_history_update(memoria_mobile_handle *h, const char *namespace_id,
-                                   const temporal_session **out) {
+                                   temporal_session **out) {
     temporal_history *history = &h->temporal_history;
     temporal_session *session = history->capacity
         ? temporal_session_slot(history->sessions, history->capacity, namespace_id) : NULL;
@@ -1270,19 +1278,50 @@ static int temporal_history_update(memoria_mobile_handle *h, const char *namespa
             (strcmp(turn->source_type, "user_assertion") != 0 &&
              strcmp(turn->source_type, "user_correction") != 0 &&
              strcmp(turn->source_type, "direct_observation") != 0 &&
-             strcmp(turn->source_type, "external_import") != 0) || looks_like_question_text(turn->text)) continue;
-        memoria_relation relation = {0};
-        if (!memoria_extract_attribute_relation(turn->text, &relation)) continue;
+             strcmp(turn->source_type, "external_import") != 0)) continue;
         /* The key is owned by the persisted turn and lives until reset or close. */
         if (!session) session = temporal_history_add_session(history, turn->namespace_id ? turn->namespace_id : "");
         if (!session) return 0;
-        if (!temporal_session_append(session, i, &relation)) {
+        if (!temporal_session_add_candidate(session, i)) {
             session->processed_turns = i;
             return 0;
         }
     }
     if (session) session->processed_turns = h->turn_count;
     *out = session;
+    return 1;
+}
+
+/* Complete extraction before exposing attribute pointers to the resolver.
+ * A wider cutoff may include older arrivals that previous queries skipped. */
+static int temporal_session_prepare(temporal_session *session, const turn_row *turns, long cutoff) {
+    size_t start = 0;
+    if (cutoff <= session->prepared_through) {
+        start = session->prepared_count;
+        cutoff = session->prepared_through;
+    }
+    for (size_t i = start; i < session->count; ++i) {
+        temporal_candidate *candidate = &session->candidates[i];
+        const turn_row *turn = &turns[candidate->turn_index];
+        if (candidate->attribute_slot || turn->order > cutoff) continue;
+        memoria_relation relation = {0};
+        if (looks_like_question_text(turn->text) || !memoria_extract_attribute_relation(turn->text, &relation)) {
+            candidate->attribute_slot = SIZE_MAX;
+            continue;
+        }
+        if (session->attribute_count == session->attribute_capacity) {
+            size_t capacity = session->attribute_capacity ? session->attribute_capacity * 2u : 8u;
+            if (!capacity || capacity > SIZE_MAX / sizeof(*session->attributes)) return 0;
+            memoria_relation *attributes = realloc(session->attributes, capacity * sizeof(*attributes));
+            if (!attributes) return 0;
+            session->attributes = attributes;
+            session->attribute_capacity = capacity;
+        }
+        session->attributes[session->attribute_count++] = relation;
+        candidate->attribute_slot = session->attribute_count;
+    }
+    session->prepared_through = cutoff;
+    session->prepared_count = session->count;
     return 1;
 }
 
@@ -1303,10 +1342,11 @@ static int typed_temporal_facts(
     int named_entity = concept_id != NULL;
     *count = 0;
     for (size_t i = 0; session && i < session->count; ++i) {
-        const temporal_observation *observation = &session->observations[i];
-        const turn_row *turn = &h->turns[observation->turn_index];
-        const memoria_relation *relation = &observation->relation;
+        const temporal_candidate *candidate = &session->candidates[i];
+        if (!candidate->attribute_slot || candidate->attribute_slot == SIZE_MAX) continue;
+        const turn_row *turn = &h->turns[candidate->turn_index];
         if (as_of_order && turn->order > *as_of_order) continue;
+        const memoria_relation *relation = &session->attributes[candidate->attribute_slot - 1u];
         if (concept_id) {
             memoria_concept_resolution source =
                 memoria_concept_resolve(concepts, concept_namespace, relation->subject);
@@ -1452,13 +1492,14 @@ static int try_temporal_response(
             concept_id = mention.concept_ids[0];
     }
     if (requested_property || asks_for_transition) {
-        const temporal_session *session;
-        if (!temporal_history_update(h, namespace_id, &session)) {
+        temporal_session *session;
+        if (!temporal_history_update(h, namespace_id, &session) ||
+            (session && !temporal_session_prepare(session, h->turns, cutoff_status ? orders.to : LONG_MAX))) {
             *status_out = MEMORIA_MOBILE_INTERNAL_ERROR;
             return 1;
         }
-        if (session && session->count) {
-            facts = calloc(session->count, sizeof(*facts));
+        if (session && session->attribute_count) {
+            facts = calloc(session->attribute_count, sizeof(*facts));
             if (!facts) {
                 *status_out = MEMORIA_MOBILE_INTERNAL_ERROR;
                 return 1;

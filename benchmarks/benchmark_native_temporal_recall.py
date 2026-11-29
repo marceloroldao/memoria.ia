@@ -22,7 +22,7 @@ OBSERVATIONS = (
     (60, "A fonte Vega fornece 24 volts."),
 )
 QUERIES = {
-    "snapshot": "Qual era a tensão da fonte Vega na ordem 25?",
+    "snapshot": "Qual era a tensão da fonte Vega na ordem {snapshot_order}?",
     "comparison": "O que mudou na fonte Vega entre as ordens 25 e 55?",
     "timeline": "Quais mudanças ocorreram na fonte Vega entre as ordens 25 e 70?",
 }
@@ -41,11 +41,16 @@ def main():
     parser.add_argument("--sizes", type=int, nargs="+", default=(128, 512, 2048))
     parser.add_argument("--samples", type=int, default=9)
     parser.add_argument("--sessions", type=int, default=1)
+    parser.add_argument("--snapshot-order", type=int, default=25)
     args = parser.parse_args()
     if args.samples < 1 or args.sessions < 1:
         parser.error("provide at least one sample and session")
     if any(size < len(OBSERVATIONS) + args.sessions - 1 for size in args.sizes):
         parser.error("provide enough records for the target observations and every session")
+    if not 10 <= args.snapshot_order <= 70:
+        parser.error("set the snapshot order between the first observation (10) and the end of the history (70)")
+
+    queries = {route: query.format(snapshot_order=args.snapshot_order) for route, query in QUERIES.items()}
 
     print("records,query,baseline_median_ms,candidate_median_ms,speedup")
     for size in args.sizes:
@@ -63,7 +68,7 @@ def main():
 
             # Alternate which build runs first. Measure the initial snapshot
             # separately from repeated queries on the same open store.
-            samples = [{route: [] for route in QUERIES} for _ in range(2)]
+            samples = [{route: [] for route in queries} for _ in range(2)]
             first_snapshot = [[], []]
             expected = None
             for order in ((0, 1), (1, 0)) * 2:
@@ -71,7 +76,7 @@ def main():
                     library = (args.baseline, args.candidate)[index]
                     with open_store(path, library) as store:
                         results = {}
-                        for route, query in QUERIES.items():
+                        for route, query in queries.items():
                             start = perf_counter_ns()
                             results[route] = store.resolve(query=query, session_id=SESSION)
                             if route == "snapshot":
@@ -83,12 +88,12 @@ def main():
                         elif results != expected:
                             raise RuntimeError("builds returned different temporal evidence")
                         for _ in range(args.samples):
-                            for route, query in QUERIES.items():
+                            for route, query in queries.items():
                                 start = perf_counter_ns()
                                 store.resolve(query=query, session_id=SESSION)
                                 samples[index][route].append(perf_counter_ns() - start)
 
-        timings = {route: [build[route] for build in samples] for route in QUERIES}
+        timings = {route: [build[route] for build in samples] for route in queries}
         timings["first_snapshot"] = first_snapshot
         for route, timings_by_build in timings.items():
             baseline, candidate = (median(build) / 1e6 for build in timings_by_build)
