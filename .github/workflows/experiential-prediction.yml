@@ -1,0 +1,50 @@
+name: Experiential prediction
+
+on:
+  push:
+    branches: [research/experiential-skill-acquisition-v2]
+    paths:
+      - 'research/experiential_learning/**'
+      - '.github/workflows/experiential-prediction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prediction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BDR_REVISION: 317882a00f041fc1568ff986af8016b09453f21a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the pinned BDR Atomic ABI
+        run: |
+          bdr_src="$RUNNER_TEMP/resolutive-bdr"
+          bdr_build="$RUNNER_TEMP/resolutive-bdr-build"
+          git clone --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git "$bdr_src"
+          test "$(git -C "$bdr_src" rev-parse HEAD)" = "$BDR_REVISION"
+          python -m pip install "$bdr_src" 'pytest>=8,<10'
+          cmake -S "$bdr_src/experimental/api_v86" -B "$bdr_build" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$bdr_build" --parallel 2 --target bdr_atomic_c_api_shared
+          test -f "$bdr_build/libbdr_atomic_c_api.so"
+          echo "BDR_ATOMIC_LIBRARY=$bdr_build/libbdr_atomic_c_api.so" >> "$GITHUB_ENV"
+      - name: Run contract tests and the paired experiment
+        run: |
+          python -m pytest -q research/experiential_learning/experiments
+          python -m research.experiential_learning.experiments.benchmark \
+            --library "$BDR_ATOMIC_LIBRARY" \
+            --output "$RUNNER_TEMP/prediction.json" \
+            --curve "$RUNNER_TEMP/learning_curve.csv" \
+            --trace "$RUNNER_TEMP/prediction_trace.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiential-prediction
+          path: |
+            ${{ runner.temp }}/prediction.json
+            ${{ runner.temp }}/learning_curve.csv
+            ${{ runner.temp }}/prediction_trace.jsonl
