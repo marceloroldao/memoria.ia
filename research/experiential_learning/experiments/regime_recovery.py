@@ -8,11 +8,12 @@ import sys
 import tempfile
 from collections import Counter, defaultdict, deque
 from contextlib import ExitStack
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 from .journal import ObservationJournal
 from .prediction import Observation, TrajectoryCompetition
+from .regime_memory import CONFIRM_VOTES, RECALL_WITNESSES, RegimeMemory
 
 DEVELOPMENT_SEEDS = range(2000, 2008)
 RESERVED_SEEDS = range(3000, 3032)
@@ -21,7 +22,7 @@ PREFIX_COUNT = 4
 WINDOW = 6
 HORIZON = 12
 STREAK = 4
-MODELS = ("history", "reset", "last", "recent", "cumulative")
+MODELS = ("history", "reset", "last", "recent", "cumulative", "recall", "local_only")
 
 
 @dataclass(frozen=True)
@@ -77,6 +78,7 @@ class PrefixModels:
         self.reset = TrajectoryCompetition()
         self.window = deque(maxlen=WINDOW)
         self.counts = Counter()
+        self.regime = RegimeMemory(WINDOW)
 
     def predict(self, prefix):
         return {
@@ -85,6 +87,8 @@ class PrefixModels:
             "last": self.window[-1] if self.window else None,
             "recent": plurality(Counter(self.window)),
             "cumulative": plurality(self.counts),
+            "recall": self.regime.predict(recall=True),
+            "local_only": self.regime.predict(recall=False),
         }
 
     def admit(self, observation):
@@ -92,6 +96,7 @@ class PrefixModels:
         self.reset.admit(replace(observation, step=self.reset.cursor))
         self.counts[observation.outcome] += 1
         self.window.append(observation.outcome)
+        self.regime.admit(observation.outcome)
 
 
 def run_pair(seed, noise, returning, root, library, trace=None):
@@ -127,16 +132,41 @@ def run_pair(seed, noise, returning, root, library, trace=None):
     # Replay unchanged observations into the historical policy after a real BDR reopen.
     with ObservationJournal(root, library) as reopened:
         restored = list(reopened.observations())
-    replayed = defaultdict(TrajectoryCompetition)
-    for observation in restored:
-        model = replayed[observation.prefix]
-        model.admit(replace(observation, step=model.cursor))
+    replayed = project_history(restored)
     if restored != original or any(
-        replayed[prefix].predict(prefix) != active.history.predict(prefix)
+        replayed[prefix] != retained_predictions(active, prefix)
         for prefix, active in models.items()
     ):
-        raise RuntimeError("BDR reopen changed the diary or historical predictions")
+        raise RuntimeError("BDR reopen changed the diary or retained predictions")
     return rows
+
+
+def retained_predictions(active, prefix):
+    return {
+        "history": asdict(active.history.predict(prefix)),
+        "recall": active.regime.predict(recall=True),
+        "local_only": active.regime.predict(recall=False),
+    }
+
+
+def project_history(observations):
+    """Rebuild prediction state solely from the original observations."""
+    models = defaultdict(PrefixModels)
+    for observation in observations:
+        models[observation.prefix].admit(observation)
+    return {prefix: retained_predictions(active, prefix) for prefix, active in models.items()}
+
+
+def recall_overrides(episodes):
+    counts = Counter()
+    for episode in episodes:
+        for predictions, outcome, target in episode[:HORIZON]:
+            if predictions["recall"] != predictions["local_only"]:
+                counts["overrides"] += 1
+                counts["matched_target"] += predictions["recall"] == target
+                counts["gained_correct"] += predictions["recall"] == outcome
+                counts["lost_correct"] += predictions["local_only"] == outcome
+    return dict(counts)
 
 
 def metrics(episodes, name):
@@ -179,13 +209,13 @@ def summarize(per_seed):
     return results
 
 
-def paired_deltas(per_seed):
+def paired_deltas(per_seed, reference, controls):
     """Aggregate within seed first so prefixes from one stream stay paired."""
     comparisons = {}
-    for name in MODELS[1:]:
+    for name in controls:
         by_seed = {}
         for seed, models in per_seed.items():
-            left, right = models["history"], models[name]
+            left, right = models[reference], models[name]
             size = len(left["recovery_offsets"]) * HORIZON
             by_seed[seed] = {
                 "accuracy": (left["correct"] - right["correct"]) / size,
@@ -224,6 +254,10 @@ def main():
     report = {
         "split": args.split, "seeds": list(seeds), "prefixes_per_seed": PREFIX_COUNT,
         "horizon": HORIZON, "streak": STREAK, "recent_window": WINDOW, "scenarios": {},
+        "recall_policy": {
+            "confirm_votes": CONFIRM_VOTES, "strict_majority": True,
+            "consecutive_witnesses": RECALL_WITNESSES,
+        },
     }
     with ExitStack() as stack:
         temp = stack.enter_context(tempfile.TemporaryDirectory())
@@ -231,6 +265,7 @@ def main():
         for noise in NOISE_RATES:
             for returning in (True, False):
                 phases = {phase: {} for phase in range(3)}
+                overrides = {phase: {} for phase in phases}
                 for seed in seeds:
                     root = Path(temp) / f"{noise}-{returning}-{seed}"
                     rows = run_pair(seed, noise, returning, root, args.library, trace)
@@ -238,13 +273,20 @@ def main():
                         episodes = [episode for (_, index), episode in rows.items()
                                     if index == phase]
                         per_seed[seed] = {name: metrics(episodes, name) for name in MODELS}
+                        overrides[phase][seed] = recall_overrides(episodes)
                 label = "return" if returning else "novel"
                 report["scenarios"][f"{label}_{noise:.2f}"] = {
                     "reopen_exact_matches": len(seeds),
                     "phases": {
                         phase: {
                             "totals": summarize(per_seed), "by_seed": per_seed,
-                            "paired_history_minus_control": paired_deltas(per_seed),
+                            "paired_history_minus_control": paired_deltas(
+                                per_seed, "history", MODELS[1:5],
+                            ),
+                            "paired_recall_minus_control": paired_deltas(
+                                per_seed, "recall", tuple(name for name in MODELS if name != "recall"),
+                            ),
+                            "recall_overrides_by_seed": overrides[phase],
                         }
                         for phase, per_seed in phases.items()
                     },
