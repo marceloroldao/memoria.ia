@@ -12,7 +12,8 @@ resultado negativo.
 
 ## Baseline e protocolo
 
-- Ponta de partida `5c8b1fd`; BDR Atomic nativo
+- Baseline [`f219166`](https://github.com/marceloroldao/memoria.ia/commit/f21916611044a4aa7681e8dc61e6f98fe8fcec64),
+  ponta de partida `5c8b1fd` e BDR Atomic nativo
   `317882a00f041fc1568ff986af8016b09453f21a` (RC4).
 - Os 11 testes originais passaram. Nas 32 sementes originais, as métricas
   funcionais e o CSV coincidiram com os artefatos versionados. As latências
@@ -186,10 +187,34 @@ Cada linha abaixo reúne 128 episódios e 1.536 consultas. Valores são
 · [Rastreio de previsão e observação](../results/regime-recall-reserved-trace.jsonl.xz)
 · [Registro da execução e checksums](../results/regime-recall-reserved-execution.json).
 
-A próxima verificação deve medir o custo isolado da recuperação e documentar
-a cobertura da CI. A conclusão vale para recorrências com transições abruptas
-e linhagens sintéticas distintas. Gradualidade, ruído correlacionado e
-persistência em escala continuam em aberto.
+## Custo isolado da recuperação
+
+Foram reconstruídos 10.212 estados de pré-observação dos ensaios de
+desenvolvimento após reabrir 48 diários no BDR RC4. O cronômetro cobre
+somente os lotes de chamadas de previsão em memória. Foram 32 pares de
+lotes nos mesmos estados, com ordem alternada. As respostas permaneceram
+idênticas em todas as repetições de cada política. A recuperação alterou
+204 das 10.212 respostas em relação à ablação.
+
+| Custo por previsão | Mediana do tempo decorrido | Mediana de CPU |
+| --- | ---: | ---: |
+| Ablação local | 0,127 µs | 0,128 µs |
+| Recuperação histórica | 0,743 µs | 0,744 µs |
+| Acréscimo pareado | 0,617 µs | 0,617 µs |
+
+Os percentis 5 e 95 do acréscimo de tempo decorrido entre lotes foram
+0,499 e 0,763 µs por previsão. São percentis de médias de lote, em
+CPython 3.12.14 x86-64. O ensaio exclui I/O durável, reabertura e
+atualização do estado do intervalo cronometrado. A contabilidade de modos
+confirmados permanece presente nos dois lados deste contraste, de modo
+que o ensaio mede o acréscimo da consulta histórica. Memória em escala
+e tempo de admissão permanecem em aberto.
+[Tempos brutos e agregados](../results/regime-recall-cost.json).
+
+A conclusão vale para recorrências com transições abruptas e linhagens
+sintéticas distintas. Um próximo experimento com sementes novas pode
+testar transições graduais e rajadas de ruído correlacionado, mantendo a
+regra congelada como comparação.
 
 ## Reprodução e CI
 
@@ -211,11 +236,23 @@ python -m research.experiential_learning.experiments.analyze_regime_recovery \
   --output /tmp/regime-recall-reserved-summary.json
 ```
 
+Para medir o custo da previsão sobre estados de desenvolvimento:
+
+```bash
+python -m research.experiential_learning.experiments.regime_recall_cost \
+  --library "$BDR_ATOMIC_LIBRARY" --output /tmp/regime-recall-cost.json
+```
+
 A execução reservada aplicou o
 [filtro local de sockets](../experiments/run_regime_offline.py) disponível
 com `python -m research.experiential_learning.experiments.run_regime_offline`
 e os mesmos argumentos do benchmark.
 
-A CI do commit de partida `5c8b1fd` e a [CI da comparação inicial](https://github.com/marceloroldao/memoria.ia/actions/runs/46412482253) concluíram com sucesso. A [CI da regra de recuperação](https://github.com/marceloroldao/memoria.ia/actions/runs/46452968912) também passou. A CI dos commits
-desta campanha pode ser consultada no
+A CI compilou o BDR RC4 fixado, executou os contratos e publicou os
+artefatos da baseline no
+[commit da avaliação reservada](https://github.com/marceloroldao/memoria.ia/actions/runs/46476474793).
+A suíte atual, com 19 testes aprovados localmente, também recalcula os
+intervalos a partir das métricas reservadas versionadas e compara o
+resultado ao resumo publicado. A avaliação reservada com o seccomp e a
+medição de custo foram executadas neste executor. Consulte o
 [GitHub Actions da branch](https://github.com/marceloroldao/memoria.ia/actions/workflows/experiential-prediction.yml?query=branch%3Aresearch%2Fexperiential-skill-acquisition-v2).
