@@ -2,13 +2,13 @@
 
 ## Estado em 30 de novembro de 2026
 
-No ensaio de desenvolvimento, guardar observações com decaimento temporal
-foi insuficiente para acelerar a volta de um padrão. Uma segunda política,
-que permite antecipar a previsão após duas observações consecutivas de um
-padrão já confirmado, recuperou o padrão mais cedo que a mesma política
-com a recuperação histórica desativada. O ensaio também registrou casos
-em que a regra antecipou o padrão errado. As sementes reservadas seguem
-sem execução.
+Nas 32 sementes reservadas, a Memoria.ia retomou um padrão conhecido
+**1,24 observação mais cedo**, em média, quando pôde identificar a recorrência
+pela memória de modos confirmados. A comparação manteve a mesma regra de
+adaptação recente nos dois lados. Isso confirma o ganho dentro do simulador.
+Ao surgir um padrão novo, a regra às vezes antecipou uma resposta antiga
+incorreta. A política original de decaimento continua registrada como
+resultado negativo.
 
 ## Baseline e protocolo
 
@@ -20,7 +20,7 @@ sem execução.
 - Quatro prefixos opacos são intercalados por semente. Cada prefixo passa por
   A→B→A ou A→B→C, em regimes de 12 a 24 ocorrências locais, com ruído de 0%,
   20% ou 35%. As sementes 2000–2007 foram usadas para desenvolvimento.
-  As sementes 3000–3031 seguem reservadas.
+  As sementes 3000–3031 foram usadas uma vez na avaliação reservada.
 - O modelo histórico reutiliza a política da baseline com meia-vida de seis
   ocorrências do próprio prefixo. A primeira ablação mantém a política e
   reinicia apenas a projeção na troca real informada pelo simulador. Esse
@@ -139,6 +139,58 @@ disponível no [commit 8ef309c](https://github.com/marceloroldao/memoria.ia/comm
   informação semântica. Generalização a mudanças graduais, fontes
   correlacionadas e ambientes reais permanece em aberto.
 
+## Avaliação nas 32 sementes reservadas
+
+Foi executada a política fixada em
+[`fd258a8`](https://github.com/marceloroldao/memoria.ia/commit/fd258a8f5bebe55ea8611c5f837ff45ae5be4716).
+O contraste primário da demora penalizada, recuperação menos ablação local,
+foi **−1,24 observação** (IC de 95% **[−1,33; −1,15]**). O intervalo ficou
+abaixo de zero e satisfez o critério fixado. Na troca para um padrão novo,
+o mesmo contraste foi **+0,04** (IC **[−0,02; +0,15]**). A diferença entre
+retorno e novidade foi **−1,29** (IC **[−1,42; −1,17]**, análise secundária).
+Cada linha abaixo reúne 128 episódios e 1.536 consultas. Valores são
+**acurácia / demora média penalizada**.
+
+| Troca | Ruído | Recuperação | Ablação local | Histórico com decaimento | Reinício | Última | Janela | Acumulada |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B→A | 0% | 83,3% / 2,00 | 66,7% / 4,00 | 44,1% / 6,71 | 83,3% / 2,00 | 91,7% / 1,00 | 66,7% / 4,00 | 73,8% / 3,38 |
+| B→A | 20% | 57,7% / 3,97 | 48,7% / 5,06 | 18,3% / 10,62 | 57,3% / 3,72 | 59,0% / 4,34 | 53,6% / 4,12 | 55,9% / 3,85 |
+| B→A | 35% | 40,7% / 5,60 | 36,2% / 6,23 | 6,1% / 11,59 | 33,4% / 6,45 | 41,2% / 7,71 | 38,7% / 5,44 | 44,8% / 4,20 |
+| B→C | 0% | 66,7% / 4,00 | 66,7% / 4,00 | 33,3% / 8,00 | 83,3% / 2,00 | 91,7% / 1,00 | 66,7% / 4,00 | 0,0% / 12,00 |
+| B→C | 20% | 48,4% / 5,16 | 48,7% / 5,13 | 13,2% / 11,29 | 57,3% / 3,72 | 59,0% / 4,34 | 52,9% / 4,26 | 6,7% / 11,94 |
+| B→C | 35% | 35,2% / 6,80 | 35,5% / 6,70 | 4,4% / 11,76 | 33,4% / 6,45 | 41,4% / 7,61 | 38,8% / 5,44 | 11,7% / 11,80 |
+
+- Com 20% de ruído no retorno, 30/32 sementes melhoraram e duas empataram
+  frente à ablação. Houve 124/128 episódios recuperados, contra 122/128.
+  A recuperação errou em 42,3% das consultas, a ablação em 51,3% e o
+  reinício informado em 15,8%. As duas primeiras políticas responderam a
+  todas as consultas dessa fase; o reinício se absteve em 27,0%.
+- Com 35% de ruído em B→C, 24 das 30 antecipações da regra apontaram para
+  outro modo que o alvo vigente. Comparada à ablação, a regra ganhou seis
+  acertos e perdeu 11, com recuperação em 98/128 episódios contra 100/128.
+  Com 35% em B→A, a contagem acumulada e a janela recente tiveram menor
+  demora média. Isso delimita a vantagem atribuída à regra histórica.
+- Foram conferidos **41.130 pares previsão–observação** e **192 reaberturas
+  exatas** do BDR RC4. A auditoria Python registrou zero tentativas de socket.
+  Um filtro Linux seccomp validado com uma tentativa de abertura de socket
+  esteve ativo durante o ensaio, inclusive para código nativo. O ensaio
+  completo, com rastreio e reaberturas, consumiu 6,45 s de CPU, 6,41 s
+  decorridos e pico de RSS de 22.588 KiB neste executor. Esses números são
+  do processo inteiro, sem estimativa isolada do custo da recuperação.
+- Os 18 testes experimentais passaram. A reprodução da análise a partir do
+  JSON compactado gerou o mesmo resumo. A conferência independente do
+  rastreio reproduziu todos os totais de acerto, erro e abstenção da tabela.
+
+[Resumo pareado e intervalos](../results/regime-recall-reserved-summary.json)
+· [Métricas completas por semente](../results/regime-recall-reserved.json.gz)
+· [Rastreio de previsão e observação](../results/regime-recall-reserved-trace.jsonl.xz)
+· [Registro da execução e checksums](../results/regime-recall-reserved-execution.json).
+
+A próxima verificação deve medir o custo isolado da recuperação e documentar
+a cobertura da CI. A conclusão vale para recorrências com transições abruptas
+e linhagens sintéticas distintas. Gradualidade, ruído correlacionado e
+persistência em escala continuam em aberto.
+
 ## Reprodução e CI
 
 Após preparar o BDR RC4 conforme o [README](../README.md), execute na raiz do
@@ -151,6 +203,19 @@ python -m research.experiential_learning.experiments.regime_recovery \
   --output /tmp/regime-recall-development.json --trace /tmp/regime-recall.jsonl
 ```
 
-A CI do commit de partida `5c8b1fd` e a [CI da comparação inicial](https://github.com/marceloroldao/memoria.ia/actions/runs/46412482253) concluíram com sucesso. A CI dos commits
+Para recalcular os intervalos a partir dos dados publicados:
+
+```bash
+python -m research.experiential_learning.experiments.analyze_regime_recovery \
+  --input research/experiential_learning/results/regime-recall-reserved.json.gz \
+  --output /tmp/regime-recall-reserved-summary.json
+```
+
+A execução reservada aplicou o
+[filtro local de sockets](../experiments/run_regime_offline.py) disponível
+com `python -m research.experiential_learning.experiments.run_regime_offline`
+e os mesmos argumentos do benchmark.
+
+A CI do commit de partida `5c8b1fd` e a [CI da comparação inicial](https://github.com/marceloroldao/memoria.ia/actions/runs/46412482253) concluíram com sucesso. A [CI da regra de recuperação](https://github.com/marceloroldao/memoria.ia/actions/runs/46452968912) também passou. A CI dos commits
 desta campanha pode ser consultada no
 [GitHub Actions da branch](https://github.com/marceloroldao/memoria.ia/actions/workflows/experiential-prediction.yml?query=branch%3Aresearch%2Fexperiential-skill-acquisition-v2).

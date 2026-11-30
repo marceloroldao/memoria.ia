@@ -1,0 +1,31 @@
+{
+  "benchmark_revision": "fd258a8f5bebe55ea8611c5f837ff45ae5be4716",
+  "bdr_revision": "317882a00f041fc1568ff986af8016b09453f21a",
+  "native_network_probe_signal": "SIGSYS",
+  "prediction_observation_pairs": 41130,
+  "exact_bdr_reopens": 192,
+  "cpu_seconds": 6.449260000000001,
+  "wall_seconds": 6.412382742999995,
+  "peak_rss_kib": 22588,
+  "seccomp_blocked_syscalls": [
+    "socket",
+    "socketpair",
+    "connect",
+    "accept",
+    "accept4",
+    "bind",
+    "listen",
+    "sendto",
+    "sendmsg",
+    "sendmmsg",
+    "recvfrom",
+    "recvmsg",
+    "recvmmsg",
+    "io_uring_setup"
+  ],
+  "sha256": {
+    "regime-recall-reserved-summary.json": "66e3c7c9bd7fb81987291938b8ede54fc0808e013d2d5a94f58d4a3f8c323ac2",
+    "regime-recall-reserved-trace.jsonl.xz": "75f1378cb976c061dbe31d865a22a2a38b1f5f0f3dde045f2261fc205801d821",
+    "regime-recall-reserved.json.gz": "bae3958b72458ddeebb0e088b4dda19d8fd938793373aac3ef433734541ea5df"
+  }
+}
