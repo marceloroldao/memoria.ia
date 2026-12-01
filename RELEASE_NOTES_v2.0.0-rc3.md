@@ -12,6 +12,10 @@ Native dependency: [BDR v1.2.0-rc4](https://doi.org/10.5281/zenodo.22948288) at 
 
 [Incremental storage](docs/V2_INCREMENTAL_EXTERNAL_EPISODES.md) · [Online mirror](docs/V2_EXTERNAL_BDR_ONLINE_MIRROR.md)
 
+## Native resolver corrections
+
+Direct observations and external imports are recognized as factual roots for semantic consolidation. Explicit neighborhood queries use the bounded relation graph when a concept namespace is supplied. Native host tests maintain C assertions in Release builds.
+
 ## Storage benchmark
 
 On the documented isolated CI run with 10,000 identical observations, BDR used 10,144,525 bytes during ingestion versus 16,436,872 for SQLite, a reduction of 38.3% including the live SQLite WAL. Ingest took 4.467 s on BDR and 2.431 s on SQLite. Cold reopen and evidence reconstruction took 0.606 s and 0.394 s respectively. Envelope and graph parity, idempotence, and torn-transaction recovery passed for this workload.

@@ -13,6 +13,7 @@
 #include "semantic_consolidation_request.h"
 #include "concept_runtime_state.h"
 #include "concept_query_rewrite.h"
+#include "concept_relation_neighborhood_query.h"
 #include "structural_text_runtime.h"
 
 #include <ctype.h>
@@ -1298,6 +1299,14 @@ resolve_attempt:
         r.source_authority = h->turns[i].authority;
         r.ultimate_source_memory_id = h->turns[i].ultimate_source_memory_id;
     } else {
+        char neighborhood_source[MEMORIA_CONCEPT_SURFACE_CAP];
+        /* A lexical hit on an anchor does not resolve a relationship question. */
+        if (concept_namespace[0] && (memoria_relation_neighborhood_query_extract(
+                query, neighborhood_source, sizeof(neighborhood_source)) == MEMORIA_NEIGHBORHOOD_QUERY_HIT ||
+                memoria_relation_neighborhood_query_is_vague(query))) {
+            free(namespace_id); free(concept_namespace); free(query); free(json);
+            return unresolved(out, "relation neighborhood requires structural evidence");
+        }
         r = memoria_semantic_resolve_sources(query, sources, source_count);
     }
     if (!r.hit) {
