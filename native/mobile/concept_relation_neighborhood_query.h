@@ -49,6 +49,19 @@ static int memoria_neighborhood_extract_after(const char *query, const char *pre
     return source[0] != 0;
 }
 
+static inline int memoria_relation_neighborhood_query_is_vague(const char *query) {
+    static const char *suffixes[] = {" relations", " relações", " relacoes"};
+    const char *end = query + strlen(query);
+    size_t i;
+    while (end > query && (isspace((unsigned char)end[-1]) || end[-1] == '?')) --end;
+    for (i = 0; i < sizeof(suffixes) / sizeof(suffixes[0]); ++i) {
+        size_t length = strlen(suffixes[i]);
+        if ((size_t)(end - query) > length && memoria_neighborhood_ci_equal_n(end - length, suffixes[i], length))
+            return 1;
+    }
+    return 0;
+}
+
 static inline memoria_neighborhood_query_status memoria_relation_neighborhood_query_extract(
     const char *query,
     char *source,

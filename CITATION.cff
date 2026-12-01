@@ -1,16 +1,14 @@
 cff-version: 1.2.0
 message: "If you use memoria.ia in academic or scientific work, please cite this software."
-title: "memoria.ia: Resolutive Memory — v2.0 Release Candidate 2"
+title: "memoria.ia: Resolutive Memory — v2.0 Release Candidate 3"
 type: software
 authors:
   - family-names: "Matos"
     given-names: "Marcelo Roldão"
     orcid: "https://orcid.org/0009-0003-6075-4680"
-abstract: "Second v2.0 release candidate of memoria.ia. It adds persistent structural trajectories, evolving addresses, competing attractors, explicit temporal inference, a structured cognitive packet, epistemic admission and a versioned cognitive ABI to the RC1 structural baseline. Controlled address-level cases complete before language generation with zero LLM calls. General natural-language reasoning is not claimed."
+abstract: "Third v2.0 release candidate of memoria.ia. It adds opt-in incremental persistence for externally observed episodes and an experimental read-only mirror to native BDR. Cold reopen reconstructs the episode history and its evidence relations."
 repository-code: "https://github.com/marceloroldao/memoria.ia"
-version: "2.0.0-rc.2"
-date-released: "2026-09-25"
-doi: "10.5281/zenodo.22949633"
+version: "2.0.0-rc.3"
 license-url: "https://github.com/marceloroldao/memoria.ia/blob/main/LICENSE"
 keywords:
   - resolutive memory

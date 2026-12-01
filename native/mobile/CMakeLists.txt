@@ -74,6 +74,11 @@ target_link_libraries(memoria_mobile PRIVATE bdr_atomic_c_api memoria_concept_in
 set_target_properties(memoria_mobile PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES LINKER_LANGUAGE CXX)
 
 if(NOT ANDROID)
+  # Host test fixtures execute API calls inside assert(), including in Release CI.
+  add_compile_options(
+    "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/UNDEBUG>"
+    "$<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>:-UNDEBUG>"
+  )
   add_executable(memoria_mobile_smoke tests/smoke.c)
   target_link_libraries(memoria_mobile_smoke PRIVATE memoria_mobile)
   target_include_directories(memoria_mobile_smoke PRIVATE ${CMAKE_CURRENT_LIST_DIR}/../../include)
