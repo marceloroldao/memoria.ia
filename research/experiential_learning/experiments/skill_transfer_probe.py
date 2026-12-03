@@ -39,7 +39,7 @@ def choose(policy, source, priority, history):
     return max(priority, key=lambda rank: Fraction(1 + reward[rank], 2 + plays[rank]))
 
 
-def inspect_policy(policy, source, priority, cases, optimum, library):
+def inspect_policy(policy, source, priority, cases, optimum, library, *, decide=choose):
     history = []
     with TemporaryDirectory(prefix="memoria-probe-") as folder:
         path = Path(folder)
@@ -48,12 +48,12 @@ def inspect_policy(policy, source, priority, cases, optimum, library):
                 replay = tuple(journal.observations())
                 if replay != tuple(history):
                     raise RuntimeError("reopen changed destination history")
-                if choose(policy, source, priority, replay) != choose(policy, source, priority, history):
+                if decide(policy, source, priority, replay) != decide(policy, source, priority, history):
                     raise RuntimeError("reopen changed the next action")
                 history = list(replay)
                 for step in range(start, end):
                     target, renamed, labels, answer_key, flips = cases[step]
-                    rank = choose(policy, source, priority, history)
+                    rank = decide(policy, source, priority, history)
                     vertex = next(v for v, role in target.roles().items() if role == rank)
                     renamed_vertex = next(v for v, role in renamed.roles().items() if role == rank)
                     if renamed_vertex != labels[vertex]:
