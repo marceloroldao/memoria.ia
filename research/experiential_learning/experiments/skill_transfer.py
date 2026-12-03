@@ -72,9 +72,7 @@ def action_order(role: int | None, target: World, exploration: tuple[int, ...]):
     return True, (proposal,) + tuple(a for a in exploration if a != proposal)
 
 
-def run_trial(seed: int, library: Path):
-    rng = random.Random(seed)
-    answer_role = rng.randrange(3)
+def learn_source(rng: random.Random, answer_role: int, library: Path):
     observations = []
     with TemporaryDirectory(prefix="memoria-skill-") as folder:
         path = Path(folder)
@@ -95,6 +93,13 @@ def run_trial(seed: int, library: Path):
         if replay != tuple(observations) or transferred != hypothesis:
             raise RuntimeError("source replay changed the learned candidate")
 
+    return replay, transferred
+
+
+def run_trial(seed: int, library: Path):
+    rng = random.Random(seed)
+    answer_role = rng.randrange(3)
+    replay, transferred = learn_source(rng, answer_role, library)
     outcomes = {}
     roles = (transferred, None, candidate(replay, rng.randrange(3)))
     for index, scenario in enumerate(("compatible", "incompatible", "ambiguous"), 2):
