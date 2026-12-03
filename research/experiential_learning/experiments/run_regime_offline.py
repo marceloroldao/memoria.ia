@@ -12,7 +12,7 @@ SECCOMP_ALLOW = 0x7FFF0000
 SECCOMP_KILL_PROCESS = 0x80000000
 
 
-def main():
+def main(module="research.experiential_learning.experiments.regime_recovery"):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     seccomp = ctypes.CDLL("libseccomp.so.2")
     context_type = ctypes.c_void_p
@@ -44,7 +44,7 @@ def main():
         raise RuntimeError("network filter failed to reject a socket")
 
     start = time.monotonic()
-    runpy.run_module("research.experiential_learning.experiments.regime_recovery", run_name="__main__")
+    runpy.run_module(module, run_name="__main__")
     usage = resource.getrusage(resource.RUSAGE_SELF)
     print(json.dumps({"cpu_seconds": usage.ru_utime + usage.ru_stime,
                       "wall_seconds": time.monotonic() - start,
