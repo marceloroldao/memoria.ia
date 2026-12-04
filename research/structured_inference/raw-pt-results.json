@@ -1,0 +1,469 @@
+{
+  "seeds": [
+    20300,
+    20301,
+    20302,
+    20303,
+    20304,
+    20305,
+    20306,
+    20307,
+    20308,
+    20309,
+    20310,
+    20311,
+    20312,
+    20313,
+    20314,
+    20315,
+    20316,
+    20317,
+    20318,
+    20319,
+    20320,
+    20321,
+    20322,
+    20323,
+    20324,
+    20325,
+    20326,
+    20327,
+    20328,
+    20329,
+    20330,
+    20331
+  ],
+  "questions_per_condition": 480,
+  "bdr_reopen_verified": true,
+  "representation": "raw Portuguese synthetic envelopes",
+  "unguarded_control": {
+    "extraction": {
+      "canonical": {
+        "accepted_facts": 1856,
+        "exact_facts": 1856,
+        "subject_collision": 0,
+        "wrong_subject": 0,
+        "wrong_relation": 0,
+        "wrong_object": 0,
+        "wrong_date": 0,
+        "distractors": 96,
+        "false_admissions": 32
+      },
+      "format": {
+        "accepted_facts": 1856,
+        "exact_facts": 1856,
+        "subject_collision": 0,
+        "wrong_subject": 0,
+        "wrong_relation": 0,
+        "wrong_object": 0,
+        "wrong_date": 0,
+        "distractors": 96,
+        "false_admissions": 32
+      },
+      "paraphrase": {
+        "rejected_facts": 928,
+        "accepted_facts": 928,
+        "exact_facts": 928,
+        "subject_collision": 0,
+        "wrong_subject": 0,
+        "wrong_relation": 0,
+        "wrong_object": 0,
+        "wrong_date": 0,
+        "distractors": 96,
+        "false_admissions": 32
+      },
+      "identity": {
+        "accepted_facts": 1856,
+        "exact_facts": 654,
+        "subject_collision": 20,
+        "wrong_subject": 1202,
+        "wrong_relation": 0,
+        "wrong_object": 0,
+        "wrong_date": 0,
+        "distractors": 96,
+        "false_admissions": 32
+      },
+      "relative_time": {
+        "rejected_facts": 640,
+        "accepted_facts": 1216,
+        "exact_facts": 1216,
+        "subject_collision": 0,
+        "wrong_subject": 0,
+        "wrong_relation": 0,
+        "wrong_object": 0,
+        "wrong_date": 0,
+        "distractors": 96,
+        "false_admissions": 32
+      }
+    },
+    "scores": {
+      "canonical": {
+        "oracle": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_facts": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_questions": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_both": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        }
+      },
+      "format": {
+        "oracle": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_facts": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_questions": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_both": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        }
+      },
+      "paraphrase": {
+        "oracle": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_facts": {
+          "total": 480,
+          "exact": 168,
+          "wrong_singleton": 82,
+          "wrong_singleton_content": 70,
+          "wrong_unresolved": 215
+        },
+        "raw_questions": {
+          "total": 480,
+          "unsupported_question": 256,
+          "exact": 224,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_both": {
+          "total": 480,
+          "unsupported_question": 256,
+          "exact": 77,
+          "wrong_singleton": 20,
+          "wrong_singleton_content": 20,
+          "wrong_unresolved": 127
+        }
+      },
+      "identity": {
+        "oracle": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_facts": {
+          "total": 480,
+          "exact": 134,
+          "wrong_singleton": 78,
+          "wrong_singleton_content": 67,
+          "wrong_unresolved": 256
+        },
+        "raw_questions": {
+          "total": 480,
+          "exact": 384,
+          "wrong_singleton": 32,
+          "wrong_singleton_content": 32,
+          "wrong_unresolved": 64
+        },
+        "raw_both": {
+          "total": 480,
+          "exact": 145,
+          "wrong_singleton": 96,
+          "wrong_singleton_content": 85,
+          "wrong_unresolved": 223
+        }
+      },
+      "relative_time": {
+        "oracle": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_facts": {
+          "total": 480,
+          "exact": 220,
+          "wrong_singleton": 91,
+          "wrong_singleton_content": 73,
+          "wrong_unresolved": 153
+        },
+        "raw_questions": {
+          "total": 480,
+          "exact": 480,
+          "wrong_singleton": 0,
+          "wrong_singleton_content": 0,
+          "wrong_unresolved": 0
+        },
+        "raw_both": {
+          "total": 480,
+          "exact": 220,
+          "wrong_singleton": 91,
+          "wrong_singleton_content": 73,
+          "wrong_unresolved": 153
+        }
+      }
+    },
+    "trace_sha256": "529e934c6cffd1e15b14ae3d735d95d0af1574c4a1b99c7c6fd81e1bd33259b1"
+  },
+  "extraction": {
+    "canonical": {
+      "accepted_facts": 1856,
+      "exact_facts": 1856,
+      "subject_collision": 0,
+      "wrong_subject": 0,
+      "wrong_relation": 0,
+      "wrong_object": 0,
+      "wrong_date": 0,
+      "distractors": 96,
+      "false_admissions": 0
+    },
+    "format": {
+      "accepted_facts": 1856,
+      "exact_facts": 1856,
+      "subject_collision": 0,
+      "wrong_subject": 0,
+      "wrong_relation": 0,
+      "wrong_object": 0,
+      "wrong_date": 0,
+      "distractors": 96,
+      "false_admissions": 0
+    },
+    "paraphrase": {
+      "rejected_facts": 928,
+      "accepted_facts": 928,
+      "exact_facts": 928,
+      "subject_collision": 0,
+      "wrong_subject": 0,
+      "wrong_relation": 0,
+      "wrong_object": 0,
+      "wrong_date": 0,
+      "distractors": 96,
+      "false_admissions": 0
+    },
+    "identity": {
+      "accepted_facts": 1856,
+      "exact_facts": 654,
+      "subject_collision": 20,
+      "wrong_subject": 1202,
+      "wrong_relation": 0,
+      "wrong_object": 0,
+      "wrong_date": 0,
+      "distractors": 96,
+      "false_admissions": 0
+    },
+    "relative_time": {
+      "rejected_facts": 640,
+      "accepted_facts": 1216,
+      "exact_facts": 1216,
+      "subject_collision": 0,
+      "wrong_subject": 0,
+      "wrong_relation": 0,
+      "wrong_object": 0,
+      "wrong_date": 0,
+      "distractors": 96,
+      "false_admissions": 0
+    }
+  },
+  "scores": {
+    "canonical": {
+      "oracle": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_facts": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_questions": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_both": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      }
+    },
+    "format": {
+      "oracle": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_facts": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_questions": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_both": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      }
+    },
+    "paraphrase": {
+      "oracle": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_facts": {
+        "total": 480,
+        "exact": 168,
+        "wrong_singleton": 82,
+        "wrong_singleton_content": 70,
+        "wrong_unresolved": 215
+      },
+      "raw_questions": {
+        "total": 480,
+        "unsupported_question": 256,
+        "exact": 224,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_both": {
+        "total": 480,
+        "unsupported_question": 256,
+        "exact": 77,
+        "wrong_singleton": 20,
+        "wrong_singleton_content": 20,
+        "wrong_unresolved": 127
+      }
+    },
+    "identity": {
+      "oracle": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_facts": {
+        "total": 480,
+        "exact": 134,
+        "wrong_singleton": 78,
+        "wrong_singleton_content": 67,
+        "wrong_unresolved": 256
+      },
+      "raw_questions": {
+        "total": 480,
+        "exact": 384,
+        "wrong_singleton": 32,
+        "wrong_singleton_content": 32,
+        "wrong_unresolved": 64
+      },
+      "raw_both": {
+        "total": 480,
+        "exact": 145,
+        "wrong_singleton": 96,
+        "wrong_singleton_content": 85,
+        "wrong_unresolved": 223
+      }
+    },
+    "relative_time": {
+      "oracle": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_facts": {
+        "total": 480,
+        "exact": 220,
+        "wrong_singleton": 91,
+        "wrong_singleton_content": 73,
+        "wrong_unresolved": 153
+      },
+      "raw_questions": {
+        "total": 480,
+        "exact": 480,
+        "wrong_singleton": 0,
+        "wrong_singleton_content": 0,
+        "wrong_unresolved": 0
+      },
+      "raw_both": {
+        "total": 480,
+        "exact": 220,
+        "wrong_singleton": 91,
+        "wrong_singleton_content": 73,
+        "wrong_unresolved": 153
+      }
+    }
+  },
+  "trace_sha256": "47e922b070ca921442a8d8b7f2d82fa5bba7638d7c7d43b2b9ecbac6ea2a7349"
+}
