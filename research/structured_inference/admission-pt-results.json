@@ -1,0 +1,248 @@
+{
+  "seeds": [
+    20400,
+    20401,
+    20402,
+    20403,
+    20404,
+    20405,
+    20406,
+    20407,
+    20408,
+    20409,
+    20410,
+    20411,
+    20412,
+    20413,
+    20414,
+    20415,
+    20416,
+    20417,
+    20418,
+    20419,
+    20420,
+    20421,
+    20422,
+    20423,
+    20424,
+    20425,
+    20426,
+    20427,
+    20428,
+    20429,
+    20430,
+    20431,
+    20432,
+    20433,
+    20434,
+    20435,
+    20436,
+    20437,
+    20438,
+    20439,
+    20440,
+    20441,
+    20442,
+    20443,
+    20444,
+    20445,
+    20446,
+    20447,
+    20448,
+    20449,
+    20450,
+    20451,
+    20452,
+    20453,
+    20454,
+    20455,
+    20456,
+    20457,
+    20458,
+    20459,
+    20460,
+    20461,
+    20462,
+    20463
+  ],
+  "bdr_reopen_verified": true,
+  "classification": {
+    "correct": 1856,
+    "total": 1856
+  },
+  "scores": {
+    "previous": {
+      "canonical": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "new_negation": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "false_admissions": 0
+      },
+      "old_negation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "prefix_hedge": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "false_admissions": 64
+      },
+      "suffix_hedge": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "false_admissions": 64
+      },
+      "question": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "quotation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 64
+      },
+      "relative_conflict": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "false_admissions": 0
+      },
+      "relative_agreement": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "dated_conflict": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "negation_other_value": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "invalid_date": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "hypothesis_only": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 64
+      },
+      "pending_chain": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "false_admissions": 0
+      }
+    },
+    "admission": {
+      "canonical": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "new_negation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "old_negation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "prefix_hedge": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "suffix_hedge": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "question": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "quotation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "relative_conflict": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "relative_agreement": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "dated_conflict": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "negation_other_value": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "invalid_date": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "hypothesis_only": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      },
+      "pending_chain": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "false_admissions": 0
+      }
+    }
+  },
+  "trace_sha256": "3c2e365d1b7a96ab5f379e60199c82ce091a0670809a5b612cce42c14de401b4"
+}
