@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Hashable, Iterable
 
 from .distributed_consensus import KnowledgeDescriptor, compare_knowledge
 from .routed_lifecycle import RoutedLifecycleMemory
-from .routed_persistence import load_routed_snapshot, save_routed_snapshot
+from .routed_persistence import decode_routed_snapshot, encode_routed_snapshot, save_routed_snapshot
 
 Node = Hashable
 
@@ -53,9 +54,16 @@ class ResolutiveMemoryAPI:
     def save(self, path) -> None:
         save_routed_snapshot(self._memory, path)
 
+    def snapshot_bytes(self) -> bytes:
+        return encode_routed_snapshot(self._memory)
+
     @classmethod
     def load(cls, path):
-        routed = load_routed_snapshot(path)
+        return cls.from_snapshot_bytes(Path(path).read_bytes())
+
+    @classmethod
+    def from_snapshot_bytes(cls, payload: bytes):
+        routed = decode_routed_snapshot(payload)
         obj = cls(MemoryConfig(levels=routed.levels, max_strength=routed.max_strength))
         obj._memory = routed
         return obj

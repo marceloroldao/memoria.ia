@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from threading import RLock
 from typing import Callable
 import hmac
 
@@ -104,6 +105,7 @@ def create_app(
     if not api_key:
         raise ValueError("api_key must be configured")
     persist_root = Path(data_dir) if data_dir is not None else None
+    memory_write_lock = RLock()
 
     app = FastAPI(
         title="Memoria.ia Enterprise",
@@ -277,15 +279,16 @@ def create_app(
     def store_memory(request: StoreMemoryRequest, auth: AuthContext = Depends(require_scope("memory.write"))):
         scope = scope_from(request.scope, auth)
         try:
-            record = service.remember(
-                scope,
-                request.knowledge_id,
-                request.payload,
-                ("key", request.key),
-                modality=request.modality,
-                provenance=request.provenance,
-            )
-            persist()
+            with memory_write_lock:
+                record = service.remember(
+                    scope,
+                    request.knowledge_id,
+                    request.payload,
+                    ("key", request.key),
+                    modality=request.modality,
+                    provenance=request.provenance,
+                )
+                persist()
         except (ValueError, OrganizationMismatch) as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
         return {
@@ -299,14 +302,15 @@ def create_app(
     def update_memory(key: str, request: UpdateMemoryRequest, auth: AuthContext = Depends(require_scope("memory.write"))):
         scope = scope_from(request.scope, auth)
         try:
-            record = service.update(
-                scope,
-                ("key", key),
-                request.payload,
-                modality=request.modality,
-                provenance=request.provenance,
-            )
-            persist()
+            with memory_write_lock:
+                record = service.update(
+                    scope,
+                    ("key", key),
+                    request.payload,
+                    modality=request.modality,
+                    provenance=request.provenance,
+                )
+                persist()
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except MemoryRevoked as exc:
@@ -323,8 +327,9 @@ def create_app(
     ):
         scope = scope_from(ScopeModel(application_id=application_id, agent_id=agent_id, user_id=user_id), auth)
         try:
-            service.revoke(scope, ("key", key))
-            persist()
+            with memory_write_lock:
+                service.revoke(scope, ("key", key))
+                persist()
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         return {"revoked": True, "key": key}

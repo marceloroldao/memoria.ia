@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import hashlib
 import json
 import os
 import tempfile
@@ -41,7 +42,11 @@ def _manifest_bytes(data: dict) -> bytes:
 
 
 def _read_manifest(path: Path) -> dict:
-    envelope = json.loads(path.read_text("utf-8"))
+    return _decode_manifest(path.read_bytes())
+
+
+def _decode_manifest(payload: bytes) -> dict:
+    envelope = json.loads(payload.decode("utf-8"))
     envelope_format = envelope.get("format")
     if envelope_format not in {PRODUCT_FORMAT, LEGACY_PRODUCT_FORMAT}:
         raise ValueError("unsupported Memoria.ia Enterprise manifest format")
@@ -52,6 +57,14 @@ def _read_manifest(path: Path) -> dict:
     if data.get("format") not in {PRODUCT_FORMAT, LEGACY_PRODUCT_FORMAT}:
         raise ValueError("Memoria.ia Enterprise manifest payload mismatch")
     return data
+
+
+def _read_portable_snapshot(root: Path, data: dict) -> bytes:
+    payload = (root / data["snapshot"]).read_bytes()
+    expected = data.get("snapshot_sha256")
+    if expected is not None and hashlib.sha256(payload).hexdigest() != expected:
+        raise ValueError("portable product snapshot checksum mismatch")
+    return payload
 
 
 def _route_key(route: tuple[Node, ...]) -> str:
@@ -338,13 +351,16 @@ class EnterpriseMemoryService:
         snapshot = root / "memory.snapshot"
         manifest = root / "enterprise.manifest.json"
         self._memory.save(snapshot)
-        data = {
+        _atomic_write(manifest, _manifest_bytes(self._manifest_data()))
+
+    def _manifest_data(self) -> dict:
+        return {
             "format": PRODUCT_FORMAT,
             "organization": {
                 "organization_id": self.organization.organization_id,
                 "display_name": self.organization.display_name,
             },
-            "snapshot": snapshot.name,
+            "snapshot": "memory.snapshot",
             "entries": {
                 key: {
                     "knowledge_id": entry.knowledge_id,
@@ -354,7 +370,6 @@ class EnterpriseMemoryService:
                 for key, entry in self._entries.items()
             },
         }
-        _atomic_write(manifest, _manifest_bytes(data))
 
     @classmethod
     def load(cls, directory: str | os.PathLike[str]) -> "EnterpriseMemoryService":
@@ -365,7 +380,7 @@ class EnterpriseMemoryService:
             organization_id=org_data["organization_id"],
             display_name=org_data.get("display_name"),
         )
-        memory = ResolutiveMemoryAPI.load(root / data["snapshot"])
+        memory = ResolutiveMemoryAPI.from_snapshot_bytes(_read_portable_snapshot(root, data))
         entries = {
             key: _LogicalEntry(
                 knowledge_id=row["knowledge_id"],

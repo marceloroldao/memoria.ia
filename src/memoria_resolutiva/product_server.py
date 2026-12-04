@@ -157,15 +157,20 @@ def build_app():
     configuration = ProductConfigurationStore(data_dir)
     storage_backend = os.getenv("MEMORIA_STORAGE_BACKEND")
     storage_allow_fallback = _env_bool("MEMORIA_STORAGE_ALLOW_FALLBACK", True)
-    persistence = ProductSnapshotPersistence(data_dir / "persistence", backend=storage_backend, allow_fallback=storage_allow_fallback)
+    snapshot_mode = _env("MEMORIA_PRODUCT_SNAPSHOT_MODE", "indexed").strip().lower()
+    if snapshot_mode not in {"indexed", "bdr-raw"}:
+        raise ValueError("unsupported MEMORIA_PRODUCT_SNAPSHOT_MODE")
+    persistence = ProductSnapshotPersistence(
+        data_dir / "persistence", backend=storage_backend, allow_fallback=storage_allow_fallback,
+        raw_bdr=snapshot_mode == "bdr-raw",
+    )
 
-    manifest = data_dir / "enterprise.manifest.json"
-    if manifest.exists():
-        service = PersistentEnterpriseMemoryService.load(data_dir, persistence=persistence)
-        if service.organization.organization_id != organization_id:
-            raise RuntimeError("persisted organization does not match MEMORIA_ORGANIZATION_ID")
-    else:
-        service = PersistentEnterpriseMemoryService(OrganizationIdentity(organization_id, organization_name), persistence=persistence)
+    service = PersistentEnterpriseMemoryService.load(
+        data_dir, persistence=persistence,
+        organization_if_empty=OrganizationIdentity(organization_id, organization_name),
+    )
+    if service.organization.organization_id != organization_id:
+        raise RuntimeError("persisted organization does not match MEMORIA_ORGANIZATION_ID")
 
     concept_namespace = os.getenv("MEMORIA_CONCEPT_NAMESPACE", "semantic").strip() or None
     evidence_service = ProductEvidenceService.open(data_dir / "evidence", backend=storage_backend, allow_fallback=storage_allow_fallback)

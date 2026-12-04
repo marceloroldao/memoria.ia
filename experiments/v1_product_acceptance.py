@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -24,11 +25,16 @@ def _check(name: str, ok: bool, evidence: dict | str) -> dict:
     return {"criterion": name, "status": PASS if ok else FAIL, "evidence": evidence}
 
 
-def run_acceptance(*, backend: str = "sqlite", turns: int = 40) -> dict:
+def run_acceptance(*, backend: str = "sqlite", turns: int = 40, raw_bdr: bool = False) -> dict:
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         allow_fallback = backend != "bdr"
-        persistence = ProductSnapshotPersistence(root / "persistence", backend=backend, allow_fallback=allow_fallback)
+        def snapshot_persistence() -> ProductSnapshotPersistence:
+            return ProductSnapshotPersistence(
+                root / "persistence", backend=backend, allow_fallback=allow_fallback, raw_bdr=raw_bdr,
+            )
+
+        persistence = snapshot_persistence()
         service = PersistentEnterpriseMemoryService(
             OrganizationIdentity("v1-acceptance", "V1 Acceptance"),
             persistence=persistence,
@@ -130,10 +136,13 @@ def run_acceptance(*, backend: str = "sqlite", turns: int = 40) -> dict:
             compare_json,
         ))
 
+        portable_snapshot = (root / "memory.snapshot").read_bytes()
+        started_reopen = perf_counter()
         restarted = PersistentEnterpriseMemoryService.load(
             root,
-            persistence=ProductSnapshotPersistence(root / "persistence", backend=backend, allow_fallback=allow_fallback),
+            persistence=snapshot_persistence(),
         )
+        product_reopen_ms = (perf_counter() - started_reopen) * 1000.0
         restarted_evidence = ProductEvidenceService.open(
             root / "evidence",
             backend=backend,
@@ -192,6 +201,7 @@ def run_acceptance(*, backend: str = "sqlite", turns: int = 40) -> dict:
         return {
             "acceptance": "memoria.ia-v1-candidate-product-acceptance",
             "backend": backend,
+            "snapshot_mode": "bdr-raw" if raw_bdr else "indexed",
             "turns": turns,
             "overall": PASS if counts[FAIL] == 0 else FAIL,
             "counts": counts,
@@ -199,6 +209,15 @@ def run_acceptance(*, backend: str = "sqlite", turns: int = 40) -> dict:
             "metrics": totals,
             "compare": compare_json,
             "elapsed_ms": (perf_counter() - total_started) * 1000.0,
+            "product_reopen_ms": product_reopen_ms,
+            "storage": {
+                "total_bytes": sum(path.stat().st_size for path in root.rglob("*") if path.is_file()),
+                "snapshot_backend_bytes": sum(
+                    path.stat().st_size for path in (root / "persistence").rglob("*") if path.is_file()
+                ),
+                "portable_snapshot_bytes": len(portable_snapshot),
+                "portable_snapshot_sha256": hashlib.sha256(portable_snapshot).hexdigest(),
+            },
             "notes": [
                 "Mock LLM validates the provider-neutral product path and measurements; it does not prove external-provider availability.",
                 "MA2A is intentionally outside this acceptance gate.",
@@ -209,11 +228,12 @@ def run_acceptance(*, backend: str = "sqlite", turns: int = 40) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backend", choices=("sqlite", "bdr"), default="sqlite")
+    parser.add_argument("--raw-bdr", action="store_true")
     parser.add_argument("--turns", type=int, default=40)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--fail-on-fail", action="store_true")
     args = parser.parse_args()
-    report = run_acceptance(backend=args.backend, turns=args.turns)
+    report = run_acceptance(backend=args.backend, turns=args.turns, raw_bdr=args.raw_bdr)
     rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     print(rendered)
     if args.output:

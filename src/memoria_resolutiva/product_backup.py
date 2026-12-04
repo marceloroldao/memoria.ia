@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import zipfile
 
-from .product_service import EnterpriseMemoryService
+from .product_service import EnterpriseMemoryService, _decode_manifest
 
 BACKUP_FORMAT = "memoria.ia-enterprise-backup-v1"
 BACKUP_MANIFEST = "backup.manifest.json"
@@ -59,6 +59,9 @@ def create_backup(source_dir: str | os.PathLike[str], backup_path: str | os.Path
         if not path.is_file():
             raise FileNotFoundError(f"required product state file is missing: {name}")
         files[name] = path.read_bytes()
+    snapshot_digest = _decode_manifest(files["enterprise.manifest.json"]).get("snapshot_sha256")
+    if snapshot_digest is not None and _sha256(files["memory.snapshot"]) != snapshot_digest:
+        raise ValueError("portable product snapshot changed during backup")
 
     manifest = {
         "format": BACKUP_FORMAT,
