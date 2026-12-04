@@ -209,8 +209,9 @@ def percentile(samples, quantile):
     return sorted(samples)[(len(samples) * quantile + 99) // 100 - 1]
 
 
-def run(library):
-    worlds = {seed: fixture(seed) for seed in SEEDS}
+def run(library, *, worlds=None, project=projections):
+    if worlds is None:
+        worlds = {seed: fixture(seed) for seed in SEEDS}
     raw = {str(seed): json.dumps(rows, separators=(",", ":")).encode()
            for seed, (rows, _) in worlds.items()}
     inputs_sha256 = digest(b"\n".join(raw.values()))
@@ -227,7 +228,7 @@ def run(library):
                 raise RuntimeError("failed to commit benchmark inputs")
             for seed, (rows, questions) in worlds.items():
                 state = revisions(rows)
-                engines = projections(state)
+                engines = project(state)
                 for i, (kind, left, selector, gold) in enumerate(questions):
                     pair = {name: query(engine, kind, left, selector)
                             for name, engine in engines.items()}
@@ -263,7 +264,7 @@ def run(library):
                 if payload != raw[key]:
                     raise RuntimeError("cold reopen changed durable bytes")
                 state = revisions(json.loads(payload))
-                engines = projections(state)
+                engines = project(state)
                 for i, (kind, left, selector, _) in enumerate(questions):
                     if {name: query(engine, kind, left, selector) for name, engine in engines.items()} != baseline_results[seed, i]:
                         raise RuntimeError("cold reopen changed a decision")

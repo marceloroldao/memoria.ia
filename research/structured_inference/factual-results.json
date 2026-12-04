@@ -1,0 +1,1097 @@
+{
+  "original": {
+    "inputs_sha256": "3d4dba7cd588b54d66fbede422e06ab544179a206d25fc2dd440b2bd52a56c28",
+    "metrics": [
+      "exact_with_witnesses",
+      "content_exact",
+      "unique_answer"
+    ],
+    "questions": 704,
+    "events": 2944,
+    "scores": {
+      "memoria": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          0,
+          0,
+          64
+        ],
+        "missing_continuation": [
+          0,
+          0,
+          43
+        ],
+        "missing_identity": [
+          26,
+          26,
+          38
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ]
+      },
+      "graph": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          64,
+          64,
+          0
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ]
+      },
+      "memoria_exact_anchor": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          0,
+          0,
+          64
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ]
+      },
+      "memoria_witnessed": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          64,
+          64,
+          0
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ]
+      }
+    },
+    "query_ns": {
+      "memoria": {
+        "p50": 1130108,
+        "p95": 2981300
+      },
+      "graph": {
+        "p50": 4627,
+        "p95": 7831
+      },
+      "memoria_exact_anchor": {
+        "p50": 755976,
+        "p95": 2228479
+      },
+      "memoria_witnessed": {
+        "p50": 6851,
+        "p95": 11938
+      }
+    },
+    "reopen_verified": 704,
+    "reopen_and_verify_ns": 1436136162,
+    "examples": {
+      "memoria:unequal_conflict": [
+        {
+          "seed": 20000,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              117904,
+              802726
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              802726
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        },
+        {
+          "seed": 20001,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              296934,
+              605741
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              605741
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        }
+      ],
+      "memoria_exact_anchor:unequal_conflict": [
+        {
+          "seed": 20000,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              117904,
+              802726
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              802726
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        },
+        {
+          "seed": 20001,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              296934,
+              605741
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              605741
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        }
+      ],
+      "memoria:missing_continuation": [
+        {
+          "seed": 20000,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              463628,
+              901577
+            ],
+            "witnesses": [
+              "d11",
+              "d9",
+              "dead-end",
+              "fd",
+              "gd"
+            ]
+          }
+        },
+        {
+          "seed": 20001,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              224046,
+              593925
+            ],
+            "witnesses": [
+              "d0",
+              "d1",
+              "dead-end",
+              "fd",
+              "gd"
+            ]
+          }
+        }
+      ],
+      "memoria:missing_identity": [
+        {
+          "seed": 20001,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              605741
+            ],
+            "witnesses": [
+              "ix",
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        },
+        {
+          "seed": 20003,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              566485
+            ],
+            "witnesses": [
+              "ix",
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "heldout": {
+    "inputs_sha256": "486c123a6e465018e9f5a1ab5eb2102681fa6bea0a9b94d61c2bb656743b16a5",
+    "metrics": [
+      "exact_with_witnesses",
+      "content_exact",
+      "unique_answer"
+    ],
+    "questions": 960,
+    "events": 3712,
+    "scores": {
+      "memoria": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          0,
+          0,
+          64
+        ],
+        "missing_continuation": [
+          8,
+          8,
+          2
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ],
+        "partially_dead_path": [
+          8,
+          8,
+          8
+        ],
+        "wrong_predicate": [
+          8,
+          8,
+          2
+        ],
+        "corrected_chain": [
+          64,
+          64,
+          64
+        ],
+        "conflict_after_correction": [
+          64,
+          64,
+          0
+        ]
+      },
+      "graph": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          64,
+          64,
+          0
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ],
+        "partially_dead_path": [
+          64,
+          64,
+          64
+        ],
+        "wrong_predicate": [
+          64,
+          64,
+          0
+        ],
+        "corrected_chain": [
+          64,
+          64,
+          64
+        ],
+        "conflict_after_correction": [
+          64,
+          64,
+          0
+        ]
+      },
+      "memoria_exact_anchor": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          0,
+          0,
+          64
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ],
+        "partially_dead_path": [
+          64,
+          64,
+          64
+        ],
+        "wrong_predicate": [
+          64,
+          64,
+          0
+        ],
+        "corrected_chain": [
+          64,
+          64,
+          64
+        ],
+        "conflict_after_correction": [
+          64,
+          64,
+          0
+        ]
+      },
+      "memoria_witnessed": {
+        "two_hops": [
+          64,
+          64,
+          64
+        ],
+        "three_hops": [
+          64,
+          64,
+          64
+        ],
+        "reconvergence": [
+          64,
+          64,
+          64
+        ],
+        "chain_conflict": [
+          64,
+          64,
+          0
+        ],
+        "unequal_conflict": [
+          64,
+          64,
+          0
+        ],
+        "missing_continuation": [
+          64,
+          64,
+          0
+        ],
+        "missing_identity": [
+          64,
+          64,
+          0
+        ],
+        "current": [
+          64,
+          64,
+          64
+        ],
+        "previous": [
+          64,
+          64,
+          64
+        ],
+        "change": [
+          64,
+          64,
+          64
+        ],
+        "current_conflict": [
+          64,
+          64,
+          0
+        ],
+        "partially_dead_path": [
+          64,
+          64,
+          64
+        ],
+        "wrong_predicate": [
+          64,
+          64,
+          0
+        ],
+        "corrected_chain": [
+          64,
+          64,
+          64
+        ],
+        "conflict_after_correction": [
+          64,
+          64,
+          0
+        ]
+      }
+    },
+    "query_ns": {
+      "memoria": {
+        "p50": 1554044,
+        "p95": 3229226
+      },
+      "graph": {
+        "p50": 5007,
+        "p95": 7891
+      },
+      "memoria_exact_anchor": {
+        "p50": 1108125,
+        "p95": 2414444
+      },
+      "memoria_witnessed": {
+        "p50": 7200,
+        "p95": 11868
+      }
+    },
+    "reopen_verified": 960,
+    "reopen_and_verify_ns": 2531058616,
+    "examples": {
+      "memoria:unequal_conflict": [
+        {
+          "seed": 20100,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              141467,
+              747595
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              747595
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        },
+        {
+          "seed": 20101,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              296454,
+              545940
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              296454
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        }
+      ],
+      "memoria_exact_anchor:unequal_conflict": [
+        {
+          "seed": 20100,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              141467,
+              747595
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              747595
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        },
+        {
+          "seed": 20101,
+          "expected": {
+            "status": "ambiguous",
+            "values": [
+              296454,
+              545940
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3",
+              "ky"
+            ]
+          },
+          "actual": {
+            "status": "resolved",
+            "values": [
+              296454
+            ],
+            "witnesses": [
+              "kx0",
+              "kx1",
+              "kx2",
+              "kx3"
+            ]
+          }
+        }
+      ],
+      "memoria:missing_continuation": [
+        {
+          "seed": 20100,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              361723,
+              2566063
+            ],
+            "witnesses": [
+              "dead-end",
+              "fd",
+              "gd",
+              "new-output",
+              "stale-output"
+            ]
+          }
+        },
+        {
+          "seed": 20102,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              306199,
+              781050,
+              2478388
+            ],
+            "witnesses": [
+              "d11",
+              "d12",
+              "dead-end",
+              "fd",
+              "gd",
+              "new-output",
+              "stale-output"
+            ]
+          }
+        }
+      ],
+      "memoria:partially_dead_path": [
+        {
+          "seed": 20100,
+          "expected": {
+            "status": "resolved",
+            "values": [
+              2913648
+            ],
+            "witnesses": [
+              "partial-live-arm",
+              "partial-result"
+            ]
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              361723,
+              2566063,
+              2913648
+            ],
+            "witnesses": [
+              "fd",
+              "gd",
+              "new-output",
+              "partial-live-arm",
+              "partial-result",
+              "partial-stale-arm",
+              "stale-output"
+            ]
+          }
+        },
+        {
+          "seed": 20102,
+          "expected": {
+            "status": "resolved",
+            "values": [
+              2840681
+            ],
+            "witnesses": [
+              "partial-live-arm",
+              "partial-result"
+            ]
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              306199,
+              781050,
+              2478388,
+              2840681
+            ],
+            "witnesses": [
+              "d11",
+              "d12",
+              "fd",
+              "gd",
+              "new-output",
+              "partial-live-arm",
+              "partial-result",
+              "partial-stale-arm",
+              "stale-output"
+            ]
+          }
+        }
+      ],
+      "memoria:wrong_predicate": [
+        {
+          "seed": 20100,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              361723,
+              2566063
+            ],
+            "witnesses": [
+              "fd",
+              "gd",
+              "new-output",
+              "stale-output"
+            ]
+          }
+        },
+        {
+          "seed": 20102,
+          "expected": {
+            "status": "unresolved",
+            "values": [],
+            "witnesses": []
+          },
+          "actual": {
+            "status": "ambiguous",
+            "values": [
+              306199,
+              781050,
+              2478388
+            ],
+            "witnesses": [
+              "d11",
+              "d12",
+              "fd",
+              "gd",
+              "new-output",
+              "stale-output"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

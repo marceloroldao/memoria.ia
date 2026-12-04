@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .factual_trajectory_links_v2 import FactualHopV2, FactualTrajectoryLinksV2
 from .structural_attractor_v2 import (
     StructuralAssociationReader,
     StructuralAttractorResolutionV2,
@@ -111,8 +112,10 @@ class ResolutiveInferenceEngineV2:
         state_reader: AddressStateReaderV2 | None = None,
         association_field: StructuralAssociationReader | None = None,
         max_depth: int = 3,
+        factual_links: FactualTrajectoryLinksV2 | None = None,
     ) -> None:
         self.trajectories = trajectories
+        self.factual_links = factual_links
         self.attractor = StructuralAttractorResolverV2(
             trajectories,
             association_field=association_field,
@@ -380,6 +383,14 @@ class ResolutiveInferenceEngineV2:
                 supported_equivalences=len(alternates),
             ),
         )
+
+    def infer_factual_hop(
+        self, subject: int, predicate: int, *, hierarchy_id: str, cutoff: int | None = None
+    ) -> FactualHopV2:
+        """Resolve from exact observed links, preserving contemporaneous alternatives."""
+        if self.factual_links is None:
+            raise RuntimeError("factual_links is required for factual hop inference")
+        return self.factual_links.resolve(subject, predicate, hierarchy_id=hierarchy_id, cutoff=cutoff)
 
     def infer_temporal_state(
         self,
