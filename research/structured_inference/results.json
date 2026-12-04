@@ -1,0 +1,411 @@
+{
+  "inputs_sha256": "3d4dba7cd588b54d66fbede422e06ab544179a206d25fc2dd440b2bd52a56c28",
+  "metrics": [
+    "exact_with_witnesses",
+    "content_exact",
+    "unique_answer"
+  ],
+  "questions": 704,
+  "events": 2944,
+  "scores": {
+    "memoria": {
+      "two_hops": [
+        64,
+        64,
+        64
+      ],
+      "three_hops": [
+        64,
+        64,
+        64
+      ],
+      "reconvergence": [
+        64,
+        64,
+        64
+      ],
+      "chain_conflict": [
+        64,
+        64,
+        0
+      ],
+      "unequal_conflict": [
+        0,
+        0,
+        64
+      ],
+      "missing_continuation": [
+        0,
+        0,
+        43
+      ],
+      "missing_identity": [
+        26,
+        26,
+        38
+      ],
+      "current": [
+        64,
+        64,
+        64
+      ],
+      "previous": [
+        64,
+        64,
+        64
+      ],
+      "change": [
+        64,
+        64,
+        64
+      ],
+      "current_conflict": [
+        64,
+        64,
+        0
+      ]
+    },
+    "graph": {
+      "two_hops": [
+        64,
+        64,
+        64
+      ],
+      "three_hops": [
+        64,
+        64,
+        64
+      ],
+      "reconvergence": [
+        64,
+        64,
+        64
+      ],
+      "chain_conflict": [
+        64,
+        64,
+        0
+      ],
+      "unequal_conflict": [
+        64,
+        64,
+        0
+      ],
+      "missing_continuation": [
+        64,
+        64,
+        0
+      ],
+      "missing_identity": [
+        64,
+        64,
+        0
+      ],
+      "current": [
+        64,
+        64,
+        64
+      ],
+      "previous": [
+        64,
+        64,
+        64
+      ],
+      "change": [
+        64,
+        64,
+        64
+      ],
+      "current_conflict": [
+        64,
+        64,
+        0
+      ]
+    },
+    "memoria_exact_anchor": {
+      "two_hops": [
+        64,
+        64,
+        64
+      ],
+      "three_hops": [
+        64,
+        64,
+        64
+      ],
+      "reconvergence": [
+        64,
+        64,
+        64
+      ],
+      "chain_conflict": [
+        64,
+        64,
+        0
+      ],
+      "unequal_conflict": [
+        0,
+        0,
+        64
+      ],
+      "missing_continuation": [
+        64,
+        64,
+        0
+      ],
+      "missing_identity": [
+        64,
+        64,
+        0
+      ],
+      "current": [
+        64,
+        64,
+        64
+      ],
+      "previous": [
+        64,
+        64,
+        64
+      ],
+      "change": [
+        64,
+        64,
+        64
+      ],
+      "current_conflict": [
+        64,
+        64,
+        0
+      ]
+    }
+  },
+  "query_ns": {
+    "memoria_exact_anchor": {
+      "p50": 734744,
+      "p95": 1985380
+    },
+    "memoria": {
+      "p50": 1124610,
+      "p95": 2658173
+    },
+    "graph": {
+      "p50": 4797,
+      "p95": 7762
+    }
+  },
+  "reopen_verified": 704,
+  "reopen_and_verify_ns": 1236010165,
+  "examples": {
+    "memoria:unequal_conflict": [
+      {
+        "seed": 20000,
+        "expected": {
+          "status": "ambiguous",
+          "values": [
+            117904,
+            802726
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3",
+            "ky"
+          ]
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            802726
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      },
+      {
+        "seed": 20001,
+        "expected": {
+          "status": "ambiguous",
+          "values": [
+            296934,
+            605741
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3",
+            "ky"
+          ]
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            605741
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      }
+    ],
+    "memoria_exact_anchor:unequal_conflict": [
+      {
+        "seed": 20000,
+        "expected": {
+          "status": "ambiguous",
+          "values": [
+            117904,
+            802726
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3",
+            "ky"
+          ]
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            802726
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      },
+      {
+        "seed": 20001,
+        "expected": {
+          "status": "ambiguous",
+          "values": [
+            296934,
+            605741
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3",
+            "ky"
+          ]
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            605741
+          ],
+          "witnesses": [
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      }
+    ],
+    "memoria:missing_continuation": [
+      {
+        "seed": 20000,
+        "expected": {
+          "status": "unresolved",
+          "values": [],
+          "witnesses": []
+        },
+        "actual": {
+          "status": "ambiguous",
+          "values": [
+            463628,
+            901577
+          ],
+          "witnesses": [
+            "d11",
+            "d9",
+            "dead-end",
+            "fd",
+            "gd"
+          ]
+        }
+      },
+      {
+        "seed": 20001,
+        "expected": {
+          "status": "unresolved",
+          "values": [],
+          "witnesses": []
+        },
+        "actual": {
+          "status": "ambiguous",
+          "values": [
+            224046,
+            593925
+          ],
+          "witnesses": [
+            "d0",
+            "d1",
+            "dead-end",
+            "fd",
+            "gd"
+          ]
+        }
+      }
+    ],
+    "memoria:missing_identity": [
+      {
+        "seed": 20001,
+        "expected": {
+          "status": "unresolved",
+          "values": [],
+          "witnesses": []
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            605741
+          ],
+          "witnesses": [
+            "ix",
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      },
+      {
+        "seed": 20003,
+        "expected": {
+          "status": "unresolved",
+          "values": [],
+          "witnesses": []
+        },
+        "actual": {
+          "status": "resolved",
+          "values": [
+            566485
+          ],
+          "witnesses": [
+            "ix",
+            "kx0",
+            "kx1",
+            "kx2",
+            "kx3"
+          ]
+        }
+      }
+    ]
+  }
+}
