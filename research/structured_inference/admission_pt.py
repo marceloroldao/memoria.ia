@@ -32,12 +32,23 @@ class Claim:
         return "undated" if self.stance == "asserted" and self.day is None else self.stance
 
 
-def classify(text, witness):
+@dataclass(frozen=True)
+class ParsedClaim:
+    witness: str
+    stance: str
+    subject: str | None = None
+    relation: int | None = None
+    value: str | None = None
+    day: int | None = None
+    negative: bool = False
+
+
+def read_claim(text, witness, *, grammar=CLAUSE, relations=VERB_IDS, hedge_prefix=HEDGE_PREFIX):
     normalized = normalize(text)
     if normalized.endswith("?"):
-        return Claim(witness, "question")
+        return ParsedClaim(witness, "question")
     if any(quote in normalized for quote in ('"', "“", "”", "«", "»")):
-        return Claim(witness, "quoted")
+        return ParsedClaim(witness, "quoted")
 
     stamp = None
     clause = normalized
@@ -48,30 +59,39 @@ def classify(text, witness):
     elif relative:
         clause = relative[1]
 
-    match = CLAUSE.fullmatch(clause)
+    match = grammar.fullmatch(clause)
     if not match:
-        return Claim(witness, "unsupported")
+        return ParsedClaim(witness, "unsupported")
     subject, verb, value = match["subject"], match["verb"], match["object"]
-    uncertain = bool(HEDGE_PREFIX.search(subject) or HEDGE_SUFFIX.search(value))
-    subject = HEDGE_PREFIX.sub("", subject, count=1)
+    uncertain = bool(hedge_prefix.search(subject) or HEDGE_SUFFIX.search(value))
+    subject = hedge_prefix.sub("", subject, count=1)
     value = HEDGE_SUFFIX.sub("", value, count=1)
     words = subject.split()
     negated = words[-1] in NEGATED
     if negated:
         subject = " ".join(words[:-1])
     if not subject or not value:
-        return Claim(witness, "unsupported")
+        return ParsedClaim(witness, "unsupported")
 
     if stamp is not None:
-        dated_fact = parse_fact(f"em {stamp}, {subject} {verb} {value}.", witness)
+        canonical = next(name for name, relation in VERB_IDS.items() if relation == relations[verb])
+        dated_fact = parse_fact(f"em {stamp}, {subject} {canonical} {value}.", witness)
         if dated_fact is None:
-            return Claim(witness, "unsupported")
-        left, relation, right, day, _ = dated_fact
+            return ParsedClaim(witness, "unsupported")
+        day = dated_fact[3]
     else:
-        left, relation, right, day = address(subject), VERB_IDS[verb], address(value), None
+        day = None
 
     stance = "uncertain" if uncertain else ("negated" if negated else "asserted")
-    return Claim(witness, stance, left, relation, right, day, negative=negated)
+    return ParsedClaim(witness, stance, subject, relations[verb], value, day, negative=negated)
+
+
+def classify(text, witness):
+    parsed = read_claim(text, witness)
+    if parsed.subject is None:
+        return Claim(witness, parsed.stance)
+    return Claim(witness, parsed.stance, address(parsed.subject), parsed.relation,
+                 address(parsed.value), parsed.day, parsed.negative)
 
 
 class AdmissionView:

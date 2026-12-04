@@ -1,0 +1,332 @@
+{
+  "seeds": [
+    20500,
+    20501,
+    20502,
+    20503,
+    20504,
+    20505,
+    20506,
+    20507,
+    20508,
+    20509,
+    20510,
+    20511,
+    20512,
+    20513,
+    20514,
+    20515,
+    20516,
+    20517,
+    20518,
+    20519,
+    20520,
+    20521,
+    20522,
+    20523,
+    20524,
+    20525,
+    20526,
+    20527,
+    20528,
+    20529,
+    20530,
+    20531,
+    20532,
+    20533,
+    20534,
+    20535,
+    20536,
+    20537,
+    20538,
+    20539,
+    20540,
+    20541,
+    20542,
+    20543,
+    20544,
+    20545,
+    20546,
+    20547,
+    20548,
+    20549,
+    20550,
+    20551,
+    20552,
+    20553,
+    20554,
+    20555,
+    20556,
+    20557,
+    20558,
+    20559,
+    20560,
+    20561,
+    20562,
+    20563
+  ],
+  "bdr_reopen_verified": true,
+  "scores": {
+    "previous": {
+      "canonical": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "unicode": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "assertion_paraphrase": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 0,
+        "false_admissions": 0
+      },
+      "question_paraphrase": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "probable": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "events": 128,
+        "label_exact": 64,
+        "false_admissions": 64
+      },
+      "unrecognized_modifier": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 64,
+        "false_admissions": 64
+      },
+      "unregistered_value": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "events": 128,
+        "label_exact": 64,
+        "false_admissions": 64
+      },
+      "unknown_question": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "access_by_code": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "bare_ambiguous_name": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "bare_ambiguous_update": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "events": 128,
+        "label_exact": 64,
+        "false_admissions": 64
+      },
+      "unique_accent_damage": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 64,
+        "events": 128,
+        "label_exact": 64,
+        "false_admissions": 64
+      },
+      "dated_conflict": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "older_negation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "pending_chain": {
+        "total": 64,
+        "exact": 0,
+        "wrong_singleton": 0,
+        "events": 320,
+        "label_exact": 0,
+        "false_admissions": 0
+      },
+      "unsupported_question": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      }
+    },
+    "catalog": {
+      "canonical": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "unicode": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "assertion_paraphrase": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "question_paraphrase": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "probable": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "unrecognized_modifier": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "unregistered_value": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "unknown_question": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "access_by_code": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "bare_ambiguous_name": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      },
+      "bare_ambiguous_update": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "unique_accent_damage": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "dated_conflict": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "older_negation": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 128,
+        "label_exact": 128,
+        "false_admissions": 0
+      },
+      "pending_chain": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 320,
+        "label_exact": 320,
+        "false_admissions": 0
+      },
+      "unsupported_question": {
+        "total": 64,
+        "exact": 64,
+        "wrong_singleton": 0,
+        "events": 64,
+        "label_exact": 64,
+        "false_admissions": 0
+      }
+    }
+  },
+  "trace_sha256": "3457f1c569940ec32a4b7df372a17d4c3cb0fd195f76d1e687ddc94621e99bea"
+}

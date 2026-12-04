@@ -72,16 +72,16 @@ def parse_fact(text, witness, *, reject_negation=True):
             recorded.toordinal(), witness)
 
 
-def parse_question(text):
+def parse_question(text, *, resolve_identity=address):
     text = normalize(text)
     match = SIMPLE.fullmatch(text)
     if match:
-        return OPERATIONS[match["operation"]], address(match["left"]), NOUN_IDS[match["relation"]]
+        return OPERATIONS[match["operation"]], resolve_identity(match["left"]), NOUN_IDS[match["relation"]]
     match = CHAIN.fullmatch(text)
     if match:
         relations = re.split(r",\s*|\s+e\s+", match["path"])
         if all(relation in NOUN_IDS for relation in relations):
-            return "chain", address(match["left"]), tuple(NOUN_IDS[relation] for relation in relations)
+            return "chain", resolve_identity(match["left"]), tuple(NOUN_IDS[relation] for relation in relations)
     return None
 
 
