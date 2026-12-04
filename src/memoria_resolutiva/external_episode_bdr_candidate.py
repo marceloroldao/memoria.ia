@@ -38,6 +38,9 @@ def _seq_key(seq: int) -> str:
 class BdrExternalEpisodeCandidate:
     """One deterministic owner; BDR native library and path are explicit."""
 
+    _format = FORMAT
+    _backend = "bdr-incremental-candidate"
+
     def __init__(self, root: str | Path, *, library_path: str | Path):
         # A missing native library is a hard error, never a silent SQLite fallback.
         from bdr.atomic import AtomicBDR
@@ -63,7 +66,7 @@ class BdrExternalEpisodeCandidate:
             if marker is not None or self._db.last_sequence() != 0:
                 raise IncrementalEpisodeError("BDR candidate metadata missing")
             return 0
-        if marker != FORMAT or not value or not value.isascii() or not value.isdigit():
+        if marker != self._format or not value or not value.isascii() or not value.isdigit():
             raise IncrementalEpisodeError("BDR candidate metadata corrupt")
         count = int(value)
         if not 0 <= count <= MAX_RECORDS:
@@ -72,7 +75,15 @@ class BdrExternalEpisodeCandidate:
             raise IncrementalEpisodeError("BDR contains unacknowledged sequence")
         return count
 
-    def _decode(self, key: str, payload: bytes, seq: int) -> ExternalEpisodeRequest:
+    def _read_payload(self, key: str) -> bytes | None:
+        return self._db.get(_id_key(key))
+
+    def _record_operations(
+        self, key: str, payload: bytes,
+    ) -> list[tuple[str | bytes, bytes]]:
+        return [(_id_key(key), payload)]
+
+    def _restore_observation(self, key: str, payload: bytes) -> None:
         if len(payload) > 8192:
             raise IncrementalEpisodeError("BDR candidate oversized observation")
         try:
@@ -85,33 +96,32 @@ class BdrExternalEpisodeCandidate:
             raise IncrementalEpisodeError("BDR candidate corrupt observation") from exc
         if key != expected_key or payload != canonical_payload:
             raise IncrementalEpisodeError("BDR candidate observation/index mismatch")
-        if self._db.get(_id_key(key)) != payload:
-            raise IncrementalEpisodeError("BDR candidate identity index mismatch")
         IncrementalExternalEpisodeStore._observe_core(
             self.core, request, eid, canonical_payload,
         )
-        return request
 
     def _rehydrate(self) -> None:
-        count = 0
+        seen: set[str] = set()
         for offset in range(0, self._count, MAX_READ_BATCH):
             indexes = list(range(offset, min(offset + MAX_READ_BATCH, self._count)))
             raw_keys = self._db.get_many([_seq_key(i) for i in indexes])
             if len(raw_keys) != len(indexes):
                 raise IncrementalEpisodeError("BDR candidate incomplete sequence index")
-            for idx, raw in zip(indexes, raw_keys):
+            for raw in raw_keys:
                 try:
                     key = raw.decode("ascii") if raw is not None else ""
                 except (UnicodeError, AttributeError) as exc:
                     raise IncrementalEpisodeError("BDR candidate invalid index") from exc
                 if len(key) != 64 or not all(c in "0123456789abcdef" for c in key):
                     raise IncrementalEpisodeError("BDR candidate missing/corrupt sequence")
-                payload = self._db.get(_id_key(key))
+                if key in seen:
+                    raise IncrementalEpisodeError("BDR candidate duplicate sequence identity")
+                payload = self._read_payload(key)
                 if payload is None:
                     raise IncrementalEpisodeError("BDR candidate missing observation")
-                self._decode(key, payload, idx)
-                count += 1
-        if count != self._count:
+                self._restore_observation(key, payload)
+                seen.add(key)
+        if len(seen) != self._count:
             raise IncrementalEpisodeError("BDR candidate count mismatch")
 
     @property
@@ -126,20 +136,20 @@ class BdrExternalEpisodeCandidate:
         with self._lock:
             if self._poisoned:
                 raise RuntimeError("BDR candidate requires restart")
-            existing = self._db.get(_id_key(key))
+            existing = self._read_payload(key)
             if existing is not None:
                 if existing != payload:
                     raise IncrementalEpisodeError("episode identity reused with different observed content")
                 stored = False
             else:
                 sequence = self._count
-                operations = [
-                    (_id_key(key), payload),
+                operations = self._record_operations(key, payload)
+                operations.extend([
                     (_seq_key(sequence), key.encode("ascii")),
                     (COUNT, str(sequence + 1).encode("ascii")),
-                ]
+                ])
                 if sequence == 0:
-                    operations.append((MARKER, FORMAT))
+                    operations.append((MARKER, self._format))
                 # A single transaction groups data, identity index and count.
                 # Never ACK BATCH_SYNC only by successful return: check native
                 # durable sequence to prevent false durability claims.
@@ -167,7 +177,7 @@ class BdrExternalEpisodeCandidate:
                 "content_sha256": digest,
                 "world_id": source.world_id,
                 "persistence": {
-                    "backend": "bdr-incremental-candidate",
+                    "backend": self._backend,
                     "state_id": "external-episode:" + key,
                     "sha256": digest,
                     "durable_sequence": self._db.durable_sequence(),

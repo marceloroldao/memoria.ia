@@ -5,6 +5,7 @@ and put that tag's bdr Python package on PYTHONPATH for the native CI gate.
 """
 from __future__ import annotations
 
+from contextlib import closing
 from hashlib import sha256
 import json
 import os
@@ -18,6 +19,9 @@ from memoria_resolutiva.external_episode_contract import (
 )
 from memoria_resolutiva.external_episode_bdr_candidate import (
     BdrExternalEpisodeCandidate, COUNT, MARKER, _id_key, _seq_key,
+)
+from memoria_resolutiva.external_episode_bdr_shared_candidate import (
+    BdrSharedExternalEpisodeCandidate, _body_key,
 )
 from memoria_resolutiva.external_episode_incremental import (
     IncrementalEpisodeError, IncrementalExternalEpisodeStore,
@@ -74,6 +78,14 @@ def open_bdr(path: Path):
     return BdrExternalEpisodeCandidate(path, library_path=LIBRARY)
 
 
+def different_outcome(row: ExternalEpisodeRequest) -> ExternalEpisodeRequest:
+    change = row.model_dump(mode="json", exclude={"content_sha256"})
+    change["observation"]["outcome"]["satisfaction"] = 0.95
+    return ExternalEpisodeRequest.model_validate({
+        **change, "content_sha256": sha256(canonical(change)).hexdigest(),
+    })
+
+
 def test_explicit_native_library_or_fail_closed(tmp_path):
     with pytest.raises(IncrementalEpisodeError, match="pinned native BDR library"):
         BdrExternalEpisodeCandidate(tmp_path / "missing", library_path="/does-not-exist/libbdr.so")
@@ -96,14 +108,8 @@ def test_real_sqlite_bdr_parity_reopen_duplicate_and_conflict(tmp_path):
     assert sqlite.count == bdr.count == 100
     assert edges(sqlite.core) == edges(bdr.core)
     before = bdr._db.last_sequence()
-    row = request(0)
-    changed = row.model_dump(mode="json")
-    changed["observation"]["outcome"]["satisfaction"] = 0.95
-    changed["content_sha256"] = sha256(canonical({
-        k: v for k, v in changed.items() if k != "content_sha256"
-    })).hexdigest()
     with pytest.raises(IncrementalEpisodeError, match="different observed content"):
-        bdr.observe(ExternalEpisodeRequest.model_validate(changed))
+        bdr.observe(different_outcome(request(0)))
     assert bdr._db.last_sequence() == before
     bdr.close()
     sqlite.close()
@@ -169,27 +175,79 @@ def test_sqlite_mirror_is_copy_only_and_idempotent(tmp_path):
     sqlite_restored.close()
 
 
-def test_native_torn_bdw4_tail_discards_whole_episode_batch(tmp_path):
+@pytest.mark.parametrize("candidate", [BdrExternalEpisodeCandidate, BdrSharedExternalEpisodeCandidate])
+def test_native_torn_bdw4_tail_discards_whole_episode_batch(tmp_path, candidate):
     """A torn final transaction must not expose data without index/count."""
     root = tmp_path / "torn-bdw4"
     wal = root / "atomic.bdw4"
-    base = open_bdr(root)
+    base = candidate(root, library_path=LIBRARY)
     base.observe(request(1))
     base.close()
     first_size = wal.stat().st_size
-    second = open_bdr(root)
-    second.observe(request(2))
+    second = candidate(root, library_path=LIBRARY)
+    new_observation = different_outcome(request(2))
+    second.observe(new_observation)
     second.close()
     full_size = wal.stat().st_size
     assert full_size > first_size
     with wal.open("r+b") as fp:
         fp.truncate(first_size + max(1, (full_size - first_size) // 2))
-    recovered = open_bdr(root)
+    recovered = candidate(root, library_path=LIBRARY)
     assert recovered.count == 1
     assert recovered.observe(request(1))["stored"] is False
-    assert recovered.observe(request(2))["stored"] is True
+    assert recovered.observe(new_observation)["stored"] is True
     assert recovered._db.durable_sequence() == recovered._db.last_sequence()
     recovered.close()
+
+
+def test_shared_body_preserves_sources_ticks_and_exact_retries(tmp_path):
+    root = tmp_path / "shared"
+    first, second = request(3), request(8)
+    with closing(BdrSharedExternalEpisodeCandidate(root, library_path=LIBRARY)) as store:
+        with closing(IncrementalExternalEpisodeStore(tmp_path / "sqlite")) as baseline:
+            for row in (first, second):
+                assert baseline.observe(row)["content_sha256"] == store.observe(row)["content_sha256"]
+            expected = edges(baseline.core)
+        first_record = store._db.get(_id_key(first.record_key))
+        second_record = store._db.get(_id_key(second.record_key))
+        body = canonical(first.observation.model_dump(mode="json", exclude={"logical_tick"}))
+        digest = sha256(body).digest()
+        assert first_record[:32] == second_record[:32] == digest
+        assert first_record[32:64] != second_record[32:64]
+        assert store._db.get(_body_key(digest)) == body
+        assert store._db.last_sequence() == store._db.durable_sequence() == 2
+    with pytest.raises(IncrementalEpisodeError, match="metadata corrupt"):
+        open_bdr(root)
+    with closing(BdrSharedExternalEpisodeCandidate(root, library_path=LIBRARY)) as restored:
+        assert edges(restored.core) == expected
+        assert restored.observe(first)["stored"] is False
+        with pytest.raises(IncrementalEpisodeError, match="different observed content"):
+            restored.observe(different_outcome(first))
+        assert restored._db.last_sequence() == restored.count == 2
+
+
+@pytest.mark.parametrize("damage", ["body", "record", "sequence"])
+def test_shared_candidate_rejects_damaged_history(tmp_path, damage):
+    from bdr.atomic import AtomicBDR
+
+    root = tmp_path / "corrupt-shared"
+    row = request(1)
+    with closing(BdrSharedExternalEpisodeCandidate(root, library_path=LIBRARY)) as store:
+        store.observe(row)
+        store.observe(request(2))
+    with closing(AtomicBDR.open(root, library_path=LIBRARY)) as native:
+        record = native.get(_id_key(row.record_key))
+        if damage == "body":
+            native.put_many({_body_key(record[:32]): b'{"wrong":true}'})
+            error = "body missing or corrupt"
+        elif damage == "record":
+            native.put_many({_id_key(row.record_key): record[:32] + bytes(32) + record[64:]})
+            error = "episode digest mismatch"
+        else:
+            native.put_many({_seq_key(1): row.record_key.encode("ascii")})
+            error = "duplicate sequence identity"
+    with pytest.raises(IncrementalEpisodeError, match=error):
+        BdrSharedExternalEpisodeCandidate(root, library_path=LIBRARY)
 
 
 def test_checkpoint_is_explicitly_not_migrated(tmp_path):
