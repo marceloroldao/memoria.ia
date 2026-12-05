@@ -1,0 +1,543 @@
+{
+  "illustrative_case": {
+    "adaptive": [
+      {
+        "effort": 1.0,
+        "measured_speed": 0.255,
+        "outcome": "MOVING",
+        "predicted_speed": 0.2549,
+        "skill": "drive",
+        "steer": 1,
+        "x": 0.1275
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.5101,
+        "outcome": "MOVING",
+        "predicted_speed": 0.5099,
+        "skill": "drive",
+        "steer": 0,
+        "x": 0.5101
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.7651,
+        "outcome": "MOVING",
+        "predicted_speed": 0.7649,
+        "skill": "drive",
+        "steer": -1,
+        "x": 1.1476
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 1.0201,
+        "outcome": "MOVING",
+        "predicted_speed": 1.02,
+        "skill": "drive",
+        "steer": 0,
+        "x": 2.0402
+      },
+      {
+        "effort": 0.5,
+        "measured_speed": 0.8139,
+        "outcome": "MOVING",
+        "predicted_speed": 0.7341,
+        "skill": "brake",
+        "steer": 0,
+        "x": 2.9573
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.4227,
+        "outcome": "MOVING",
+        "predicted_speed": 0.3591,
+        "skill": "brake",
+        "steer": 0,
+        "x": 3.5756
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.0315,
+        "outcome": "ARRIVED",
+        "predicted_speed": 0.0085,
+        "skill": "brake",
+        "steer": 0,
+        "x": 3.8027
+      }
+    ],
+    "case": 2,
+    "frozen": [
+      {
+        "effort": 1.0,
+        "measured_speed": 0.255,
+        "outcome": "MOVING",
+        "predicted_speed": 0.2549,
+        "skill": "drive",
+        "steer": 1,
+        "x": 0.1275
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.5101,
+        "outcome": "MOVING",
+        "predicted_speed": 0.5099,
+        "skill": "drive",
+        "steer": 0,
+        "x": 0.5101
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.7651,
+        "outcome": "MOVING",
+        "predicted_speed": 0.7649,
+        "skill": "drive",
+        "steer": -1,
+        "x": 1.1476
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 1.0201,
+        "outcome": "MOVING",
+        "predicted_speed": 1.02,
+        "skill": "drive",
+        "steer": 0,
+        "x": 2.0402
+      },
+      {
+        "effort": 0.5,
+        "measured_speed": 0.8139,
+        "outcome": "MOVING",
+        "predicted_speed": 0.7341,
+        "skill": "brake",
+        "steer": 0,
+        "x": 2.9573
+      },
+      {
+        "effort": 0.5,
+        "measured_speed": 0.6077,
+        "outcome": "MOVING",
+        "predicted_speed": 0.5279,
+        "skill": "brake",
+        "steer": 0,
+        "x": 3.6681
+      },
+      {
+        "effort": 1.0,
+        "measured_speed": 0.2165,
+        "outcome": "OVERSHOT",
+        "predicted_speed": 0.0569,
+        "skill": "brake",
+        "steer": 0,
+        "x": 4.0802
+      }
+    ],
+    "target": 3.8103106301379825
+  },
+  "models": {
+    "lateral": [
+      [
+        0.3816197729159323,
+        0.8390467850531722
+      ],
+      [
+        0.5471212924589981,
+        0.6899911043329159
+      ],
+      [
+        0.8694528978399652,
+        0.5407102506575246
+      ]
+    ],
+    "speed_skills": [
+      {
+        "coefficients": [
+          [
+            0.44015823554851197,
+            0.2000816334986426
+          ],
+          [
+            0.3501277667560269,
+            0.2595593997956173
+          ],
+          [
+            0.28991560006912204,
+            0.33205848116617404
+          ]
+        ],
+        "efforts": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "kind": 1
+      },
+      {
+        "coefficients": [
+          [
+            0.5296445098635078,
+            0.17867368491031063
+          ],
+          [
+            0.39008380535033654,
+            0.2510091381604683
+          ],
+          [
+            0.3000212026053355,
+            0.29879522272600473
+          ]
+        ],
+        "efforts": [
+          0.5,
+          1.0
+        ],
+        "kind": 2
+      }
+    ]
+  },
+  "observation_sha256": "6e84036e243cfbe35eac545894f6cdfb5dc4e81be18adc1bb2b8dcd7d71bb8c3",
+  "observations": 13984,
+  "pooled_brake": {
+    "coefficients": [
+      [
+        0.3986325928391483,
+        0.2856773974413153
+      ],
+      [
+        0.3986325928391483,
+        0.2856773974413153
+      ],
+      [
+        0.3986325928391483,
+        0.2856773974413153
+      ]
+    ],
+    "efforts": [
+      0.5,
+      1.0
+    ],
+    "kind": 2
+  },
+  "results": {
+    "single_stop/matched": {
+      "adaptive": {
+        "brake_actions": 213,
+        "completed": 64,
+        "contacts": 1,
+        "executed_actions": 568,
+        "first_stop": 64,
+        "mean_brake_speed_error": 7e-05,
+        "missions": 72,
+        "overshoots": 7,
+        "simulated_transitions": 110925,
+        "timeouts": 0
+      },
+      "one_step": {
+        "brake_actions": 266,
+        "completed": 70,
+        "contacts": 2,
+        "executed_actions": 689,
+        "first_stop": 70,
+        "mean_brake_speed_error": 9e-05,
+        "missions": 72,
+        "overshoots": 0,
+        "simulated_transitions": 10335,
+        "timeouts": 0
+      },
+      "one_step_adaptive": {
+        "brake_actions": 266,
+        "completed": 70,
+        "contacts": 2,
+        "executed_actions": 689,
+        "first_stop": 70,
+        "mean_brake_speed_error": 7e-05,
+        "missions": 72,
+        "overshoots": 0,
+        "simulated_transitions": 10335,
+        "timeouts": 0
+      },
+      "oracle": {
+        "brake_actions": 217,
+        "completed": 65,
+        "contacts": 0,
+        "executed_actions": 572,
+        "first_stop": 65,
+        "mean_brake_speed_error": 0.0,
+        "missions": 72,
+        "overshoots": 7,
+        "simulated_transitions": 111315,
+        "timeouts": 0
+      },
+      "pooled_brake": {
+        "brake_actions": 214,
+        "completed": 56,
+        "contacts": 1,
+        "executed_actions": 571,
+        "first_stop": 56,
+        "mean_brake_speed_error": 0.04899,
+        "missions": 72,
+        "overshoots": 15,
+        "simulated_transitions": 111330,
+        "timeouts": 0
+      },
+      "three_skills": {
+        "brake_actions": 213,
+        "completed": 64,
+        "contacts": 1,
+        "executed_actions": 568,
+        "first_stop": 64,
+        "mean_brake_speed_error": 0.0001,
+        "missions": 72,
+        "overshoots": 7,
+        "simulated_transitions": 110925,
+        "timeouts": 0
+      },
+      "without_brake": {
+        "brake_actions": 0,
+        "completed": 0,
+        "contacts": 32,
+        "executed_actions": 489,
+        "first_stop": 0,
+        "mean_brake_speed_error": null,
+        "missions": 72,
+        "overshoots": 40,
+        "simulated_transitions": 50103,
+        "timeouts": 0
+      }
+    },
+    "single_stop/weakened_brake": {
+      "adaptive": {
+        "brake_actions": 172,
+        "completed": 14,
+        "contacts": 9,
+        "executed_actions": 526,
+        "first_stop": 14,
+        "mean_brake_speed_error": 0.07806,
+        "missions": 72,
+        "overshoots": 49,
+        "simulated_transitions": 103350,
+        "timeouts": 0
+      },
+      "one_step": {
+        "brake_actions": 337,
+        "completed": 60,
+        "contacts": 5,
+        "executed_actions": 650,
+        "first_stop": 60,
+        "mean_brake_speed_error": 0.09564,
+        "missions": 72,
+        "overshoots": 7,
+        "simulated_transitions": 9750,
+        "timeouts": 0
+      },
+      "one_step_adaptive": {
+        "brake_actions": 322,
+        "completed": 61,
+        "contacts": 5,
+        "executed_actions": 644,
+        "first_stop": 61,
+        "mean_brake_speed_error": 0.05497,
+        "missions": 72,
+        "overshoots": 6,
+        "simulated_transitions": 9660,
+        "timeouts": 0
+      },
+      "oracle": {
+        "brake_actions": 251,
+        "completed": 44,
+        "contacts": 4,
+        "executed_actions": 577,
+        "first_stop": 44,
+        "mean_brake_speed_error": 0.0,
+        "missions": 72,
+        "overshoots": 24,
+        "simulated_transitions": 115725,
+        "timeouts": 0
+      },
+      "pooled_brake": {
+        "brake_actions": 189,
+        "completed": 22,
+        "contacts": 3,
+        "executed_actions": 536,
+        "first_stop": 22,
+        "mean_brake_speed_error": 0.11747,
+        "missions": 72,
+        "overshoots": 47,
+        "simulated_transitions": 105555,
+        "timeouts": 0
+      },
+      "three_skills": {
+        "brake_actions": 181,
+        "completed": 8,
+        "contacts": 6,
+        "executed_actions": 532,
+        "first_stop": 8,
+        "mean_brake_speed_error": 0.13038,
+        "missions": 72,
+        "overshoots": 58,
+        "simulated_transitions": 104100,
+        "timeouts": 0
+      },
+      "without_brake": {
+        "brake_actions": 0,
+        "completed": 0,
+        "contacts": 32,
+        "executed_actions": 489,
+        "first_stop": 0,
+        "mean_brake_speed_error": null,
+        "missions": 72,
+        "overshoots": 40,
+        "simulated_transitions": 50103,
+        "timeouts": 0
+      }
+    },
+    "two_stops/matched": {
+      "adaptive": {
+        "brake_actions": 216,
+        "completed": 30,
+        "contacts": 1,
+        "executed_actions": 545,
+        "first_stop": 34,
+        "mean_brake_speed_error": 7e-05,
+        "missions": 36,
+        "overshoots": 5,
+        "simulated_transitions": 106005,
+        "timeouts": 0
+      },
+      "one_step": {
+        "brake_actions": 257,
+        "completed": 34,
+        "contacts": 2,
+        "executed_actions": 654,
+        "first_stop": 34,
+        "mean_brake_speed_error": 0.00012,
+        "missions": 36,
+        "overshoots": 0,
+        "simulated_transitions": 9810,
+        "timeouts": 0
+      },
+      "one_step_adaptive": {
+        "brake_actions": 257,
+        "completed": 34,
+        "contacts": 2,
+        "executed_actions": 654,
+        "first_stop": 34,
+        "mean_brake_speed_error": 7e-05,
+        "missions": 36,
+        "overshoots": 0,
+        "simulated_transitions": 9810,
+        "timeouts": 0
+      },
+      "oracle": {
+        "brake_actions": 217,
+        "completed": 30,
+        "contacts": 1,
+        "executed_actions": 546,
+        "first_stop": 34,
+        "mean_brake_speed_error": 0.0,
+        "missions": 36,
+        "overshoots": 5,
+        "simulated_transitions": 106185,
+        "timeouts": 0
+      },
+      "three_skills": {
+        "brake_actions": 216,
+        "completed": 30,
+        "contacts": 1,
+        "executed_actions": 545,
+        "first_stop": 34,
+        "mean_brake_speed_error": 0.00012,
+        "missions": 36,
+        "overshoots": 5,
+        "simulated_transitions": 106005,
+        "timeouts": 0
+      },
+      "without_brake": {
+        "brake_actions": 0,
+        "completed": 0,
+        "contacts": 15,
+        "executed_actions": 242,
+        "first_stop": 0,
+        "mean_brake_speed_error": null,
+        "missions": 36,
+        "overshoots": 21,
+        "simulated_transitions": 24237,
+        "timeouts": 0
+      }
+    },
+    "two_stops/weakened_brake": {
+      "adaptive": {
+        "brake_actions": 97,
+        "completed": 0,
+        "contacts": 9,
+        "executed_actions": 294,
+        "first_stop": 5,
+        "mean_brake_speed_error": 0.0731,
+        "missions": 36,
+        "overshoots": 27,
+        "simulated_transitions": 57765,
+        "timeouts": 0
+      },
+      "one_step": {
+        "brake_actions": 262,
+        "completed": 17,
+        "contacts": 5,
+        "executed_actions": 515,
+        "first_stop": 23,
+        "mean_brake_speed_error": 0.10209,
+        "missions": 36,
+        "overshoots": 14,
+        "simulated_transitions": 7725,
+        "timeouts": 0
+      },
+      "one_step_adaptive": {
+        "brake_actions": 241,
+        "completed": 15,
+        "contacts": 5,
+        "executed_actions": 522,
+        "first_stop": 24,
+        "mean_brake_speed_error": 0.04314,
+        "missions": 36,
+        "overshoots": 16,
+        "simulated_transitions": 7830,
+        "timeouts": 0
+      },
+      "oracle": {
+        "brake_actions": 193,
+        "completed": 6,
+        "contacts": 4,
+        "executed_actions": 427,
+        "first_stop": 18,
+        "mean_brake_speed_error": 0.0,
+        "missions": 36,
+        "overshoots": 26,
+        "simulated_transitions": 84240,
+        "timeouts": 0
+      },
+      "three_skills": {
+        "brake_actions": 104,
+        "completed": 0,
+        "contacts": 6,
+        "executed_actions": 293,
+        "first_stop": 4,
+        "mean_brake_speed_error": 0.12221,
+        "missions": 36,
+        "overshoots": 30,
+        "simulated_transitions": 56925,
+        "timeouts": 0
+      },
+      "without_brake": {
+        "brake_actions": 0,
+        "completed": 0,
+        "contacts": 15,
+        "executed_actions": 242,
+        "first_stop": 0,
+        "mean_brake_speed_error": null,
+        "missions": 36,
+        "overshoots": 21,
+        "simulated_transitions": 24237,
+        "timeouts": 0
+      }
+    }
+  },
+  "training": 405
+}
