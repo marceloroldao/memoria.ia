@@ -1,0 +1,375 @@
+{
+  "durable_observations": 4780,
+  "example": {
+    "probe_then_replan": {
+      "attempts": [
+        {
+          "action": "LOOK",
+          "event": "SAW_SOUTH_BLOCKED",
+          "loss": 1,
+          "model_transitions": 30,
+          "ticks": 1
+        },
+        {
+          "action": "NORTH",
+          "event": "GOAL",
+          "loss": 4,
+          "model_transitions": 7,
+          "ticks": 4
+        }
+      ],
+      "cue": 0,
+      "id": "reversed/012",
+      "layout": {
+        "budget": 5,
+        "bypass": 5,
+        "look": 1,
+        "north": 4,
+        "south": 3
+      }
+    }
+  },
+  "observed_actions": 4740,
+  "paired_loss": {
+    "compatible": {
+      "lookahead_history_minus_history_only": {
+        "losses": 28,
+        "mean_loss_delta": -0.344,
+        "ties": 88,
+        "wins": 44
+      },
+      "lookahead_history_minus_lookahead": {
+        "losses": 11,
+        "mean_loss_delta": -0.294,
+        "ties": 112,
+        "wins": 37
+      },
+      "lookahead_history_minus_probe_rule": {
+        "losses": 10,
+        "mean_loss_delta": -0.931,
+        "ties": 92,
+        "wins": 58
+      },
+      "lookahead_minus_reactive": {
+        "losses": 19,
+        "mean_loss_delta": -1.512,
+        "ties": 70,
+        "wins": 71
+      }
+    },
+    "reversed": {
+      "lookahead_history_minus_history_only": {
+        "losses": 24,
+        "mean_loss_delta": -0.669,
+        "ties": 93,
+        "wins": 43
+      },
+      "lookahead_history_minus_lookahead": {
+        "losses": 43,
+        "mean_loss_delta": 1.194,
+        "ties": 104,
+        "wins": 13
+      },
+      "lookahead_history_minus_probe_rule": {
+        "losses": 50,
+        "mean_loss_delta": 1.025,
+        "ties": 94,
+        "wins": 16
+      },
+      "lookahead_minus_reactive": {
+        "losses": 30,
+        "mean_loss_delta": -1.106,
+        "ties": 75,
+        "wins": 55
+      }
+    },
+    "sensor_drift": {
+      "lookahead_history_minus_history_only": {
+        "losses": 45,
+        "mean_loss_delta": 0.531,
+        "ties": 87,
+        "wins": 28
+      },
+      "lookahead_history_minus_lookahead": {
+        "losses": 14,
+        "mean_loss_delta": -0.606,
+        "ties": 104,
+        "wins": 42
+      },
+      "lookahead_history_minus_probe_rule": {
+        "losses": 10,
+        "mean_loss_delta": -1.913,
+        "ties": 90,
+        "wins": 60
+      },
+      "lookahead_minus_reactive": {
+        "losses": 36,
+        "mean_loss_delta": -0.838,
+        "ties": 66,
+        "wins": 58
+      }
+    },
+    "uncorrelated": {
+      "lookahead_history_minus_history_only": {
+        "losses": 25,
+        "mean_loss_delta": -0.531,
+        "ties": 96,
+        "wins": 39
+      },
+      "lookahead_history_minus_lookahead": {
+        "losses": 26,
+        "mean_loss_delta": 0.431,
+        "ties": 111,
+        "wins": 23
+      },
+      "lookahead_history_minus_probe_rule": {
+        "losses": 30,
+        "mean_loss_delta": 0.169,
+        "ties": 93,
+        "wins": 37
+      },
+      "lookahead_minus_reactive": {
+        "losses": 29,
+        "mean_loss_delta": -1.019,
+        "ties": 74,
+        "wins": 57
+      }
+    }
+  },
+  "prior_north_blocked": {
+    "0": 0.7727272727272727,
+    "1": 0.22727272727272727
+  },
+  "regimes": {
+    "compatible": {
+      "history_only": {
+        "blocked_attempts": 14,
+        "episodes": 160,
+        "executed_actions": 174,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 5.225,
+        "mean_ticks": 4.05,
+        "model_transitions": 1642,
+        "probes": 0,
+        "reached_goal": 149
+      },
+      "lookahead": {
+        "blocked_attempts": 9,
+        "episodes": 160,
+        "executed_actions": 251,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 5.175,
+        "mean_ticks": 4.2,
+        "model_transitions": 5326,
+        "probes": 82,
+        "reached_goal": 150
+      },
+      "lookahead_history": {
+        "blocked_attempts": 11,
+        "episodes": 160,
+        "executed_actions": 231,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 4.881,
+        "mean_ticks": 3.781,
+        "model_transitions": 5178,
+        "probes": 60,
+        "reached_goal": 149
+      },
+      "probe_rule": {
+        "blocked_attempts": 4,
+        "episodes": 160,
+        "executed_actions": 295,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 5.812,
+        "mean_ticks": 4.062,
+        "model_transitions": 826,
+        "probes": 131,
+        "reached_goal": 138
+      },
+      "reactive": {
+        "blocked_attempts": 28,
+        "episodes": 160,
+        "executed_actions": 188,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.688,
+        "mean_ticks": 4.487,
+        "model_transitions": 1684,
+        "probes": 0,
+        "reached_goal": 140
+      }
+    },
+    "reversed": {
+      "history_only": {
+        "blocked_attempts": 60,
+        "episodes": 160,
+        "executed_actions": 220,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 7.706,
+        "mean_ticks": 4.256,
+        "model_transitions": 1780,
+        "probes": 0,
+        "reached_goal": 134
+      },
+      "lookahead": {
+        "blocked_attempts": 16,
+        "episodes": 160,
+        "executed_actions": 259,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 5.844,
+        "mean_ticks": 4.244,
+        "model_transitions": 5324,
+        "probes": 83,
+        "reached_goal": 144
+      },
+      "lookahead_history": {
+        "blocked_attempts": 52,
+        "episodes": 160,
+        "executed_actions": 264,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 7.037,
+        "mean_ticks": 4.088,
+        "model_transitions": 5221,
+        "probes": 52,
+        "reached_goal": 138
+      },
+      "probe_rule": {
+        "blocked_attempts": 10,
+        "episodes": 160,
+        "executed_actions": 295,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.013,
+        "mean_ticks": 4.188,
+        "model_transitions": 880,
+        "probes": 125,
+        "reached_goal": 139
+      },
+      "reactive": {
+        "blocked_attempts": 31,
+        "episodes": 160,
+        "executed_actions": 191,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.95,
+        "mean_ticks": 4.225,
+        "model_transitions": 1693,
+        "probes": 0,
+        "reached_goal": 134
+      }
+    },
+    "sensor_drift": {
+      "history_only": {
+        "blocked_attempts": 13,
+        "episodes": 160,
+        "executed_actions": 173,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 4.844,
+        "mean_ticks": 3.994,
+        "model_transitions": 1639,
+        "probes": 0,
+        "reached_goal": 153
+      },
+      "lookahead": {
+        "blocked_attempts": 23,
+        "episodes": 160,
+        "executed_actions": 269,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 5.981,
+        "mean_ticks": 4.356,
+        "model_transitions": 5390,
+        "probes": 86,
+        "reached_goal": 146
+      },
+      "lookahead_history": {
+        "blocked_attempts": 23,
+        "episodes": 160,
+        "executed_actions": 241,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 5.375,
+        "mean_ticks": 3.975,
+        "model_transitions": 5203,
+        "probes": 58,
+        "reached_goal": 149
+      },
+      "probe_rule": {
+        "blocked_attempts": 28,
+        "episodes": 160,
+        "executed_actions": 318,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 7.287,
+        "mean_ticks": 4.263,
+        "model_transitions": 895,
+        "probes": 131,
+        "reached_goal": 129
+      },
+      "reactive": {
+        "blocked_attempts": 30,
+        "episodes": 160,
+        "executed_actions": 190,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.819,
+        "mean_ticks": 4.569,
+        "model_transitions": 1690,
+        "probes": 0,
+        "reached_goal": 140
+      }
+    },
+    "uncorrelated": {
+      "history_only": {
+        "blocked_attempts": 37,
+        "episodes": 160,
+        "executed_actions": 197,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.875,
+        "mean_ticks": 3.85,
+        "model_transitions": 1711,
+        "probes": 0,
+        "reached_goal": 132
+      },
+      "lookahead": {
+        "blocked_attempts": 18,
+        "episodes": 160,
+        "executed_actions": 256,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 5.912,
+        "mean_ticks": 4.037,
+        "model_transitions": 5226,
+        "probes": 78,
+        "reached_goal": 141
+      },
+      "lookahead_history": {
+        "blocked_attempts": 33,
+        "episodes": 160,
+        "executed_actions": 245,
+        "max_model_transitions_per_decision": 30,
+        "mean_loss": 6.344,
+        "mean_ticks": 3.794,
+        "model_transitions": 5089,
+        "probes": 52,
+        "reached_goal": 137
+      },
+      "probe_rule": {
+        "blocked_attempts": 10,
+        "episodes": 160,
+        "executed_actions": 286,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.175,
+        "mean_ticks": 4.05,
+        "model_transitions": 934,
+        "probes": 116,
+        "reached_goal": 135
+      },
+      "reactive": {
+        "blocked_attempts": 37,
+        "episodes": 160,
+        "executed_actions": 197,
+        "max_model_transitions_per_decision": 10,
+        "mean_loss": 6.931,
+        "mean_ticks": 3.981,
+        "model_transitions": 1711,
+        "probes": 0,
+        "reached_goal": 133
+      }
+    }
+  },
+  "reopened_observation_sha256": "f5ca6e730a6a436c582ff8b9ceeb2e1cab4e549dabe6201141ebb265d1136348",
+  "training_observations": 40
+}
