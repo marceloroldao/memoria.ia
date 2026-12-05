@@ -1,0 +1,193 @@
+{
+  "evaluated_moves": 11482,
+  "learned_by_terrain": {
+    "0": {
+      "lateral": [
+        0.29112997838081905,
+        0.8215330669005229
+      ],
+      "longitudinal": [
+        0.9590331791042076,
+        0.2804136432357155
+      ]
+    },
+    "1": {
+      "lateral": [
+        0.7514078631223385,
+        0.6183529589432479
+      ],
+      "longitudinal": [
+        0.7597927417953751,
+        0.4693666861782552
+      ]
+    },
+    "2": {
+      "lateral": [
+        1.332222579944505,
+        0.4120435301433275
+      ],
+      "longitudinal": [
+        0.6062710910789993,
+        0.4856449376066558
+      ]
+    }
+  },
+  "pooled": {
+    "lateral": [
+      0.5073086863728802,
+      0.6743412024994108
+    ],
+    "longitudinal": [
+      0.7483533563297824,
+      0.25837039394921035
+    ]
+  },
+  "regimes": {
+    "changed_surface": {
+      "adaptive": {
+        "budget_exhausted": 44,
+        "contact": 1,
+        "goal": 75,
+        "mean_executed_prediction_error": 0.037803,
+        "mean_initial_fixed_action_prediction_error": 0.154727,
+        "mean_moves": 9.1667,
+        "n": 120,
+        "planned_transitions": 146508
+      },
+      "composed": {
+        "budget_exhausted": 41,
+        "contact": 7,
+        "goal": 72,
+        "mean_executed_prediction_error": 0.165806,
+        "mean_initial_fixed_action_prediction_error": 0.154727,
+        "mean_moves": 9.4,
+        "n": 120,
+        "planned_transitions": 108192
+      },
+      "drive_only": {
+        "budget_exhausted": 32,
+        "contact": 25,
+        "goal": 63,
+        "mean_executed_prediction_error": 0.21762,
+        "mean_initial_fixed_action_prediction_error": 0.164757,
+        "mean_moves": 8.1417,
+        "n": 120,
+        "planned_transitions": 90384
+      },
+      "maneuver_only": {
+        "budget_exhausted": 47,
+        "contact": 10,
+        "goal": 63,
+        "mean_executed_prediction_error": 0.225169,
+        "mean_initial_fixed_action_prediction_error": 0.190193,
+        "mean_moves": 9.025,
+        "n": 120,
+        "planned_transitions": 99678
+      },
+      "oracle": {
+        "budget_exhausted": 44,
+        "contact": 0,
+        "goal": 76,
+        "mean_executed_prediction_error": 0.0,
+        "mean_initial_fixed_action_prediction_error": 0.0,
+        "mean_moves": 9.1417,
+        "n": 120,
+        "planned_transitions": 144072
+      },
+      "paired_goal": {
+        "adaptive": {
+          "better": 3,
+          "worse": 0
+        },
+        "composed": {
+          "better": 11,
+          "worse": 0
+        }
+      },
+      "pooled": {
+        "budget_exhausted": 32,
+        "contact": 27,
+        "goal": 61,
+        "mean_executed_prediction_error": 0.264512,
+        "mean_initial_fixed_action_prediction_error": 0.203718,
+        "mean_moves": 8.0333,
+        "n": 120,
+        "planned_transitions": 83946
+      }
+    },
+    "matched": {
+      "adaptive": {
+        "budget_exhausted": 9,
+        "contact": 0,
+        "goal": 111,
+        "mean_executed_prediction_error": 0.004201,
+        "mean_initial_fixed_action_prediction_error": 0.01764,
+        "mean_moves": 7.8583,
+        "n": 120,
+        "planned_transitions": 100242
+      },
+      "composed": {
+        "budget_exhausted": 8,
+        "contact": 4,
+        "goal": 108,
+        "mean_executed_prediction_error": 0.019621,
+        "mean_initial_fixed_action_prediction_error": 0.01764,
+        "mean_moves": 7.875,
+        "n": 120,
+        "planned_transitions": 98562
+      },
+      "drive_only": {
+        "budget_exhausted": 5,
+        "contact": 58,
+        "goal": 57,
+        "mean_executed_prediction_error": 0.123052,
+        "mean_initial_fixed_action_prediction_error": 0.076676,
+        "mean_moves": 5.9333,
+        "n": 120,
+        "planned_transitions": 72654
+      },
+      "maneuver_only": {
+        "budget_exhausted": 16,
+        "contact": 19,
+        "goal": 85,
+        "mean_executed_prediction_error": 0.147767,
+        "mean_initial_fixed_action_prediction_error": 0.143638,
+        "mean_moves": 7.4583,
+        "n": 120,
+        "planned_transitions": 86436
+      },
+      "oracle": {
+        "budget_exhausted": 9,
+        "contact": 0,
+        "goal": 111,
+        "mean_executed_prediction_error": 0.0,
+        "mean_initial_fixed_action_prediction_error": 0.0,
+        "mean_moves": 7.8583,
+        "n": 120,
+        "planned_transitions": 100560
+      },
+      "paired_goal": {
+        "adaptive": {
+          "better": 3,
+          "worse": 0
+        },
+        "composed": {
+          "better": 59,
+          "worse": 0
+        }
+      },
+      "pooled": {
+        "budget_exhausted": 8,
+        "contact": 63,
+        "goal": 49,
+        "mean_executed_prediction_error": 0.199692,
+        "mean_initial_fixed_action_prediction_error": 0.170218,
+        "mean_moves": 5.7917,
+        "n": 120,
+        "planned_transitions": 63618
+      }
+    }
+  },
+  "reopened_observation_sha256": "c71d42afc0416dd539665150b0b42d429eb1adfa506ee2f6069063430e0c12c5",
+  "training_moves": 198
+}
