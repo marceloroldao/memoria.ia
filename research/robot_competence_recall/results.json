@@ -1,0 +1,300 @@
+{
+  "competences": 43,
+  "entries_after_evaluation": 13739,
+  "entries_before_evaluation": 2688,
+  "observation_sha256": "91bd6b8cdea0841c0326a614f33fbd99f079748ffd794566bec2463211dda3aa",
+  "results": {
+    "confirmation/matched": {
+      "paired_arrivals": {
+        "confirmed_recall": {
+          "only_fresh": 0,
+          "only_recall": 0
+        },
+        "recall": {
+          "only_fresh": 0,
+          "only_recall": 0
+        }
+      },
+      "strategies": {
+        "confirmed_recall": {
+          "admitted": 117,
+          "comparisons": 12752,
+          "discarded": 0,
+          "executed": 1163,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 117,
+            "CONTACT": 3
+          },
+          "projections": 12260,
+          "recalled_moves": 407
+        },
+        "fresh": {
+          "admitted": 0,
+          "comparisons": 0,
+          "discarded": 0,
+          "executed": 1146,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 117,
+            "CONTACT": 3
+          },
+          "projections": 17190,
+          "recalled_moves": 0
+        },
+        "recall": {
+          "admitted": 117,
+          "comparisons": 13765,
+          "discarded": 0,
+          "executed": 1121,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 117,
+            "CONTACT": 3
+          },
+          "projections": 11952,
+          "recalled_moves": 442
+        }
+      }
+    },
+    "confirmation/weakened_brake": {
+      "paired_arrivals": {
+        "confirmed_recall": {
+          "only_fresh": 0,
+          "only_recall": 0
+        },
+        "recall": {
+          "only_fresh": 25,
+          "only_recall": 0
+        }
+      },
+      "strategies": {
+        "confirmed_recall": {
+          "admitted": 0,
+          "comparisons": 0,
+          "discarded": 0,
+          "executed": 1073,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 78,
+            "CONTACT": 11,
+            "OVERSHOT": 31
+          },
+          "projections": 16095,
+          "recalled_moves": 0
+        },
+        "fresh": {
+          "admitted": 0,
+          "comparisons": 0,
+          "discarded": 0,
+          "executed": 1073,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 78,
+            "CONTACT": 11,
+            "OVERSHOT": 31
+          },
+          "projections": 16095,
+          "recalled_moves": 0
+        },
+        "recall": {
+          "admitted": 84,
+          "comparisons": 14785,
+          "discarded": 81,
+          "executed": 1050,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 53,
+            "CONTACT": 11,
+            "OVERSHOT": 56
+          },
+          "projections": 14835,
+          "recalled_moves": 182
+        }
+      }
+    },
+    "matched": {
+      "paired_arrivals": {
+        "recall": {
+          "only_fresh": 0,
+          "only_recall": 0
+        }
+      },
+      "strategies": {
+        "fresh": {
+          "admitted": 0,
+          "comparisons": 0,
+          "discarded": 0,
+          "executed": 1141,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 117,
+            "CONTACT": 3
+          },
+          "projections": 17115,
+          "recalled_moves": 0
+        },
+        "recall": {
+          "admitted": 116,
+          "comparisons": 15164,
+          "discarded": 0,
+          "executed": 1132,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 117,
+            "CONTACT": 3
+          },
+          "projections": 12356,
+          "recalled_moves": 438
+        }
+      }
+    },
+    "weakened_brake": {
+      "paired_arrivals": {
+        "recall": {
+          "only_fresh": 22,
+          "only_recall": 0
+        }
+      },
+      "strategies": {
+        "fresh": {
+          "admitted": 0,
+          "comparisons": 0,
+          "discarded": 0,
+          "executed": 1084,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 93,
+            "CONTACT": 9,
+            "OVERSHOT": 18
+          },
+          "projections": 16260,
+          "recalled_moves": 0
+        },
+        "recall": {
+          "admitted": 95,
+          "comparisons": 13252,
+          "discarded": 92,
+          "executed": 1068,
+          "missions": 120,
+          "outcomes": {
+            "ARRIVED": 71,
+            "CONTACT": 10,
+            "OVERSHOT": 39
+          },
+          "projections": 14782,
+          "recalled_moves": 195
+        }
+      }
+    }
+  },
+  "top_patterns": [
+    {
+      "actions": [
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        }
+      ],
+      "support": 39
+    },
+    {
+      "actions": [
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        },
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        }
+      ],
+      "support": 35
+    },
+    {
+      "actions": [
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        },
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        }
+      ],
+      "support": 20
+    },
+    {
+      "actions": [
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        },
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 1.0,
+          "skill": 2,
+          "steer": 0
+        }
+      ],
+      "support": 15
+    },
+    {
+      "actions": [
+        {
+          "effort": 0.0,
+          "skill": 1,
+          "steer": 0
+        },
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        },
+        {
+          "effort": 0.5,
+          "skill": 2,
+          "steer": 0
+        }
+      ],
+      "support": 13
+    }
+  ],
+  "training_missions": 240,
+  "training_successes": 231
+}

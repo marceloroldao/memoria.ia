@@ -31,8 +31,10 @@ class Plant:
         return Pose(pose.x + distance, pose.y + lateral, speed)
 
 
-def courses(count: int, two_stops: bool = False):
-    rng = random.Random(28600 if two_stops else 28610)
+def courses(count: int, two_stops: bool = False, *, seed: int | None = None):
+    if seed is None:
+        seed = 28600 if two_stops else 28610
+    rng = random.Random(seed)
     for index in range(count):
         distance = rng.uniform(3.8, 6.0)
         grade = rng.uniform(-0.26, 0.24)
