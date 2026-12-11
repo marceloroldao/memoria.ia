@@ -162,6 +162,46 @@ valid entailment, end-to-end recall, or a change in any release gate. In
 particular, a speaker label alone cannot resolve first-person references in
 reported speech without quotation marks.
 
+### Speaker binding in full conversations
+
+Run `python scripts/evaluate_rc4_speaker_binding.py --lab-directory PATH
+--dataset-directory PATH` to replay the original selection pipeline on all
+357 LoCoMo questions. The baseline and both speaker arms receive the same
+automatic requests and full histories. The intervention uses the turn
+metadata after the original coreference stage. Reference labels enter only
+the scoring step. The runner validates the frozen source checksums and checks
+the baseline abstentions and reasons against the recorded run.
+
+Selection is evaluated against both the labelled session and the exact
+labelled turn. A hit on either measure indicates agreement with a dataset
+label. It does not establish entailment or correctness of a generated answer.
+The control covers LoCoMo only and leaves the global RC4 gates unchanged.
+
+| Metric | Baseline | Recorded speaker | Swapped speaker |
+| --- | ---: | ---: | ---: |
+| Labelled witness session among 275 answerable questions | 1 | 7 | 1 |
+| Exact labelled turn among 275 answerable questions | 1 | 7 | 1 |
+| Items from labelled sessions / emitted items on answerable questions | 1/6 | 7/17 | 1/12 |
+| Abstentions among 275 answerable questions | 270 | 259 | 264 |
+| Emissions among 82 labelled unanswerable questions | 0 | 1 | 0 |
+
+The recorded-speaker arm added 12 emissions and preserved the five baseline
+emissions. Six of the additional emissions correspond to six additional
+labelled turns. The other-speaker control added six emissions with the same
+one labelled turn as the baseline. Two independent executions reproduced
+all aggregate counts and selected-evidence hashes. G2 counts labelled
+sessions. The recorded-speaker arm reaches 7/275 on that measure, below the
+unchanged LoCoMo minimum of 211/275.
+
+The additional emission on a labelled unanswerable question was unsupported.
+The request representation kept the person, registration predicate, and
+generic workshop object. It dropped both the requested causal explanation
+and the workshop subject. The witness concerns registration for a different
+workshop. The speaker binding is consistent with the source; the evidence
+for the qualified object and for the reason is missing. Keep this failure
+visible when evaluating a request representation that preserves qualifiers
+and the question's answer type.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
