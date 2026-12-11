@@ -29,8 +29,10 @@ def encode_view(view):
 class PersistedTemporalView:
     def __init__(self,root):
         self.persistence=AtomicSnapshotPersistence(root,namespace=FORMAT)
+    def _encode(self,view):return encode_view(view)
+    def _decode(self,payload,target):return decode_checkpoint(payload,target)
     def save(self,view):
-        payload=encode_view(view)
+        payload=self._encode(view)
         receipt=self.persistence.store_bytes(payload)
         view.assert_fresh()
         return receipt,len(payload)
@@ -39,7 +41,7 @@ class PersistedTemporalView:
         target=stamp(raw)
         if target[0]>MAX_OBSERVATIONS:raise ValueError("raw snapshot cap")
         payload=self.persistence.load_bytes(receipt)
-        scopes,all_ids=decode_checkpoint(payload,target)
+        scopes,all_ids=self._decode(payload,target)
         decode_ms=(monotonic()-started)*1000
         # Authenticate every raw occurrence, including hierarchy/provenance not
         # encoded in observation identity. Check completeness, not just digest.
@@ -67,8 +69,11 @@ def decode_checkpoint(payload,target):
     if set(obj)!={"format","stamp","scopes"} or obj["format"]!=FORMAT or obj["stamp"]!=list(target):
         raise StaleRawView("checkpoint raw stamp mismatch")
     if canonical_json(obj).encode()!=payload:raise ValueError("noncanonical checkpoint")
+    return validate_scopes(obj["scopes"],target)
+
+def validate_scopes(entries_by_scope,target):
     scopes={};all_ids={}
-    for hierarchy,entries,postings in obj["scopes"]:
+    for hierarchy,entries,postings in entries_by_scope:
         if not isinstance(hierarchy,str) or not hierarchy or hierarchy.strip()!=hierarchy or hierarchy in scopes:
             raise ValueError("invalid checkpoint scope")
         rows={};by_id={};ordered=[]

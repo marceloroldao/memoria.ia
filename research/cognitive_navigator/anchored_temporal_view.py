@@ -52,19 +52,25 @@ class AnchoredTemporalView:
             raise StaleRawView("incompatible journal extension")
         if count and raw.observation_id_at(count-1)!=body["boundary"]:raise StaleRawView("anchor boundary mismatch")
         payload=self.checkpoints.persistence.load_bytes(body["receipt"])
-        scopes,all_ids=decode_checkpoint(payload,old)
+        scopes,all_ids=self.checkpoints._decode(payload,old)
         decode_ms=(monotonic()-started)*1000
-        head=bytes.fromhex(body["head"])
-        if len(head)!=32:raise ValueError("anchor head")
-        suffix=raw.ordered_from(count)
-        if len(suffix)!=delta:raise StaleRawView("incomplete suffix")
-        for j,e in enumerate(suffix,count):head=advance(head,j,e)
-        if head!=raw.commitment or stamp(raw)!=target:raise StaleRawView("journal commitment mismatch")
         view=IncrementalRawView.__new__(IncrementalRawView)
         view.raw=raw;view._stamp=old;view._scopes=scopes;view._ids=frozenset(all_ids);view._last_id=body["boundary"]
-        # Refresh independently reads the same suffix, preserving existing gate.
-        # Under single trusted writer, stamp must remain unchanged.
-        stats=view.refresh()
+        stats,raw_reads=self._replay(view,body,target)
         if stamp(raw)!=target or view._stamp!=target:raise StaleRawView("journal changed during restore")
-        return view,{"raw_reads":len(suffix)+stats["raw_reads"],"replayed":stats["added"],"decode_ms":decode_ms,
+        return view,{"raw_reads":raw_reads,"replayed":stats["added"],"decode_ms":decode_ms,
                      "suffix_ms":(monotonic()-started)*1000-decode_ms,"assurance":"trusted_immutable_prefix_not_full_audit"}
+
+    def _verify_suffix(self,raw,body,suffix,target):
+        head=bytes.fromhex(body["head"])
+        if len(head)!=32:raise ValueError("anchor head")
+        count=body["stamp"][0]
+        if len(suffix)!=target[0]-count:raise StaleRawView("incomplete suffix")
+        for j,e in enumerate(suffix,count):head=advance(head,j,e)
+        if head!=raw.commitment or stamp(raw)!=target:raise StaleRawView("journal commitment mismatch")
+
+    def _replay(self,view,body,target):
+        suffix=view.raw.ordered_from(body["stamp"][0])
+        self._verify_suffix(view.raw,body,suffix,target)
+        stats=view.refresh()
+        return stats,len(suffix)+stats["raw_reads"]

@@ -19,8 +19,15 @@ class IncrementalRawView(TemporalRawView):
         self.assert_fresh()
 
     def refresh(self):
+        return self._refresh()
+
+    def _refresh(self,verify_suffix=None):
+        # Private trusted-host callback sees canonical suffix read from raw,
+        # never caller-provided envelopes. Validate before staging changes.
         old=self._stamp;target=stamp(self.raw)
-        if target==old:return {"added":0,"raw_reads":0,"affected_scopes":0}
+        if target==old:
+            if verify_suffix is not None:verify_suffix((),target)
+            return {"added":0,"raw_reads":0,"affected_scopes":0}
         old_count=old[0];count,last,durable=target
         added=count-old_count
         # CompactObservationStore writes one durable batch per new envelope.
@@ -31,6 +38,7 @@ class IncrementalRawView(TemporalRawView):
             raise StaleRawView("raw prefix boundary changed")
         suffix=self.raw.ordered_from(old_count)
         if len(suffix)!=added:raise StaleRawView("incomplete raw suffix")
+        if verify_suffix is not None:verify_suffix(suffix,target)
         scopes={};ids=set()
         for e in suffix:
             oid=e["observation_id"];event=e["event"];scope=e["provenance"].get("hierarchy_id")
