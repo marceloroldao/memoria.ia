@@ -26,7 +26,7 @@ def record(raw,entity,prop,value,seq,source,*,text=None,scope=SCOPE):
     oid=append(raw,text or f"O {prop} de {entity} é {value}.",seq,source,scope)
     return {"hierarchy":SCOPE,"entity":entity,"property":prop,"value":value,"lineage":source,"evidence_id":oid}
 
-def scenario(root,kind,n):
+def scenario(root,kind,n,*,compare_cached=False):
     identity=TemporalIdentityRegistry(root/"identity");props=PropertyRegistry(root/"props")
     identity.publish(SCOPE,0,pair("alpha","beta"))
     identity.publish("foreign",0,pair("alpha","foreignalias",hierarchy="foreign"))
@@ -87,14 +87,29 @@ def scenario(root,kind,n):
     with CompactObservationStore(root/"raw",compress=True) as raw:
         seq=raw.last_sequence;rows_before=raw.ordered_from(0)
         bound=BoundPropertyInference(identity,props,raw);core=PropertyInference(identity,props)
+        if compare_cached:
+            from .temporal_raw_view import TemporalRawView,CachedBoundPropertyInference
+            t=monotonic();view=TemporalRawView(raw);cold_ms=(monotonic()-t)*1000
+            cached=CachedBoundPropertyInference(identity,props,raw,view)
         for cutoff,status,value,reason in cutoffs:
             prev=core.query(SCOPE,"alpha","codigo",cutoff)
             t=monotonic();out=bound.query(SCOPE,"alpha","codigo",cutoff,max_rows=2 if kind=="coverage_cap" else 64);elapsed=(monotonic()-t)*1000
             passed=out["status"]==status and out["value"]==value and (reason is None or out["reason"]==reason)
-            results.append({"kind":kind,"n":raw.count,"cutoff":cutoff,"previous":prev,"bound":out,"passed":passed,"elapsed_ms":elapsed})
+            entry={"kind":kind,"n":raw.count,"cutoff":cutoff,"previous":prev,"bound":out,"passed":passed,"elapsed_ms":elapsed}
+            if compare_cached:
+                def without_times(result):
+                    return {k:({x:y for x,y in v.items() if x not in ("preparation_ms","audit_ms")} if k in ("audit","raw_binding") else v) for k,v in result.items()}
+                timings=[]
+                for _ in range(10 if n==10000 else 1):
+                    t=monotonic();warm=cached.query(SCOPE,"alpha","codigo",cutoff,max_rows=2 if kind=="coverage_cap" else 64)
+                    timings.append((monotonic()-t)*1000)
+                    assert without_times(warm)==without_times(out)
+                entry.update(cached=warm,cold_view_ms=cold_ms,warm_ms=timings,exact_parity=True)
+            results.append(entry)
         if kind=="other_property":
             capped=bound.query(SCOPE,"alpha","codigo",10,max_reads=1)
             assert capped["reason"]=="audit_read_cap"
+            if compare_cached:assert cached.query(SCOPE,"alpha","codigo",10,max_reads=1)["reason"]=="audit_read_cap"
         assert rows_before==raw.ordered_from(0) and seq==raw.last_sequence
     assert before==(identity.journal.index_path.read_bytes(),props.journal.index_path.read_bytes())
     return results

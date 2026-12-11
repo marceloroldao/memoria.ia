@@ -26,6 +26,22 @@ class BoundPropertyInference:
         self.properties=property_registry
         self.raw=raw
 
+    def prepare(self,hierarchy,sequence,max_rows):
+        # Build from authoritative raw prefix, not a possibly incomplete
+        # derived index. The cutoff is applied before candidate caps.
+        rows=tuple(e for e in self.raw.ordered_from(0)
+                   if e["provenance"].get("hierarchy_id")==hierarchy and e["event"]["sequence"]<=sequence)
+        idx=StructuralTrajectoryIndex()
+        tids={}
+        for e in rows:
+            event=e["event"];oid=e["observation_id"]
+            t=idx.ingest_addresses(event["trail"],hierarchy_id=hierarchy,source_id=event["source_id"],
+                                   sequence=event["sequence"],observation_id=oid)
+            if oid in tids:raise ValueError("duplicate raw observation")
+            tids[oid]=t.trajectory_id
+        nav=RefinedNavigator(idx,hierarchy_id=hierarchy,observations=rows,max_calls=256,max_rows=max_rows,max_seconds=120)
+        return nav,tids,len(rows)
+
     def query(self,hierarchy,entity,prop,sequence,*,max_reads=64,max_rows=64):
         token(entity);token(prop)
         if type(sequence) is not int or sequence<0 or not 1<=max_reads<=128 or not 1<=max_rows<=128:
@@ -48,19 +64,7 @@ class BoundPropertyInference:
         by_id={r["evidence_id"]:r for r in records}
         relevant=[r for r in records if r["entity"] in labels]
         if self.raw.count>MAX_OBSERVATIONS:return stop("raw_snapshot_cap")
-        # Build from authoritative raw prefix, not a possibly incomplete
-        # derived index. The cutoff is applied before candidate caps.
-        rows=tuple(e for e in self.raw.ordered_from(0)
-                   if e["provenance"].get("hierarchy_id")==hierarchy and e["event"]["sequence"]<=sequence)
-        idx=StructuralTrajectoryIndex()
-        tids={}
-        for e in rows:
-            event=e["event"];oid=e["observation_id"]
-            t=idx.ingest_addresses(event["trail"],hierarchy_id=hierarchy,source_id=event["source_id"],
-                                   sequence=event["sequence"],observation_id=oid)
-            if oid in tids:raise ValueError("duplicate raw observation")
-            tids[oid]=t.trajectory_id
-        nav=RefinedNavigator(idx,hierarchy_id=hierarchy,observations=rows,max_calls=256,max_rows=max_rows,max_seconds=120)
+        nav,tids,visible_count=self.prepare(hierarchy,sequence,max_rows)
         preparation_ms=(monotonic()-start)*1000
         audit_start=monotonic()
         def check(oid):
@@ -77,7 +81,7 @@ class BoundPropertyInference:
             verified[oid]=w
             return None
         def reject(reason,oid=None):
-            return stop(reason,observation_id=oid,visible_observations=len(rows),preparation_ms=preparation_ms,
+            return stop(reason,observation_id=oid,visible_observations=visible_count,preparation_ms=preparation_ms,
                         audit_ms=(monotonic()-audit_start)*1000)
         try:
             for row in relevant:
@@ -98,7 +102,7 @@ class BoundPropertyInference:
         support=set(core.get("r8",{}).get("provenance_ids",[]))
         if not support<=eligible:return reject("r8_provenance_mismatch")
         return {**core,"raw_binding":{"scope":"exact_entity_tokens_at_host_admission_cutoff",
-                    "visible_observations":len(rows),"reads":reads,"operations":operations,
+                    "visible_observations":visible_count,"reads":reads,"operations":operations,
                     "preparation_ms":preparation_ms,"audit_ms":(monotonic()-audit_start)*1000,
                     "verified_ids":sorted(verified),"witnesses":[verified[oid] for oid in sorted(eligible)],
                     "truth_verified":False}}
