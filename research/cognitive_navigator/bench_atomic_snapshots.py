@@ -27,7 +27,8 @@ def postings(root,index,atomic):
     if atomic: fresh.persistence=AtomicSnapshotPersistence(root/"payload",namespace=NAMESPACE)
     t=perf_counter_ns();loaded=fresh.reopen(index,SCOPE);reopen=ms(t)
     assert fresh.pointer.read_bytes()==before
-    assert dict(original.postings)==dict(loaded.postings) and dict(original.rows)==dict(loaded.rows)
+    assert {a:tuple(sorted(ids)) for a,ids in original.postings.items()}==dict(loaded.postings)
+    assert dict(original.rows)==dict(loaded.rows)
     return {"build_ms":build,"reopen_ms":reopen,"payload_bytes":size,**files(root)},loaded
 
 def measure(n):
