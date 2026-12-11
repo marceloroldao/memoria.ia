@@ -1,0 +1,72 @@
+name: Memoria.ia RC4 validation
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memoria-rc4-validation
+  cancel-in-progress: false
+
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      published: ${{ steps.release.outputs.published }}
+    steps:
+      - name: Check whether RC4 has been published
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          record="$RUNNER_TEMP/rc4-release.json"
+          status=$(curl --silent --show-error --retry 2 --max-time 30 \
+            --output "$record" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/v2.0.0-rc4")
+          case "$status" in
+            200) jq -r '"published=" + (if .draft == false and .published_at != null then "true" else "false" end)' "$record" >> "$GITHUB_OUTPUT" ;;
+            404) echo 'published=false' >> "$GITHUB_OUTPUT" ;;
+            *) echo "GitHub release lookup failed (HTTP $status)" >&2; exit 1 ;;
+          esac
+
+  validate:
+    needs: publication
+    if: needs.publication.outputs.published == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/v2.0.0-rc4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Validate candidate metadata and engineering regressions
+        run: |
+          python scripts/validate_release_metadata.py
+          python -m pip install -e '.[product,test]'
+          python -m pytest -q
+
+  stop:
+    needs: publication
+    if: needs.publication.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Disable scheduled checks after publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable rc4-validation.yml --repo "$GITHUB_REPOSITORY"
