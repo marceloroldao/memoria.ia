@@ -86,6 +86,10 @@ class AdaptiveRouter:
             elif p["name"]!="missing" and expand:programs[p["name"]]=p
         self.programs=tuple(programs[k] for k in sorted(programs))
         self.guard=guard
+    def _discover(self,tools,args,requested):
+        discovered=tools.call("property_names_at",args)
+        if self.guard and discovered["status"]!="labels_only":raise ValueError("canonical_vocabulary_unconfirmed")
+        return select_name(requested,discovered)
     def run(self,question,tools):
         matches=[(p,b) for p in self.programs if (b:=bind(p["pattern"],question)) is not None]
         def fail(reason):return {"status":"unresolved","reason":reason,"packets":[],"trace":tools.trace,"provider_calls":0}
@@ -104,23 +108,18 @@ class AdaptiveRouter:
                     b["previous"]=seqs[-2];continue
                 key=(a["entity"],a["sequence"])
                 if op=="property_names_at":
-                    discovered=tools.call(op,a)
-                    if self.guard and discovered["status"]!="labels_only":
-                        return fail("canonical_vocabulary_unconfirmed")
-                    names[key]=select_name(b["property"],discovered)
+                    names[key]=self._discover(tools,a,b["property"])
                     if key in queried and queried[key]!=names[key]:return fail("new_vocabulary_requires_replan")
                     continue
                 if op=="property_at":
                     # Host guard: before EACH property coordinate check scoped
                     # label ambiguity. Existing discoveries reused per coordinate.
                     if self.guard and key not in names:
-                        discovered=tools.call("property_names_at",a)
-                        if discovered["status"]!="labels_only":return fail("canonical_vocabulary_unconfirmed")
-                        names[key]=select_name(b["property"],discovered)
+                        names[key]=self._discover(tools,a,b["property"])
                     ref=step["args"]["property"]
                     a["property"]=names[key] if self.guard or ref=="$discovered" else b["property"]
                     queried[key]=a["property"]
                 out=tools.call(op,a);handles[idx]=out["handle"]
             packets=tools.finish([handles[i] for i in p["final"]])
-        except (ValueError,KeyError) as e:return fail(str(e) if str(e) in ("ambiguous_vocabulary","vocabulary_unavailable") else "procedure_contract_failed")
+        except (ValueError,KeyError) as e:return fail(str(e) if str(e) in ("ambiguous_vocabulary","vocabulary_unavailable","canonical_vocabulary_unconfirmed","direct_lexical_unconfirmed","partial_lexical_inference_blocked") else "procedure_contract_failed")
         return {"status":"selected","reason":"adapted_procedure_replayed","packets":packets,"trace":tools.trace,"provider_calls":0,"skill":p["name"]}
