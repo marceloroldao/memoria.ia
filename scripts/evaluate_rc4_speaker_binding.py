@@ -32,6 +32,8 @@ _ARMS = ("baseline", "source_speaker", "swapped_speaker")
 _CONSTRAINT_ARMS = ("keep_topic", "require_reason", "keep_topic_and_reason")
 _LINKED_REASON_ARM = "linked_registration_reason"
 _ANTICIPATION_ARM = "unverified_adjacent_anticipation"
+_BOUND_TOPIC_ARM = "topic_bound_to_relation"
+_TOPIC_MARKERS = ("about", "concerning", "regarding")
 _TOPIC = re.compile(r"\b(?:about|concerning|regarding)\s+([^?!.;]+)", re.IGNORECASE)
 _REASON_QUESTION = re.compile(r"^\s*(?:why\b|what\s+(?:was|is)\s+the\s+reason\b)", re.IGNORECASE)
 _REASON_CUE = re.compile(r"\b(?:because|so\s+that|in\s+order\s+to)\s+([^?!.;]+)", re.IGNORECASE)
@@ -212,6 +214,31 @@ def _contains_topic(phrase: str, topic: tuple[str, ...], normalize) -> bool:
     return False
 
 
+def _occurrences(terms, subsequence):
+    width = len(subsequence)
+    return sum(terms[i:i + width] == subsequence for i in range(len(terms) - width + 1))
+
+
+def _topic_on_object(request, triple, phrase, topic, normalize):
+    """Require topic tokens inside the matched relation and its original phrase."""
+    if triple.get("alias_applied") or (triple.get("pronoun_replaced") or {}).get("side") == "o":
+        return False
+    object_terms = normalize(" ".join(triple["o"]))
+    if triple["pattern"] == "PREP" and triple["p"].partition(" ")[2] in _TOPIC_MARKERS:
+        return object_terms[:len(topic)] == topic and _contains_topic(phrase, topic, normalize)
+
+    raw_terms = normalize(phrase)
+    for role in request.get("relation", request).get("O", []):
+        anchor = normalize(role)
+        if not anchor or _occurrences(object_terms, anchor) != 1:
+            continue
+        for marker in _TOPIC_MARKERS:
+            qualified = anchor + normalize(marker) + topic
+            if _occurrences(object_terms, qualified) and _occurrences(raw_terms, qualified):
+                return True
+    return False
+
+
 def _anticipation_control(sessions, turns, topic, tokenize, normalize):
     """Ablation only: allow bare anticipation beside a matched event."""
     def reason_phrase(triple):
@@ -235,7 +262,9 @@ def _anticipation_control(sessions, turns, topic, tokenize, normalize):
     return reason_phrase
 
 
-def _match_with_constraints(original, sessions, topic, reason_required, normalize, *, reason_phrase=None):
+def _match_with_constraints(
+    original, sessions, topic, reason_required, normalize, *, reason_phrase=None, object_topic=False,
+):
     def match(request, triple, paraphrases, *, ablate=None):
         result = original(request, triple, paraphrases, ablate=ablate)
         if not result["matched"]:
@@ -245,8 +274,11 @@ def _match_with_constraints(original, sessions, topic, reason_required, normaliz
                 return {**result, "matched": False, "reason": "registration_reason_missing"}
             return result
         phrase = sessions[triple["session"]][triple["phrase"]]["texto"]
-        if topic and not _contains_topic(phrase, topic, normalize):
-            return {**result, "matched": False, "reason": "question_topic_missing"}
+        if topic:
+            topic_supported = (_topic_on_object(request, triple, phrase, topic, normalize) if object_topic
+                               else _contains_topic(phrase, topic, normalize))
+            if not topic_supported:
+                return {**result, "matched": False, "reason": "question_topic_missing"}
         if reason_required and not any(len(normalize(cue[1])) >= 2 for cue in _REASON_CUE.finditer(phrase)):
             return {**result, "matched": False, "reason": "explicit_reason_missing"}
         return result
@@ -316,7 +348,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     keys_by_sample: dict[str, list[str]] = {}
     for key in manifest:
         keys_by_sample.setdefault(key.partition("::")[0], []).append(key)
-    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM, _ANTICIPATION_ARM)
+    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM, _ANTICIPATION_ARM, _BOUND_TOPIC_ARM)
     arms = _ARMS + constraint_arms if question_constraints else _ARMS
     outputs: dict[str, dict] = {arm: {} for arm in arms}
     labels = {}
@@ -411,6 +443,9 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                         raw_topic, raw_reason = constraints[key]
                         topic = raw_topic if arm != "require_reason" else ()
                         require_reason = raw_reason and arm != "keep_topic"
+                        if arm == _BOUND_TOPIC_ARM and not topic:
+                            outputs[arm][key] = outputs["keep_topic_and_reason"][key]
+                            continue
                         if arm == _ANTICIPATION_ARM:
                             if not require_reason:
                                 outputs[arm][key] = outputs["keep_topic_and_reason"][key]
@@ -420,7 +455,8 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                             outputs[arm][key] = outputs["source_speaker"][key]
                             continue
                         matcher = _match_with_constraints(
-                            original_match, sessions, topic, require_reason, normalize, reason_phrase=reason_phrase,
+                            original_match, sessions, topic, require_reason, normalize,
+                            reason_phrase=reason_phrase, object_topic=arm == _BOUND_TOPIC_ARM,
                         )
                         guard = patch.object(assembly, "match_triple", matcher)
                     with guard:

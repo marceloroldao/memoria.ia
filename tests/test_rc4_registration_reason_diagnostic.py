@@ -158,10 +158,10 @@ def replay_with_frozen_worker(diagnostic, monkeypatch):
     monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
     original_match = assembly.match_triple
 
-    def replay(question, turns_text, *, linked=True, anticipation=False):
+    def replay(question, turns_text, *, linked=True, anticipation=False, object_topic=False, request=None):
         turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
         sessions = [worker.sessions_from_turns(turns[0])]
-        request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
+        request = request or {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
         check, _ = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
         topic = diagnostic._topic(question, normalize)
         if anticipation:
@@ -169,7 +169,7 @@ def replay_with_frozen_worker(diagnostic, monkeypatch):
         monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
             original_match, sessions, topic,
             bool(diagnostic._REASON_QUESTION.match(question)), normalize,
-            reason_phrase=check if linked else None,
+            reason_phrase=check if linked else None, object_topic=object_topic,
         ))
         result = worker.verify_question(question, sessions, request)
         if linked and check:
@@ -370,3 +370,44 @@ def test_session_date_cannot_supply_registration_date(diagnostic):
     check, ambiguous = diagnostic._registration_reason(DATED_QUESTION, phrases, turns, tokenize, tokenize)
     assert check is not None and not ambiguous
     assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) is None
+
+
+OBJECT_TOPIC_QUESTION = "Did Iris sign up for a course about solar cells?"
+
+
+@pytest.mark.parametrize("phrase", [
+    "I signed up for a course about wind turbines and talked about solar cells.",
+    "I signed up for a course and I pontificated about solar cells.",
+    "I signed up for a course because I care about solar cells.",
+])
+def test_topic_requires_attachment_to_matching_event(replay_with_frozen_worker, phrase):
+    assert replay_with_frozen_worker(OBJECT_TOPIC_QUESTION, [phrase], linked=False) == [(0, phrase)]
+    assert replay_with_frozen_worker(OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True) == []
+
+
+def test_topic_bound_to_requested_object_survives_other_clause(replay_with_frozen_worker):
+    phrase = "I signed up for a course about solar cells and talked about wind turbines."
+    assert replay_with_frozen_worker(OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True) == [(0, phrase)]
+
+
+def test_topic_can_be_a_predicate_preposition_complement(replay_with_frozen_worker):
+    question = "Did Iris talk about solar cells?"
+    phrase = "I talked about solar cells after class."
+    request = {"relation": {"S": ["Iris"], "P": "talk about", "O": ["solar cells"]}}
+    assert replay_with_frozen_worker(
+        question, [phrase], linked=False, object_topic=True, request=request,
+    ) == [(0, phrase)]
+
+
+def test_topic_binding_abstains_when_the_object_anchor_is_only_a_paraphrase(replay_with_frozen_worker):
+    phrase = "I signed up for a class about solar cells."
+    request = {
+        "relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]},
+        "paraphrases": {"course": ["class"]},
+    }
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [phrase], linked=False, request=request,
+    ) == [(0, phrase)]
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True, request=request,
+    ) == []

@@ -485,6 +485,42 @@ unanswerable questions. The frozen baseline recovered 1/275 labelled
 turns. Its full 407-question Phase A replay and contexts reproduced
 byte for byte.
 
+### Topic attachment to the matched relation
+
+At `894f698` the lexical topic check could accept topic words from
+anywhere in the selected sentence. Three agent-authored tests
+reproduced an unsupported acceptance for an event mentioned beside
+a different action or a motive. One used a verb outside the frozen
+extractor's lexicon, so the unrelated clause also appeared in the
+extracted object.
+
+The `topic_bound_to_relation` arm retains the original request,
+speaker binding, and reason-marker check. With a topical question,
+it requires the requested object term and the ordered words of its
+qualifier to occur together in the matched object and the original
+sentence. The object term must occur once in the extracted object.
+If the matched predicate itself takes the topic as a prepositional
+complement, the topic is checked at the start of that complement.
+The topic guard abstains for an object supplied through an alias or
+pronoun replacement. The earlier arms remain available as controls.
+
+The new arm blocked the three unsupported emissions. Two positive
+controls preserved the topic on the requested object and as a direct
+prepositional complement. These tests use prepared event requests.
+A separate synthetic control measured one conservative abstention
+when the frozen matcher accepted a paraphrase of the requested object
+but the literal object anchor was absent. Independent verification of
+the requested roles and causal link remains necessary.
+
+Two LoCoMo replays agreed byte for byte. The new guard applied to 18
+of 357 questions and selected exactly the same evidence as the earlier
+topic-and-reason control. It retained 6/275 labelled turns, 260/275
+abstentions among labelled answerable questions and 0/82 emissions among
+labelled unanswerable questions. The frozen baseline retained 1/275
+labelled turns. The 407 frozen Phase A rows and contexts also
+reproduced byte for byte. The synthetic changes did not alter the
+pilot's evidence retrieval or release criteria.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
