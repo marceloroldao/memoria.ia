@@ -1,0 +1,28 @@
+name: MCN regime admission
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_admission.py', '.github/workflows/mcn-regime-admission.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_admission | tee admission-summary.txt
+          grep -Fx 'sha256 74d31c9cda3b5ecf17c1b9aa041784508b752329dedc3a7be0eb87cf9be2bd95' admission-summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admission-summary
+          path: admission-summary.txt
+          if-no-files-found: error
