@@ -1,0 +1,5042 @@
+{
+  "protocol": "mcn-paraphrase-families-v1",
+  "provider_calls": 0,
+  "definitions_sha": "09cf91a1162b16ed975cabdb6a9491bcfb1ec66f8c7924009e72fd74cd2f6e60",
+  "base_programs": 14,
+  "library": {
+    "format": "mcn-paraphrase-families-v1",
+    "parent_sha": "ae8a32602619956c525ab07ba5ea62fcf88a9e9cf4dc3c2f019fc77e82017037",
+    "candidates": [
+      {
+        "name": "4acdcd4a78b88ef18fe0ba27",
+        "pattern": "compare a investigação do {property} de {entity} na sequência {s1} e depois na {s2}.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "2e8c092d610ea63f5c24894f",
+            "570180cccd5a128256c6b2d9"
+          ]
+        ]
+      },
+      {
+        "name": "4ce37f634c190038454feae8",
+        "pattern": "compare a investigação do {property} de {entity} primeiro na sequência {s1} e depois na {s2}. entregue os dois resultados nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "2e8c092d610ea63f5c24894f",
+            "b86485b28ec8a471ac581c69"
+          ]
+        ]
+      },
+      {
+        "name": "2d656f31b0aff739db135d3c",
+        "pattern": "consulte o {property} de {entity} na revisão de propriedades imediatamente anterior à última? descubra a sequência no histórico.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ],
+        "parents": [
+          [
+            "fe4be0b8b0cdd08220ab82a0",
+            "6a0f5a0010161fe08412adec"
+          ]
+        ]
+      },
+      {
+        "name": "2a4a5e38cc55d5bb6efb8cd6",
+        "pattern": "investigue o {property} de {entity} na sequência {s1} e depois na {s2}.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "b86485b28ec8a471ac581c69",
+            "570180cccd5a128256c6b2d9"
+          ]
+        ]
+      },
+      {
+        "name": "525ca6073285035502a0c63b",
+        "pattern": "investigue o {property} de {entity} na sequência {s1} e na {s2}, nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "b86485b28ec8a471ac581c69",
+            "2e8c092d610ea63f5c24894f"
+          ]
+        ]
+      },
+      {
+        "name": "0a5edd556a737c1f844d05e2",
+        "pattern": "mostre o {property} de {entity} na sequência {s1} e na {s2}, nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "570180cccd5a128256c6b2d9",
+            "2e8c092d610ea63f5c24894f"
+          ]
+        ]
+      },
+      {
+        "name": "4b1a786dc29d03b31b7f1eb5",
+        "pattern": "mostre o {property} de {entity} primeiro na sequência {s1} e depois na {s2}. entregue os dois resultados nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "parents": [
+          [
+            "570180cccd5a128256c6b2d9",
+            "b86485b28ec8a471ac581c69"
+          ]
+        ]
+      },
+      {
+        "name": "2ada80512b6f2f44362a8a73",
+        "pattern": "qual era o resultado da investigação do {property} de {entity} na penúltima revisão do registro de propriedades.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ],
+        "parents": [
+          [
+            "6a0f5a0010161fe08412adec",
+            "fe4be0b8b0cdd08220ab82a0"
+          ]
+        ]
+      }
+    ],
+    "conflicts": []
+  },
+  "library_bytes": 3444,
+  "compile_ms": 5.556587000000945,
+  "cases": [
+    {
+      "case": {
+        "name": "previous_a",
+        "group": "novel",
+        "question": "Consulte o frequencia de equipamento1201 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1818440000036503
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1212,
+                  1236,
+                  1279
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2d656f31b0aff739db135d3c",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3.142155999995566
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "previous_b",
+        "group": "novel",
+        "question": "Qual era o resultado da investigação do frequencia de equipamento1201 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16632100000180117
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1212,
+                  1236,
+                  1279
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2ada80512b6f2f44362a8a73",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7053850000010584
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_a",
+        "group": "novel",
+        "question": "Compare a investigação do frequencia de equipamento1201 primeiro na sequência 1236 e depois na 1212. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16713100000487202
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4ce37f634c190038454feae8",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.627121000003285
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_b",
+        "group": "novel",
+        "question": "Compare a investigação do frequencia de equipamento1201 na sequência 1236 e depois na 1212.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1660290000060627
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4acdcd4a78b88ef18fe0ba27",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.634452000002341
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_c",
+        "group": "novel",
+        "question": "Investigue o frequencia de equipamento1201 na sequência 1236 e na 1212, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16428699999693208
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "525ca6073285035502a0c63b",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.650987000002658
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_d",
+        "group": "novel",
+        "question": "Investigue o frequencia de equipamento1201 na sequência 1236 e depois na 1212.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16476799999765035
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2a4a5e38cc55d5bb6efb8cd6",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.6264699999956065
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_e",
+        "group": "novel",
+        "question": "Mostre o frequencia de equipamento1201 na sequência 1236 e na 1212, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.165318000000525
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "0a5edd556a737c1f844d05e2",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.614441999995165
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_f",
+        "group": "novel",
+        "question": "Mostre o frequencia de equipamento1201 primeiro na sequência 1236 e depois na 1212. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1714280000015833
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4b1a786dc29d03b31b7f1eb5",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.6645969999989916
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_current",
+        "group": "known",
+        "question": "Investigue o registro atual de frequencia para sensor1201.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor1201",
+              "property": "frequencia",
+              "sequence": 1279
+            },
+            "status": "hypothesis",
+            "value": "valor1201c"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8575ca7e52c6d1240b25f6df90ea99d9eaa07331",
+                "observed_values": [
+                  "valor1201c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:d52fcc059b59c91717ed143a0e210784d7269f52"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:d52fcc059b59c91717ed143a0e210784d7269f52",
+                    "source_text": "O frequencia de sensor1201 é valor1201c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:8575ca7e52c6d1240b25f6df90ea99d9eaa07331"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.3004059999985884
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8575ca7e52c6d1240b25f6df90ea99d9eaa07331",
+                "observed_values": [
+                  "valor1201c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:d52fcc059b59c91717ed143a0e210784d7269f52"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:d52fcc059b59c91717ed143a0e210784d7269f52",
+                    "source_text": "O frequencia de sensor1201 é valor1201c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:8575ca7e52c6d1240b25f6df90ea99d9eaa07331"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor1201",
+                "sequence": 1279,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.454617000000269
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_history",
+        "group": "known",
+        "question": "Na posição 1212, busque frequencia para equipamento1201.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.1919029999987174
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.4547080000042456
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_comparison",
+        "group": "known",
+        "question": "Mostre o frequencia de equipamento1201 na sequência 1236 e depois na 1212.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1212
+            },
+            "status": "hypothesis",
+            "value": "valor1201a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.4830240000000003
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1201a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee",
+                "observed_values": [
+                  "valor1201a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:e71191cb6696acc679083b551a3fbcb14d0373ee"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1212,
+                "property": "frequencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.7561249999976667
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_previous",
+        "group": "known",
+        "question": "Consulte o frequencia de equipamento1201 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1212,
+                  1236,
+                  1279
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "fe4be0b8b0cdd08220ab82a0",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.4745980000014924
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a",
+                "observed_values": [
+                  "valor1201a",
+                  "valor1201b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                  "structural-event:7bff7e09b88992190e1298b548612ea58440e942"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6842d83fe451d573e909c082dd4272f35da187a9",
+                    "source_text": "O frequencia de equipamento1201 é valor1201a."
+                  },
+                  {
+                    "observation_id": "structural-event:7bff7e09b88992190e1298b548612ea58440e942",
+                    "source_text": "O frequencia de equipamento1201 é valor1201b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1212,
+                  1236,
+                  1279
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "frequencia"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1201",
+                "sequence": 1236,
+                "property": "frequencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "fe4be0b8b0cdd08220ab82a0",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7783040000054484
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_previous",
+        "group": "outside",
+        "question": "Que frequencia tinha equipamento1201 na revisão anterior?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1236
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16339600000492283
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.24385700000095767
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_current",
+        "group": "outside",
+        "question": "Qual frequencia existe agora para equipamento1201?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1201",
+              "property": "frequencia",
+              "sequence": 1279
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.13843800000046258
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.22410700000108363
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "negation",
+        "group": "negative",
+        "question": "Não mostre o frequencia de equipamento1201 na sequência 1236 e na 1212, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14126199999964228
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.2404720000015459
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future",
+        "group": "negative",
+        "question": "Mostre o frequencia de equipamento1201 na sequência 1280 e na 1212, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14081199999793625
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.34230499999665653
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "accent_collision",
+        "group": "negative",
+        "question": "Mostre o número de placa1201 na sequência 1236 e na 1212, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.1474219999977322
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa1201",
+                "sequence": 1236
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:20e01764e2df1403f9e9b84a723b8122b257a81a"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.6711390000049278
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Mostre o frequencia de equipamento1201 na sequência 1236 ou na 1212, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.16299499999661293
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.24278500000463055
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "quoted_instruction",
+        "group": "negative",
+        "question": "A frase 'mostre o frequencia de equipamento1201 na sequência 1236 e na 1212, nessa ordem.' é uma ordem?",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.1591489999981377
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.23674599999878865
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "mixed_temporal",
+        "group": "negative",
+        "question": "Mostre o frequencia de equipamento1201 na penúltima revisão do registro de propriedades, sem consultar a revisão anterior.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14407599999799459
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.23790799999545698
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "previous_a",
+        "group": "novel",
+        "question": "Consulte o potencia de equipamento1403 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1474019999960774
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1414,
+                  1438,
+                  1481
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2d656f31b0aff739db135d3c",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7439530000018522
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "previous_b",
+        "group": "novel",
+        "question": "Qual era o resultado da investigação do potencia de equipamento1403 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16741099999961762
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1414,
+                  1438,
+                  1481
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2ada80512b6f2f44362a8a73",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7032019999945192
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_a",
+        "group": "novel",
+        "question": "Compare a investigação do potencia de equipamento1403 primeiro na sequência 1438 e depois na 1414. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1713280000004147
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4ce37f634c190038454feae8",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.73954999999404
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_b",
+        "group": "novel",
+        "question": "Compare a investigação do potencia de equipamento1403 na sequência 1438 e depois na 1414.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1693750000058003
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4acdcd4a78b88ef18fe0ba27",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.670507000004818
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_c",
+        "group": "novel",
+        "question": "Investigue o potencia de equipamento1403 na sequência 1438 e na 1414, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16832299999691713
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "525ca6073285035502a0c63b",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.694812999997964
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_d",
+        "group": "novel",
+        "question": "Investigue o potencia de equipamento1403 na sequência 1438 e depois na 1414.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16394600000069204
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "2a4a5e38cc55d5bb6efb8cd6",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.623094999997022
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_e",
+        "group": "novel",
+        "question": "Mostre o potencia de equipamento1403 na sequência 1438 e na 1414, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17960000000272203
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "0a5edd556a737c1f844d05e2",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.6383080000016434
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare_f",
+        "group": "novel",
+        "question": "Mostre o potencia de equipamento1403 primeiro na sequência 1438 e depois na 1414. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17021600000077797
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "4b1a786dc29d03b31b7f1eb5",
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.668323000001749
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_current",
+        "group": "known",
+        "question": "Investigue o registro atual de potencia para sensor1403.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor1403",
+              "property": "potencia",
+              "sequence": 1481
+            },
+            "status": "hypothesis",
+            "value": "valor1403c"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:61d2e4fd0af1a15d630bd96399fa5711e8a1c579",
+                "observed_values": [
+                  "valor1403c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a129d998dd5ddd36e2060bdfed3023a62e8c18f5"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a129d998dd5ddd36e2060bdfed3023a62e8c18f5",
+                    "source_text": "O potencia de sensor1403 é valor1403c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:61d2e4fd0af1a15d630bd96399fa5711e8a1c579"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.2123129999963567
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:61d2e4fd0af1a15d630bd96399fa5711e8a1c579",
+                "observed_values": [
+                  "valor1403c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a129d998dd5ddd36e2060bdfed3023a62e8c18f5"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a129d998dd5ddd36e2060bdfed3023a62e8c18f5",
+                    "source_text": "O potencia de sensor1403 é valor1403c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:61d2e4fd0af1a15d630bd96399fa5711e8a1c579"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor1403",
+                "sequence": 1481,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.4487990000020545
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_history",
+        "group": "known",
+        "question": "Na posição 1414, busque potencia para equipamento1403.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.1795230000046786
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.4379030000029047
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_comparison",
+        "group": "known",
+        "question": "Mostre o potencia de equipamento1403 na sequência 1438 e depois na 1414.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1414
+            },
+            "status": "hypothesis",
+            "value": "valor1403a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.6022240000003194
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1403a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f",
+                "observed_values": [
+                  "valor1403a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:8d3510099dedc7aa480d228a3b48457bd0b7551f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1414,
+                "property": "potencia"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.7183280000002696
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known_previous",
+        "group": "known",
+        "question": "Consulte o potencia de equipamento1403 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1414,
+                  1438,
+                  1481
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "fe4be0b8b0cdd08220ab82a0",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.4792950000028782
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db",
+                "observed_values": [
+                  "valor1403a",
+                  "valor1403b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                  "structural-event:4a55215b645e3238b3998fb19d8feb071074e267"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:10fc0758121d2cecd19c8b98dcf6d460162b0819",
+                    "source_text": "O potencia de equipamento1403 é valor1403b."
+                  },
+                  {
+                    "observation_id": "structural-event:4a55215b645e3238b3998fb19d8feb071074e267",
+                    "source_text": "O potencia de equipamento1403 é valor1403a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1414,
+                  1438,
+                  1481
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "potencia"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1403",
+                "sequence": 1438,
+                "property": "potencia"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "fe4be0b8b0cdd08220ab82a0",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7360909999979413
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_previous",
+        "group": "outside",
+        "question": "Que potencia tinha equipamento1403 na revisão anterior?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1438
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1632760000020994
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.24105300000343277
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_current",
+        "group": "outside",
+        "question": "Qual potencia existe agora para equipamento1403?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1403",
+              "property": "potencia",
+              "sequence": 1481
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.15118799999669363
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.22252499999808606
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "negation",
+        "group": "negative",
+        "question": "Não mostre o potencia de equipamento1403 na sequência 1438 e na 1414, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.13898899999986725
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.22832399999828112
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future",
+        "group": "negative",
+        "question": "Mostre o potencia de equipamento1403 na sequência 1482 e na 1414, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.1395099999967897
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.3458699999967507
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "accent_collision",
+        "group": "negative",
+        "question": "Mostre o número de placa1403 na sequência 1438 e na 1414, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14448700000002646
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa1403",
+                "sequence": 1438
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:a614a52cd052a8f9d0a60205b18723432cab39db"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.647032999999908
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Mostre o potencia de equipamento1403 na sequência 1438 ou na 1414, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.1765459999987229
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.24180299999443378
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "quoted_instruction",
+        "group": "negative",
+        "question": "A frase 'mostre o potencia de equipamento1403 na sequência 1438 e na 1414, nessa ordem.' é uma ordem?",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.1430749999968839
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.257597000000942
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "mixed_temporal",
+        "group": "negative",
+        "question": "Mostre o potencia de equipamento1403 na penúltima revisão do registro de propriedades, sem consultar a revisão anterior.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14692100000246455
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.2560349999995992
+        }
+      }
+    }
+  ],
+  "logical_memory_unchanged": true
+}

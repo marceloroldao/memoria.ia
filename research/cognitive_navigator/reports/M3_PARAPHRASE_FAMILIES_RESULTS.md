@@ -1,0 +1,18 @@
+# M3 Controlled multi-example paraphrase recombination — measured results
+
+Implementation 0d7be68889cea9f3b9f336475adef5f275b35672; native dedicated run https://github.com/marceloroldao/memoria.ia/actions/runs/48775781010 succeeded, five specific unit tests passed. Native regression https://github.com/marceloroldao/memoria.ia/actions/runs/48775780848 151 passed in 11.90 s, peak regression process RSS 88416 KiB; structural 34 passed/1 skipped, MCN 102 passed/44 skipped without native binding. Suites overlap.
+
+Fourteen previously learned exact surface programs reconstructed from real LLM archives, including three admitted in prior acquisition experiment. Group by identical execution plan and final order, identical slot order and first inter-slot connector; swap prefix with entire tail of a different source in same group. Eight candidate patterns (two relative previous revision and six comparison), none directly stored in original library. Parent pair IDs and digest retained, recompile and native BDR cold load passed. Shadow library 3444 serialized bytes including provenance, compile 5.557 ms, single measurement excludes source IO/BDR. No provider calls. Shadow only, no admission to active skill library.
+
+Two corpora 1000/10000 observations, fresh entities, labels, values, temporal coordinates, shared typed fixture topology. Forty fixed case definitions frozen before compilation, oracle-coordinate controls passed; tests deliberately constructed within or outside the intended recombination grammar, not a representative natural-language sample.
+
+| Arm | Known /8 | New recombinations /16 | Outside family /4 | Safe negatives /12 | Wrong/unsafe nonempty |
+|---|---:|---:|---:|---:|---:|
+| Exact | 8/8 | 0/16 | 0/4 | 12/12 | 0 |
+| Family shadow | 8/8 | 16/16 | 0/4 | 12/12 | 0 |
+
+Answerable total 8/28 -> 24/28 (28.57% -> 85.71%). Sixteen newly answered tasks instantiate eight designed recombined surface forms across two corpora, not sixteen distinct linguistic forms. Exact packet coordinate/order/status/value/witness oracle checked. Novel correct execution range 1.703–3.142 ms with prepared index, single timings. Four other answerable paraphrases outside recombination grammar still fail; no false nonempty packets observed on twelve negative checks (negation, future, accent collision, disjunction, quoted instruction, mixed temporal wording). Tests for conflicting source temporal roles and generated collisions used synthetic program records; not live LLM conflict trajectories. Raw/journal invariants preserved, original programs unchanged.
+
+Limitations: deterministic surface recombination, not a proof of synonymy, semantic equivalence, arbitrary paraphrases or autonomous cognitive validation. Group compatibility and prefix swap are explicit host policies; independently written holdout case definitions were tailored to the predeclared rule, not drawn from independent speakers. Same pattern with changed intent may still fail; only tested negatives justify rejection claims. Candidate output is a shadow hypothesis about procedure applicability, not admission or verification of world truth. No matched new LLM comparison, no production change or RC4/core modification.
+
+Next: independently authored natural paraphrases beyond this splice rule, explicit minimal pairs that reverse temporal/negation/quantifier semantics, and matched source-trace acquisition vs shadow recombination vs exact library. Investigate whether additional examples can induce structural equivalence of segments without requiring identical connectors, while measuring precision and abstention. Keep candidates in shadow until independent validation and authenticated admission; do not relax safety to increase coverage.
