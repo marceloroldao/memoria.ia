@@ -3,6 +3,11 @@ name: Memoria.ia RC4 validation
 on:
   schedule:
     - cron: '7,37 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/rc4-validation.yml'
   workflow_dispatch:
 
 permissions:
