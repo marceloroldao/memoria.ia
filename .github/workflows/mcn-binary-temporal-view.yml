@@ -2,7 +2,7 @@ name: MCN binary temporal view
 on:
   push:
     branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/bench_binary_temporal_view.py']
+    paths: ['research/cognitive_navigator/bench_binary_temporal_view.py', '.github/workflows/mcn-binary-temporal-view.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           cmake --build "$RUNNER_TEMP/bdr-build" --target bdr_v1_candidate -j2
           MEMORIA_BUILD_BDR=1 BDR_INCLUDE_DIR="$RUNNER_TEMP/bdr/experimental/api_v86/include" BDR_LIBRARY_FILE="$RUNNER_TEMP/bdr-build/experimental/api_v86/libbdr.a" python -m pip install -e '.[test]'
           python -c 'from memoria_resolutiva.bdr_store import native_bdr_available; assert native_bdr_available()'
-      - run: python -m pytest -q research/cognitive_navigator/tests/test_binary_temporal_view.py tests/test_anchored_temporal_view.py tests/test_persisted_temporal_view.py
+      - run: python -m pytest -q research/cognitive_navigator/tests/test_binary_temporal_view.py research/cognitive_navigator/tests/test_anchored_temporal_view.py research/cognitive_navigator/tests/test_persisted_temporal_view.py
       - run: python -m research.cognitive_navigator.bench_binary_temporal_view
       - uses: actions/upload-artifact@v4
         with:
