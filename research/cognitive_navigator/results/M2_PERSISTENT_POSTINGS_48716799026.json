@@ -1,0 +1,111 @@
+{
+  "protocol": "mcn-persistent-postings-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "ram_build_ms": 0.228244,
+      "persistent_build_ms": 18.727637,
+      "cold_reopen_ms": 7.832742,
+      "serialized_bytes": 4033,
+      "disk_file_bytes": 1108597,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "ram_median_us": 26.911,
+          "reopened_median_us": 25.729
+        },
+        {
+          "probe": "absent",
+          "status": "unresolved",
+          "ram_median_us": 1.843,
+          "reopened_median_us": 1.7830000000000001
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "ram_median_us": 5.749,
+          "reopened_median_us": 5.819
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "ram_median_us": 57.227,
+          "reopened_median_us": 62.303999999999995
+        }
+      ],
+      "backend": "bdr"
+    },
+    {
+      "n": 1000,
+      "ram_build_ms": 1.536515,
+      "persistent_build_ms": 169.772563,
+      "cold_reopen_ms": 51.410182,
+      "serialized_bytes": 41808,
+      "disk_file_bytes": 11367424,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "ram_median_us": 16.074,
+          "reopened_median_us": 16.615000000000002
+        },
+        {
+          "probe": "absent",
+          "status": "unresolved",
+          "ram_median_us": 1.001,
+          "reopened_median_us": 1.031
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "ram_median_us": 3.646,
+          "reopened_median_us": 3.545
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "ram_median_us": 31.708,
+          "reopened_median_us": 30.456
+        }
+      ],
+      "backend": "bdr"
+    },
+    {
+      "n": 10000,
+      "ram_build_ms": 14.683544,
+      "persistent_build_ms": 1854.556693,
+      "cold_reopen_ms": 579.276008,
+      "serialized_bytes": 449647,
+      "disk_file_bytes": 121240212,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "ram_median_us": 16.976000000000003,
+          "reopened_median_us": 16.295
+        },
+        {
+          "probe": "absent",
+          "status": "unresolved",
+          "ram_median_us": 1.001,
+          "reopened_median_us": 0.9810000000000001
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "ram_median_us": 3.726,
+          "reopened_median_us": 3.636
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "ram_median_us": 30.846999999999998,
+          "reopened_median_us": 30.776
+        }
+      ],
+      "backend": "bdr"
+    }
+  ]
+}
