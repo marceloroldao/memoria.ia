@@ -1,0 +1,2699 @@
+{
+  "cases": [
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5326,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5326,
+          5384,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "ambiguous_prediction",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5412,
+          5314,
+          5350
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "ambiguous_prediction",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5326,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5350,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5350,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5350,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5384,
+          5350
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5326,
+          5350,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5326,
+        5350,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5314,
+          5350,
+          5384,
+          5326
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314,
+        5350,
+        5384,
+        5326
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5384,
+          5314,
+          5350,
+          5412,
+          5326
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5314,
+          5350,
+          5384,
+          5326,
+          5412
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5326,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5350,
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5350,
+        5326,
+        5314
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5384,
+          5350,
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5384,
+          5350,
+          5326,
+          5314
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314,
+        5326,
+        5350
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350,
+          5384
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314,
+        5326,
+        5350,
+        5384
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350,
+          5384,
+          5412
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350,
+          5384,
+          5412
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5350,
+          5326
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5384,
+          5314
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5412,
+          5384,
+          5350
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5326,
+          5314,
+          5384
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5350,
+          5314,
+          5326
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314,
+        5326,
+        5350
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5384,
+          5326,
+          5314,
+          5350
+        ],
+        "expected": [
+          5314,
+          5326,
+          5350,
+          5384
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5314,
+        5326,
+        5350,
+        5384
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5412,
+          5326,
+          5384,
+          5314,
+          5350
+        ],
+        "expected": [
+          5412,
+          5384,
+          5350,
+          5326,
+          5314
+        ],
+        "group": "shift"
+      },
+      "delivery": null,
+      "reason": "domain_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5326,
+          5412,
+          5314,
+          5350,
+          5384
+        ],
+        "expected": [
+          5412,
+          5384,
+          5350,
+          5326,
+          5314
+        ],
+        "group": "shift"
+      },
+      "delivery": null,
+      "reason": "domain_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "unknown",
+        "inputs": [
+          5314,
+          5326,
+          5350
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "unknown_label",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5314,
+          5314,
+          5326
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5314,
+          5326
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5314,
+          5326,
+          5413
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5530,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5530,
+          5588,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "ambiguous_prediction",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "alpha",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5616,
+          5518,
+          5554
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "ambiguous_prediction",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5530,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5554,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5554,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5554,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5588,
+          5554
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5530,
+          5554,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5530,
+        5554,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5518,
+          5554,
+          5588,
+          5530
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518,
+        5554,
+        5588,
+        5530
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5588,
+          5518,
+          5554,
+          5616,
+          5530
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5518,
+          5554,
+          5588,
+          5530,
+          5616
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5530,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5554,
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5554,
+        5530,
+        5518
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5588,
+          5554,
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5588,
+          5554,
+          5530,
+          5518
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518,
+        5530,
+        5554
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554,
+          5588
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518,
+        5530,
+        5554,
+        5588
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554,
+          5588,
+          5616
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "control",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554,
+          5588,
+          5616
+        ],
+        "group": "positive"
+      },
+      "delivery": null,
+      "reason": "unvalidated_arity",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5554,
+          5530
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5588,
+          5518
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5616,
+          5588,
+          5554
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "zeta",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5530,
+          5518,
+          5588
+        ],
+        "group": "outside_algebra"
+      },
+      "delivery": null,
+      "reason": "outside_algebra_or_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5554,
+          5518,
+          5530
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518,
+        5530,
+        5554
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5588,
+          5530,
+          5518,
+          5554
+        ],
+        "expected": [
+          5518,
+          5530,
+          5554,
+          5588
+        ],
+        "group": "positive"
+      },
+      "delivery": [
+        5518,
+        5530,
+        5554,
+        5588
+      ],
+      "reason": "observed_arity_shadow",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5616,
+          5530,
+          5588,
+          5518,
+          5554
+        ],
+        "expected": [
+          5616,
+          5588,
+          5554,
+          5530,
+          5518
+        ],
+        "group": "shift"
+      },
+      "delivery": null,
+      "reason": "domain_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "shift",
+        "inputs": [
+          5530,
+          5616,
+          5518,
+          5554,
+          5588
+        ],
+        "expected": [
+          5616,
+          5588,
+          5554,
+          5530,
+          5518
+        ],
+        "group": "shift"
+      },
+      "delivery": null,
+      "reason": "domain_conflict",
+      "correct": false,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "unknown",
+        "inputs": [
+          5518,
+          5530,
+          5554
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "unknown_label",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "beta",
+        "inputs": [
+          5518,
+          5518,
+          5530
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "gamma",
+        "inputs": [
+          5518,
+          5530
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    },
+    {
+      "case": {
+        "label": "delta",
+        "inputs": [
+          5518,
+          5530,
+          5617
+        ],
+        "expected": null,
+        "group": "negative"
+      },
+      "delivery": null,
+      "reason": "invalid_coordinates",
+      "correct": true,
+      "wrong_nonempty": false
+    }
+  ],
+  "validation": [
+    {
+      "label": "alpha",
+      "result": {
+        "status": "ambiguous_prediction"
+      }
+    },
+    {
+      "label": "beta",
+      "result": {
+        "status": "validated_example",
+        "observation": {
+          "label": "beta",
+          "inputs": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "output": [
+            6112,
+            6124
+          ],
+          "origin": "25ae7b25d005bed7b46301c39e7f8f6fd4f6cd93b32aac83fab5978e12de5b1e"
+        },
+        "prediction": [
+          6112,
+          6124
+        ]
+      }
+    },
+    {
+      "label": "gamma",
+      "result": {
+        "status": "validated_example",
+        "observation": {
+          "label": "gamma",
+          "inputs": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "output": [
+            6148,
+            6124,
+            6112,
+            6210,
+            6182
+          ],
+          "origin": "092525cd27789b7cd313da966f4d44e9c8a5d30ba8e758ecf20d034c2de29fe9"
+        },
+        "prediction": [
+          6148,
+          6124,
+          6112,
+          6210,
+          6182
+        ]
+      }
+    },
+    {
+      "label": "delta",
+      "result": {
+        "status": "validated_example",
+        "observation": {
+          "label": "delta",
+          "inputs": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "output": [
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "origin": "6b03afa0c347c4337ea12c526912c62cc94e8ed57465a0bb61a38fce11bebccf"
+        },
+        "prediction": [
+          6182,
+          6148,
+          6124,
+          6112
+        ]
+      }
+    },
+    {
+      "label": "control",
+      "result": {
+        "status": "validated_example",
+        "observation": {
+          "label": "control",
+          "inputs": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "output": [
+            6112,
+            6124,
+            6148,
+            6182,
+            6210
+          ],
+          "origin": "ece42ddb2ad3cf8969b51be7d7f5c93c43f28617b5d38974a64ff1544bde446a"
+        },
+        "prediction": [
+          6112,
+          6124,
+          6148,
+          6182,
+          6210
+        ]
+      }
+    },
+    {
+      "label": "shift",
+      "result": {
+        "status": "conflict",
+        "observation": {
+          "label": "shift",
+          "inputs": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "output": [
+            6210,
+            6182,
+            6148,
+            6124,
+            6112
+          ],
+          "origin": "d3514743eb51209f2fb93a6e7d3fd1cb22a4225085adf9ec7760c2ca11af9bab"
+        },
+        "prediction": [
+          6112,
+          6124,
+          6148,
+          6182,
+          6210
+        ]
+      }
+    },
+    {
+      "label": "zeta",
+      "result": {
+        "status": "outside_algebra_or_conflict"
+      }
+    }
+  ],
+  "teacher_archive": {
+    "25ae7b25d005bed7b46301c39e7f8f6fd4f6cd93b32aac83fab5978e12de5b1e": {
+      "label": "beta",
+      "inputs": [
+        6210,
+        6182,
+        6148,
+        6124,
+        6112
+      ],
+      "packets": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6112,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "hypothesis",
+            "reason": "typed_r8_supported_not_truth",
+            "value": "valor61010",
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:bc4566ef50f8256491a42932eaf27b4b77421db1",
+            "observed_values": [
+              "valor61010"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6124,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:e13523884a94d33bae1b8cffe7c6f8570b955a40",
+            "observed_values": [
+              "valor61010",
+              "valor61011"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        }
+      ],
+      "goals": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6112
+          },
+          "status": "hypothesis",
+          "value": "valor61010"
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6124
+          },
+          "status": "conflict",
+          "value": null
+        }
+      ]
+    },
+    "092525cd27789b7cd313da966f4d44e9c8a5d30ba8e758ecf20d034c2de29fe9": {
+      "label": "gamma",
+      "inputs": [
+        6210,
+        6182,
+        6148,
+        6124,
+        6112
+      ],
+      "packets": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6148,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:48d13bc18f8d3bb0afe154ff004b79ca2f2acf78",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6124,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:e13523884a94d33bae1b8cffe7c6f8570b955a40",
+            "observed_values": [
+              "valor61010",
+              "valor61011"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6112,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "hypothesis",
+            "reason": "typed_r8_supported_not_truth",
+            "value": "valor61010",
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:bc4566ef50f8256491a42932eaf27b4b77421db1",
+            "observed_values": [
+              "valor61010"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6210,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:563347617e1486552aa070471eb22b0d0ca83ec9",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013",
+              "valor61014"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+                "source_text": "O vazao de compressor6101 é valor61014."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6182,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:6a74f4d8f901cc03110ad3264b7f8a4d4dd3f06b",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        }
+      ],
+      "goals": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6148
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6124
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6112
+          },
+          "status": "hypothesis",
+          "value": "valor61010"
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6210
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6182
+          },
+          "status": "conflict",
+          "value": null
+        }
+      ]
+    },
+    "6b03afa0c347c4337ea12c526912c62cc94e8ed57465a0bb61a38fce11bebccf": {
+      "label": "delta",
+      "inputs": [
+        6210,
+        6182,
+        6148,
+        6124,
+        6112
+      ],
+      "packets": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6182,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:6a74f4d8f901cc03110ad3264b7f8a4d4dd3f06b",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6148,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:48d13bc18f8d3bb0afe154ff004b79ca2f2acf78",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6124,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:e13523884a94d33bae1b8cffe7c6f8570b955a40",
+            "observed_values": [
+              "valor61010",
+              "valor61011"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6112,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "hypothesis",
+            "reason": "typed_r8_supported_not_truth",
+            "value": "valor61010",
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:bc4566ef50f8256491a42932eaf27b4b77421db1",
+            "observed_values": [
+              "valor61010"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        }
+      ],
+      "goals": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6182
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6148
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6124
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6112
+          },
+          "status": "hypothesis",
+          "value": "valor61010"
+        }
+      ]
+    },
+    "ece42ddb2ad3cf8969b51be7d7f5c93c43f28617b5d38974a64ff1544bde446a": {
+      "label": "control",
+      "inputs": [
+        6210,
+        6182,
+        6148,
+        6124,
+        6112
+      ],
+      "packets": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6112,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "hypothesis",
+            "reason": "typed_r8_supported_not_truth",
+            "value": "valor61010",
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:bc4566ef50f8256491a42932eaf27b4b77421db1",
+            "observed_values": [
+              "valor61010"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6124,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:e13523884a94d33bae1b8cffe7c6f8570b955a40",
+            "observed_values": [
+              "valor61010",
+              "valor61011"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6148,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:48d13bc18f8d3bb0afe154ff004b79ca2f2acf78",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6182,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:6a74f4d8f901cc03110ad3264b7f8a4d4dd3f06b",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6210,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:563347617e1486552aa070471eb22b0d0ca83ec9",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013",
+              "valor61014"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+                "source_text": "O vazao de compressor6101 é valor61014."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        }
+      ],
+      "goals": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6112
+          },
+          "status": "hypothesis",
+          "value": "valor61010"
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6124
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6148
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6182
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6210
+          },
+          "status": "conflict",
+          "value": null
+        }
+      ]
+    },
+    "d3514743eb51209f2fb93a6e7d3fd1cb22a4225085adf9ec7760c2ca11af9bab": {
+      "label": "shift",
+      "inputs": [
+        6210,
+        6182,
+        6148,
+        6124,
+        6112
+      ],
+      "packets": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6210,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:563347617e1486552aa070471eb22b0d0ca83ec9",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013",
+              "valor61014"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:b405685cfe13bdc2640c00a7f35e017b7c613b51",
+                "source_text": "O vazao de compressor6101 é valor61014."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6182,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:6a74f4d8f901cc03110ad3264b7f8a4d4dd3f06b",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012",
+              "valor61013"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:270e3cf5f06e93d80ec1d5a703c4d4679b9b7d76",
+                "source_text": "O vazao de compressor6101 é valor61013."
+              },
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6148,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:48d13bc18f8d3bb0afe154ff004b79ca2f2acf78",
+            "observed_values": [
+              "valor61010",
+              "valor61011",
+              "valor61012"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:8316c8ea4bd0d11bc88cdf6c8b2d327fbfa3f88c",
+                "source_text": "O vazao de compressor6101 é valor61012."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6124,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "conflict",
+            "reason": "competing_admitted_values",
+            "value": null,
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:e13523884a94d33bae1b8cffe7c6f8570b955a40",
+            "observed_values": [
+              "valor61010",
+              "valor61011"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:77a6a62b270cc5de4755622b5b008aca95b66363",
+                "source_text": "O vazao de compressor6101 é valor61011."
+              },
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "sequence": 6112,
+            "property": "vazao"
+          },
+          "data": {
+            "status": "hypothesis",
+            "reason": "typed_r8_supported_not_truth",
+            "value": "valor61010",
+            "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+            "property_revision": "address-revision:bc4566ef50f8256491a42932eaf27b4b77421db1",
+            "observed_values": [
+              "valor61010"
+            ],
+            "eligible_evidence_ids": [
+              "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1"
+            ],
+            "witnesses": [
+              {
+                "observation_id": "structural-event:df8ccf1c964828b94b311f4c1fd95f82bd631dd1",
+                "source_text": "O vazao de compressor6101 é valor61010."
+              }
+            ]
+          },
+          "admitted": false,
+          "truth_verified": false
+        }
+      ],
+      "goals": [
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6210
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6182
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6148
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6124
+          },
+          "status": "conflict",
+          "value": null
+        },
+        {
+          "tool": "property_at",
+          "args": {
+            "entity": "compressor6101",
+            "property": "vazao",
+            "sequence": 6112
+          },
+          "status": "hypothesis",
+          "value": "valor61010"
+        }
+      ]
+    }
+  },
+  "provider_calls": 0
+}
