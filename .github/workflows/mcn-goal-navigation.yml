@@ -1,8 +1,5 @@
 name: MCN goal navigation live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/live_goal_navigator.py']
   workflow_dispatch:
 permissions:
   contents: read
