@@ -1,0 +1,4564 @@
+{
+  "definitions_sha": "f838ead7440f495d800ff75acaf6dd0b92cd6ee7b438ce9a0afd43c1818555df",
+  "runs": {
+    "kappa": {
+      "rows": [
+        {
+          "label": "kappa",
+          "inputs": [
+            7112,
+            7124,
+            7148
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "84a60cf0eb8f42b19bf35c8b343f9997696c5c3209aded746963e1d0d99b61a4"
+        },
+        {
+          "label": "kappa",
+          "inputs": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "07db4d8c2e156a73cfb283234e4a081e503b4c6b85d44e0f165fffa138bcf71c"
+        },
+        {
+          "label": "kappa",
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "a8fefd848a749e9854154aaf781c18032534aa4f3352eac71e1262457d39357a"
+        },
+        {
+          "label": "kappa",
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "1d7b49d935e742221b6ac4c13f5c10941ecdc8a6382501dea84288ad7437caff"
+        },
+        {
+          "label": "kappa",
+          "inputs": [
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "5238464f0c4a048de23185398df269f6b310515886bd8aef3a0b26b23238c67b"
+        },
+        {
+          "label": "kappa",
+          "inputs": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "7b835ddf4488f0a8dca1b57d2a60edbf7dbb2ee82cc732097c6765de949b8ef3"
+        }
+      ],
+      "events": [
+        {
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "ig": 1.5736469032640783,
+          "before": 139,
+          "after": 50
+        },
+        {
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "ig": 0.9402859586706311,
+          "before": 50,
+          "after": 35
+        },
+        {
+          "inputs": [
+            7148,
+            7124,
+            7112
+          ],
+          "ig": 0.9910760598382222,
+          "before": 35,
+          "after": 20
+        },
+        {
+          "inputs": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "ig": 0.9709505944546686,
+          "before": 20,
+          "after": 5
+        }
+      ],
+      "challenge": {
+        "label": "kappa",
+        "inputs": [
+          7148,
+          7112,
+          7210,
+          7124,
+          7182
+        ],
+        "output": [
+          7210,
+          7182,
+          7148,
+          7124,
+          7112
+        ],
+        "origin": "86a855e7e4725b9fbb82929d948be0572c3ac3eea93374029696675a45f2bea3"
+      },
+      "program": {
+        "challenge": "86a855e7e4725b9fbb82929d948be0572c3ac3eea93374029696675a45f2bea3",
+        "hypotheses": [
+          [
+            [
+              "n5"
+            ],
+            [
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5"
+            ],
+            [
+              "sort",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5"
+            ],
+            [
+              "reverse",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5"
+            ],
+            [
+              "rotate_left",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5"
+            ],
+            [
+              "rotate_right",
+              "sort",
+              "reverse"
+            ]
+          ]
+        ],
+        "label": "kappa",
+        "origins": [
+          "84a60cf0eb8f42b19bf35c8b343f9997696c5c3209aded746963e1d0d99b61a4",
+          "07db4d8c2e156a73cfb283234e4a081e503b4c6b85d44e0f165fffa138bcf71c",
+          "a8fefd848a749e9854154aaf781c18032534aa4f3352eac71e1262457d39357a",
+          "1d7b49d935e742221b6ac4c13f5c10941ecdc8a6382501dea84288ad7437caff",
+          "5238464f0c4a048de23185398df269f6b310515886bd8aef3a0b26b23238c67b",
+          "7b835ddf4488f0a8dca1b57d2a60edbf7dbb2ee82cc732097c6765de949b8ef3"
+        ],
+        "state": "validated_shadow"
+      }
+    },
+    "lambda": {
+      "rows": [
+        {
+          "label": "lambda",
+          "inputs": [
+            7112,
+            7124,
+            7148
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "c976a13cd3bd7d72ac0aed02d90a77beb580f8c6c291b34c66c3347a9567d273"
+        },
+        {
+          "label": "lambda",
+          "inputs": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "111b8244f4e05d92dcb09d2caa49ae6fa7e1a3720003a4057b034af63c51fa88"
+        },
+        {
+          "label": "lambda",
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "38a811d39ec7a398f77631fc02b81352d4d1e9eecbd1382c2338f695e46b7557"
+        },
+        {
+          "label": "lambda",
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "output": [
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "47efc640d25b78448751f8742e2917b9b242310259e0e8d2939fd960bde6cd69"
+        },
+        {
+          "label": "lambda",
+          "inputs": [
+            7148,
+            7182,
+            7112,
+            7124
+          ],
+          "output": [
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "55f84801d256eb0e797c5e57826718cbfe195224f4c9dd65eabd9e7beb070edd"
+        }
+      ],
+      "events": [
+        {
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "ig": 1.5736469032640783,
+          "before": 139,
+          "after": 50
+        },
+        {
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "ig": 0.9402859586706311,
+          "before": 50,
+          "after": 15
+        },
+        {
+          "inputs": [
+            7148,
+            7182,
+            7112,
+            7124
+          ],
+          "ig": 0.9709505944546686,
+          "before": 15,
+          "after": 5
+        }
+      ],
+      "challenge": {
+        "label": "lambda",
+        "inputs": [
+          7148,
+          7112,
+          7210,
+          7124,
+          7182
+        ],
+        "output": [
+          7112,
+          7124,
+          7148,
+          7182,
+          7210
+        ],
+        "origin": "e6ecc05e616e41fa56966431b568fc83ce55986cd03e18f9ab7b07d8c2b0115c"
+      },
+      "program": {
+        "challenge": "e6ecc05e616e41fa56966431b568fc83ce55986cd03e18f9ab7b07d8c2b0115c",
+        "hypotheses": [
+          [
+            [
+              "first_gt_last"
+            ],
+            [
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "first_gt_last"
+            ],
+            [
+              "sort",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "first_gt_last"
+            ],
+            [
+              "reverse",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "first_gt_last"
+            ],
+            [
+              "rotate_left",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "first_gt_last"
+            ],
+            [
+              "rotate_right",
+              "sort",
+              "reverse"
+            ]
+          ]
+        ],
+        "label": "lambda",
+        "origins": [
+          "c976a13cd3bd7d72ac0aed02d90a77beb580f8c6c291b34c66c3347a9567d273",
+          "111b8244f4e05d92dcb09d2caa49ae6fa7e1a3720003a4057b034af63c51fa88",
+          "38a811d39ec7a398f77631fc02b81352d4d1e9eecbd1382c2338f695e46b7557",
+          "47efc640d25b78448751f8742e2917b9b242310259e0e8d2939fd960bde6cd69",
+          "55f84801d256eb0e797c5e57826718cbfe195224f4c9dd65eabd9e7beb070edd"
+        ],
+        "state": "validated_shadow"
+      }
+    },
+    "mu": {
+      "rows": [
+        {
+          "label": "mu",
+          "inputs": [
+            7112,
+            7124,
+            7148
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "38c70107dea8582141a19cc26c8e706f01acf4dec9c1a6543bb8dae26aa37107"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "53dbbe8f5dce2692816d02cebe635e3c8140d24ec0eac1813be417821fdf021f"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "1970cbaaf1c8f0e2c0eb7000a46229682ae33c829af141880a32a1bb8e2594a4"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "1a0174c429cd42378f26dd14d1fc2960bb2295f49bd51fd8292407bac8dc0df5"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "ccd6a9f8ca1e4411093af07bc42c7f1237be1a77d2153086adc48f24728d23fe"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "output": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "origin": "6270c06d93ff998b3630e156b6215d98d77d5af871ad1dd5d33caa5d0e5de06c"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7124,
+            7148,
+            7182,
+            7210,
+            7112
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "fa16a8c5f65098bb7282e92dd4a78e1501b92665bfab1a6cb6d385a4cc273567"
+        },
+        {
+          "label": "mu",
+          "inputs": [
+            7148,
+            7112,
+            7182,
+            7210,
+            7124
+          ],
+          "output": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "origin": "ccf017d039ac082bfdbce14d3d538e61f110eb4d34e09016efe79385659d5322"
+        }
+      ],
+      "events": [
+        {
+          "inputs": [
+            7210,
+            7124,
+            7148,
+            7182,
+            7112
+          ],
+          "ig": 1.5736469032640783,
+          "before": 139,
+          "after": 50
+        },
+        {
+          "inputs": [
+            7124,
+            7148,
+            7112
+          ],
+          "ig": 0.9402859586706311,
+          "before": 50,
+          "after": 35
+        },
+        {
+          "inputs": [
+            7148,
+            7124,
+            7112
+          ],
+          "ig": 0.9910760598382222,
+          "before": 35,
+          "after": 20
+        },
+        {
+          "inputs": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "ig": 0.9709505944546686,
+          "before": 20,
+          "after": 15
+        },
+        {
+          "inputs": [
+            7124,
+            7148,
+            7182,
+            7210,
+            7112
+          ],
+          "ig": 0.9182958340544896,
+          "before": 15,
+          "after": 10
+        },
+        {
+          "inputs": [
+            7148,
+            7112,
+            7182,
+            7210,
+            7124
+          ],
+          "ig": 1,
+          "before": 10,
+          "after": 5
+        }
+      ],
+      "challenge": {
+        "label": "mu",
+        "inputs": [
+          7148,
+          7112,
+          7210,
+          7124,
+          7182
+        ],
+        "output": [
+          7112,
+          7124,
+          7148,
+          7182,
+          7210
+        ],
+        "origin": "328893c00f937061b82c37f31da850b9cf3f38ce40de2b6426d24c2315e06690"
+      },
+      "program": {
+        "challenge": "328893c00f937061b82c37f31da850b9cf3f38ce40de2b6426d24c2315e06690",
+        "hypotheses": [
+          [
+            [
+              "n5",
+              "first_gt_last"
+            ],
+            [
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5",
+              "first_gt_last"
+            ],
+            [
+              "sort",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5",
+              "first_gt_last"
+            ],
+            [
+              "reverse",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5",
+              "first_gt_last"
+            ],
+            [
+              "rotate_left",
+              "sort",
+              "reverse"
+            ]
+          ],
+          [
+            [
+              "n5",
+              "first_gt_last"
+            ],
+            [
+              "rotate_right",
+              "sort",
+              "reverse"
+            ]
+          ]
+        ],
+        "label": "mu",
+        "origins": [
+          "38c70107dea8582141a19cc26c8e706f01acf4dec9c1a6543bb8dae26aa37107",
+          "53dbbe8f5dce2692816d02cebe635e3c8140d24ec0eac1813be417821fdf021f",
+          "1970cbaaf1c8f0e2c0eb7000a46229682ae33c829af141880a32a1bb8e2594a4",
+          "1a0174c429cd42378f26dd14d1fc2960bb2295f49bd51fd8292407bac8dc0df5",
+          "ccd6a9f8ca1e4411093af07bc42c7f1237be1a77d2153086adc48f24728d23fe",
+          "6270c06d93ff998b3630e156b6215d98d77d5af871ad1dd5d33caa5d0e5de06c",
+          "fa16a8c5f65098bb7282e92dd4a78e1501b92665bfab1a6cb6d385a4cc273567",
+          "ccf017d039ac082bfdbce14d3d538e61f110eb4d34e09016efe79385659d5322"
+        ],
+        "state": "validated_shadow"
+      }
+    },
+    "nu": {
+      "rows": [
+        {
+          "label": "nu",
+          "inputs": [
+            7112,
+            7124,
+            7148
+          ],
+          "output": [
+            7112,
+            7124,
+            7148
+          ],
+          "origin": "787659ff42e8376efa81a397b14dcaa8b0ecf43406e7b1e13a5f09ed3f44fef1"
+        },
+        {
+          "label": "nu",
+          "inputs": [
+            7210,
+            7182,
+            7148,
+            7124,
+            7112
+          ],
+          "output": [
+            7112,
+            7124,
+            7148,
+            7182,
+            7210
+          ],
+          "origin": "ab0c4974c5073242b94285f33302354d83b501fbb35628d3c4b1dc0b6bb47e18"
+        }
+      ],
+      "events": [],
+      "challenge": {
+        "label": "nu",
+        "inputs": [
+          7148,
+          7112,
+          7210,
+          7124,
+          7182
+        ],
+        "output": [
+          7112,
+          7124,
+          7148,
+          7182,
+          7210
+        ],
+        "origin": "3b403c075d3d199d6179334714a446ff8f326923fa68ff1ae48b9bb2d5583686"
+      },
+      "program": {
+        "challenge": "3b403c075d3d199d6179334714a446ff8f326923fa68ff1ae48b9bb2d5583686",
+        "hypotheses": [
+          [
+            [],
+            [
+              "sort"
+            ]
+          ]
+        ],
+        "label": "nu",
+        "origins": [
+          "787659ff42e8376efa81a397b14dcaa8b0ecf43406e7b1e13a5f09ed3f44fef1",
+          "ab0c4974c5073242b94285f33302354d83b501fbb35628d3c4b1dc0b6bb47e18"
+        ],
+        "state": "validated_shadow"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7326,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7350,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7326,
+          7384,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7350,
+          7314,
+          7384,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7326,
+          7412,
+          7314,
+          7350,
+          7384
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7384,
+          7314,
+          7412,
+          7350,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7350,
+          7412,
+          7384,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7314,
+          7384,
+          7412,
+          7326,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7326,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7350,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7326,
+          7384,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7350,
+          7314,
+          7384,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7326,
+          7412,
+          7314,
+          7350,
+          7384
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7384,
+          7314,
+          7412,
+          7350,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7350,
+          7412,
+          7384,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7314,
+          7384,
+          7412,
+          7326,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7326,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7350,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7326,
+          7384,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7350,
+          7314,
+          7384,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7326,
+          7412,
+          7314,
+          7350,
+          7384
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7384,
+          7314,
+          7412,
+          7350,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7350,
+          7412,
+          7384,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7412,
+          7384,
+          7350,
+          7326,
+          7314
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7412,
+            7384,
+            7350,
+            7326,
+            7314
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7314,
+          7384,
+          7412,
+          7326,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7326,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7350,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7326,
+          7384,
+          7314,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7350,
+          7314,
+          7384,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7326,
+          7412,
+          7314,
+          7350,
+          7384
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7384,
+          7314,
+          7412,
+          7350,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7350,
+          7412,
+          7384,
+          7314,
+          7326
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7314,
+          7384,
+          7412,
+          7326,
+          7350
+        ],
+        "group": "positive",
+        "expected": [
+          7314,
+          7326,
+          7350,
+          7384,
+          7412
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7314,
+            7326,
+            7350,
+            7384,
+            7412
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7314,
+          7314,
+          7326
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7314,
+          7326
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7314,
+          7326,
+          7413
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 1000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7530,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7554,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7530,
+          7588,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7554,
+          7518,
+          7588,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7530,
+          7616,
+          7518,
+          7554,
+          7588
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7588,
+          7518,
+          7616,
+          7554,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7554,
+          7616,
+          7588,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7518,
+          7588,
+          7616,
+          7530,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7530,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7554,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7530,
+          7588,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7554,
+          7518,
+          7588,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7530,
+          7616,
+          7518,
+          7554,
+          7588
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7588,
+          7518,
+          7616,
+          7554,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7554,
+          7616,
+          7588,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7518,
+          7588,
+          7616,
+          7530,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7530,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7554,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7530,
+          7588,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7554,
+          7518,
+          7588,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7530,
+          7616,
+          7518,
+          7554,
+          7588
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7588,
+          7518,
+          7616,
+          7554,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7554,
+          7616,
+          7588,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7616,
+          7588,
+          7554,
+          7530,
+          7518
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": false,
+          "wrong_nonempty": true,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7616,
+            7588,
+            7554,
+            7530,
+            7518
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7518,
+          7588,
+          7616,
+          7530,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7530,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7554,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7530,
+          7588,
+          7518,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7554,
+          7518,
+          7588,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7530,
+          7616,
+          7518,
+          7554,
+          7588
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7588,
+          7518,
+          7616,
+          7554,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7554,
+          7616,
+          7588,
+          7518,
+          7530
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "nu",
+        "inputs": [
+          7518,
+          7588,
+          7616,
+          7530,
+          7554
+        ],
+        "group": "positive",
+        "expected": [
+          7518,
+          7530,
+          7554,
+          7588,
+          7616
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        },
+        "arity": {
+          "correct": false,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": [
+            7518,
+            7530,
+            7554,
+            7588,
+            7616
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "kappa",
+        "inputs": [
+          7518,
+          7518,
+          7530
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "lambda",
+        "inputs": [
+          7518,
+          7530
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    },
+    {
+      "case": {
+        "label": "mu",
+        "inputs": [
+          7518,
+          7530,
+          7617
+        ],
+        "group": "negative",
+        "expected": null
+      },
+      "n": 10000,
+      "arms": {
+        "global": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "exception": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "arity": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        },
+        "inferred": {
+          "correct": true,
+          "wrong_nonempty": false,
+          "delivery": null
+        }
+      }
+    }
+  ],
+  "hidden_conflict": {
+    "label": "nu",
+    "state": "conflict",
+    "hypotheses": [],
+    "origins": [
+      "787659ff42e8376efa81a397b14dcaa8b0ecf43406e7b1e13a5f09ed3f44fef1",
+      "cba931f97e59fe6d5a38451e53fe23a4e4a4a66d6b4b5d8199e109b2508ef25d"
+    ],
+    "challenge": null
+  },
+  "library_bytes": 2741,
+  "acquisition_ms": 734.1652249999981,
+  "provider_calls": 0,
+  "logical_memory_unchanged": true
+}
