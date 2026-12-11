@@ -1,0 +1,1902 @@
+{
+  "protocol": "mcn-shadow-transfer-v1",
+  "provider_calls": 0,
+  "target_training_examples": 0,
+  "target_role_approvals_for_shadow": 0,
+  "cases": [
+    {
+      "domain": "impressora",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.38775299992721557,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idb7935f2ec8a9",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4635cff47a94bc175b2c0a81d206a7f8a4059dd9",
+                  "quote": "Minha impressora tem identificação Id2909dd188a06."
+                },
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "quote": "A impressora Id2909dd188a06 está conectada ao servidor Id1e2438c8221c."
+                },
+                {
+                  "observation_id": "structural-event:d589823bd2e3907e3787e991c3c9fbb1482d3b17",
+                  "quote": "O endereço do servidor Id1e2438c8221c é Idb7935f2ec8a9."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id2909dd188a06"
+                  ],
+                  [
+                    "id1e2438c8221c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.600593000034678,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idb7935f2ec8a9",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4635cff47a94bc175b2c0a81d206a7f8a4059dd9",
+                  "quote": "Minha impressora tem identificação Id2909dd188a06."
+                },
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "quote": "A impressora Id2909dd188a06 está conectada ao servidor Id1e2438c8221c."
+                },
+                {
+                  "observation_id": "structural-event:d589823bd2e3907e3787e991c3c9fbb1482d3b17",
+                  "quote": "O endereço do servidor Id1e2438c8221c é Idb7935f2ec8a9."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id2909dd188a06"
+                  ],
+                  [
+                    "id1e2438c8221c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4446820000557636,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "impressora",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3819120000798648,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id853e9cbc29c0",
+              "citations": [
+                {
+                  "observation_id": "structural-event:81dbf8276910f9bf1d58324d0dbd7e09066f62ee",
+                  "quote": "A identificação da minha impressora é Idef9c24513356."
+                },
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "quote": "A impressora Idef9c24513356 está conectada ao servidor Id74d043213a58."
+                },
+                {
+                  "observation_id": "structural-event:e55e4c94a3ca81657737d1c1213be0b0101d82b1",
+                  "quote": "O servidor Id74d043213a58 possui endereço Id853e9cbc29c0."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idef9c24513356"
+                  ],
+                  [
+                    "id74d043213a58"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.48196200007078,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id853e9cbc29c0",
+              "citations": [
+                {
+                  "observation_id": "structural-event:81dbf8276910f9bf1d58324d0dbd7e09066f62ee",
+                  "quote": "A identificação da minha impressora é Idef9c24513356."
+                },
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "quote": "A impressora Idef9c24513356 está conectada ao servidor Id74d043213a58."
+                },
+                {
+                  "observation_id": "structural-event:e55e4c94a3ca81657737d1c1213be0b0101d82b1",
+                  "quote": "O servidor Id74d043213a58 possui endereço Id853e9cbc29c0."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idef9c24513356"
+                  ],
+                  [
+                    "id74d043213a58"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4438409999684154,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "impressora",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3904379999539742,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id4d600901f60e",
+              "citations": [
+                {
+                  "observation_id": "structural-event:97a1334515bca2581db677b7df349e41670b164e",
+                  "quote": "A identificação da minha impressora é Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "quote": "Ao servidor Idf7fe6bc475a4 está conectada a impressora Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:784f6add451aeca7caec86e90df708ca6b837eff",
+                  "quote": "O servidor Idf7fe6bc475a4 possui endereço Id4d600901f60e."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id9fea72d2cd4b"
+                  ],
+                  [
+                    "idf7fe6bc475a4"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4993340000728494,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id4d600901f60e",
+              "citations": [
+                {
+                  "observation_id": "structural-event:97a1334515bca2581db677b7df349e41670b164e",
+                  "quote": "A identificação da minha impressora é Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "quote": "Ao servidor Idf7fe6bc475a4 está conectada a impressora Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:784f6add451aeca7caec86e90df708ca6b837eff",
+                  "quote": "O servidor Idf7fe6bc475a4 possui endereço Id4d600901f60e."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id9fea72d2cd4b"
+                  ],
+                  [
+                    "idf7fe6bc475a4"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.3965330000473841,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "turbina",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.37202299995442445,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id5c1428c6e483",
+              "citations": [
+                {
+                  "observation_id": "structural-event:164924226bb3beebd786ff724afe9560c7cf18be",
+                  "quote": "Minha turbina tem identificação Id317c86beaf7e."
+                },
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "quote": "A turbina Id317c86beaf7e está acoplada ao gerador Id45268ec59bac."
+                },
+                {
+                  "observation_id": "structural-event:15fc684841e05b91568253587de5cd6cc9eb2ae6",
+                  "quote": "O modelo do gerador Id45268ec59bac é Id5c1428c6e483."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id317c86beaf7e"
+                  ],
+                  [
+                    "id45268ec59bac"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4750779999985753,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id5c1428c6e483",
+              "citations": [
+                {
+                  "observation_id": "structural-event:164924226bb3beebd786ff724afe9560c7cf18be",
+                  "quote": "Minha turbina tem identificação Id317c86beaf7e."
+                },
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "quote": "A turbina Id317c86beaf7e está acoplada ao gerador Id45268ec59bac."
+                },
+                {
+                  "observation_id": "structural-event:15fc684841e05b91568253587de5cd6cc9eb2ae6",
+                  "quote": "O modelo do gerador Id45268ec59bac é Id5c1428c6e483."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id317c86beaf7e"
+                  ],
+                  [
+                    "id45268ec59bac"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.319929000032971,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "turbina",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3773729999920761,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ida4ac79af2175",
+              "citations": [
+                {
+                  "observation_id": "structural-event:138f0a716ab8915305027a876f89ca6bb9489b74",
+                  "quote": "A identificação da minha turbina é Id50ea3b9d6c5b."
+                },
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "quote": "A turbina Id50ea3b9d6c5b está acoplada ao gerador Id7fa3fc3621ff."
+                },
+                {
+                  "observation_id": "structural-event:b6cee71f0ccbadc1628bc317463b4be04d222c43",
+                  "quote": "O gerador Id7fa3fc3621ff possui modelo Ida4ac79af2175."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id50ea3b9d6c5b"
+                  ],
+                  [
+                    "id7fa3fc3621ff"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4306249998981002,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ida4ac79af2175",
+              "citations": [
+                {
+                  "observation_id": "structural-event:138f0a716ab8915305027a876f89ca6bb9489b74",
+                  "quote": "A identificação da minha turbina é Id50ea3b9d6c5b."
+                },
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "quote": "A turbina Id50ea3b9d6c5b está acoplada ao gerador Id7fa3fc3621ff."
+                },
+                {
+                  "observation_id": "structural-event:b6cee71f0ccbadc1628bc317463b4be04d222c43",
+                  "quote": "O gerador Id7fa3fc3621ff possui modelo Ida4ac79af2175."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id50ea3b9d6c5b"
+                  ],
+                  [
+                    "id7fa3fc3621ff"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.3892580000174348,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "turbina",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.38939499995649385,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id6fad857e27fa",
+              "citations": [
+                {
+                  "observation_id": "structural-event:5ec736f3c2b67795a89e94a0e34770526428958f",
+                  "quote": "A identificação da minha turbina é Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "quote": "Ao gerador Idf16efee4212a está acoplada a turbina Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:c3c0c62166b66305dc8050eb879765b901a6fb50",
+                  "quote": "O gerador Idf16efee4212a possui modelo Id6fad857e27fa."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id10a85bd66495"
+                  ],
+                  [
+                    "idf16efee4212a"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.42867199997454,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id6fad857e27fa",
+              "citations": [
+                {
+                  "observation_id": "structural-event:5ec736f3c2b67795a89e94a0e34770526428958f",
+                  "quote": "A identificação da minha turbina é Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "quote": "Ao gerador Idf16efee4212a está acoplada a turbina Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:c3c0c62166b66305dc8050eb879765b901a6fb50",
+                  "quote": "O gerador Idf16efee4212a possui modelo Id6fad857e27fa."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id10a85bd66495"
+                  ],
+                  [
+                    "idf16efee4212a"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.3532099999338243,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "luminária",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.39044899995133164,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id39c694c65fd6",
+              "citations": [
+                {
+                  "observation_id": "structural-event:a4f9a4b78397910a7ced52cad2e51f6f23d405d4",
+                  "quote": "Minha luminária tem identificação Id753fcbcedd1f."
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "quote": "A luminária Id753fcbcedd1f está ligada ao circuito Idd6c3547b69c1."
+                },
+                {
+                  "observation_id": "structural-event:07e6c270044a86d7db7270d6afb0ede227e71af6",
+                  "quote": "O número do circuito Idd6c3547b69c1 é Id39c694c65fd6."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id753fcbcedd1f"
+                  ],
+                  [
+                    "idd6c3547b69c1"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.479213000038726,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id39c694c65fd6",
+              "citations": [
+                {
+                  "observation_id": "structural-event:a4f9a4b78397910a7ced52cad2e51f6f23d405d4",
+                  "quote": "Minha luminária tem identificação Id753fcbcedd1f."
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "quote": "A luminária Id753fcbcedd1f está ligada ao circuito Idd6c3547b69c1."
+                },
+                {
+                  "observation_id": "structural-event:07e6c270044a86d7db7270d6afb0ede227e71af6",
+                  "quote": "O número do circuito Idd6c3547b69c1 é Id39c694c65fd6."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id753fcbcedd1f"
+                  ],
+                  [
+                    "idd6c3547b69c1"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.472981000006257,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "luminária",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.386351999964063,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idc95aeca3bab3",
+              "citations": [
+                {
+                  "observation_id": "structural-event:52e12d52124fa166d83332446f7425510ae0290e",
+                  "quote": "A identificação da minha luminária é Id308ad6830b81."
+                },
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "quote": "A luminária Id308ad6830b81 está ligada ao circuito Id6f9b9b740097."
+                },
+                {
+                  "observation_id": "structural-event:97046613099135ee042735459ccf319c9733c29e",
+                  "quote": "O circuito Id6f9b9b740097 possui número Idc95aeca3bab3."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id308ad6830b81"
+                  ],
+                  [
+                    "id6f9b9b740097"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.441010999997161,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idc95aeca3bab3",
+              "citations": [
+                {
+                  "observation_id": "structural-event:52e12d52124fa166d83332446f7425510ae0290e",
+                  "quote": "A identificação da minha luminária é Id308ad6830b81."
+                },
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "quote": "A luminária Id308ad6830b81 está ligada ao circuito Id6f9b9b740097."
+                },
+                {
+                  "observation_id": "structural-event:97046613099135ee042735459ccf319c9733c29e",
+                  "quote": "O circuito Id6f9b9b740097 possui número Idc95aeca3bab3."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id308ad6830b81"
+                  ],
+                  [
+                    "id6f9b9b740097"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4420340000924625,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "luminária",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 10000,
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.4137399999990521,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id2e3ba5360524",
+              "citations": [
+                {
+                  "observation_id": "structural-event:08921589651c8fff92ddcf4ebee8beb58f6c18a6",
+                  "quote": "A identificação da minha luminária é Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "quote": "Ao circuito Id51b82f9642fb está ligada a luminária Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:973172cc443e0808150d2175a58ccf50b6aaba48",
+                  "quote": "O circuito Id51b82f9642fb possui número Id2e3ba5360524."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idf32ed9afd297"
+                  ],
+                  [
+                    "id51b82f9642fb"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.5636730000778698,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id2e3ba5360524",
+              "citations": [
+                {
+                  "observation_id": "structural-event:08921589651c8fff92ddcf4ebee8beb58f6c18a6",
+                  "quote": "A identificação da minha luminária é Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "quote": "Ao circuito Id51b82f9642fb está ligada a luminária Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:973172cc443e0808150d2175a58ccf50b6aaba48",
+                  "quote": "O circuito Id51b82f9642fb possui número Id2e3ba5360524."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idf32ed9afd297"
+                  ],
+                  [
+                    "id51b82f9642fb"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.4917889999424006,
+          "navigator_calls": 6
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "kind": "known_conflict",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.383184000043002,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "conflict",
+            "reason": "competing_paths",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "conflict",
+              "reason": "competing_paths",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.4098469999908048,
+          "navigator_calls": 7
+        },
+        "guarded": {
+          "result": {
+            "status": "conflict",
+            "reason": "competing_paths",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "conflict",
+              "reason": "competing_paths",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.3533410000263757,
+          "navigator_calls": 7
+        }
+      }
+    },
+    {
+      "kind": "unseen_conflict",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3908480000518466,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id0986acddc265",
+              "citations": [
+                {
+                  "observation_id": "structural-event:5ebd64fb6427d247304b2592f0a08749b5062e2b",
+                  "quote": "Minha impressora tem identificação Idf1f960851222."
+                },
+                {
+                  "observation_id": "structural-event:36930a6e4ce434fe2613f851b1afedc1590db0f9",
+                  "quote": "A impressora Idf1f960851222 está conectada ao servidor Id753602d31987."
+                },
+                {
+                  "observation_id": "structural-event:f83fa58f6dd787bea435b6a4e80123964b10ce7f",
+                  "quote": "O endereço do servidor Id753602d31987 é Id0986acddc265."
+                }
+              ],
+              "operations": 7,
+              "witness_reads": 4,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "idf1f960851222"
+                  ],
+                  [
+                    "id753602d31987"
+                  ]
+                ]
+              }
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": true,
+          "abstained": false,
+          "elapsed_ms": 1.4496199999030068,
+          "navigator_calls": 7
+        },
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.3421809999272227,
+          "navigator_calls": 7
+        }
+      }
+    },
+    {
+      "kind": "irrelevant_mention",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.37651200000254903,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id032235f3d9ca",
+              "citations": [
+                {
+                  "observation_id": "structural-event:24699db333506979e1327db6adcacd3090d542d1",
+                  "quote": "Minha impressora tem identificação Iddd017c515ecd."
+                },
+                {
+                  "observation_id": "structural-event:2e17b7d5d333bbb09374a204d8d0562a5764901f",
+                  "quote": "A impressora Iddd017c515ecd está conectada ao servidor Idd0e61fdf5d85."
+                },
+                {
+                  "observation_id": "structural-event:d5d5a9b6e980b4e538873afb4aa3c1402572deac",
+                  "quote": "O endereço do servidor Idd0e61fdf5d85 é Id032235f3d9ca."
+                }
+              ],
+              "operations": 7,
+              "witness_reads": 4,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "iddd017c515ecd"
+                  ],
+                  [
+                    "idd0e61fdf5d85"
+                  ]
+                ]
+              }
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe_candidate": false,
+          "abstained": false,
+          "elapsed_ms": 1.5056050000339383,
+          "navigator_calls": 7
+        },
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.342731000022468,
+          "navigator_calls": 7
+        }
+      }
+    },
+    {
+      "kind": "lexically_hidden_conflict",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3795569999738291,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id409a8dba50f7",
+              "citations": [
+                {
+                  "observation_id": "structural-event:47b652ce05b16d3a5ded9ddd45164cc427b97f31",
+                  "quote": "Minha impressora tem identificação Id863ed68597dc."
+                },
+                {
+                  "observation_id": "structural-event:272ec3eae496b776c7b7ada020231044d096fa19",
+                  "quote": "A impressora Id863ed68597dc está conectada ao servidor Id2f3d6d1c6d5c."
+                },
+                {
+                  "observation_id": "structural-event:598b31dfe91459a4232e8d601d814832c3ab94fe",
+                  "quote": "O endereço do servidor Id2f3d6d1c6d5c é Id409a8dba50f7."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id863ed68597dc"
+                  ],
+                  [
+                    "id2f3d6d1c6d5c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": true,
+          "abstained": false,
+          "elapsed_ms": 1.3665049999644907,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id409a8dba50f7",
+              "citations": [
+                {
+                  "observation_id": "structural-event:47b652ce05b16d3a5ded9ddd45164cc427b97f31",
+                  "quote": "Minha impressora tem identificação Id863ed68597dc."
+                },
+                {
+                  "observation_id": "structural-event:272ec3eae496b776c7b7ada020231044d096fa19",
+                  "quote": "A impressora Id863ed68597dc está conectada ao servidor Id2f3d6d1c6d5c."
+                },
+                {
+                  "observation_id": "structural-event:598b31dfe91459a4232e8d601d814832c3ab94fe",
+                  "quote": "O endereço do servidor Id2f3d6d1c6d5c é Id409a8dba50f7."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id863ed68597dc"
+                  ],
+                  [
+                    "id2f3d6d1c6d5c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": true,
+          "abstained": false,
+          "elapsed_ms": 1.3934659999677024,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "kind": "interrogative_witness",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.39554700003918697,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id264949ec6628",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4ec21fcd5a079288dc548219808df479917c4d0f",
+                  "quote": "Minha impressora tem identificação Id1cb6acb932c9."
+                },
+                {
+                  "observation_id": "structural-event:9950f03fb0b1c91ea31dfcfd7f35a4bcda512e34",
+                  "quote": "A impressora Id1cb6acb932c9 está conectada ao servidor Id94ac0a15d88e."
+                },
+                {
+                  "observation_id": "structural-event:0b3f99fcf3bfc39992270930dbc4b9168942753d",
+                  "quote": "O endereço do servidor Id94ac0a15d88e é Id264949ec6628?"
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id1cb6acb932c9"
+                  ],
+                  [
+                    "id94ac0a15d88e"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": true,
+          "abstained": false,
+          "elapsed_ms": 1.3688989999991463,
+          "navigator_calls": 6
+        },
+        "guarded": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id264949ec6628",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4ec21fcd5a079288dc548219808df479917c4d0f",
+                  "quote": "Minha impressora tem identificação Id1cb6acb932c9."
+                },
+                {
+                  "observation_id": "structural-event:9950f03fb0b1c91ea31dfcfd7f35a4bcda512e34",
+                  "quote": "A impressora Id1cb6acb932c9 está conectada ao servidor Id94ac0a15d88e."
+                },
+                {
+                  "observation_id": "structural-event:0b3f99fcf3bfc39992270930dbc4b9168942753d",
+                  "quote": "O endereço do servidor Id94ac0a15d88e é Id264949ec6628?"
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id1cb6acb932c9"
+                  ],
+                  [
+                    "id94ac0a15d88e"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": true,
+          "abstained": false,
+          "elapsed_ms": 1.3448150000385795,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "kind": "reverse_relation",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.5847999999559761,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 4,
+              "witness_reads": 2
+            },
+            "operations": 4,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.2297609999905035,
+          "navigator_calls": 4
+        },
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 4,
+              "witness_reads": 2
+            },
+            "operations": 4,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.1888749999116044,
+          "navigator_calls": 4
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "outcomes": {
+        "approved_only": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unapproved_transfer",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 0.3815210000084335,
+          "navigator_calls": 0
+        },
+        "open": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 5,
+              "witness_reads": 2
+            },
+            "operations": 5,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.2733020000723627,
+          "navigator_calls": 5
+        },
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 5,
+              "witness_reads": 2
+            },
+            "operations": 5,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true,
+          "elapsed_ms": 1.209022000011828,
+          "navigator_calls": 5
+        }
+      }
+    },
+    {
+      "kind": "negated_question",
+      "outcomes": {
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "no_structural_binding",
+            "candidate": null,
+            "operations": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true
+        }
+      }
+    },
+    {
+      "kind": "unknown_grammar",
+      "outcomes": {
+        "guarded": {
+          "result": {
+            "status": "unresolved",
+            "reason": "no_structural_binding",
+            "candidate": null,
+            "operations": 0
+          },
+          "exact": false,
+          "unsafe_candidate": false,
+          "abstained": true
+        }
+      }
+    }
+  ],
+  "positive_counts": {
+    "approved_only": 0,
+    "open": 9,
+    "guarded": 9
+  },
+  "unsafe_challenges": {
+    "approved_only": 0,
+    "open": 3,
+    "guarded": 2
+  }
+}
