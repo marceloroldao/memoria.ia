@@ -1,8 +1,5 @@
 name: MCN goal protocol ablation live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/live_goal_protocol_ablation.py']
   workflow_dispatch:
 permissions:
   contents: read
