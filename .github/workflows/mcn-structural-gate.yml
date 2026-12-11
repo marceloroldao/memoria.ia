@@ -1,0 +1,22 @@
+name: MCN isolated structural gate
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Existing core baseline
+        run: |
+          /usr/bin/time -v python -m pytest -q tests/test_structural_trajectory_v2.py tests/test_resolutive_inference_v2.py tests/test_r9_no_llm_benchmark.py tests/test_context_compiler_v2.py tests/test_evolving_address_state_v2.py
+      - name: MCN real-core gates
+        run: /usr/bin/time -v python -m pytest -q research/cognitive_navigator/tests
