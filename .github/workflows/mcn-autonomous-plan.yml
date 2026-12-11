@@ -1,8 +1,5 @@
 name: MCN autonomous evidence plan live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/live_autonomous_plan.py']
   workflow_dispatch:
 permissions:
   contents: read
