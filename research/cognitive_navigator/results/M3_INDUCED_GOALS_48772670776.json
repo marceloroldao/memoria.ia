@@ -1,0 +1,4548 @@
+{
+  "protocol": "mcn-induced-goals-v1",
+  "provider_calls": 0,
+  "library": {
+    "format": "mcn-induced-goals-v1",
+    "programs": [
+      {
+        "name": "2e8c092d610ea63f5c24894f",
+        "pattern": "compare a investigação do {property} de {entity} na sequência {s1} e na {s2}, nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 3,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 3,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "fe4be0b8b0cdd08220ab82a0",
+        "pattern": "consulte o {property} de {entity} na penúltima revisão do registro de propriedades.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ],
+        "origins": [
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 9,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "61dde7eeac933a2da76d6e00",
+        "pattern": "determine o {property} atual de {entity} se as evidências permitirem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 5,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 4,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "4f8dae10e4faeea2c3025155",
+        "pattern": "hoje, a memória ainda sustenta equivalências para {entity}, ou há indícios retirados?",
+        "steps": [
+          {
+            "op": "identity_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 4,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 0,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "b86485b28ec8a471ac581c69",
+        "pattern": "investigue o {property} de {entity} primeiro na sequência {s1} e depois na {s2}. entregue os dois resultados nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "origins": [
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 8,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "e6b0dfd3ee8775d1b426ed35",
+        "pattern": "na sequência {s1}, quais outros identificadores estavam sustentados como equivalentes a {entity}?",
+        "steps": [
+          {
+            "op": "identity_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 0,
+            "arm": "vocabulary"
+          }
+        ]
+      },
+      {
+        "name": "023d7b2b8bbe2a28241eda61",
+        "pattern": "no estado {s1} da memória, investigue o {property} associado a {entity}.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 7,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "6a0f5a0010161fe08412adec",
+        "pattern": "qual era o resultado da investigação do {property} de {entity} na revisão de propriedades imediatamente anterior à última? descubra a sequência no histórico.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 2,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 2,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "178796655a85f7d3b939309e",
+        "pattern": "qual {property} está registrado para {entity} no estado atual?",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 6,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 6,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "9bad67ed5d4217cf6dfcc602",
+        "pattern": "qual é o {property} de {entity} no estado atual?",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 7,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 5,
+            "arm": "llm"
+          }
+        ]
+      },
+      {
+        "name": "b7919127dbb55ac437107bf9",
+        "pattern": "recupere o {property} de {entity} conforme a memória admitida na sequência {s1}.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ],
+        "origins": [
+          {
+            "sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+            "ordinal": 1,
+            "arm": "vocabulary"
+          },
+          {
+            "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+            "ordinal": 1,
+            "arm": "llm"
+          }
+        ]
+      }
+    ],
+    "accepted_source_traces": 18,
+    "rejected": [
+      {
+        "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+        "ordinal": 10,
+        "arm": "llm",
+        "reason": "unvalidated_or_empty_source"
+      },
+      {
+        "sha": "595ad847cafefddd795ae651716f3034ffd4512c78a5f4f1dfdabbba77547cfe",
+        "ordinal": 11,
+        "arm": "llm",
+        "reason": "unvalidated_or_empty_source"
+      }
+    ]
+  },
+  "library_bytes": 5349,
+  "compile_ms": 4.080316999996114,
+  "cases": [
+    {
+      "n": 1000,
+      "seed": 613,
+      "cases": [
+        {
+          "case": {
+            "name": "new_history",
+            "group": "expanded",
+            "question": "No estado 634 da memória, investigue o rotação associado a bomba613.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 634
+                },
+                "status": "hypothesis",
+                "value": "medida613a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.0568890000021156
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "023d7b2b8bbe2a28241eda61",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.9081060000019079
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_comparison",
+            "group": "expanded",
+            "question": "Investigue o rotação de bomba613 primeiro na sequência 656 e depois na 634. Entregue os dois resultados nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 656
+                },
+                "status": "conflict",
+                "value": null
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 634
+                },
+                "status": "hypothesis",
+                "value": "medida613a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08",
+                    "observed_values": [
+                      "medida613a",
+                      "medida613b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                      "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      },
+                      {
+                        "observation_id": "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e",
+                        "source_text": "O rotacao de etiqueta613 é medida613b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.8704130000013492
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08",
+                    "observed_values": [
+                      "medida613a",
+                      "medida613b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                      "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      },
+                      {
+                        "observation_id": "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e",
+                        "source_text": "O rotacao de etiqueta613 é medida613b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "b86485b28ec8a471ac581c69",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.8218199999988656
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_previous",
+            "group": "expanded",
+            "question": "Consulte o rotação de bomba613 na penúltima revisão do registro de propriedades.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 685
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação",
+                    "property": "rotacao",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:511087fc1f353bf2d77718a3c4cfe392d78eddd2",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_sha256": "b076cf199c12a1521b4d4e614cf7269ff29e450d03ef94c2877768380ccc1080"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      622,
+                      634,
+                      656,
+                      685,
+                      709
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação",
+                    "property": "rotacao",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:511087fc1f353bf2d77718a3c4cfe392d78eddd2",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_sha256": "b076cf199c12a1521b4d4e614cf7269ff29e450d03ef94c2877768380ccc1080"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "previous_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 5.294871999993234
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação",
+                    "property": "rotacao",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:511087fc1f353bf2d77718a3c4cfe392d78eddd2",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_sha256": "b076cf199c12a1521b4d4e614cf7269ff29e450d03ef94c2877768380ccc1080"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      622,
+                      634,
+                      656,
+                      685,
+                      709
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "requested": "rotação",
+                    "property": "rotacao",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:511087fc1f353bf2d77718a3c4cfe392d78eddd2",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_sha256": "b076cf199c12a1521b4d4e614cf7269ff29e450d03ef94c2877768380ccc1080"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 685,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "fe4be0b8b0cdd08220ab82a0",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 5.1297939999983555
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "repair",
+            "group": "known",
+            "question": "Qual é o rotação de modulo613 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "modulo613",
+                  "property": "rotacao",
+                  "sequence": 709
+                },
+                "status": "hypothesis",
+                "value": "medida613c"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613c",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27",
+                    "observed_values": [
+                      "medida613c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:165ed1ee93e6ad06e0905927015f6a6812b4685e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:165ed1ee93e6ad06e0905927015f6a6812b4685e",
+                        "source_text": "O rotacao de modulo613 é medida613c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.045301999999083
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613c",
+                    "identity_revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27",
+                    "observed_values": [
+                      "medida613c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:165ed1ee93e6ad06e0905927015f6a6812b4685e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:165ed1ee93e6ad06e0905927015f6a6812b4685e",
+                        "source_text": "O rotacao de modulo613 é medida613c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "9bad67ed5d4217cf6dfcc602",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.0384910000004197
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_comparison",
+            "group": "known",
+            "question": "Compare a investigação do rotacao de bomba613 na sequência 634 e na 656, nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 634
+                },
+                "status": "hypothesis",
+                "value": "medida613a"
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 656
+                },
+                "status": "conflict",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08",
+                    "observed_values": [
+                      "medida613a",
+                      "medida613b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                      "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      },
+                      {
+                        "observation_id": "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e",
+                        "source_text": "O rotacao de etiqueta613 é medida613b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.9032919999968385
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida613a",
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a",
+                    "observed_values": [
+                      "medida613a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08",
+                    "observed_values": [
+                      "medida613a",
+                      "medida613b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                      "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:232cf3bc885384e53e2c90b309fe88b12ae71677",
+                        "source_text": "O rotacao de bomba613 é medida613a."
+                      },
+                      {
+                        "observation_id": "structural-event:caaf88027aaa1175272962f8cd0ad47dff8fdc3e",
+                        "source_text": "O rotacao de etiqueta613 é medida613b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 634,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:135228f9076efbf8822fc65dbdc84a66eca2ea08"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 656,
+                    "property": "rotacao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "2e8c092d610ea63f5c24894f",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.9390949999997815
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_identity",
+            "group": "known",
+            "question": "Hoje, a memória ainda sustenta equivalências para bomba613, ou há indícios retirados?",
+            "goals": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "bomba613",
+                  "sequence": 709
+                },
+                "status": "unresolved",
+                "aliases": [],
+                "uncertain": [
+                  "etiqueta613"
+                ]
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 709
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta613"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta613",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                        "last_observed_sequence": 634,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 709
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.7232160000043564
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 709
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:bb9ff6f6f0d6899b6b7025b96298ba1750de7292",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta613"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta613",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:243f7ac944eff35db719fea2111ef7dfe43e8bc3",
+                        "last_observed_sequence": 634,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba613",
+                    "sequence": 709
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "4f8dae10e4faeea2c3025155",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.7128800000018032
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "hidden_witness",
+            "group": "known",
+            "question": "Qual rotacao está registrado para valvula613 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "valvula613",
+                  "property": "rotacao",
+                  "sequence": 709
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.0874450000007982
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula613",
+                    "sequence": 709,
+                    "property": "rotacao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "178796655a85f7d3b939309e",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.054835999999227
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_original",
+            "group": "negative",
+            "question": "Recupere o rotação de quadro613 conforme a memória admitida na sequência 634.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7861710000014455
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7573870000001648
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_expansion",
+            "group": "negative",
+            "question": "No estado 634 da memória, investigue o rotação associado a quadro613.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7551939999999036
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 634
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:73b1fe2ca88d458148cd2ccebc4765f74eaa3c8a"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7682740000021226
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_direct",
+            "group": "negative",
+            "question": "Qual rotacao está registrado para quadro613 no estado atual?",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.837287000003073
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro613",
+                    "sequence": 709
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "rotacao",
+                      "rotação"
+                    ],
+                    "property_revision": "address-revision:4eb6d2a01b816a85e200b02457d433550a20db27"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.83536399999673
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "future",
+            "group": "negative",
+            "question": "No estado 710 da memória, investigue o rotação associado a bomba613.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.14547899999683978
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.13066599999689288
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "negation",
+            "group": "negative",
+            "question": "Não consulte o rotação de bomba613 na penúltima revisão do registro de propriedades.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.11886800000127096
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.11481299999616112
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "unseen",
+            "group": "unseen",
+            "question": "Investigue o rotacao de bomba613 no estado 634, por favor.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba613",
+                  "property": "rotacao",
+                  "sequence": 634
+                },
+                "status": "hypothesis",
+                "value": "medida613a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.13349100000681347
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.1324690000004125
+            }
+          }
+        }
+      ],
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 10000,
+      "seed": 719,
+      "cases": [
+        {
+          "case": {
+            "name": "new_history",
+            "group": "expanded",
+            "question": "No estado 740 da memória, investigue o pressão associado a bomba719.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 740
+                },
+                "status": "hypothesis",
+                "value": "medida719a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.9254909999943948
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "023d7b2b8bbe2a28241eda61",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.8758770000033564
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_comparison",
+            "group": "expanded",
+            "question": "Investigue o pressão de bomba719 primeiro na sequência 762 e depois na 740. Entregue os dois resultados nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 762
+                },
+                "status": "conflict",
+                "value": null
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 740
+                },
+                "status": "hypothesis",
+                "value": "medida719a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579",
+                    "observed_values": [
+                      "medida719a",
+                      "medida719b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                        "source_text": "O pressao de etiqueta719 é medida719b."
+                      },
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.8834019999995917
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579",
+                    "observed_values": [
+                      "medida719a",
+                      "medida719b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                        "source_text": "O pressao de etiqueta719 é medida719b."
+                      },
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "b86485b28ec8a471ac581c69",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 4.2479800000023715
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_previous",
+            "group": "expanded",
+            "question": "Consulte o pressão de bomba719 na penúltima revisão do registro de propriedades.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 791
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão",
+                    "property": "pressao",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:b507dc77fab82a446003088188b1ef6ac792ff30",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_sha256": "c20108bf1882d59d1d40bd9f92e352324a7c78b5da2d2e9ce3daed24f47af526"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      728,
+                      740,
+                      762,
+                      791,
+                      815
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão",
+                    "property": "pressao",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:b507dc77fab82a446003088188b1ef6ac792ff30",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_sha256": "c20108bf1882d59d1d40bd9f92e352324a7c78b5da2d2e9ce3daed24f47af526"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "previous_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 5.252378000001556
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão",
+                    "property": "pressao",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:b507dc77fab82a446003088188b1ef6ac792ff30",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_sha256": "c20108bf1882d59d1d40bd9f92e352324a7c78b5da2d2e9ce3daed24f47af526"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      728,
+                      740,
+                      762,
+                      791,
+                      815
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "requested": "pressão",
+                    "property": "pressao",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:b507dc77fab82a446003088188b1ef6ac792ff30",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_sha256": "c20108bf1882d59d1d40bd9f92e352324a7c78b5da2d2e9ce3daed24f47af526"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 791,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "fe4be0b8b0cdd08220ab82a0",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 5.077425000003188
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "repair",
+            "group": "known",
+            "question": "Qual é o pressão de modulo719 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "modulo719",
+                  "property": "pressao",
+                  "sequence": 815
+                },
+                "status": "hypothesis",
+                "value": "medida719c"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719c",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e",
+                    "observed_values": [
+                      "medida719c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:01bb89b153c2d9374803184a3781d14727287979"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:01bb89b153c2d9374803184a3781d14727287979",
+                        "source_text": "O pressao de modulo719 é medida719c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.062066000000584
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719c",
+                    "identity_revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e",
+                    "observed_values": [
+                      "medida719c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:01bb89b153c2d9374803184a3781d14727287979"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:01bb89b153c2d9374803184a3781d14727287979",
+                        "source_text": "O pressao de modulo719 é medida719c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "9bad67ed5d4217cf6dfcc602",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.0439599999946267
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_comparison",
+            "group": "known",
+            "question": "Compare a investigação do pressao de bomba719 na sequência 740 e na 762, nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 740
+                },
+                "status": "hypothesis",
+                "value": "medida719a"
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 762
+                },
+                "status": "conflict",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579",
+                    "observed_values": [
+                      "medida719a",
+                      "medida719b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                        "source_text": "O pressao de etiqueta719 é medida719b."
+                      },
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.872085000004688
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida719a",
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120",
+                    "observed_values": [
+                      "medida719a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579",
+                    "observed_values": [
+                      "medida719a",
+                      "medida719b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                      "structural-event:cd77355f267159147fef4514e463625050c5f154"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:3aa626c47c0503cc184da3b8345a4e0e9ef6cbaa",
+                        "source_text": "O pressao de etiqueta719 é medida719b."
+                      },
+                      {
+                        "observation_id": "structural-event:cd77355f267159147fef4514e463625050c5f154",
+                        "source_text": "O pressao de bomba719 é medida719a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 740,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:b65cd34e0b84df956f9e1125da25ae8513843579"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 762,
+                    "property": "pressao"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "2e8c092d610ea63f5c24894f",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.9782249999973374
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_identity",
+            "group": "known",
+            "question": "Hoje, a memória ainda sustenta equivalências para bomba719, ou há indícios retirados?",
+            "goals": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "bomba719",
+                  "sequence": 815
+                },
+                "status": "unresolved",
+                "aliases": [],
+                "uncertain": [
+                  "etiqueta719"
+                ]
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 815
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta719"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta719",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                        "last_observed_sequence": 740,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 815
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.7083839999992847
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 815
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:55681c0c3e8283b540151665eb6f327a1056226b",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta719"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta719",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:da5539b273516977a06036244ea1930c7ee20bb2",
+                        "last_observed_sequence": 740,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba719",
+                    "sequence": 815
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "4f8dae10e4faeea2c3025155",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.7059100000006424
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "hidden_witness",
+            "group": "known",
+            "question": "Qual pressao está registrado para valvula719 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "valvula719",
+                  "property": "pressao",
+                  "sequence": 815
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.0944149999948536
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula719",
+                    "sequence": 815,
+                    "property": "pressao"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "178796655a85f7d3b939309e",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.239082999999198
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_original",
+            "group": "negative",
+            "question": "Recupere o pressão de quadro719 conforme a memória admitida na sequência 740.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7817040000048792
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7713379999998438
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_expansion",
+            "group": "negative",
+            "question": "No estado 740 da memória, investigue o pressão associado a quadro719.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7625659999987988
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 740
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:f560fc2cdcdcab8564e5faf7358938370e5b9120"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.7611629999999536
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_direct",
+            "group": "negative",
+            "question": "Qual pressao está registrado para quadro719 no estado atual?",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.8353249999970558
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro719",
+                    "sequence": 815
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "pressao",
+                      "pressão"
+                    ],
+                    "property_revision": "address-revision:91fe38360591734f6e8828d6bd0e7c3120994f1e"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.8103170000026694
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "future",
+            "group": "negative",
+            "question": "No estado 816 da memória, investigue o pressão associado a bomba719.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.1606220000027747
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.13195900000084748
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "negation",
+            "group": "negative",
+            "question": "Não consulte o pressão de bomba719 na penúltima revisão do registro de propriedades.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.12297399999994241
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.11867899999629117
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "unseen",
+            "group": "unseen",
+            "question": "Investigue o pressao de bomba719 no estado 740, por favor.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba719",
+                  "property": "pressao",
+                  "sequence": 740
+                },
+                "status": "hypothesis",
+                "value": "medida719a"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.13702599999732
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.12079100000050857
+            }
+          }
+        }
+      ],
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 1000,
+      "cases": [
+        {
+          "case": {
+            "name": "explicit_identity",
+            "group": "known",
+            "question": "Na sequência 18, quais outros identificadores estavam sustentados como equivalentes a forno923?",
+            "goals": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "forno923",
+                  "sequence": 18
+                },
+                "status": "hypothesis",
+                "aliases": [
+                  "ref923"
+                ],
+                "uncertain": []
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 18
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "direct_aliases",
+                    "revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "aliases": [
+                      "ref923"
+                    ],
+                    "uncertain": [],
+                    "proof": [
+                      {
+                        "alias": "ref923",
+                        "r6_state": "supported",
+                        "usable": true,
+                        "support_pairs": 4,
+                        "divergent_pairs": 0,
+                        "witness_ids": [
+                          "se6:4904a066c9dfeb520af628fc049e38bb4e030847",
+                          "se6:637205fde5fde278442f85d40fabf38e3f9783c2",
+                          "se6:9dd968907c860ba7c6c7508d03aa7683f16fc845",
+                          "se6:cf0c0d5541f46dca8d1253cdc1ac01dbb9408573"
+                        ],
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ],
+                    "retired_indications": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 18
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "direct_aliases"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.6829350000003842
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 18
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "direct_aliases",
+                    "revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "aliases": [
+                      "ref923"
+                    ],
+                    "uncertain": [],
+                    "proof": [
+                      {
+                        "alias": "ref923",
+                        "r6_state": "supported",
+                        "usable": true,
+                        "support_pairs": 4,
+                        "divergent_pairs": 0,
+                        "witness_ids": [
+                          "se6:4904a066c9dfeb520af628fc049e38bb4e030847",
+                          "se6:637205fde5fde278442f85d40fabf38e3f9783c2",
+                          "se6:9dd968907c860ba7c6c7508d03aa7683f16fc845",
+                          "se6:cf0c0d5541f46dca8d1253cdc1ac01dbb9408573"
+                        ],
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ],
+                    "retired_indications": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 18
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "direct_aliases"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "e6b0dfd3ee8775d1b426ed35",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.6247390000027053
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "relative_long",
+            "group": "known",
+            "question": "Qual era o resultado da investigação do umidade de forno923 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "forno923",
+                  "property": "umidade",
+                  "sequence": 33
+                },
+                "status": "hypothesis",
+                "value": "alta"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33,
+                    "property": "umidade"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "alta",
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:0c7a38bf97b35265f9157672397aacbf9e722c58",
+                    "observed_values": [
+                      "alta"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:7d46ea6539b4a9cae7f395440f7e377e636f944b"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:7d46ea6539b4a9cae7f395440f7e377e636f944b",
+                        "source_text": "O umidade de forno923 é alta."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      12,
+                      33,
+                      65
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:0c7a38bf97b35265f9157672397aacbf9e722c58"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33,
+                    "property": "umidade"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "relative_revision",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.867384000000527
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33,
+                    "property": "umidade"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "alta",
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:0c7a38bf97b35265f9157672397aacbf9e722c58",
+                    "observed_values": [
+                      "alta"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:7d46ea6539b4a9cae7f395440f7e377e636f944b"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:7d46ea6539b4a9cae7f395440f7e377e636f944b",
+                        "source_text": "O umidade de forno923 é alta."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      12,
+                      33,
+                      65
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:0c7a38bf97b35265f9157672397aacbf9e722c58"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "forno923",
+                    "sequence": 33,
+                    "property": "umidade"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "6a0f5a0010161fe08412adec",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.7746150000021998
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "current_conditional",
+            "group": "known",
+            "question": "Determine o umidade atual de sensor924 se as evidências permitirem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor924",
+                  "property": "umidade",
+                  "sequence": 65
+                },
+                "status": "hypothesis",
+                "value": "baixa"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "umidade"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "baixa",
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033",
+                    "observed_values": [
+                      "baixa"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:e59b232b37633b2af9fe222a7a45f2f233b819c2"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:e59b232b37633b2af9fe222a7a45f2f233b819c2",
+                        "source_text": "O umidade de sensor924 é baixa."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "umidade"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "uncertain_property",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.7839290000054575
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "umidade"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "baixa",
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033",
+                    "observed_values": [
+                      "baixa"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:e59b232b37633b2af9fe222a7a45f2f233b819c2"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:e59b232b37633b2af9fe222a7a45f2f233b819c2",
+                        "source_text": "O umidade de sensor924 é baixa."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "umidade"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "61dde7eeac933a2da76d6e00",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.7646599999991963
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "missing",
+            "group": "known",
+            "question": "Qual é o peso de sensor924 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor924",
+                  "property": "peso",
+                  "sequence": 65
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "peso"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "no_property_evidence",
+                    "value": null,
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033",
+                    "eligible_evidence_ids": [],
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "peso"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "no_property_evidence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.535044999997126
+            },
+            "induced": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "peso"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "no_property_evidence",
+                    "value": null,
+                    "identity_revision": "address-revision:0e8de27e591c4bd4d0b1bb7055821267ae5aee9e",
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033",
+                    "eligible_evidence_ids": [],
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "umidade"
+                    ],
+                    "property_revision": "address-revision:29e3e806b354ea6916f7af32270813934661d033"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "sensor924",
+                    "sequence": 65,
+                    "property": "peso"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "no_property_evidence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "9bad67ed5d4217cf6dfcc602",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.5331430000031787
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "unseen",
+            "group": "unseen",
+            "question": "Que umidade foi registrada para forno923?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "forno923",
+                  "property": "umidade",
+                  "sequence": 65
+                },
+                "status": "hypothesis",
+                "value": "alta"
+              }
+            ]
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.13729599999834363
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.11867799999976114
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "negation",
+            "group": "negative",
+            "question": "Não determine o umidade atual de sensor924 se as evidências permitirem.",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.11867799999976114
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.11418200000434808
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "future",
+            "group": "negative",
+            "question": "Na sequência 66, quais outros identificadores estavam sustentados como equivalentes a forno923?",
+            "goals": []
+          },
+          "arms": {
+            "manual": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.13761600000350427
+            },
+            "induced": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.1284419999976194
+            }
+          }
+        }
+      ],
+      "logical_memory_unchanged": true
+    }
+  ]
+}
