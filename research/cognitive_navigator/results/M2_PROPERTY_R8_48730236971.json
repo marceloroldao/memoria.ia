@@ -1,0 +1,811 @@
+{
+  "protocol": "mcn-typed-r8-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "before_first",
+      "result": {
+        "status": "unresolved",
+        "reason": "revision_unavailable",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 9
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.0381120000056967
+    },
+    {
+      "kind": "initial_direct",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+        "identity_sequence": 10,
+        "property_revision": "address-revision:6f3ec2f703174901ebd1cebe38d27de2272f02e4",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [],
+          "uncertain": [],
+          "proof": [],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "a",
+          "b"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "a",
+            "b"
+          ],
+          "trajectory_ids": [
+            "trajectory:66c726df646275640793ce46e334398802e2a56a",
+            "trajectory:da51706df102a898d898054014b6b3417f9810ac"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 1.6838120000031154
+    },
+    {
+      "kind": "unrelated_property",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "leve",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "peso",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+        "identity_sequence": 10,
+        "property_revision": "address-revision:6f3ec2f703174901ebd1cebe38d27de2272f02e4",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [],
+          "uncertain": [],
+          "proof": [],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "d"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "leve",
+          "competing_values": [],
+          "provenance_ids": [
+            "d"
+          ],
+          "trajectory_ids": [
+            "trajectory:783212f500d1ff43bec607a56f9522fb6ef4e277"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "leve"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 1.1257110000002513
+    },
+    {
+      "kind": "agreed_alias",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "identity_revision": "address-revision:853c60ed262218142ca2bb719ce2de5f0ae668c4",
+        "identity_sequence": 20,
+        "property_revision": "address-revision:9d487274442691743c79a87e0f48b6e0c369dc95",
+        "property_sequence": 20,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "a",
+          "b",
+          "g"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "a",
+            "b",
+            "g"
+          ],
+          "trajectory_ids": [
+            "trajectory:54a4637a7ab6f87b86882611d90c73793be816b0",
+            "trajectory:66c726df646275640793ce46e334398802e2a56a",
+            "trajectory:da51706df102a898d898054014b6b3417f9810ac"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 2.5567069999965497
+    },
+    {
+      "kind": "minority_conflict",
+      "result": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 30
+        },
+        "identity_revision": "address-revision:853c60ed262218142ca2bb719ce2de5f0ae668c4",
+        "identity_sequence": 20,
+        "property_revision": "address-revision:f004c19bc1eb69c6884377e05a5cc6820425e4f7",
+        "property_sequence": 30,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "a",
+            "b"
+          ],
+          "trajectory_ids": [
+            "trajectory:66c726df646275640793ce46e334398802e2a56a",
+            "trajectory:da51706df102a898d898054014b6b3417f9810ac"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 2.4351469999999154
+    },
+    {
+      "kind": "identity_contested",
+      "result": {
+        "status": "unresolved",
+        "reason": "identity_uncertain",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 40
+        },
+        "identity_revision": "address-revision:6017b99ce0683ec9d31dbfc79ddccfddae317a5e",
+        "identity_sequence": 40,
+        "property_revision": "address-revision:7efe2fd5eeeab30f557a4f1728801507356a14e8",
+        "property_sequence": 40,
+        "identity": {
+          "label": "alpha",
+          "aliases": [],
+          "uncertain": [
+            "beta"
+          ],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": false,
+              "support_pairs": 4,
+              "divergent_pairs": 2,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b",
+                "se6:0e0b4018e0aa205e4668f08aa0a64472f23f985e",
+                "se6:de7808b8d43ffb051bfc8f931e25dac3f151aa0e"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3",
+                "new"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 2.221806000001436
+    },
+    {
+      "kind": "identity_withdrawn",
+      "result": {
+        "status": "unresolved",
+        "reason": "identity_uncertain",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 50
+        },
+        "identity_revision": "address-revision:d0e7a330c6200b0a70d7502e5e769e8a018b6e49",
+        "identity_sequence": 50,
+        "property_revision": "address-revision:7efe2fd5eeeab30f557a4f1728801507356a14e8",
+        "property_sequence": 40,
+        "identity": {
+          "label": "alpha",
+          "aliases": [],
+          "uncertain": [
+            "beta"
+          ],
+          "proof": [],
+          "insufficient_hints": [],
+          "retired_indications": [
+            {
+              "alias": "beta",
+              "state": "withdrawn_or_no_longer_classified",
+              "last_observed_revision": "address-revision:6017b99ce0683ec9d31dbfc79ddccfddae317a5e",
+              "last_observed_sequence": 40,
+              "previous_status": "uncertain",
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3",
+                "new"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 2.71265999999315
+    },
+    {
+      "kind": "alias_only_readmitted",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "verde",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 60
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:9e1a243c2ee22caebb960b6432bb22c08f9ccfb1",
+        "property_sequence": 60,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "h"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "verde",
+          "competing_values": [],
+          "provenance_ids": [
+            "h"
+          ],
+          "trajectory_ids": [
+            "trajectory:b31153b236f0239d117443bf32c9e02d676399c4"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "verde"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 3.9048459999975194
+    },
+    {
+      "kind": "same_lineage_conflict",
+      "result": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 70
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:4855af1e29fa4ba7ebe156a8a6123ef303a58f3d",
+        "property_sequence": 70,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "a",
+          "f"
+        ],
+        "r8": {
+          "status": "ambiguous",
+          "source_tier": "direct-attractor",
+          "value": null,
+          "competing_values": [
+            "azul",
+            "verde"
+          ],
+          "provenance_ids": [
+            "a",
+            "f"
+          ],
+          "trajectory_ids": [
+            "trajectory:66c726df646275640793ce46e334398802e2a56a",
+            "trajectory:8255fa59580d8e642c1b65a2b8dc78a825c86da2"
+          ],
+          "conflicts": [
+            "direct-structural-ambiguity"
+          ],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 4.407503000003032
+    },
+    {
+      "kind": "missing_property",
+      "result": {
+        "status": "unresolved",
+        "reason": "no_property_evidence",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 80
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:6d39a23ca143847ff981d386fa5dbc2c974b5820",
+        "property_sequence": 80,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": []
+      },
+      "passed": true,
+      "elapsed_ms": 3.416515999994374
+    },
+    {
+      "kind": "historic_replay",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "identity_revision": "address-revision:853c60ed262218142ca2bb719ce2de5f0ae668c4",
+        "identity_sequence": 20,
+        "property_revision": "address-revision:9d487274442691743c79a87e0f48b6e0c369dc95",
+        "property_sequence": 20,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "a",
+          "b",
+          "g"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "a",
+            "b",
+            "g"
+          ],
+          "trajectory_ids": [
+            "trajectory:54a4637a7ab6f87b86882611d90c73793be816b0",
+            "trajectory:66c726df646275640793ce46e334398802e2a56a",
+            "trajectory:da51706df102a898d898054014b6b3417f9810ac"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 2.2765590000020097
+    },
+    {
+      "kind": "unknown_entity",
+      "result": {
+        "status": "unresolved",
+        "reason": "no_property_evidence",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "unknown",
+          "property": "codigo",
+          "sequence": 60
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:9e1a243c2ee22caebb960b6432bb22c08f9ccfb1",
+        "property_sequence": 60,
+        "identity": {
+          "label": "unknown",
+          "aliases": [],
+          "uncertain": [],
+          "proof": [],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": []
+      },
+      "passed": true,
+      "elapsed_ms": 3.554856000000939
+    },
+    {
+      "kind": "other_entity",
+      "result": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "preto",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "other",
+          "property": "codigo",
+          "sequence": 60
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:9e1a243c2ee22caebb960b6432bb22c08f9ccfb1",
+        "property_sequence": 60,
+        "identity": {
+          "label": "other",
+          "aliases": [],
+          "uncertain": [],
+          "proof": [],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "e"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "preto",
+          "competing_values": [],
+          "provenance_ids": [
+            "e"
+          ],
+          "trajectory_ids": [
+            "trajectory:2ce09f424dd08a99f6b5057f4abf131b97b5b975"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "preto"
+        ]
+      },
+      "passed": true,
+      "elapsed_ms": 3.8752700000017626
+    },
+    {
+      "kind": "unknown_property",
+      "result": {
+        "status": "unresolved",
+        "reason": "no_property_evidence",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "altura",
+          "sequence": 60
+        },
+        "identity_revision": "address-revision:8818727fdd679ea4a64dc236fd18ac50780a4bfa",
+        "identity_sequence": 60,
+        "property_revision": "address-revision:9e1a243c2ee22caebb960b6432bb22c08f9ccfb1",
+        "property_sequence": 60,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": []
+      },
+      "passed": true,
+      "elapsed_ms": 3.514320000000737
+    }
+  ],
+  "logical_memory_unchanged": true
+}
