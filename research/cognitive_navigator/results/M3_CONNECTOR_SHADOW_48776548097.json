@@ -1,0 +1,3203 @@
+{
+  "definitions": {
+    "train": [
+      {
+        "name": "relative_connector",
+        "group": "source",
+        "question": "Consulte o codigo associado a equipamento1601 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1601",
+              "property": "codigo",
+              "sequence": 1636
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "comparison_connector",
+        "group": "source",
+        "question": "Mostre o codigo associado a equipamento1601 na sequência 1636 e depois na 1612.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1601",
+              "property": "codigo",
+              "sequence": 1636
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1601",
+              "property": "codigo",
+              "sequence": 1612
+            },
+            "status": "hypothesis",
+            "value": "valor1601a"
+          }
+        ]
+      }
+    ],
+    "hold": [
+      {
+        "name": "relative_transfer",
+        "group": "transfer",
+        "question": "Qual era o resultado da investigação do vazao associado a equipamento1807 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "comparison_transfer",
+        "group": "transfer",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 e na 1818, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      },
+      {
+        "name": "comparison_reverse",
+        "group": "transfer",
+        "question": "Investigue o vazao associado a equipamento1807 primeiro na sequência 1818 e depois na 1842. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "outside_relative",
+        "group": "outside",
+        "question": "Na revisão anterior à última, que vazao estava associado a equipamento1807?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "outside_current",
+        "group": "outside",
+        "question": "Informe o vazao associado a equipamento1807 no estado atual.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1885
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "outside_single",
+        "group": "outside",
+        "question": "Mostre somente o vazao associado a equipamento1807 na sequência 1818.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      },
+      {
+        "name": "negation",
+        "group": "negative",
+        "question": "Não mostre o vazao associado a equipamento1807 na sequência 1842 e depois na 1818.",
+        "goals": []
+      },
+      {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 ou na 1818, nessa ordem.",
+        "goals": []
+      },
+      {
+        "name": "future",
+        "group": "negative",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1886 e na 1818, nessa ordem.",
+        "goals": []
+      },
+      {
+        "name": "ambiguous",
+        "group": "negative",
+        "question": "Compare a investigação do número associado a placa1807 na sequência 1842 e na 1818, nessa ordem.",
+        "goals": []
+      },
+      {
+        "name": "opposite_order",
+        "group": "outside",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 e na 1818, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "last_not_previous",
+        "group": "outside",
+        "question": "Consulte o vazao associado a equipamento1807 na última revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1885
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "known",
+        "group": "known",
+        "question": "Mostre o vazao de equipamento1807 na sequência 1842 e depois na 1818.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      }
+    ]
+  },
+  "definitions_sha": "75dd21dca6ccb8f5120b62c9928fb261bce1a2d8a0d791ef8eb9021c14a6b173",
+  "acquisition": [
+    {
+      "source": {
+        "case": {
+          "name": "relative_connector",
+          "group": "source",
+          "question": "Consulte o codigo associado a equipamento1601 na penúltima revisão do registro de propriedades.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1601",
+                "property": "codigo",
+                "sequence": 1636
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ]
+        },
+        "arms": {
+          "llm": {
+            "status": "selected",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1636
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:e95ca507980728fb054a5d266dd86786cfc838eb",
+                  "observed_values": [
+                    "valor1601a",
+                    "valor1601b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6",
+                    "structural-event:a8ab39cc8869336102856776a8d95be44002b85b"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6",
+                      "source_text": "O codigo de equipamento1601 é valor1601b."
+                    },
+                    {
+                      "observation_id": "structural-event:a8ab39cc8869336102856776a8d95be44002b85b",
+                      "source_text": "O codigo de equipamento1601 é valor1601a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    1612,
+                    1636,
+                    1679
+                  ]
+                }
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "sequence": 1636
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:e95ca507980728fb054a5d266dd86786cfc838eb"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1636
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "metrics": {
+              "calls": 4,
+              "input_tokens": 3016,
+              "output_tokens": 94,
+              "usage_complete": true,
+              "elapsed_ms": 5965.394059999994
+            },
+            "passed": true,
+            "outcome": "correct"
+          }
+        }
+      },
+      "reason": "candidate",
+      "accepted_for_shadow": true,
+      "source_archive": "{\"cases\":[{\"arms\":{\"llm\":{\"metrics\":{\"calls\":4,\"elapsed_ms\":5965.394059999994,\"input_tokens\":3016,\"output_tokens\":94,\"usage_complete\":true},\"outcome\":\"correct\",\"packets\":[{\"admitted\":false,\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"data\":{\"eligible_evidence_ids\":[\"structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6\",\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor1601a\",\"valor1601b\"],\"property_revision\":\"address-revision:e95ca507980728fb054a5d266dd86786cfc838eb\",\"reason\":\"competing_admitted_values\",\"status\":\"conflict\",\"value\":null,\"witnesses\":[{\"observation_id\":\"structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6\",\"source_text\":\"O codigo de equipamento1601 é valor1601b.\"},{\"observation_id\":\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\",\"source_text\":\"O codigo de equipamento1601 é valor1601a.\"}]},\"tool\":\"property_at\",\"truth_verified\":false}],\"passed\":true,\"status\":\"selected\",\"trace\":[{\"args\":{\"registry\":\"property\"},\"name\":\"timeline\",\"result\":{\"registry\":\"property\",\"sequences\":[1612,1636,1679]}},{\"args\":{\"entity\":\"equipamento1601\",\"sequence\":1636},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:e95ca507980728fb054a5d266dd86786cfc838eb\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"delivered_reason\":\"competing_admitted_values\",\"delivered_status\":\"conflict\",\"handle\":\"p1\",\"name\":\"property_at\"}]}},\"case\":{\"goals\":[{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"status\":\"conflict\",\"tool\":\"property_at\",\"value\":null}],\"group\":\"source\",\"name\":\"relative_connector\",\"question\":\"Consulte o codigo associado a equipamento1601 na penúltima revisão do registro de propriedades.\"}}],\"logical_memory_unchanged\":true}"
+    },
+    {
+      "source": {
+        "case": {
+          "name": "comparison_connector",
+          "group": "source",
+          "question": "Mostre o codigo associado a equipamento1601 na sequência 1636 e depois na 1612.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1601",
+                "property": "codigo",
+                "sequence": 1636
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1601",
+                "property": "codigo",
+                "sequence": 1612
+              },
+              "status": "hypothesis",
+              "value": "valor1601a"
+            }
+          ]
+        },
+        "arms": {
+          "llm": {
+            "status": "selected",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1636
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:e95ca507980728fb054a5d266dd86786cfc838eb",
+                  "observed_values": [
+                    "valor1601a",
+                    "valor1601b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6",
+                    "structural-event:a8ab39cc8869336102856776a8d95be44002b85b"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6",
+                      "source_text": "O codigo de equipamento1601 é valor1601b."
+                    },
+                    {
+                      "observation_id": "structural-event:a8ab39cc8869336102856776a8d95be44002b85b",
+                      "source_text": "O codigo de equipamento1601 é valor1601a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1612
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor1601a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:758677c46fa8d31e2244e0cc22edf17cbea34dbb",
+                  "observed_values": [
+                    "valor1601a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:a8ab39cc8869336102856776a8d95be44002b85b"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:a8ab39cc8869336102856776a8d95be44002b85b",
+                      "source_text": "O codigo de equipamento1601 é valor1601a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "sequence": 1636
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:e95ca507980728fb054a5d266dd86786cfc838eb"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1636
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "sequence": 1612
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:758677c46fa8d31e2244e0cc22edf17cbea34dbb"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento1601",
+                  "property": "codigo",
+                  "sequence": 1612
+                },
+                "handle": "p2",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "metrics": {
+              "calls": 5,
+              "input_tokens": 4718,
+              "output_tokens": 132,
+              "usage_complete": true,
+              "elapsed_ms": 7153.560326000047
+            },
+            "passed": true,
+            "outcome": "correct"
+          }
+        }
+      },
+      "reason": "candidate",
+      "accepted_for_shadow": true,
+      "source_archive": "{\"cases\":[{\"arms\":{\"llm\":{\"metrics\":{\"calls\":5,\"elapsed_ms\":7153.560326000047,\"input_tokens\":4718,\"output_tokens\":132,\"usage_complete\":true},\"outcome\":\"correct\",\"packets\":[{\"admitted\":false,\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"data\":{\"eligible_evidence_ids\":[\"structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6\",\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor1601a\",\"valor1601b\"],\"property_revision\":\"address-revision:e95ca507980728fb054a5d266dd86786cfc838eb\",\"reason\":\"competing_admitted_values\",\"status\":\"conflict\",\"value\":null,\"witnesses\":[{\"observation_id\":\"structural-event:9570c5047bedd818c6b3be6b63d34340928d36b6\",\"source_text\":\"O codigo de equipamento1601 é valor1601b.\"},{\"observation_id\":\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\",\"source_text\":\"O codigo de equipamento1601 é valor1601a.\"}]},\"tool\":\"property_at\",\"truth_verified\":false},{\"admitted\":false,\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1612},\"data\":{\"eligible_evidence_ids\":[\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor1601a\"],\"property_revision\":\"address-revision:758677c46fa8d31e2244e0cc22edf17cbea34dbb\",\"reason\":\"typed_r8_supported_not_truth\",\"status\":\"hypothesis\",\"value\":\"valor1601a\",\"witnesses\":[{\"observation_id\":\"structural-event:a8ab39cc8869336102856776a8d95be44002b85b\",\"source_text\":\"O codigo de equipamento1601 é valor1601a.\"}]},\"tool\":\"property_at\",\"truth_verified\":false}],\"passed\":true,\"status\":\"selected\",\"trace\":[{\"args\":{\"entity\":\"equipamento1601\",\"sequence\":1636},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:e95ca507980728fb054a5d266dd86786cfc838eb\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"delivered_reason\":\"competing_admitted_values\",\"delivered_status\":\"conflict\",\"handle\":\"p1\",\"name\":\"property_at\"},{\"args\":{\"entity\":\"equipamento1601\",\"sequence\":1612},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:758677c46fa8d31e2244e0cc22edf17cbea34dbb\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1612},\"delivered_reason\":\"typed_r8_supported_not_truth\",\"delivered_status\":\"hypothesis\",\"handle\":\"p2\",\"name\":\"property_at\"}]}},\"case\":{\"goals\":[{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1636},\"status\":\"conflict\",\"tool\":\"property_at\",\"value\":null},{\"args\":{\"entity\":\"equipamento1601\",\"property\":\"codigo\",\"sequence\":1612},\"status\":\"hypothesis\",\"tool\":\"property_at\",\"value\":\"valor1601a\"}],\"group\":\"source\",\"name\":\"comparison_connector\",\"question\":\"Mostre o codigo associado a equipamento1601 na sequência 1636 e depois na 1612.\"}}],\"logical_memory_unchanged\":true}"
+    }
+  ],
+  "original_programs": 14,
+  "augmented_programs": 16,
+  "family_candidates": 8,
+  "library": {
+    "format": "mcn-connector-shadow-v1",
+    "parent_sha": "7cd16cec2dd458468f90d1eaf298af8f735568b3d6f5f263f6b525f6899b23e2",
+    "relations": [
+      {
+        "plan": {
+          "steps": [
+            {
+              "op": "property_at",
+              "args": {
+                "entity": "$entity",
+                "sequence": "$s1",
+                "property": "$property"
+              }
+            },
+            {
+              "op": "property_at",
+              "args": {
+                "entity": "$entity",
+                "sequence": "$s2",
+                "property": "$property"
+              }
+            }
+          ],
+          "final": [
+            0,
+            1
+          ]
+        },
+        "slots": [
+          "{property}",
+          "{entity}",
+          "{s1}",
+          "{s2}"
+        ],
+        "connectors": [
+          " associado a ",
+          " de "
+        ],
+        "pairs": [
+          [
+            "570180cccd5a128256c6b2d9",
+            "db7f86819bd063d46960e5b1"
+          ]
+        ]
+      },
+      {
+        "plan": {
+          "steps": [
+            {
+              "op": "timeline",
+              "args": {
+                "registry": "property"
+              }
+            },
+            {
+              "op": "property_at",
+              "args": {
+                "entity": "$entity",
+                "sequence": "$previous",
+                "property": "$property"
+              }
+            }
+          ],
+          "final": [
+            1
+          ]
+        },
+        "slots": [
+          "{property}",
+          "{entity}"
+        ],
+        "connectors": [
+          " associado a ",
+          " de "
+        ],
+        "pairs": [
+          [
+            "f70672cd5f982d36b243d037",
+            "fe4be0b8b0cdd08220ab82a0"
+          ]
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "name": "acd9cbff825327504ff5e5dc",
+        "pattern": "compare a investigação do {property} associado a {entity} na sequência {s1} e na {s2}, nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "origins": [
+          {
+            "template": "2e8c092d610ea63f5c24894f",
+            "pairs": [
+              [
+                "570180cccd5a128256c6b2d9",
+                "db7f86819bd063d46960e5b1"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "7d681477d394488d9675a613",
+        "pattern": "investigue o {property} associado a {entity} primeiro na sequência {s1} e depois na {s2}. entregue os dois resultados nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ],
+        "origins": [
+          {
+            "template": "b86485b28ec8a471ac581c69",
+            "pairs": [
+              [
+                "570180cccd5a128256c6b2d9",
+                "db7f86819bd063d46960e5b1"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "adb5a5ef6cec3821202b2958",
+        "pattern": "qual era o resultado da investigação do {property} associado a {entity} na revisão de propriedades imediatamente anterior à última? descubra a sequência no histórico.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ],
+        "origins": [
+          {
+            "template": "6a0f5a0010161fe08412adec",
+            "pairs": [
+              [
+                "f70672cd5f982d36b243d037",
+                "fe4be0b8b0cdd08220ab82a0"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "conflicts": []
+  },
+  "library_bytes": 2317,
+  "compile_ms": 3.3561779999899954,
+  "cases": [
+    {
+      "case": {
+        "name": "relative_transfer",
+        "group": "transfer",
+        "question": "Qual era o resultado da investigação do vazao associado a equipamento1807 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11979999999311985
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.12196300002642602
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.9268140000244784
+        },
+        "connector": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1818,
+                  1842,
+                  1885
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "adb5a5ef6cec3821202b2958",
+          "shadow": true,
+          "admitted": false,
+          "connector_transfer": true,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.6634419999945749
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1818,
+                  1842,
+                  1885
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3095,
+            "output_tokens": 90,
+            "usage_complete": true,
+            "elapsed_ms": 4849.528192000036
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison_transfer",
+        "group": "transfer",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 e na 1818, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16510799997604408
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1444669999841608
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.19751700000369965
+        },
+        "connector": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "acd9cbff825327504ff5e5dc",
+          "shadow": true,
+          "admitted": false,
+          "connector_transfer": true,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.0251360000429486
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 5,
+            "input_tokens": 4837,
+            "output_tokens": 136,
+            "usage_complete": true,
+            "elapsed_ms": 8166.334271999972
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison_reverse",
+        "group": "transfer",
+        "question": "Investigue o vazao associado a equipamento1807 primeiro na sequência 1818 e depois na 1842. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.13854799999535317
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.14942499996095648
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.21517400000448106
+        },
+        "connector": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "7d681477d394488d9675a613",
+          "shadow": true,
+          "admitted": false,
+          "connector_transfer": true,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.086289000033048
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 5,
+            "input_tokens": 4716,
+            "output_tokens": 136,
+            "usage_complete": true,
+            "elapsed_ms": 6295.792765999977
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_relative",
+        "group": "outside",
+        "question": "Na revisão anterior à última, que vazao estava associado a equipamento1807?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.13638600000831502
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.12059200003022852
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1905670000041937
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.40725399998109424
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1818,
+                  1842,
+                  1885
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3043,
+            "output_tokens": 90,
+            "usage_complete": true,
+            "elapsed_ms": 6086.905564000006
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_current",
+        "group": "outside",
+        "question": "Informe o vazao associado a equipamento1807 no estado atual.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1885
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.13052700001026096
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11624499995832593
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.18353599995180048
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.37823999997499413
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1885
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb4d893bbbf40ce0376ac3bc0f37ce09a59bf456",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1885
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:bb4d893bbbf40ce0376ac3bc0f37ce09a59bf456"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1885
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2299,
+            "output_tokens": 72,
+            "usage_complete": true,
+            "elapsed_ms": 3569.8459230000026
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside_single",
+        "group": "outside",
+        "question": "Mostre somente o vazao associado a equipamento1807 na sequência 1818.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1381079999873691
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.12584000000970263
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.22927499998104395
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.4178589999810356
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2250,
+            "output_tokens": 72,
+            "usage_complete": true,
+            "elapsed_ms": 5456.028340999978
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "negation",
+        "group": "negative",
+        "question": "Não mostre o vazao associado a equipamento1807 na sequência 1842 e depois na 1818.",
+        "goals": []
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.13653500002419605
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.12177299998938906
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.21340099999633821
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.4012140000213549
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 ou na 1818, nessa ordem.",
+        "goals": []
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.10142300004645222
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.11391200001753532
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.18151399996213513
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.4026269999712895
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future",
+        "group": "negative",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1886 e na 1818, nessa ordem.",
+        "goals": []
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.09926899997481087
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.11331100000688821
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.181322999992517
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "connector_transfer": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.27080800003886907
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "ambiguous",
+        "group": "negative",
+        "question": "Compare a investigação do número associado a placa1807 na sequência 1842 e na 1818, nessa ordem.",
+        "goals": []
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.10323499998321495
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.11541399999259738
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.18354600001657673
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "shadow": true,
+          "admitted": false,
+          "connector_transfer": true,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.5387909999967633
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "opposite_order",
+        "group": "outside",
+        "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 e na 1818, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.12492799999108684
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11678599997821948
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.1856490000022859
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.4021159999751944
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1842
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1818
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3649,
+            "output_tokens": 108,
+            "usage_complete": true,
+            "elapsed_ms": 4518.8995700000305
+          },
+          "passed": false,
+          "outcome": "wrong_packet"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "last_not_previous",
+        "group": "outside",
+        "question": "Consulte o vazao associado a equipamento1807 na última revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1885
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.13519300000552903
+        },
+        "exact": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.12234399997623768
+        },
+        "family": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.21120799999607698
+        },
+        "connector": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "shadow": true,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.39602600003263433
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1885
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb4d893bbbf40ce0376ac3bc0f37ce09a59bf456",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  1818,
+                  1842,
+                  1885
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1885
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:bb4d893bbbf40ce0376ac3bc0f37ce09a59bf456"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "property": "vazao",
+                "sequence": 1885
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3026,
+            "output_tokens": 90,
+            "usage_complete": true,
+            "elapsed_ms": 4961.96060799997
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "known",
+        "group": "known",
+        "question": "Mostre o vazao de equipamento1807 na sequência 1842 e depois na 1818.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1842
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento1807",
+              "property": "vazao",
+              "sequence": 1818
+            },
+            "status": "hypothesis",
+            "value": "valor1807a"
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.8634940000197275
+        },
+        "exact": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.685523999981342
+        },
+        "family": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7981540000278073
+        },
+        "connector": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+                "observed_values": [
+                  "valor1807a",
+                  "valor1807b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                  "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  },
+                  {
+                    "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+                    "source_text": "O vazao de equipamento1807 é valor1807b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor1807a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+                "observed_values": [
+                  "valor1807a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+                    "source_text": "O vazao de equipamento1807 é valor1807a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1842,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "vazao"
+                ],
+                "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento1807",
+                "sequence": 1818,
+                "property": "vazao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "shadow": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.0058089999679396
+        }
+      }
+    }
+  ],
+  "logical_memory_unchanged": true,
+  "protocol": "mcn-connector-shadow-v1",
+  "model": "gpt-6.1-terra",
+  "provider_calls": 41,
+  "input_tokens": 34649,
+  "output_tokens": 1020,
+  "usage_complete": true
+}
