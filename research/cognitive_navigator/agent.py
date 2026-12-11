@@ -52,7 +52,7 @@ def _result(status, *, metrics, answer="", citations=()):
 
 def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
               max_input_bytes=12000, max_total_input_bytes=80000,
-              max_tokens=24000, max_seconds=110, guided=False, reserve_final=False, temporal_mode=False):
+              max_tokens=24000, max_seconds=110, guided=False, reserve_final=False, temporal_mode=False, evidence_contract=None):
     if not isinstance(question,str) or not 0 < len(question.encode("utf-8")) <= 2048:
         raise ValueError("invalid question")
     if not 1 <= max_rounds <= 8 or not 1 <= max_calls <= 32:
@@ -63,6 +63,9 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
     stagnant = 0
     temporal_packets = {}
     instructions = INSTRUCTIONS + (GUIDANCE if guided else '') + (TEMPORAL_GUIDANCE if temporal_mode else '')
+    if evidence_contract is not None:
+        from .evidence_path import PATH_GUIDANCE
+        instructions += PATH_GUIDANCE + "\nTrusted structural evidence contract: " + canonical_json(evidence_contract.describe())
     metrics = {"model_calls":0,"tool_calls":0,"input_bytes":0,"input_tokens":0,
                "output_tokens":0,"usage_complete":True,"model_ms":0.0,"navigation_ms":0.0,
                "operations":[]}
@@ -87,6 +90,8 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
         else:
             state = {"question":question,"tool_history":transcript}
         active_instructions = instructions if not final_only else INSTRUCTIONS + "\nFINAL ONLY: No more tools are available. Return a final object based only on supplied witnesses. If insufficient, abstain. Cite exact quotations and IDs. Do not invent."
+        if final_only and evidence_contract is not None:
+            active_instructions += PATH_GUIDANCE + "\nTrusted structural evidence contract: " + canonical_json(evidence_contract.describe())
         if final_only and temporal_mode:
             state["temporal_packets"] = list(temporal_packets.values())
             active_instructions += "\nUse the supplied admitted temporal packets to determine revision order and state selection. Source texts are only value witnesses."
@@ -149,6 +154,11 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                 if not isinstance(oid,str) or not isinstance(quote,str) or not quote.strip() or quote not in delivered.get(oid,""):
                     return finish("unsupported_answer")
                 checked.append(citation)
+            if evidence_contract is not None:
+                verification=evidence_contract.verify(answer,checked,delivered)
+                metrics["evidence_path"]=verification
+                if not verification["passed"]:
+                    return finish("unresolved")
             # Exact witness containment, NOT semantic entailment. Independent scorer required.
             return finish("citation_checked",answer=answer,citations=checked)
         if final_only:
@@ -168,7 +178,7 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                 return finish("budget_exhausted")
             t=monotonic()
             name, args = call["name"], call["args"]
-            search_key = canonical_json([name,args]) if guided and name in ("locate_text","locate") else None
+            search_key = canonical_json([name,args]) if guided and name in ("locate_text","locate","refine_text") else None
             if search_key is not None and search_key in seen_searches:
                 response = {"status":"duplicate_search","data":{"status":"already_searched"}}
                 metrics["duplicate_searches"] += 1
@@ -184,7 +194,7 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                     seen_searches.add(search_key)
             metrics["navigation_ms"] += (monotonic()-t)*1000
             metrics["tool_calls"] += 1
-            metrics["operations"].append({"name":call["name"] if call["name"] in TOOLS else "unknown","status":response["status"]})
+            metrics["operations"].append({"name":call["name"] if call["name"] in getattr(dispatcher,"tool_specs",TOOLS) else "unknown","status":response["status"]})
             data=response.get("data",{})
             if (call["name"]=="witnesses" and response["status"]=="ok" and data.get("status")=="observed"
                     and isinstance(data.get("source_text"),str)):
@@ -199,7 +209,7 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                         temporal_packets[key]=packet
                         progress=True
             if guided and response["status"]=="ok":
-                if name in ("locate_text","locate"):
+                if name in ("locate_text","locate","refine_text"):
                     for match in data.get("matches",[]):
                         tid=match["trajectory_id"]
                         if tid not in pending and tid not in read_ids:

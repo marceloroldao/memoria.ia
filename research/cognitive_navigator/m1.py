@@ -107,6 +107,8 @@ TOOLS = {
 
 class Dispatcher:
     """In-process serialized boundary, not authentication or MCP transport."""
+    tool_specs = TOOLS
+
     def __init__(self, navigator, *, max_calls=32, max_output_bytes=65536, max_seconds=30):
         if not (1 <= max_calls <= 256 and 256 <= max_output_bytes <= 1048576 and 0 < max_seconds <= 120):
             raise ValueError("invalid dispatcher limits")
@@ -123,9 +125,9 @@ class Dispatcher:
         status = "ok"
         request_digest = None
         try:
-            if not isinstance(name, str) or name not in TOOLS or not isinstance(args, dict):
+            if not isinstance(name, str) or name not in self.tool_specs or not isinstance(args, dict):
                 raise ValueError("unsupported operation")
-            required, optional = TOOLS[name]
+            required, optional = self.tool_specs[name]
             if not set(required) <= set(args) <= set(required + optional):
                 raise ValueError("invalid arguments")
             raw = canonical_json(args).encode("utf-8")
@@ -150,7 +152,7 @@ class Dispatcher:
             response = {"status": status}
             encoded = canonical_json(response).encode("utf-8")
         self._remaining -= len(encoded)
-        self.audit.append({"operation": name if isinstance(name, str) and name in TOOLS else "unknown",
+        self.audit.append({"operation": name if isinstance(name, str) and name in self.tool_specs else "unknown",
                            "status": status, "request_sha256": request_digest,
                            "response_sha256": hashlib.sha256(encoded).hexdigest(),
                            "output_bytes": len(encoded), "elapsed_ms": (monotonic()-start)*1000})
