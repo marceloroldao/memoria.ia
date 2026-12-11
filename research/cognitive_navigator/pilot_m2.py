@@ -67,7 +67,7 @@ def score(case, ids, result, delivered):
         evidence=required <= delivered
     return {"correct":exact,"required_evidence":evidence,"passed":exact and evidence}
 
-def run_case(case, model, *, backend="sqlite", guided=False):
+def run_case(case, model, *, backend="sqlite", guided=False, reserve_final=False):
     scope="mcn-pilot"
     with TemporaryDirectory() as tmp:
         path=Path(tmp)
@@ -80,7 +80,7 @@ def run_case(case, model, *, backend="sqlite", guided=False):
         before,rows=runtime.snapshot_bytes(),raw.ordered_from(0)
         nav=TextNavigator(runtime.index,hierarchy_id=scope,observations=rows,max_seconds=120)
         gate=TrackingDispatcher(nav,max_calls=16,max_output_bytes=20000,max_seconds=120,trace_synthetic=guided)
-        result=run_agent(model,gate,case["question"],max_rounds=6,max_calls=16,guided=guided)
+        result=run_agent(model,gate,case["question"],max_rounds=6,max_calls=16,guided=guided,reserve_final=reserve_final)
         metrics=score(case,ids,result,gate.delivered)
         unchanged=before==runtime.snapshot_bytes() and rows==raw.ordered_from(0)
         return {"case":case,"observation_ids":ids,"result":result,"score":metrics,

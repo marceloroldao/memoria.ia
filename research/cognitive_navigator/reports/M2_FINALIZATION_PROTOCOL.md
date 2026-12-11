@@ -1,0 +1,5 @@
+# M2 finalization protocol (before live test)
+
+Reserve one final-only model round after six exploration rounds or when tool/stagnation budget ends; the previous six-round setup is retained as default. Final prompt is compact: question plus witnesses already delivered, unread candidate count and stop reason. No new tools can run in the final-only phase, and the same exact quote/ID gate and cumulative resource ceilings apply. This is a controller change, not learning. The reserved round is conditional on remaining bytes/tokens/time, not unconditional. No answer synthesis by host.
+
+Run same two prior seeds, then one fresh randomized electronics-domain indirect case with reordered facts and distractors. Same model, same six exploration rounds, one additional final-only round, one full-history reference call per case. Max 24 provider calls, no retry. Three synthetic cases are not a representative benchmark. SQLite live to preserve comparability; native BDR structural regression separate. No R7 experiment in this cycle. No private data, reasoning, or production writes.

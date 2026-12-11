@@ -38,7 +38,7 @@ def _result(status, *, metrics, answer="", citations=()):
 
 def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
               max_input_bytes=12000, max_total_input_bytes=80000,
-              max_tokens=24000, max_seconds=110, guided=False):
+              max_tokens=24000, max_seconds=110, guided=False, reserve_final=False):
     if not isinstance(question,str) or not 0 < len(question.encode("utf-8")) <= 2048:
         raise ValueError("invalid question")
     if not 1 <= max_rounds <= 8 or not 1 <= max_calls <= 32:
@@ -56,21 +56,38 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
     def finish(status, **kw):
         metrics["elapsed_ms"] = (monotonic()-start)*1000
         return _result(status,metrics=metrics,**kw)
-    for _ in range(max_rounds):
-        state = {"question":question,"tool_history":transcript}
-        if guided:
+    if reserve_final and max_rounds > 7:
+        raise ValueError("reserve_final requires at most seven exploration rounds")
+    if reserve_final:
+        metrics["finalization_calls"] = 0
+    final_reason = None
+    for round_index in range(max_rounds + int(reserve_final)):
+        if reserve_final and final_reason is None and round_index == max_rounds:
+            final_reason = "exploration_round_limit"
+        final_only = reserve_final and final_reason is not None
+        if final_only:
+            state = {"question":question,"phase":"final_only","reason":final_reason,
+                     "witnesses":[{"observation_id":oid,"source_text":source} for oid,source in delivered.items()],
+                     "unread_candidate_count":len(pending)}
+        else:
+            state = {"question":question,"tool_history":transcript}
+        active_instructions = instructions if not final_only else INSTRUCTIONS + "\nFINAL ONLY: No more tools are available. Return a final object based only on supplied witnesses. If insufficient, abstain. Cite exact quotations and IDs. Do not invent."
+
+        if guided and not final_only:
             state["unread_candidates"] = list(pending.values())[:12]
             state["no_progress_rounds"] = stagnant
         prompt = canonical_json(state)
-        n = len(prompt.encode("utf-8")) + len(instructions.encode("utf-8"))
+        n = len(prompt.encode("utf-8")) + len(active_instructions.encode("utf-8"))
         if (n > max_input_bytes or metrics["input_bytes"]+n > max_total_input_bytes
                 or monotonic()-start >= max_seconds):
             return finish("budget_exhausted")
         metrics["input_bytes"] += n
         metrics["model_calls"] += 1
+        if final_only:
+            metrics["finalization_calls"] += 1
         t = monotonic()
         try:
-            reply = model.complete(instructions, prompt)
+            reply = model.complete(active_instructions, prompt)
         except Exception:
             metrics["model_ms"] += (monotonic()-t)*1000
             metrics["usage_complete"] = False
@@ -116,13 +133,20 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                 checked.append(citation)
             # Exact witness containment, NOT semantic entailment. Independent scorer required.
             return finish("citation_checked",answer=answer,citations=checked)
+        if final_only:
+            return finish("finalization_invalid_action")
         if set(action) != {"calls"} or not isinstance(action["calls"],list) or not 1 <= len(action["calls"]) <= 4:
             return finish("invalid_model_output")
         progress = False
         for call in action["calls"]:
             if not isinstance(call,dict) or set(call) != {"name","args"} or not isinstance(call["name"],str) or not isinstance(call["args"],dict):
                 return finish("invalid_model_output")
-            if metrics["tool_calls"] >= max_calls or monotonic()-start >= max_seconds:
+            if monotonic()-start >= max_seconds:
+                return finish("budget_exhausted")
+            if metrics["tool_calls"] >= max_calls:
+                if reserve_final:
+                    final_reason = "tool_limit"
+                    break
                 return finish("budget_exhausted")
             t=monotonic()
             name, args = call["name"], call["args"]
@@ -134,6 +158,9 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
                 try:
                     response=dispatcher.call(name,args)
                 except NavigationLimit:
+                    if reserve_final:
+                        final_reason = "dispatcher_limit"
+                        break
                     return finish("budget_exhausted")
                 if search_key is not None:
                     seen_searches.add(search_key)
@@ -163,5 +190,10 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
             stagnant = 0 if progress else stagnant+1
             metrics["no_progress_rounds"] += int(not progress)
             if stagnant >= 3:
-                return finish("navigation_stalled")
+                if reserve_final:
+                    final_reason = "navigation_stalled"
+                else:
+                    return finish("navigation_stalled")
+        if reserve_final and metrics["tool_calls"] >= max_calls:
+            final_reason = final_reason or "tool_limit"
     return finish("budget_exhausted")
