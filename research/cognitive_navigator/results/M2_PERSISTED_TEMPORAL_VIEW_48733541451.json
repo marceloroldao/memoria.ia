@@ -1,0 +1,159 @@
+{
+  "protocol": "mcn-persisted-temporal-view-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "build_ms": 4.432032000011077,
+      "save_ms": 2.1646939999868664,
+      "rebuild_ms": 4.161641999999688,
+      "reopen_ms": 5.0393389999925375,
+      "stats": {
+        "raw_reads": 100,
+        "decode_ms": 1.8782799999996769,
+        "verification_ms": 3.1326870000043527,
+        "serialized_bytes": 27688
+      },
+      "initial_index_file_bytes": 10006,
+      "two_snapshot_file_bytes": 20056,
+      "python_memory": {
+        "retained_python_bytes": 125765,
+        "peak_python_bytes": 277767
+      },
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-temporal-metadata-v1:fc3a5070adc1cd13cd71f9e5ca726e3c45d284c656e45752b1c0fe40aff8ad32",
+        "sha256": "fc3a5070adc1cd13cd71f9e5ca726e3c45d284c656e45752b1c0fe40aff8ad32"
+      },
+      "queries": [
+        {
+          "cutoff": 4,
+          "status": "unresolved",
+          "reason": "revision_unavailable",
+          "warm_ms": 0.21210100000246257
+        },
+        {
+          "cutoff": 10,
+          "status": "hypothesis",
+          "reason": "typed_r8_supported_not_truth",
+          "warm_ms": 1.0617960000018911
+        },
+        {
+          "cutoff": 20,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6994379999980538
+        },
+        {
+          "cutoff": 100,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6706539999896677
+        }
+      ],
+      "exact_parity": true
+    },
+    {
+      "n": 1000,
+      "build_ms": 42.488155000000916,
+      "save_ms": 15.458654999989108,
+      "rebuild_ms": 42.67976499998838,
+      "reopen_ms": 54.59857700000725,
+      "stats": {
+        "raw_reads": 1000,
+        "decode_ms": 22.101329000008718,
+        "verification_ms": 32.00319100000115,
+        "serialized_bytes": 277552
+      },
+      "initial_index_file_bytes": 110691,
+      "two_snapshot_file_bytes": 221427,
+      "python_memory": {
+        "retained_python_bytes": 1119486,
+        "peak_python_bytes": 2261556
+      },
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-temporal-metadata-v1:f7b5d2ba4b1735eed068c001bb9e38125f6b1bc6c15a67815101481eb2f86a04",
+        "sha256": "f7b5d2ba4b1735eed068c001bb9e38125f6b1bc6c15a67815101481eb2f86a04"
+      },
+      "queries": [
+        {
+          "cutoff": 4,
+          "status": "unresolved",
+          "reason": "revision_unavailable",
+          "warm_ms": 0.334616000003507
+        },
+        {
+          "cutoff": 10,
+          "status": "hypothesis",
+          "reason": "typed_r8_supported_not_truth",
+          "warm_ms": 0.8650780000039049
+        },
+        {
+          "cutoff": 20,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6933479999986503
+        },
+        {
+          "cutoff": 100,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6199780000031296
+        }
+      ],
+      "exact_parity": true
+    },
+    {
+      "n": 10000,
+      "build_ms": 458.8248109999995,
+      "save_ms": 168.38350999999818,
+      "rebuild_ms": 455.77006199999914,
+      "reopen_ms": 519.0611139999959,
+      "stats": {
+        "raw_reads": 10000,
+        "decode_ms": 200.2962149999945,
+        "verification_ms": 314.0314519999947,
+        "serialized_bytes": 2820986
+      },
+      "initial_index_file_bytes": 1095245,
+      "two_snapshot_file_bytes": 2190541,
+      "python_memory": {
+        "retained_python_bytes": 11050739,
+        "peak_python_bytes": 22793272
+      },
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-temporal-metadata-v1:65817de0bf727bee177f6fd7f3ef986c74524a15a700d7fb9e319b99cb61d64d",
+        "sha256": "65817de0bf727bee177f6fd7f3ef986c74524a15a700d7fb9e319b99cb61d64d"
+      },
+      "queries": [
+        {
+          "cutoff": 4,
+          "status": "unresolved",
+          "reason": "revision_unavailable",
+          "warm_ms": 0.40498200000627094
+        },
+        {
+          "cutoff": 10,
+          "status": "hypothesis",
+          "reason": "typed_r8_supported_not_truth",
+          "warm_ms": 0.8548229999973955
+        },
+        {
+          "cutoff": 20,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6603079999933925
+        },
+        {
+          "cutoff": 100,
+          "status": "unresolved",
+          "reason": "unclassified_entity_occurrence",
+          "warm_ms": 0.6408090000036282
+        }
+      ],
+      "exact_parity": true
+    }
+  ]
+}
