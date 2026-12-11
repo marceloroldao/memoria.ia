@@ -20,3 +20,28 @@ jobs:
           /usr/bin/time -v python -m pytest -q tests/test_structural_trajectory_v2.py tests/test_resolutive_inference_v2.py tests/test_r9_no_llm_benchmark.py tests/test_context_compiler_v2.py tests/test_evolving_address_state_v2.py
       - name: MCN real-core gates
         run: /usr/bin/time -v python -m pytest -q research/cognitive_navigator/tests
+  native-bdr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Checkout exact BDR v1.2 RC4 dependency
+        run: |
+          git clone --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git "$RUNNER_TEMP/bdr"
+          test "$(git -C "$RUNNER_TEMP/bdr" rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+      - name: Build native library and Memoria binding
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev
+          cmake -S "$RUNNER_TEMP/bdr" -B "$RUNNER_TEMP/bdr-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+          cmake --build "$RUNNER_TEMP/bdr-build" --target bdr_v1_candidate -j2
+          MEMORIA_BUILD_BDR=1 BDR_INCLUDE_DIR="$RUNNER_TEMP/bdr/experimental/api_v86/include" BDR_LIBRARY_FILE="$RUNNER_TEMP/bdr-build/experimental/api_v86/libbdr.a" python -m pip install -e '.[test]'
+          python -c 'from memoria_resolutiva.bdr_store import native_bdr_available; assert native_bdr_available()'
+      - name: Native BDR cold reopen and navigator gates
+        env:
+          MCN_REQUIRE_BDR: '1'
+        run: |
+          /usr/bin/time -v python -m pytest -q tests/test_persistent_structural_trajectory_v2.py research/cognitive_navigator/tests
