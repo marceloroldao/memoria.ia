@@ -39,42 +39,7 @@ class PersistedTemporalView:
         target=stamp(raw)
         if target[0]>MAX_OBSERVATIONS:raise ValueError("raw snapshot cap")
         payload=self.persistence.load_bytes(receipt)
-        obj=json.loads(payload)
-        if set(obj)!={"format","stamp","scopes"} or obj["format"]!=FORMAT or obj["stamp"]!=list(target):
-            raise StaleRawView("checkpoint raw stamp mismatch")
-        if canonical_json(obj).encode()!=payload:raise ValueError("noncanonical checkpoint")
-        scopes={};all_ids={}
-        for hierarchy,entries,postings in obj["scopes"]:
-            if not isinstance(hierarchy,str) or not hierarchy or hierarchy.strip()!=hierarchy or hierarchy in scopes:
-                raise ValueError("invalid checkpoint scope")
-            rows={};by_id={};ordered=[]
-            for tid,oid,source,seq,addresses in entries:
-                if not all(isinstance(s,str) and s and s.strip()==s for s in (tid,oid,source)):
-                    raise ValueError("invalid trajectory metadata")
-                if type(seq) is not int or seq<0 or not addresses or any(type(a) is not int or not 0<=a<2**64 for a in addresses):
-                    raise ValueError("invalid trajectory coordinates")
-                trail=tuple(addresses)
-                if trail!=_collapse_immediate(trail) or tid!=_stable_id(hierarchy_id=hierarchy,source_id=source,sequence=seq,observation_id=oid,addresses=trail):
-                    raise ValueError("noncanonical trajectory")
-                if tid in rows or oid in all_ids:raise ValueError("duplicate checkpoint identity")
-                t=StructuralTrajectory(tid,hierarchy,source,seq,trail,oid)
-                rows[tid]=t;by_id[oid]=t;all_ids[oid]=t;ordered.append(t)
-            if not rows or list(rows)!=sorted(rows):raise ValueError("noncanonical row order")
-            decoded={};total=0
-            for addr,ordinals in postings:
-                if type(addr) is not int or addr<0 or addr in decoded or not ordinals:
-                    raise ValueError("invalid posting")
-                if any(type(i) is not int or not 0<=i<len(ordered) for i in ordinals) or len(set(ordinals))!=len(ordinals):
-                    raise ValueError("invalid posting ordinal")
-                items=tuple((ordered[i].sequence,ordered[i].trajectory_id) for i in ordinals)
-                if items!=tuple(sorted(items)) or any(addr not in ordered[i].addresses for i in ordinals):
-                    raise ValueError("noncanonical posting membership")
-                decoded[addr]=items;total+=len(items)
-            if list(decoded)!=sorted(decoded) or total!=sum(len(set(t.addresses)) for t in ordered):
-                raise ValueError("incomplete postings")
-            scopes[hierarchy]=(MappingProxyType(rows),MappingProxyType(by_id),MappingProxyType(decoded),
-                               tuple(sorted(t.sequence for t in ordered)))
-        if list(scopes)!=sorted(scopes) or len(all_ids)!=target[0]:raise ValueError("incomplete checkpoint")
+        scopes,all_ids=decode_checkpoint(payload,target)
         decode_ms=(monotonic()-started)*1000
         # Authenticate every raw occurrence, including hierarchy/provenance not
         # encoded in observation identity. Check completeness, not just digest.
@@ -95,3 +60,43 @@ class PersistedTemporalView:
         view.assert_fresh()
         return view,{"raw_reads":len(seen),"decode_ms":decode_ms,"verification_ms":(monotonic()-started)*1000-decode_ms,
                      "serialized_bytes":len(payload)}
+
+
+def decode_checkpoint(payload,target):
+    obj=json.loads(payload)
+    if set(obj)!={"format","stamp","scopes"} or obj["format"]!=FORMAT or obj["stamp"]!=list(target):
+        raise StaleRawView("checkpoint raw stamp mismatch")
+    if canonical_json(obj).encode()!=payload:raise ValueError("noncanonical checkpoint")
+    scopes={};all_ids={}
+    for hierarchy,entries,postings in obj["scopes"]:
+        if not isinstance(hierarchy,str) or not hierarchy or hierarchy.strip()!=hierarchy or hierarchy in scopes:
+            raise ValueError("invalid checkpoint scope")
+        rows={};by_id={};ordered=[]
+        for tid,oid,source,seq,addresses in entries:
+            if not all(isinstance(s,str) and s and s.strip()==s for s in (tid,oid,source)):
+                raise ValueError("invalid trajectory metadata")
+            if type(seq) is not int or seq<0 or not addresses or any(type(a) is not int or not 0<=a<2**64 for a in addresses):
+                raise ValueError("invalid trajectory coordinates")
+            trail=tuple(addresses)
+            if trail!=_collapse_immediate(trail) or tid!=_stable_id(hierarchy_id=hierarchy,source_id=source,sequence=seq,observation_id=oid,addresses=trail):
+                raise ValueError("noncanonical trajectory")
+            if tid in rows or oid in all_ids:raise ValueError("duplicate checkpoint identity")
+            t=StructuralTrajectory(tid,hierarchy,source,seq,trail,oid)
+            rows[tid]=t;by_id[oid]=t;all_ids[oid]=t;ordered.append(t)
+        if not rows or list(rows)!=sorted(rows):raise ValueError("noncanonical row order")
+        decoded={};total=0
+        for addr,ordinals in postings:
+            if type(addr) is not int or addr<0 or addr in decoded or not ordinals:
+                raise ValueError("invalid posting")
+            if any(type(i) is not int or not 0<=i<len(ordered) for i in ordinals) or len(set(ordinals))!=len(ordinals):
+                raise ValueError("invalid posting ordinal")
+            items=tuple((ordered[i].sequence,ordered[i].trajectory_id) for i in ordinals)
+            if items!=tuple(sorted(items)) or any(addr not in ordered[i].addresses for i in ordinals):
+                raise ValueError("noncanonical posting membership")
+            decoded[addr]=items;total+=len(items)
+        if list(decoded)!=sorted(decoded) or total!=sum(len(set(t.addresses)) for t in ordered):
+            raise ValueError("incomplete postings")
+        scopes[hierarchy]=(MappingProxyType(rows),MappingProxyType(by_id),MappingProxyType(decoded),
+                           tuple(sorted(t.sequence for t in ordered)))
+    if list(scopes)!=sorted(scopes) or len(all_ids)!=target[0]:raise ValueError("incomplete checkpoint")
+    return scopes,all_ids
