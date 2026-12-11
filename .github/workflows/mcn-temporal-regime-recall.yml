@@ -1,0 +1,28 @@
+name: MCN temporal regime recall
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/temporal_regime_recall.py', '.github/workflows/mcn-temporal-regime-recall.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.temporal_regime_recall | tee recall-summary.txt
+          grep -Fx 'sha256 6193253a9706eeac81be5197e3a34e48db0bb44e9710f685d25409ea718bffb2' recall-summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recall-summary
+          path: recall-summary.txt
+          if-no-files-found: error
