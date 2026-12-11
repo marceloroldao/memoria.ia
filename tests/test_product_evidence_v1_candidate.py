@@ -3,16 +3,18 @@ from __future__ import annotations
 import hashlib
 import json
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from memoria_resolutiva.bdr_store import native_bdr_available
 from memoria_resolutiva.product_evidence import ProductEvidenceService, attach_evidence_routes
 
 
-def _client(tmp_path):
+def _client(tmp_path, backend="sqlite"):
     service = ProductEvidenceService.open(
         tmp_path / "evidence",
-        backend="sqlite",
+        backend=backend,
         allow_fallback=False,
     )
     app = FastAPI()
@@ -110,8 +112,12 @@ def test_product_evidence_routes_require_admin_key(tmp_path):
     ).status_code == 401
 
 
-def test_structured_proof_requires_support_and_relevance_after_restart(tmp_path):
-    _service, client = _client(tmp_path)
+@pytest.mark.parametrize("backend", [
+    "sqlite",
+    pytest.param("bdr", marks=pytest.mark.skipif(not native_bdr_available(), reason="native BDR extension not built")),
+])
+def test_structured_proof_requires_support_and_relevance_after_restart(tmp_path, backend):
+    _service, client = _client(tmp_path, backend)
     headers = {"X-Memoria-Key": "secret"}
     motor = {"subject": "motor", "predicate": "has_voltage", "object": "24 V"}
     light = {"subject": "lâmpada", "predicate": "has_voltage", "object": "12 V"}
@@ -127,8 +133,10 @@ def test_structured_proof_requires_support_and_relevance_after_restart(tmp_path)
             json=dict(claim, evidence_id=evidence_id, source_text=source_text),
         )
         assert response.status_code == 201
+        assert response.json()["persistence"]["backend"] == backend
 
-    _reopened, restarted_client = _client(tmp_path)
+    _reopened, restarted_client = _client(tmp_path, backend)
+    assert _reopened.receipt == _service.receipt
     for current in (client, restarted_client):
         response = current.post("/api/v1/evidence/verified", headers=headers, json=motor)
         assert response.status_code == 200
@@ -141,6 +149,7 @@ def test_structured_proof_requires_support_and_relevance_after_restart(tmp_path)
             "end_byte": len(source.encode("utf-8")),
             "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(), "text": source,
         }])]
+    assert client.post("/api/v1/evidence/verified", headers=headers, json=light).content == response.content
 
 
 def test_structured_proof_rejects_polarity_conflicts_and_duplicate_fields(tmp_path):

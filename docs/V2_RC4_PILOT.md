@@ -11,8 +11,18 @@ Run `python scripts/audit_rc4_pilot.py --lab-directory PATH` against the
 frozen `experiments/teste2` directory to validate manifest coverage, reconcile
 the evidence ceiling, compare serialized runs, and summarize the recorded
 counter-tests. Running the research fixture runner twice checks matcher
-replay independently of the stored report. Counter-test JSONL comparison and
-full-context replay are recorded separately.
+replay independently of the stored report. Both fresh fixture runs passed
+21/21 with identical result bytes. The four frozen counter-test output files
+contain 79 abstentions and zero emissions. Those files hold results rather
+than the exact altered requests, so this audit validates the recorded outcome.
+
+The original dataset inputs matched all 407 manifest SHA-256 entries. Two
+fresh Phase A runs over the full histories reproduced the frozen output SHA-256
+`ce2075b074445df593ac168e82760392bf9c841c9fbdf481b7c0b9ead72bda7a` and
+identical context output files for all 407 questions. The independent scorer
+reported the same G1–G6 results, including the three failures, using the
+original automatic requests. The replay cached pure lexical functions without
+changing input rows or proof rules.
 
 The structured API verifier uses a separate rule and can be checked with
 `python -m pytest -q tests/test_product_evidence_v1_candidate.py`.
@@ -25,12 +35,17 @@ The structured API verifier uses a separate rule and can be checked with
   are adjudicated. The production structured verifier supports an explicit
   negative assertion under `structured-assertion-v1`.
 - Classify an absent date as an incomplete proof when other premises are
-  observed. A metadata timestamp can qualify only under a defined, auditable
+  observed. The six affected frozen records currently carry zero witness
+  spans. Review and attach their existing source spans before reclassifying
+  them. A metadata timestamp can qualify only under a defined, auditable
   rule binding it to the same event, with the authorized source and its
   provenance identified. Keep the original v1.1 annotation immutable.
 - Require support for every element of a list. Record the existence of a
   complete proof separately from the limit on how many passages this verifier
-  can combine. Confirm these fields case by case before adopting v1.2 totals.
+  can combine. Applying the two-passage limit to the one previously counted
+  five-passage composition would lower the representable LoCoMo ceilings to
+  184/275 for top-eight retrieval and 207/275 for full history. Confirm these
+  fields case by case before adopting v1.2 totals.
 
 Missing rules include session date resolution, numeric addition and
 subtraction, composition beyond two sentences, temporal proximity and time

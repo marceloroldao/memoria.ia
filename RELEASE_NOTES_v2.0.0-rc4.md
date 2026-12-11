@@ -41,7 +41,7 @@ term. Its single visit does not establish frequency.
 | G3 | Evidence precision ≥ 50% LME and ≥ 30% LoCoMo | 4/6 and 1/6 |
 | G4 | Mean context ≤ 800 tokens | 0.7 reported |
 | G5 | False abstention ≤ 10% | 311/322 |
-| G6 | Two byte-identical runs and context outputs | Run JSONL bytes match; the frozen report records context parity |
+| G6 | Two byte-identical runs and context outputs | Reproduced over all 407 rows and context files in two fresh runs |
 
 The frozen annotation has 213/322 complete representable proofs in top-eight
 retrieval and 236/322 in the full history. The 322 answerable cases partition
