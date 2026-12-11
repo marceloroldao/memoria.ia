@@ -202,6 +202,37 @@ for the qualified object and for the reason is missing. Keep this failure
 visible when evaluating a request representation that preserves qualifiers
 and the question's answer type.
 
+### Topic constraints and explicit reasons
+
+Add `--question-constraints` to the full-conversation replay. The topic
+control reads the qualifier introduced by `about`, `concerning`, or
+`regarding` in the question. It checks ordered, stemmed terms after the
+same class of marker in the selected phrase. The reason control recognizes
+questions starting with `why` or `what is/was the reason` and requires an
+explicit reason or purpose marker with at least two content tokens in the
+same phrase. Both controls run at candidate matching time so the search can
+continue to later passages. The experiment holds speakers, requests, and
+scoring labels fixed. Topic rules applied to 18 questions, reason rules to
+12, and both applied to 2.
+
+| Condition | Exact labelled turns (275 answerable) | Abstentions (275 answerable) | Emissions (82 labelled unanswerable) |
+| --- | ---: | ---: | ---: |
+| Recorded speaker | 7 | 259 | 1 |
+| Keep topic | 7 | 259 | 0 |
+| Require an explicit reason marker | 6 | 260 | 0 |
+| Keep topic and require a marker | 6 | 260 | 0 |
+
+The topic constraint suppressed the observed wrong-workshop emission while
+retaining all seven labelled-turn hits. The reason constraint also suppressed
+that emission and discarded one labelled-turn hit. In the discarded hit,
+the speaker described what she hoped to learn in the next sentence of the
+same turn. The failure case informed
+the experiment, so this result needs independent validation. The topic check
+uses limited wording and may miss paraphrases. A reason marker can miss
+implicit explanations and does not establish a causal relation on its own.
+The experiment measures evidence selection only and leaves the production
+architecture, the frozen baseline, and the RC4 acceptance thresholds intact.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

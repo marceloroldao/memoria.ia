@@ -1,9 +1,10 @@
-"""Replay the LoCoMo pilot with speaker binding and a swapped-speaker control."""
+"""Replay the LoCoMo pilot with experimental speaker and question constraints."""
 
 from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 from functools import lru_cache
 import hashlib
 from importlib.metadata import version
@@ -27,6 +28,38 @@ _FILES = {
     "teto-manifesto.json": "a0131510c78bf1dc1a57e3066642cc12ec55fbaa35721dd1c72cf2c7b217701f",
 }
 _ARMS = ("baseline", "source_speaker", "swapped_speaker")
+_CONSTRAINT_ARMS = ("keep_topic", "require_reason", "keep_topic_and_reason")
+_TOPIC = re.compile(r"\b(?:about|concerning|regarding)\s+([^?!.;]+)", re.IGNORECASE)
+_REASON_QUESTION = re.compile(r"^\s*(?:why\b|what\s+(?:was|is)\s+the\s+reason\b)", re.IGNORECASE)
+_REASON_CUE = re.compile(r"\b(?:because|so\s+that|in\s+order\s+to)\s+([^?!.;]+)", re.IGNORECASE)
+
+
+def _topic(text: str, normalize) -> tuple[str, ...]:
+    match = _TOPIC.search(text)
+    return normalize(match[1]) if match else ()
+
+
+def _contains_topic(phrase: str, topic: tuple[str, ...], normalize) -> bool:
+    for match in _TOPIC.finditer(phrase):
+        terms = normalize(match[1])
+        if any(terms[i:i + len(topic)] == topic for i in range(len(terms) - len(topic) + 1)):
+            return True
+    return False
+
+
+def _match_with_constraints(original, sessions, topic, reason_required, normalize):
+    def match(request, triple, paraphrases, *, ablate=None):
+        result = original(request, triple, paraphrases, ablate=ablate)
+        if not result["matched"]:
+            return result
+        phrase = sessions[triple["session"]][triple["phrase"]]["texto"]
+        if topic and not _contains_topic(phrase, topic, normalize):
+            return {**result, "matched": False, "reason": "question_topic_missing"}
+        if reason_required and not any(len(normalize(cue[1])) >= 2 for cue in _REASON_CUE.finditer(phrase)):
+            return {**result, "matched": False, "reason": "explicit_reason_missing"}
+        return result
+
+    return match
 
 
 def _record_result(result: dict, sessions: list, turns: list) -> dict:
@@ -61,7 +94,12 @@ def _score(rows: dict, labels: dict) -> dict:
     return dict(counts)
 
 
-def evaluate(lab: Path, dataset: Path) -> dict:
+def _labelled_turn_hits(rows: dict, labels: dict) -> set[str]:
+    return {key for key, row in rows.items() if labels[key]["answerable"]
+            and any(turn in labels[key]["evidence"] for _, turn in row["items"])}
+
+
+def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) -> dict:
     for name, expected in _FILES.items():
         if hashlib.sha256((lab / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"frozen input changed: {name}")
@@ -74,6 +112,7 @@ def evaluate(lab: Path, dataset: Path) -> dict:
 
     extractor.verb_base = lru_cache(maxsize=16384)(extractor.verb_base)
     extractor.head_verb = lru_cache(maxsize=16384)(extractor.head_verb)
+    import assembly
     import compreensao_worker as worker
 
     manifest = {
@@ -85,10 +124,17 @@ def evaluate(lab: Path, dataset: Path) -> dict:
     keys_by_sample: dict[str, list[str]] = {}
     for key in manifest:
         keys_by_sample.setdefault(key.partition("::")[0], []).append(key)
-    outputs: dict[str, dict] = {arm: {} for arm in _ARMS}
+    arms = _ARMS + _CONSTRAINT_ARMS if question_constraints else _ARMS
+    outputs: dict[str, dict] = {arm: {} for arm in arms}
     labels = {}
     data_hashes = {}
     original_coreference = worker.resolve_pronouns_in_triples
+    original_match = assembly.match_triple
+    constraint_counts = Counter(topic=0, reason=0, both=0)
+
+    @lru_cache(maxsize=32768)
+    def normalize(text: str) -> tuple[str, ...]:
+        return tuple(common.stem(token) for token in common.tokenize(text) if token not in common.STOPWORDS)
 
     for sample, keys in sorted(keys_by_sample.items()):
         data = (dataset / "locomo" / "conversations" / f"{sample}.json").read_bytes()
@@ -109,6 +155,18 @@ def evaluate(lab: Path, dataset: Path) -> dict:
             "source_speaker": {a: common.tokenize(a), b: common.tokenize(b)},
             "swapped_speaker": {a: common.tokenize(b), b: common.tokenize(a)},
         }
+        if question_constraints:
+            for arm in _CONSTRAINT_ARMS:
+                token_maps[arm] = token_maps["source_speaker"]
+            constraints = {
+                key: (_topic(manifest[key]["question_text"], normalize),
+                      bool(_REASON_QUESTION.match(manifest[key]["question_text"])))
+                for key in keys
+            }
+            for topic, reason in constraints.values():
+                constraint_counts["topic"] += bool(topic)
+                constraint_counts["reason"] += reason
+                constraint_counts["both"] += bool(topic) and reason
 
         def bind(triples: list, links: list) -> list:
             bound = []
@@ -120,16 +178,27 @@ def evaluate(lab: Path, dataset: Path) -> dict:
                 bound.append(triple)
             return bound
 
-        for arm in _ARMS:
+        for arm in arms:
             names = token_maps.get(arm, {})
             resolver = bind if names else original_coreference
             with patch.object(worker, "resolve_pronouns_in_triples", resolver):
                 for key in sorted(keys):
                     row = requests[key]
-                    result = worker.verify_question(
-                        manifest[key]["question_text"], sessions, row["request"],
-                        coref_by_session=row.get("coref_by_session"), cache_keys=cache_keys,
-                    )
+                    guard = nullcontext()
+                    if arm in _CONSTRAINT_ARMS:
+                        raw_topic, raw_reason = constraints[key]
+                        topic = raw_topic if arm != "require_reason" else ()
+                        require_reason = raw_reason and arm != "keep_topic"
+                        if not topic and not require_reason:
+                            outputs[arm][key] = outputs["source_speaker"][key]
+                            continue
+                        matcher = _match_with_constraints(original_match, sessions, topic, require_reason, normalize)
+                        guard = patch.object(assembly, "match_triple", matcher)
+                    with guard:
+                        result = worker.verify_question(
+                            manifest[key]["question_text"], sessions, row["request"],
+                            coref_by_session=row.get("coref_by_session"), cache_keys=cache_keys,
+                        )
                     outputs[arm][key] = _record_result(result, sessions, turns)
 
         for key, label in label_by_key.items():
@@ -153,16 +222,31 @@ def evaluate(lab: Path, dataset: Path) -> dict:
             "lost_emissions": sum(not row["items"] and bool(baseline[key]["items"]) for key, row in output.items()),
             "selected_evidence_sha256": digest,
         }
-    return {"questions": 357, "answerable": 275, "unanswerable": 82,
-            "nltk_version": version("nltk"), "dataset_sha256": data_hashes, "arms": results}
+    report = {"questions": 357, "answerable": 275, "unanswerable": 82,
+              "nltk_version": version("nltk"), "dataset_sha256": data_hashes, "arms": results}
+    if question_constraints:
+        report["question_constraint_coverage"] = dict(constraint_counts)
+        control = outputs["source_speaker"]
+        control_hits = _labelled_turn_hits(control, labels)
+        for arm in _CONSTRAINT_ARMS:
+            arm_hits = _labelled_turn_hits(outputs[arm], labels)
+            results[arm]["retained_source_speaker_turn_hits"] = len(control_hits & arm_hits)
+            results[arm]["new_labelled_turn_hits"] = len(arm_hits - control_hits)
+            results[arm]["blocked_source_speaker_unanswerable_emissions"] = sum(
+                not labels[key]["answerable"] and bool(row["items"]) and not outputs[arm][key]["items"]
+                for key, row in control.items()
+            )
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab-directory", required=True, type=Path)
     parser.add_argument("--dataset-directory", required=True, type=Path)
+    parser.add_argument("--question-constraints", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.lab_directory, args.dataset_directory), indent=2, sort_keys=True))
+    print(json.dumps(evaluate(args.lab_directory, args.dataset_directory,
+                              question_constraints=args.question_constraints), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
