@@ -316,3 +316,57 @@ def test_companion_binding_with_space_before_question_mark(replay_with_frozen_wo
     question = "Why did Iris sign up for the course about solar cells with Leo ?"
     event = "I signed up for a course about solar cells with Leo."
     assert replay_with_frozen_worker(question, [f"{event} {REASON}"]) == []
+
+
+DATED_QUESTION = "Why did Iris sign up on 2025-03-04 for the course concerning solar cells?"
+DATED_EVENT = "I signed up on 2025-03-04 for a course about solar cells."
+
+
+@pytest.mark.parametrize(("question", "source"), [
+    pytest.param(DATED_QUESTION, "I signed up for a course about solar cells because I wanted lab credit.",
+                 id="date-missing"),
+    pytest.param(DATED_QUESTION,
+                 "I signed up on 2025-03-05 for a course about solar cells because I wanted lab credit.",
+                 id="a-different-date"),
+    pytest.param(DATED_QUESTION, "I signed up for a course about solar cells because I had a lab on 2025-03-04.",
+                 id="date-of-motive-only"),
+    pytest.param(DATED_QUESTION, "I signed up for a course about solar cells on 2025-03-04 because I wanted credit.",
+                 id="late-date-attachment-ambiguous"),
+    pytest.param(DATED_QUESTION.replace("2025-03-04", "2025-02-30"),
+                 "I signed up on 2025-02-30 for a course about solar cells because I wanted lab credit.",
+                 id="invalid-date"),
+    pytest.param(DATED_QUESTION.replace("2025-03-04", "Tuesday"),
+                 "I signed up for a course about solar cells because I wanted lab credit.",
+                 id="weekday-without-resolved-date"),
+])
+def test_dated_question_requires_explicit_event_date(replay_with_frozen_worker, question, source):
+    assert replay_with_frozen_worker(question, [source]) == []
+
+
+def test_explicit_date_distinguishes_registrations(replay_with_frozen_worker):
+    other_date = "I signed up on 2025-03-05 for a course about solar cells because I wanted lab credit."
+    evidence = replay_with_frozen_worker(DATED_QUESTION, [other_date, f"{DATED_EVENT} {REASON}"])
+    assert evidence == [(1, DATED_EVENT), (2, REASON)]
+
+
+def test_dated_causal_paraphrase_keeps_companion_and_motive(replay_with_frozen_worker):
+    question = "What led Iris to sign up on 2025-03-04 for the course about solar cells with Leo?"
+    event = "I signed up on 2025-03-04 together with Leo for a course about solar cells."
+    assert replay_with_frozen_worker(question, [f"{event} {REASON}"]) == [(0, event), (1, REASON)]
+
+
+@pytest.mark.parametrize("other_event", [
+    PARAPHRASED_EVENT,
+    "I signed up on Tuesday for a course about solar cells.",
+    "I signed up for a course about solar cells on 2025-03-04.",
+])
+def test_unresolved_date_can_still_leave_a_competing_event(replay_with_frozen_worker, other_event):
+    assert replay_with_frozen_worker(DATED_QUESTION, [other_event, f"{DATED_EVENT} {REASON}"]) == []
+
+
+def test_session_date_cannot_supply_registration_date(diagnostic):
+    phrases = [[{"texto": PARAPHRASED_EVENT, "turno": 0}, {"texto": REASON, "turno": 0}]]
+    turns = [[{"speaker": "Iris", "text": f"{PARAPHRASED_EVENT} {REASON}", "session_date": "2025-03-04"}]]
+    check, ambiguous = diagnostic._registration_reason(DATED_QUESTION, phrases, turns, tokenize, tokenize)
+    assert check is not None and not ambiguous
+    assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) is None

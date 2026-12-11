@@ -450,6 +450,41 @@ turns. The anticipation ablation retained 7/275. Two repetitions
 agreed on all counts and evidence digests. The frozen 407-question
 Phase A replay and contexts also matched byte for byte.
 
+### Event dates and competing registrations
+
+At `9ab432c` a date between the question's registration verb and
+object could send the request through the lexical topic-and-reason
+control. Six agent-authored cases emitted evidence despite a missing,
+different, invalid or unresolved event date. The old selection also
+returned the reason for the wrong date when two registrations had the
+same speaker, activity and topic.
+
+The strict arm accepts a valid ISO calendar date immediately after
+the registration action. The requested date must occur in that
+position in the original event sentence. A different explicit date
+distinguishes registrations. Undated mentions, weekdays without a
+resolved calendar date, and dates attached ambiguously to the topic
+can still compete for the event. The rule keeps the same speaker,
+companion, predicate, topic, and reason checks. Session timestamps
+and dates inside a motive provide no evidence of registration time.
+
+The six unsupported emissions now return empty context. Two authored
+positive cases select the two original sentences with a same-turn
+reason. One distinguishes similar events by date and the other also
+checks a named companion under a causal paraphrase. These controls
+use prepared event requests. The grammar excludes other date formats
+and relative dates. The separate audit of the six frozen session-date
+cases again found four that required separate evidence of event time.
+
+Two 357-question LoCoMo replays found zero registration questions
+with a temporal qualifier in this position. The remaining arms and
+the strict arm retained their selected-evidence digests. The strict
+arm recovered 6/275 labelled turns, with 260/275 abstentions among
+labelled answerable questions and 0/82 emissions among labelled
+unanswerable questions. The frozen baseline recovered 1/275 labelled
+turns. Its full 407-question Phase A replay and contexts reproduced
+byte for byte.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
