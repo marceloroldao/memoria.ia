@@ -1,15 +1,17 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import hmac
 import json
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .evidence_core import EvidenceCore
 from .evidence_state import EvidenceCorePersistence, EvidenceStateReceipt
+from .verified_calculation import verify_calculation
+from .verified_evidence import Polarity, verify_relation
 
 
 class EvidenceRelationRequest(BaseModel):
@@ -37,6 +39,23 @@ class EvidenceInferRequest(BaseModel):
     min_origin_reliability: float | None = Field(default=None, ge=0.0, le=1.0)
     reliability_metric: str = Field(default="posterior", pattern="^(posterior|wilson)$")
     factual_only: bool = False
+
+
+class EvidenceVerifyRequest(BaseModel):
+    subject: str = Field(min_length=1, max_length=512)
+    predicate: str = Field(min_length=1, max_length=128)
+    object: str = Field(min_length=1, max_length=512)
+    polarity: Polarity = "positive"
+    namespace: str | None = Field(default=None, max_length=256)
+    epoch: int | None = Field(default=None, ge=0)
+
+
+class EvidenceCalculationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subject: str = Field(min_length=1, max_length=512)
+    namespace: str | None = Field(default=None, max_length=256)
+    epoch: int | None = Field(default=None, ge=0)
 
 
 @dataclass(slots=True)
@@ -142,6 +161,14 @@ def attach_evidence_routes(
             "persistence": receipt.as_dict(),
         }
 
+    @app.post("/api/v1/evidence/verified", dependencies=[Depends(require_admin)])
+    def verified(request: EvidenceVerifyRequest):
+        return [asdict(proof) for proof in verify_relation(service.core, **request.model_dump())]
+
+    @app.post("/api/v1/evidence/verified-calculation", dependencies=[Depends(require_admin)])
+    def verified_calculation(request: EvidenceCalculationRequest):
+        return [asdict(proof) for proof in verify_calculation(service.core, **request.model_dump())]
+
     @app.post("/api/v1/evidence/infer", dependencies=[Depends(require_admin)])
     def infer(request: EvidenceInferRequest):
         try:
@@ -180,6 +207,7 @@ def attach_evidence_routes(
                     "predicates": list(path.predicates),
                     "evidence_ids": list(path.evidence_ids),
                     "source_texts": list(path.source_texts),
+                    "evidence_verified": False,
                     "origins_by_edge": [list(items) for items in path.origins_by_edge],
                     "confidences": list(path.confidences),
                     "reliabilities": list(path.reliabilities),
