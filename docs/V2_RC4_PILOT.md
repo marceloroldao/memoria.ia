@@ -12,9 +12,10 @@ frozen `experiments/teste2` directory to validate manifest coverage, reconcile
 the evidence ceiling, compare serialized runs, and summarize the recorded
 counter-tests. Running the research fixture runner twice checks matcher
 replay independently of the stored report. Both fresh fixture runs passed
-21/21 with identical result bytes. The four frozen counter-test output files
-contain 79 abstentions and zero emissions. Those files hold results rather
-than the exact altered requests, so this audit validates the recorded outcome.
+21/21 with identical result bytes. Across the four frozen counter-test runs,
+all 79 abstention rows have a corresponding empty context file. These
+artifacts contain results. Replaying the counter-tests requires the exact
+altered requests or the versioned generator that produced them.
 
 The original dataset inputs matched all 407 manifest SHA-256 entries. Two
 fresh Phase A runs over the full histories reproduced the frozen output SHA-256

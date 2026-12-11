@@ -83,6 +83,15 @@ def audit(directory: Path) -> dict:
         rows = jsonl(read(f"run-teto-vazio2-{variant}.jsonl"), "question_key")
         if len(rows) != expected or not rows.keys() <= manifest.keys():
             raise ValueError(f"incorrect counter-test coverage for {variant}")
+        paths = sorted((directory / f"teto-vazio2-{variant}").glob("compreensao_*.json"))
+        contexts = [json.loads(path.read_bytes()) for path in paths]
+        by_key = {context["question_key"]: context for context in contexts}
+        if len(contexts) != expected or by_key.keys() != rows.keys():
+            raise ValueError(f"run and context identifiers disagree for {variant}")
+        for key, row in rows.items():
+            items = by_key[key]["items"]
+            if not isinstance(items, list) or bool(items) == row["abstained"]:
+                raise ValueError(f"run and context output disagree for {variant}")
         negative_cases[variant] = {
             "cases": expected,
             "emissions": sum(not row["abstained"] for row in rows.values()),
