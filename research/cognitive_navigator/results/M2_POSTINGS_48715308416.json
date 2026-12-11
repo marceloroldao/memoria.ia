@@ -1,0 +1,383 @@
+{
+  "protocol": "mcn-postings-v1",
+  "seed": 20261211,
+  "repeats": 9,
+  "llm_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "index_build_ms": 0.098623,
+      "unique_addresses": 211,
+      "posting_memberships": 400,
+      "process_peak_rss_kib": 24164,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "matches": 1,
+          "scan_median_us": 25.241,
+          "indexed_median_us": 15.733,
+          "scan_samples_us": [
+            30.513,
+            26.625,
+            43.81,
+            25.576,
+            24.941,
+            25.241,
+            24.784,
+            24.878,
+            24.275
+          ],
+          "indexed_samples_us": [
+            23.732,
+            19.307,
+            19.38,
+            16.355,
+            15.733,
+            14.104,
+            13.942,
+            13.74,
+            13.869
+          ]
+        },
+        {
+          "probe": "missing",
+          "status": "unresolved",
+          "matches": 0,
+          "scan_median_us": 20.436,
+          "indexed_median_us": 0.905,
+          "scan_samples_us": [
+            21.456,
+            25.532,
+            20.417,
+            20.397,
+            20.472,
+            20.437,
+            20.363,
+            20.436,
+            20.241
+          ],
+          "indexed_samples_us": [
+            1.194,
+            0.932,
+            1.012,
+            0.784,
+            0.905,
+            0.8,
+            0.883,
+            0.807,
+            0.907
+          ]
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "matches": 0,
+          "scan_median_us": 209.789,
+          "indexed_median_us": 3.21,
+          "scan_samples_us": [
+            208.985,
+            221.444,
+            210.219,
+            209.789,
+            220.788,
+            217.244,
+            205.524,
+            204.626,
+            206.11
+          ],
+          "indexed_samples_us": [
+            3.707,
+            3.21,
+            4.33,
+            3.152,
+            4.304,
+            3.132,
+            3.687,
+            2.886,
+            3.12
+          ]
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "matches": 2,
+          "scan_median_us": 32.083,
+          "indexed_median_us": 29.169,
+          "scan_samples_us": [
+            33.728,
+            32.505,
+            31.376,
+            32.867,
+            31.296,
+            32.083,
+            30.842,
+            32.253,
+            30.932
+          ],
+          "indexed_samples_us": [
+            32.045,
+            28.892,
+            31.254,
+            43.517,
+            31.372,
+            28.287,
+            28.77,
+            28.022,
+            29.169
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1000,
+      "index_build_ms": 0.920708,
+      "unique_addresses": 2009,
+      "posting_memberships": 4000,
+      "process_peak_rss_kib": 25060,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "matches": 1,
+          "scan_median_us": 208.03,
+          "indexed_median_us": 15.748,
+          "scan_samples_us": [
+            212.105,
+            210.042,
+            208.03,
+            219.702,
+            206.31,
+            205.912,
+            205.003,
+            221.413,
+            206.515
+          ],
+          "indexed_samples_us": [
+            19.23,
+            15.744,
+            15.584,
+            19.408,
+            18.801,
+            15.748,
+            14.877,
+            14.653,
+            18.33
+          ]
+        },
+        {
+          "probe": "missing",
+          "status": "unresolved",
+          "matches": 0,
+          "scan_median_us": 202.662,
+          "indexed_median_us": 0.896,
+          "scan_samples_us": [
+            202.662,
+            208.61,
+            210.989,
+            201.637,
+            202.53,
+            202.336,
+            201.722,
+            211.413,
+            203.861
+          ],
+          "indexed_samples_us": [
+            1.048,
+            0.896,
+            1.829,
+            0.896,
+            0.883,
+            0.784,
+            1.028,
+            0.79,
+            1.218
+          ]
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "matches": 0,
+          "scan_median_us": 2265.589,
+          "indexed_median_us": 4.606,
+          "scan_samples_us": [
+            2264.825,
+            2327.183,
+            2267.5,
+            2265.589,
+            2261.735,
+            2272.848,
+            2252.994,
+            2230.78,
+            2269.155
+          ],
+          "indexed_samples_us": [
+            5.139,
+            3.332,
+            5.103,
+            3.343,
+            4.932,
+            3.144,
+            4.606,
+            3.044,
+            4.903
+          ]
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "matches": 2,
+          "scan_median_us": 221.571,
+          "indexed_median_us": 29.987,
+          "scan_samples_us": [
+            228.085,
+            224.545,
+            238.188,
+            221.571,
+            220.411,
+            220.199,
+            230.49,
+            219.506,
+            218.568
+          ],
+          "indexed_samples_us": [
+            33.51,
+            29.404,
+            34.031,
+            29.916,
+            30.32,
+            28.47,
+            38.062,
+            29.987,
+            29.537
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10000,
+      "index_build_ms": 16.263511,
+      "unique_addresses": 19535,
+      "posting_memberships": 40000,
+      "process_peak_rss_kib": 33056,
+      "probes": [
+        {
+          "probe": "rare",
+          "status": "candidates",
+          "matches": 1,
+          "scan_median_us": 2104.143,
+          "indexed_median_us": 35.611,
+          "scan_samples_us": [
+            2097.96,
+            2152.158,
+            2096.801,
+            2118.79,
+            2112.814,
+            2095.064,
+            2104.143,
+            2103.227,
+            2114.898
+          ],
+          "indexed_samples_us": [
+            48.591,
+            20.606,
+            41.715,
+            17.893,
+            37.931,
+            18.016,
+            37.406,
+            24.08,
+            35.611
+          ]
+        },
+        {
+          "probe": "missing",
+          "status": "unresolved",
+          "matches": 0,
+          "scan_median_us": 2104.573,
+          "indexed_median_us": 3.624,
+          "scan_samples_us": [
+            2104.573,
+            2151.951,
+            2167.455,
+            2070.859,
+            2171.458,
+            2076.228,
+            2112.801,
+            2089.613,
+            2100.441
+          ],
+          "indexed_samples_us": [
+            4.145,
+            1.205,
+            3.765,
+            0.934,
+            3.624,
+            0.908,
+            4.089,
+            1.114,
+            4.128
+          ]
+        },
+        {
+          "probe": "broad",
+          "status": "bounded",
+          "matches": 0,
+          "scan_median_us": 26363.333,
+          "indexed_median_us": 19.16,
+          "scan_samples_us": [
+            26289.422,
+            26116.933,
+            25995.089,
+            26363.333,
+            31707.735,
+            26706.588,
+            26653.416,
+            26463.616,
+            26282.732
+          ],
+          "indexed_samples_us": [
+            21.69,
+            3.862,
+            22.103,
+            3.87,
+            20.161,
+            4.306,
+            21.219,
+            4.868,
+            19.16
+          ]
+        },
+        {
+          "probe": "multi",
+          "status": "candidates",
+          "matches": 2,
+          "scan_median_us": 2199.988,
+          "indexed_median_us": 54.74,
+          "scan_samples_us": [
+            2188.373,
+            2207.84,
+            2199.988,
+            2193.841,
+            2192.847,
+            2215.959,
+            2230.227,
+            2179.337,
+            2238.994
+          ],
+          "indexed_samples_us": [
+            65.335,
+            32.961,
+            60.219,
+            32.919,
+            56.946,
+            31.552,
+            54.858,
+            31.902,
+            54.74
+          ]
+        }
+      ]
+    }
+  ]
+}
