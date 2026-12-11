@@ -1,8 +1,5 @@
 name: MCN M2 R7 native temporal live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/temporal_m2.py']
   workflow_dispatch:
 permissions:
   contents: read
