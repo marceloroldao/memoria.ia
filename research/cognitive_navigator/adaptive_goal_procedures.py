@@ -104,14 +104,19 @@ class AdaptiveRouter:
                     b["previous"]=seqs[-2];continue
                 key=(a["entity"],a["sequence"])
                 if op=="property_names_at":
-                    names[key]=select_name(b["property"],tools.call(op,a))
+                    discovered=tools.call(op,a)
+                    if self.guard and discovered["status"]!="labels_only":
+                        return fail("canonical_vocabulary_unconfirmed")
+                    names[key]=select_name(b["property"],discovered)
                     if key in queried and queried[key]!=names[key]:return fail("new_vocabulary_requires_replan")
                     continue
                 if op=="property_at":
                     # Host guard: before EACH property coordinate check scoped
                     # label ambiguity. Existing discoveries reused per coordinate.
                     if self.guard and key not in names:
-                        names[key]=select_name(b["property"],tools.call("property_names_at",a))
+                        discovered=tools.call("property_names_at",a)
+                        if discovered["status"]!="labels_only":return fail("canonical_vocabulary_unconfirmed")
+                        names[key]=select_name(b["property"],discovered)
                     ref=step["args"]["property"]
                     a["property"]=names[key] if self.guard or ref=="$discovered" else b["property"]
                     queried[key]=a["property"]

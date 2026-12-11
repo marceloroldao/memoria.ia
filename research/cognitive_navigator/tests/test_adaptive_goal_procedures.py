@@ -25,3 +25,18 @@ def test_revision_rejects_unseen_and_negated():
     class Tools:trace=[];cutoff=80
     for q in ("Não consulte o código de alpha na penúltima revisão do registro de propriedades.","Qual o código?"):
         assert router.run(q,Tools())["reason"]=="unknown_goal"
+
+def test_uncertain_vocabulary_never_selects_unconfirmed_coordinate():
+    base,report,digest=fixture()
+    router=AdaptiveRouter(base,revise(base,report,source_sha=digest,host_approved=True),report,digest)
+    class Tools:
+        cutoff=80
+        def __init__(self):self.trace=[]
+        def call(self,n,a):
+            self.trace.append(n)
+            if n=="timeline":return {"sequences":[10,30,80]}
+            if n=="property_names_at":return {"status":"unresolved","reason":"identity_uncertain","property_names":[]}
+            raise AssertionError("unconfirmed property queried")
+    t=Tools();out=router.run("Consulte o número de alpha na penúltima revisão do registro de propriedades.",t)
+    assert out["reason"]=="canonical_vocabulary_unconfirmed" and not out["packets"]
+    assert t.trace==["timeline","property_names_at"]
