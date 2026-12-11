@@ -1,0 +1,41 @@
+name: MCN compact raw BDR benchmark
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/bench_compact_observations.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Checkout exact BDR v1.2 RC4 dependency
+        run: |
+          git clone --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git "$RUNNER_TEMP/bdr"
+          test "$(git -C "$RUNNER_TEMP/bdr" rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+      - name: Build native library and Memoria binding
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev
+          cmake -S "$RUNNER_TEMP/bdr" -B "$RUNNER_TEMP/bdr-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+          cmake --build "$RUNNER_TEMP/bdr-build" --target bdr_v1_candidate -j2
+          MEMORIA_BUILD_BDR=1 BDR_INCLUDE_DIR="$RUNNER_TEMP/bdr/experimental/api_v86/include" BDR_LIBRARY_FILE="$RUNNER_TEMP/bdr-build/experimental/api_v86/libbdr.a" python -m pip install -e '.[test]'
+          python -c 'from memoria_resolutiva.bdr_store import native_bdr_available; assert native_bdr_available()'
+      - name: Compact journal invariants and process exit
+        env:
+          MCN_REQUIRE_BDR: '1'
+        run: python -m pytest -q research/cognitive_navigator/tests/test_compact_observations.py
+      - run: python -m research.cognitive_navigator.bench_compact_observations
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-compact-raw
+          path: benchmark-results/mcn-compact-raw.json
+          if-no-files-found: error
