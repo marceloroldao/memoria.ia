@@ -1,0 +1,479 @@
+{
+  "protocol": "mcn-m2-guided-v1",
+  "model": "gpt-6.1-terra",
+  "regression_seed": "5165214194238028408",
+  "holdout_seed": "11786771142990566923",
+  "max_provider_calls": 14,
+  "cases": [
+    {
+      "case": {
+        "name": "indirect",
+        "facts": [
+          "Minha bicicleta se chama Nexcc6880ddec3d.",
+          "Nexcc6880ddec3d está guardada no depósito Nex5fb9e2b8d43b.",
+          "O código do depósito Nex5fb9e2b8d43b é Valf920eeed8815.",
+          "O depósito Nexb707e512cfd1 tem código Val390b9a6ae0ae.",
+          "Meu patinete se chama Nex6b4d88d8dfc1."
+        ],
+        "question": "Qual é o código do depósito onde está minha bicicleta? Responda apenas com o código.",
+        "expected": "Valf920eeed8815",
+        "status": "answered",
+        "required": [
+          0,
+          1,
+          2
+        ]
+      },
+      "observation_ids": [
+        "structural-event:1e5dd0201be86d2d40d030504fc6fc7d1675a649",
+        "structural-event:3b7d74aa854a45edc81e06304165175de79978f4",
+        "structural-event:59360f01da6f4ea71dfaf7e39e91e7ace46d3840",
+        "structural-event:854cc76b8d3382c319f34b4fc6ab42b90b7fcb57",
+        "structural-event:f8dfbb4fa4b02bcaa61003c1e179789bff9dcfdd"
+      ],
+      "result": {
+        "status": "budget_exhausted",
+        "answer": "",
+        "citations": [],
+        "metrics": {
+          "model_calls": 6,
+          "tool_calls": 6,
+          "input_bytes": 23410,
+          "input_tokens": 5952,
+          "output_tokens": 215,
+          "usage_complete": true,
+          "model_ms": 8421.014888000005,
+          "navigation_ms": 0.824680000004463,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "duplicate_searches": 0,
+          "no_progress_rounds": 0,
+          "elapsed_ms": 8422.193653
+        }
+      },
+      "score": {
+        "correct": false,
+        "required_evidence": false,
+        "passed": false
+      },
+      "logical_memory_unchanged": true,
+      "delivered": [
+        "structural-event:1e5dd0201be86d2d40d030504fc6fc7d1675a649",
+        "structural-event:3b7d74aa854a45edc81e06304165175de79978f4",
+        "structural-event:59360f01da6f4ea71dfaf7e39e91e7ace46d3840"
+      ],
+      "tool_trace": [
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "bicicleta"
+          },
+          "candidate_count": 1,
+          "candidate_ids": [
+            "trajectory:65004b12876531b992b09466b482ea19c19dd316"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:65004b12876531b992b09466b482ea19c19dd316"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        },
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "Nexcc6880ddec3d"
+          },
+          "candidate_count": 2,
+          "candidate_ids": [
+            "trajectory:cdcb9feb52104608b19d7eafbf19a48d120799da",
+            "trajectory:65004b12876531b992b09466b482ea19c19dd316"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:cdcb9feb52104608b19d7eafbf19a48d120799da"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        },
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "Nex5fb9e2b8d43b"
+          },
+          "candidate_count": 2,
+          "candidate_ids": [
+            "trajectory:cdcb9feb52104608b19d7eafbf19a48d120799da",
+            "trajectory:87415aaf273bd1d5ab476a06b84b47a54321947d"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:87415aaf273bd1d5ab476a06b84b47a54321947d"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        }
+      ],
+      "tool_audit": [
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "fcae9460c73f90c50cc85088e11e8145514954aceaa668bca2d805ff6068ef6e",
+          "response_sha256": "424abe24cea8509ce72e38777fb7abc47a072b4ba72ebe6624a08da0b8fbfcf4",
+          "output_bytes": 309,
+          "elapsed_ms": 0.12053100000031236
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "f6776c17d14bb41afda8a2de64db53e1e4a8cff0c1148ab0e4de30064a19f573",
+          "response_sha256": "0a3f0d404d36fc7c0b57afab9679ef8cb24efe6a49fd8d27b3bbf2e8599cf81b",
+          "output_bytes": 594,
+          "elapsed_ms": 0.1135410000010495
+        },
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "538cc8276c9d233b4cee36fbe30656a3609ea3b9fb7242ea3c2c054441de184d",
+          "response_sha256": "bab56583715f93bf0732a75f424ebe120cc128de33b369ac167fd986072ba04a",
+          "output_bytes": 518,
+          "elapsed_ms": 0.14675099999550412
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "f3bf261d1b7c739f9a0be10415172826ab0f6db78b5e8d3cd576c62be4ac4ddd",
+          "response_sha256": "fd575cae7a5acc765a44991709d37ca22ad38ce3419d6f7eed1f9c1f93f3a92d",
+          "output_bytes": 635,
+          "elapsed_ms": 0.10762200000158373
+        },
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "d253235ad7a48e69e1d66e59efe42ea6cfb704ea2e2874a458dfee746bdb1cea",
+          "response_sha256": "e046c83d9b817e0000bbc221fd47288172bcc117134046b835c9311540e31342",
+          "output_bytes": 518,
+          "elapsed_ms": 0.11267899999722886
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "e29648a810d1294a0c8f455bf107207a8883afa78048978f8b1bfe26acf180fc",
+          "response_sha256": "0a7429ff7124551c1882f2139d110c59ee0990e01843a8caad999d3b1d6d4b0b",
+          "output_bytes": 657,
+          "elapsed_ms": 0.10519799999997304
+        }
+      ],
+      "full_history_control": {
+        "result": {
+          "status": "citation_checked",
+          "answer": "Valf920eeed8815",
+          "citations": [
+            {
+              "observation_id": "structural-event:1e5dd0201be86d2d40d030504fc6fc7d1675a649",
+              "quote": "Minha bicicleta se chama Nexcc6880ddec3d."
+            },
+            {
+              "observation_id": "structural-event:3b7d74aa854a45edc81e06304165175de79978f4",
+              "quote": "Nexcc6880ddec3d está guardada no depósito Nex5fb9e2b8d43b."
+            },
+            {
+              "observation_id": "structural-event:59360f01da6f4ea71dfaf7e39e91e7ace46d3840",
+              "quote": "O código do depósito Nex5fb9e2b8d43b é Valf920eeed8815."
+            }
+          ]
+        },
+        "score": {
+          "correct": true,
+          "required_evidence": true,
+          "passed": true
+        },
+        "metrics": {
+          "model_calls": 1,
+          "input_tokens": 406,
+          "output_tokens": 193,
+          "usage_complete": true,
+          "elapsed_ms": 2791.768317000006
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "holdout_indirect",
+        "facts": [
+          "O laboratório Nexd7328aafc451 usa a senha Valb829263c54a2.",
+          "Meu microscópio é identificado como Nex9cfe28244931.",
+          "O laboratório Nexa851d1b672aa usa a senha Val6d0ddf1ff72b.",
+          "O equipamento Nex9cfe28244931 fica no laboratório Nexd7328aafc451.",
+          "Meu telescópio é identificado como Nex9726b1aaa196."
+        ],
+        "question": "Qual é a senha do laboratório onde fica meu microscópio? Responda somente a senha.",
+        "status": "answered",
+        "expected": "Valb829263c54a2",
+        "required": [
+          0,
+          1,
+          3
+        ]
+      },
+      "observation_ids": [
+        "structural-event:1f72aa8d096bafdb0925b0dc310656bcb8df5be6",
+        "structural-event:441b1bd7a9d9bdfbbe0c190e26673815187ae401",
+        "structural-event:665e4c01852eee335593a484dc4d4f0eccffb041",
+        "structural-event:7a8bd7964f12ef0efd44e6587d066efac32c45a7",
+        "structural-event:c0a48e94f427ca39496ba364413e9290fbeb2aee"
+      ],
+      "result": {
+        "status": "budget_exhausted",
+        "answer": "",
+        "citations": [],
+        "metrics": {
+          "model_calls": 6,
+          "tool_calls": 6,
+          "input_bytes": 23610,
+          "input_tokens": 6026,
+          "output_tokens": 215,
+          "usage_complete": true,
+          "model_ms": 7756.415063999995,
+          "navigation_ms": 0.799662999995121,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "duplicate_searches": 0,
+          "no_progress_rounds": 0,
+          "elapsed_ms": 7757.522711
+        }
+      },
+      "score": {
+        "correct": false,
+        "required_evidence": false,
+        "passed": false
+      },
+      "logical_memory_unchanged": true,
+      "delivered": [
+        "structural-event:1f72aa8d096bafdb0925b0dc310656bcb8df5be6",
+        "structural-event:441b1bd7a9d9bdfbbe0c190e26673815187ae401",
+        "structural-event:7a8bd7964f12ef0efd44e6587d066efac32c45a7"
+      ],
+      "tool_trace": [
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "microscópio"
+          },
+          "candidate_count": 1,
+          "candidate_ids": [
+            "trajectory:9682afa877583d352b8817802cc037daa4a9bebd"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:9682afa877583d352b8817802cc037daa4a9bebd"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        },
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "Nex9cfe28244931"
+          },
+          "candidate_count": 2,
+          "candidate_ids": [
+            "trajectory:9682afa877583d352b8817802cc037daa4a9bebd",
+            "trajectory:3fcdafc8adda7d76bf56b01ea466bb496b0158fa"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:3fcdafc8adda7d76bf56b01ea466bb496b0158fa"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        },
+        {
+          "operation": "locate_text",
+          "response_status": "ok",
+          "data_status": "candidates",
+          "arguments": {
+            "fragment": "Nexd7328aafc451"
+          },
+          "candidate_count": 2,
+          "candidate_ids": [
+            "trajectory:654e383b984a6e37759994594c5d53a1c4963a2f",
+            "trajectory:3fcdafc8adda7d76bf56b01ea466bb496b0158fa"
+          ]
+        },
+        {
+          "operation": "witnesses",
+          "response_status": "ok",
+          "data_status": "observed",
+          "arguments": {
+            "trajectory_id": "trajectory:654e383b984a6e37759994594c5d53a1c4963a2f"
+          },
+          "candidate_count": 0,
+          "candidate_ids": []
+        }
+      ],
+      "tool_audit": [
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "84dd0668106a37327b3b664075459feac8319cf0a82196564964e559042a5e17",
+          "response_sha256": "d667a2e85194b341fcfd9a5185cdccdc7288d5e202b0dd4be70e0e9523b272d0",
+          "output_bytes": 310,
+          "elapsed_ms": 0.09971299999733674
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "0d07bfd1c5c536a36ceab8ffeafcfd5255814ae8daafb5b18a36391ffdda4baf",
+          "response_sha256": "b2219f2cbab0d1efa8d53e90b3faf0453be8a5d91475806b5464902d2be91195",
+          "output_bytes": 630,
+          "elapsed_ms": 0.12915700000348806
+        },
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "f6f37ff101f3caf5b3cf8d47bf4075861da55bc3ceb5500334d028827b32a4e5",
+          "response_sha256": "763a8fe5a8fc91be805b8920fb17de92844afed33b99fd7137aa5db41ca8ebb8",
+          "output_bytes": 518,
+          "elapsed_ms": 0.11082700000031309
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "5674524849c9ec9495930b63149acd1a11104ee9ae4abb5a49687b920b500a93",
+          "response_sha256": "c517c1b0d416cb466ac1408ae60900e0d575c908270e97fa27b05b775cc20256",
+          "output_bytes": 665,
+          "elapsed_ms": 0.10132299999554562
+        },
+        {
+          "operation": "locate_text",
+          "status": "ok",
+          "request_sha256": "38201f434cf778c92125a068b80b8243d627a4cd6a94ea7f2089ba82579794ac",
+          "response_sha256": "ab37d1f24449054030c66fde6fec9c797223932882d09dc4df1e8696e582be4d",
+          "output_bytes": 518,
+          "elapsed_ms": 0.14911599999578584
+        },
+        {
+          "operation": "witnesses",
+          "status": "ok",
+          "request_sha256": "0caf1d360dc7877775aaaae2fbebf3161c716d7a3661db20de6a013112e3192a",
+          "response_sha256": "f0499691268a4cd43143c995072c3b8c29f5d6a24cae0cea202c7e9bd5d69632",
+          "output_bytes": 658,
+          "elapsed_ms": 0.10019199999788952
+        }
+      ],
+      "full_history_control": {
+        "result": {
+          "status": "citation_checked",
+          "answer": "Valb829263c54a2",
+          "citations": [
+            {
+              "observation_id": "structural-event:441b1bd7a9d9bdfbbe0c190e26673815187ae401",
+              "quote": "Meu microscópio é identificado como Nex9cfe28244931."
+            },
+            {
+              "observation_id": "structural-event:7a8bd7964f12ef0efd44e6587d066efac32c45a7",
+              "quote": "O equipamento Nex9cfe28244931 fica no laboratório Nexd7328aafc451."
+            },
+            {
+              "observation_id": "structural-event:1f72aa8d096bafdb0925b0dc310656bcb8df5be6",
+              "quote": "O laboratório Nexd7328aafc451 usa a senha Valb829263c54a2."
+            }
+          ]
+        },
+        "score": {
+          "correct": true,
+          "required_evidence": true,
+          "passed": true
+        },
+        "metrics": {
+          "model_calls": 1,
+          "input_tokens": 396,
+          "output_tokens": 189,
+          "usage_complete": true,
+          "elapsed_ms": 2966.090358000002
+        }
+      }
+    }
+  ],
+  "status": "completed",
+  "backend": "sqlite"
+}
