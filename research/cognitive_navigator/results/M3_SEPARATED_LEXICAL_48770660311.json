@@ -1,0 +1,1856 @@
+{
+  "protocol": "mcn-separated-lexical-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "direct",
+      "n": 1000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.8228289999863136
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.2891389999983858
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "alias_only",
+      "n": 1000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.8709420000059254
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.0882899999842266
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "alias_collision",
+      "n": 1000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.7430499999827589
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "ambiguous_vocabulary"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.0619189999943046
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "direct_collision",
+      "n": 1000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.6641310000077283
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "ambiguous_vocabulary"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.0640729999806808
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "foreign",
+      "n": 1000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.7716719999848465
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.254676000006839
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "future",
+      "n": 1000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.8674059999975725
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:9522f4bbfb21a9a795513f912bb835c6949bdec5",
+                "property_revision": "address-revision:b63f956cda1a0428ad85200421697dda7fd279b3",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:a5e16df782582fafb58ba9e7038122340a471324",
+                    "source_sha256": "7a64c7cbd23d6a3f843c36466a2f11f0972de3d22fdc6dc154e1d8d0780383db"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.223189000005732
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "wrong_witness",
+      "n": 1000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.7576220000089506
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.154369999994742
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "untyped",
+      "n": 1000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.7450020000021595
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor1000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.2130880000142952
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "direct",
+      "n": 10000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.8227800000213392
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.082789000013463
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "alias_only",
+      "n": 10000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.832384000005959
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.0674580000227252
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "alias_collision",
+      "n": 10000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.8826499999941007
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "ambiguous_vocabulary"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.1616099999969265
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "direct_collision",
+      "n": 10000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.926335999992034
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "ambiguous_vocabulary"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.147188000004462
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "foreign",
+      "n": 10000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.8456440000088605
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.181825000008075
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "future",
+      "n": 10000,
+      "expected_selected_unresolved": true,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "elapsed_ms": 0.8244010000169055
+        },
+        "separated": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false,
+              "lexical_binding": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "direct_typed_label_only",
+                "scope": "mcn-scale",
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão",
+                "property": "vazao",
+                "identity_revision": "address-revision:544810ba586a1688db265c74fffaad989a662c1c",
+                "property_revision": "address-revision:344965eb8128db51c2215bc45a20ae7919e14b8f",
+                "identity_uncertain": true,
+                "alias_coverage_complete": false,
+                "truth_verified": false,
+                "evidence": [
+                  {
+                    "observation_id": "structural-event:67d3936b5765913c8063821ddcb9e3a99ba3233d",
+                    "source_sha256": "2e56ba3734e201717e5897961b40a55f854d8800b2fcec808e074fbf3f81972f"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "property": "vazao"
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "previous_variant",
+          "passed": true,
+          "elapsed_ms": 2.17553600000997
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "wrong_witness",
+      "n": 10000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.8242320000135805
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.151675000016894
+        }
+      },
+      "logical_memory_unchanged": true
+    },
+    {
+      "kind": "untyped",
+      "n": 10000,
+      "expected_selected_unresolved": false,
+      "arms": {
+        "prior": {
+          "status": "unresolved",
+          "reason": "canonical_vocabulary_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 0.9137259999931757
+        },
+        "separated": {
+          "status": "unresolved",
+          "reason": "direct_lexical_unconfirmed",
+          "packets": [],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  71,
+                  99
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "direct_label_at",
+              "args": {
+                "entity": "compressor10000",
+                "sequence": 71,
+                "requested": "vazão"
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "direct_lexical_unconfirmed"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "elapsed_ms": 1.2831819999803429
+        }
+      },
+      "logical_memory_unchanged": true
+    }
+  ]
+}
