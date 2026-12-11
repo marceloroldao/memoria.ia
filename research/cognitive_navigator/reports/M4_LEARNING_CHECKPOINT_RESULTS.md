@@ -1,0 +1,10 @@
+# M4.0 Evidence-backed learning checkpoint — pilot
+
+Implementation 72a2ca1690aab5e7ad2ca68b9e96342cf70a10d8 and benchmark 70d684cf9b9cbb458086f7f230084458fc3cc82f.
+
+Local Python execution in temporary package, with M3.9 Navigator algorithm copied from branch, file-backed test mode:
+{"admissions_after_restart":4,"backend":"file_test_only","episodes":24,"episodes_with_admissions_before_restart":20,"identical_final_checkpoints":24,"identical_final_states":24,"identical_forecasts":7752,"provider_calls":0,"rejected_tampered":24}
+
+24 seeded synthetic episodes; checkpoint after 637 of 960 steps, 160 verified feedback events and two historical batches of 96 observations. Worker subprocess receives only checkpoint and subsequent observations, not initial fixture. Full evidence replay regenerates archive, weights, candidate, pending scores, recent window and admission/rejection counters. SHA-256 of canonical state checked on restore; canonical checkpoint equality enforced. 323 suffix forecasts per episode compared exactly, final state and journal digests compared. 4 additional admissions after restart. All 24 modified state hashes rejected. This tests corruption/mismatch, not authenticity against an adversary capable of rewriting all evidence and digests.
+
+Native BDR mode uses existing AtomicSnapshotPersistence, BDR v1.2.0-rc4 pinned, no fallback. Native CI pending at report creation. Receipt is external file in benchmark; no autonomous latest-checkpoint pointer, crash injection, concurrent writers, incremental persistence, bounded replay or cross-version compatibility. Full replay is O(number of feedback events), not O(1). Only labeled feedback and initial historical batches persisted; unlabeled forecast inputs not journaled. Subprocess is separate but reference parent remains running for comparison. No real-world skill transfer. Core/RC4 unchanged. Prior M3.9 CI and regression passed (48865926865,48865926840). Next: validate native CI, incremental durable journal with versioned checkpoints, crash/rollback tests and autonomous novelty triggers.
