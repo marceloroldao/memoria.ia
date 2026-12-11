@@ -521,6 +521,39 @@ labelled turns. The 407 frozen Phase A rows and contexts also
 reproduced byte for byte. The synthetic changes did not alter the
 pilot's evidence retrieval or release criteria.
 
+### Registration object paraphrases
+
+At `530279c` a literal object anchor rejected an authored registration
+question when the source used a valid contextual paraphrase. Unrestricted
+proposed variants are too permissive. A synthetic control with an incompatible
+activity type still passed the whole-sentence topic check when that type was
+supplied as a proposed variant.
+
+The `topic_bound_to_registration_paraphrase` arm admits the closed
+`course`/`class` pair for an explicit registration with the same predicate
+head, provided the original request already proposes that alternate form.
+The selected surface must carry the qualifier both in the extracted object and
+in the original sentence. It counts both surfaces for uniqueness and preserves
+the existing speaker, role, polarity, and reason checks. The literal arm
+remains available as a paired control.
+
+Two authored cases recovered the qualified registration, one with a reason
+in the event sentence. Controls abstained for the wrong activity, an omitted
+reason, another speaker, a topic in another action, and two competing object
+mentions. The fixtures use prepared requests. The pair is an experimental
+lexical rule for this context. Broader equivalences and identity across
+event mentions remain outside its scope.
+
+The frozen LoCoMo replay found 18 topical questions, including 16
+with valid requests. None proposed this registration-object pair, so
+the new arm reproduced the literal arm's evidence digest on both
+runs. It retained 6/275 labelled turns, 260/275 abstentions among
+labelled answerable questions, and 0/82 emissions among labelled
+unanswerable questions. The frozen baseline recovered 1/275 labelled
+turns. Its 407 Phase A rows and context files reproduced byte for byte.
+Automatic proposal coverage and independent semantic adjudication
+remain open.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

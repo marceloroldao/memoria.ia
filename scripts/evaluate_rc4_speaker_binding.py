@@ -33,6 +33,7 @@ _CONSTRAINT_ARMS = ("keep_topic", "require_reason", "keep_topic_and_reason")
 _LINKED_REASON_ARM = "linked_registration_reason"
 _ANTICIPATION_ARM = "unverified_adjacent_anticipation"
 _BOUND_TOPIC_ARM = "topic_bound_to_relation"
+_PARAPHRASED_OBJECT_ARM = "topic_bound_to_registration_paraphrase"
 _TOPIC_MARKERS = ("about", "concerning", "regarding")
 _TOPIC = re.compile(r"\b(?:about|concerning|regarding)\s+([^?!.;]+)", re.IGNORECASE)
 _REASON_QUESTION = re.compile(r"^\s*(?:why\b|what\s+(?:was|is)\s+the\s+reason\b)", re.IGNORECASE)
@@ -60,7 +61,7 @@ _TOPIC_COMPANION = re.compile(
     r"\s+with\s+(?P<companion>" + _COMPANION_NAME + r"|pets)$", re.IGNORECASE,
 )
 _EVENT = (
-    r"I\s+(?:registered|enrolled|signed up)\s+" + _EVENT_DATE
+    r"I\s+(?P<registration_verb>registered|enrolled|signed up)\s+" + _EVENT_DATE
     + r"(?:(?:(?P<joint>together\s+with|alongside)|with)\s+"
     r"(?P<companion>" + _COMPANION_NAME + r"|(?:my\s+)?pets)\s+)?"
     + _REGISTRATION_OBJECT
@@ -219,7 +220,18 @@ def _occurrences(terms, subsequence):
     return sum(terms[i:i + width] == subsequence for i in range(len(terms) - width + 1))
 
 
-def _topic_on_object(request, triple, phrase, topic, normalize):
+_REGISTRATION_OBJECT_EQUIVALENTS = {"course": "class", "class": "course"}
+_REGISTRATION_HEADS = {"signed up": "sign", "registered": "register", "enrolled": "enroll"}
+
+
+def _registration_object_variant(role, paraphrases):
+    alternate = _REGISTRATION_OBJECT_EQUIVALENTS.get(_canonical(role))
+    if alternate and any(_canonical(proposal) == alternate for proposal in paraphrases.get(role, [])):
+        return alternate
+    return None
+
+
+def _topic_on_object(request, triple, phrase, topic, normalize, *, paraphrases=None):
     """Require topic tokens inside the matched relation and its original phrase."""
     if triple.get("alias_applied") or (triple.get("pronoun_replaced") or {}).get("side") == "o":
         return False
@@ -228,14 +240,23 @@ def _topic_on_object(request, triple, phrase, topic, normalize):
         return object_terms[:len(topic)] == topic and _contains_topic(phrase, topic, normalize)
 
     raw_terms = normalize(phrase)
+    registration = (_INLINE_PURPOSE.fullmatch(phrase) or _REGISTRATION.fullmatch(phrase)) if paraphrases else None
     for role in request.get("relation", request).get("O", []):
-        anchor = normalize(role)
-        if not anchor or _occurrences(object_terms, anchor) != 1:
+        literal = normalize(role)
+        if not literal:
             continue
-        for marker in _TOPIC_MARKERS:
-            qualified = anchor + normalize(marker) + topic
-            if _occurrences(object_terms, qualified) and _occurrences(raw_terms, qualified):
-                return True
+        anchors = (literal,)
+        if registration and triple["p"].split()[0] == _REGISTRATION_HEADS[_canonical(registration["registration_verb"])]:
+            alternate = _registration_object_variant(role, paraphrases)
+            if alternate and registration["object"].casefold() in (_canonical(role), alternate):
+                anchors += (normalize(alternate),)
+        if sum(_occurrences(object_terms, anchor) for anchor in anchors) != 1:
+            continue
+        for anchor in anchors:
+            for marker in _TOPIC_MARKERS:
+                qualified = anchor + normalize(marker) + topic
+                if _occurrences(object_terms, qualified) and _occurrences(raw_terms, qualified):
+                    return True
     return False
 
 
@@ -263,7 +284,8 @@ def _anticipation_control(sessions, turns, topic, tokenize, normalize):
 
 
 def _match_with_constraints(
-    original, sessions, topic, reason_required, normalize, *, reason_phrase=None, object_topic=False,
+    original, sessions, topic, reason_required, normalize, *,
+    reason_phrase=None, object_topic=False, object_paraphrase=False,
 ):
     def match(request, triple, paraphrases, *, ablate=None):
         result = original(request, triple, paraphrases, ablate=ablate)
@@ -275,8 +297,13 @@ def _match_with_constraints(
             return result
         phrase = sessions[triple["session"]][triple["phrase"]]["texto"]
         if topic:
-            topic_supported = (_topic_on_object(request, triple, phrase, topic, normalize) if object_topic
-                               else _contains_topic(phrase, topic, normalize))
+            if object_topic:
+                topic_supported = _topic_on_object(
+                    request, triple, phrase, topic, normalize,
+                    paraphrases=paraphrases if object_paraphrase else None,
+                )
+            else:
+                topic_supported = _contains_topic(phrase, topic, normalize)
             if not topic_supported:
                 return {**result, "matched": False, "reason": "question_topic_missing"}
         if reason_required and not any(len(normalize(cue[1])) >= 2 for cue in _REASON_CUE.finditer(phrase)):
@@ -348,7 +375,9 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     keys_by_sample: dict[str, list[str]] = {}
     for key in manifest:
         keys_by_sample.setdefault(key.partition("::")[0], []).append(key)
-    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM, _ANTICIPATION_ARM, _BOUND_TOPIC_ARM)
+    constraint_arms = _CONSTRAINT_ARMS + (
+        _LINKED_REASON_ARM, _ANTICIPATION_ARM, _BOUND_TOPIC_ARM, _PARAPHRASED_OBJECT_ARM,
+    )
     arms = _ARMS + constraint_arms if question_constraints else _ARMS
     outputs: dict[str, dict] = {arm: {} for arm in arms}
     labels = {}
@@ -357,7 +386,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     original_match = assembly.match_triple
     constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0,
                                 ambiguous_registration=0, causal_registration=0, companion_registration=0,
-                                temporal_registration=0)
+                                temporal_registration=0, topical_registration_paraphrase=0)
     linked_witnesses = Counter()
 
     @lru_cache(maxsize=32768)
@@ -411,10 +440,16 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
             constraint_counts["causal_registration"] += sum(
                 bool(_CAUSAL_REGISTRATION.match(manifest[key]["question_text"].strip())) for key in keys
             )
-            for topic, reason in constraints.values():
+            for key, (topic, reason) in constraints.items():
                 constraint_counts["topic"] += bool(topic)
                 constraint_counts["reason"] += reason
                 constraint_counts["both"] += bool(topic) and reason
+                request = requests[key]["request"]
+                if topic and request and common.validate_request(request)[0]:
+                    constraint_counts["topical_registration_paraphrase"] += any(
+                        _registration_object_variant(role, request.get("paraphrases") or {})
+                        for role in request["relation"].get("O", [])
+                    )
 
         def bind(triples: list, links: list) -> list:
             bound = []
@@ -443,7 +478,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                         raw_topic, raw_reason = constraints[key]
                         topic = raw_topic if arm != "require_reason" else ()
                         require_reason = raw_reason and arm != "keep_topic"
-                        if arm == _BOUND_TOPIC_ARM and not topic:
+                        if arm in (_BOUND_TOPIC_ARM, _PARAPHRASED_OBJECT_ARM) and not topic:
                             outputs[arm][key] = outputs["keep_topic_and_reason"][key]
                             continue
                         if arm == _ANTICIPATION_ARM:
@@ -456,7 +491,8 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                             continue
                         matcher = _match_with_constraints(
                             original_match, sessions, topic, require_reason, normalize,
-                            reason_phrase=reason_phrase, object_topic=arm == _BOUND_TOPIC_ARM,
+                            reason_phrase=reason_phrase, object_topic=arm in (_BOUND_TOPIC_ARM, _PARAPHRASED_OBJECT_ARM),
+                            object_paraphrase=arm == _PARAPHRASED_OBJECT_ARM,
                         )
                         guard = patch.object(assembly, "match_triple", matcher)
                     with guard:

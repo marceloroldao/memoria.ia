@@ -158,7 +158,9 @@ def replay_with_frozen_worker(diagnostic, monkeypatch):
     monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
     original_match = assembly.match_triple
 
-    def replay(question, turns_text, *, linked=True, anticipation=False, object_topic=False, request=None):
+    def replay(
+        question, turns_text, *, linked=True, anticipation=False, object_topic=False, object_paraphrase=False, request=None,
+    ):
         turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
         sessions = [worker.sessions_from_turns(turns[0])]
         request = request or {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
@@ -169,7 +171,7 @@ def replay_with_frozen_worker(diagnostic, monkeypatch):
         monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
             original_match, sessions, topic,
             bool(diagnostic._REASON_QUESTION.match(question)), normalize,
-            reason_phrase=check if linked else None, object_topic=object_topic,
+            reason_phrase=check if linked else None, object_topic=object_topic, object_paraphrase=object_paraphrase,
         ))
         result = worker.verify_question(question, sessions, request)
         if linked and check:
@@ -410,4 +412,76 @@ def test_topic_binding_abstains_when_the_object_anchor_is_only_a_paraphrase(repl
     ) == [(0, phrase)]
     assert replay_with_frozen_worker(
         OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True, request=request,
+    ) == []
+
+
+REGISTRATION_OBJECT_PARAPHRASES = {
+    "relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]},
+    "paraphrases": {"course": ["class", "concert"]},
+}
+
+
+def test_registered_class_can_ground_the_requested_course_topic(replay_with_frozen_worker):
+    phrase = "I signed up for a class about solar cells."
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == [(0, phrase)]
+
+
+@pytest.mark.parametrize("phrase", [
+    "I signed up for a concert about solar cells.",
+    "I signed up for a course about wind turbines and a class about solar cells.",
+    "I signed up for a course and pontificated about a class about solar cells.",
+    "I signed up for a class about solar cells; the class was only a demonstration.",
+])
+def test_proposal_alone_cannot_supply_the_object_anchor(replay_with_frozen_worker, phrase):
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [phrase], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == []
+
+
+def test_variant_topic_must_still_be_stated_for_the_right_speaker(replay_with_frozen_worker):
+    question = "Did Irene sign up for a course about solar cells?"
+    phrase = "I signed up for a class about solar cells."
+    request = {
+        **REGISTRATION_OBJECT_PARAPHRASES,
+        "relation": {"S": ["Irene"], "P": "sign up", "O": ["course"]},
+    }
+    assert replay_with_frozen_worker(
+        question, [phrase], linked=False, object_topic=True, object_paraphrase=True, request=request,
+    ) == []
+
+
+def test_registration_topic_paraphrase_does_not_waive_the_reason(replay_with_frozen_worker):
+    question = "Why did Iris sign up for a course about solar cells?"
+    event = "I signed up for a class about solar cells"
+    assert replay_with_frozen_worker(
+        question, [event + "."], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == []
+    sentence = event + " because I wanted lab credit."
+    assert replay_with_frozen_worker(
+        question, [sentence], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == [(0, sentence)]
+
+
+def test_approved_spellings_count_as_competing_objects(replay_with_frozen_worker):
+    sentence = "I signed up for a class about solar cells and a course about solar cells."
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [sentence], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == []
+
+
+def test_lexical_proposal_can_accept_the_wrong_activity(replay_with_frozen_worker):
+    sentence = "I signed up for a concert about solar cells."
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [sentence], linked=False, request=REGISTRATION_OBJECT_PARAPHRASES,
+    ) == [(0, sentence)]
+    assert replay_with_frozen_worker(
+        OBJECT_TOPIC_QUESTION, [sentence], linked=False, object_topic=True,
+        object_paraphrase=True, request=REGISTRATION_OBJECT_PARAPHRASES,
     ) == []
