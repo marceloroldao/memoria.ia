@@ -110,6 +110,37 @@ requires a normalized premise export with typed roles and polarity. The frozen
 file stores passages and a small set of rule links rather than a compatible
 premise set.
 
+## Paired request diagnostic
+
+Run `python scripts/diagnose_rc4_request_matching.py --lab-directory PATH`
+using the frozen lab files and the `nltk` stemmer. The script checks the
+original extractor and matcher hashes, extracts once from the annotated
+witness passages, and evaluates each triple set through four request
+projections. It retains automatic polarity and the existing paraphrase table.
+It leaves source speaker attribution unresolved and excludes 36 cases that
+cannot be paired under the projection, including requests with additional
+roles, temporal scopes, or invalid request fields. An annotation's predicate
+and roles can reflect its author's knowledge of the source passage.
+
+| Direct match against annotated passages | LongMemEval-S (22) | LoCoMo (178) |
+| --- | ---: | ---: |
+| Automatic request | 3 | 2 |
+| Replace predicate only | 3 | 2 |
+| Replace subject and object roles only | 0 | 2 |
+| Replace predicate and roles | 1 | 2 |
+| Any of the four arms | 4 | 4 |
+
+The extractor returned at least one triple in 199 of the 200 paired cases.
+At least one triple shared a verb head with the automatic request in 88 cases.
+With the predicate check removed for diagnosis, only 15 cases still matched
+roles and polarity. Substituting both the annotated predicate and roles
+lost all five original matches and found three different ones. These counts
+measure lexical compatibility. They do not certify the extracted premises,
+and they leave the automatic G1–G6 results intact. The next control needs
+source-bound participants and prepared typed premises to distinguish weak
+role binding from errors in the extracted spans. This projection is a
+different experiment from the reserved human-annotated four-arm design.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
