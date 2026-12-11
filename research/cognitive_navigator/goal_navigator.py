@@ -67,7 +67,7 @@ class GoalTools:
             raise ValueError("invalid packet selection")
         return [self.packets[h] for h in handles]
 
-def run_goal(model,tools,question,*,rounds=4):
+def run_goal(model,tools,question,*,rounds=4,instructions=INSTRUCTIONS):
     if not isinstance(question,str) or not 0<len(question.encode())<=2048 or not 1<=rounds<=5:raise ValueError("invalid goal")
     start=monotonic();history=[];metrics={"calls":0,"input_tokens":0,"output_tokens":0,"usage_complete":True}
     def finish(status,packets=()):
@@ -76,7 +76,7 @@ def run_goal(model,tools,question,*,rounds=4):
         prompt=canonical_json({"goal":question,"current_cutoff":tools.cutoff,"history":history})
         if len(prompt.encode())>16000:return finish("context_limit")
         metrics["calls"]+=1
-        try:reply=model.complete(INSTRUCTIONS,prompt)
+        try:reply=model.complete(instructions,prompt)
         except Exception:
             metrics["usage_complete"]=False;return finish("provider_error")
         for k in ("input_tokens","output_tokens"):
