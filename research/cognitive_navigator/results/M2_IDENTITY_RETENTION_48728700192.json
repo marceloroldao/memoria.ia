@@ -1,0 +1,2249 @@
+{
+  "protocol": "mcn-r7-retained-uncertainty-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "before_first",
+      "sequence": null,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.061892999994483944
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.07381400000383564
+        }
+      },
+      "resolution": null
+    },
+    {
+      "kind": "initial_unknown",
+      "sequence": 10,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "sequence": 10,
+              "predecessor": null,
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.252800999997362
+        },
+        "retained": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "sequence": 10,
+              "predecessor": null,
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 1.9873009999997748
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [],
+        "proof": [],
+        "insufficient_hints": [],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "single_lineage",
+      "sequence": 20,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [],
+                  "insufficient_hints": [
+                    {
+                      "alias": "apelido",
+                      "evidence_ids": [
+                        "single-0",
+                        "single-1",
+                        "single-2",
+                        "single-3"
+                      ],
+                      "state": "not_admitted_as_equivalent"
+                    }
+                  ]
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c",
+              "sequence": 20,
+              "predecessor": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "5f2a1de9520f89252c76c75da73ed2843ee3d1b9e98892dc3b2c9a1ee4e8f6ed",
+              "provenance_ids": [
+                "single-0",
+                "single-1",
+                "single-2",
+                "single-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 1.99845499999185
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [],
+                  "insufficient_hints": [
+                    {
+                      "alias": "apelido",
+                      "evidence_ids": [
+                        "single-0",
+                        "single-1",
+                        "single-2",
+                        "single-3"
+                      ],
+                      "state": "not_admitted_as_equivalent"
+                    }
+                  ],
+                  "retired_indications": []
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c",
+              "sequence": 20,
+              "predecessor": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "5f2a1de9520f89252c76c75da73ed2843ee3d1b9e98892dc3b2c9a1ee4e8f6ed",
+              "provenance_ids": [
+                "single-0",
+                "single-1",
+                "single-2",
+                "single-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.102456000002917
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [
+          "apelido"
+        ],
+        "proof": [],
+        "insufficient_hints": [
+          {
+            "alias": "apelido",
+            "evidence_ids": [
+              "single-0",
+              "single-1",
+              "single-2",
+              "single-3"
+            ],
+            "state": "not_admitted_as_equivalent"
+          }
+        ],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "supported",
+      "sequence": 30,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "apelido",
+                  "status": "candidates",
+                  "matches": 1
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a",
+                  "surface_kind": "declarative_surface",
+                  "entity": "apelido"
+                }
+              ],
+              "reads": 4,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [
+                    "apelido"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": []
+                }
+              ],
+              "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a"
+            },
+            "identity_revision": {
+              "id": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872",
+              "sequence": 30,
+              "predecessor": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "f34f147979d8d404fb4628536e4a36005ee391f74557e10b5d22cf7d2b7a742d",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.2808290000000397
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "apelido",
+                  "status": "candidates",
+                  "matches": 1
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a",
+                  "surface_kind": "declarative_surface",
+                  "entity": "apelido"
+                }
+              ],
+              "reads": 4,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [
+                    "apelido"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                }
+              ],
+              "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a"
+            },
+            "identity_revision": {
+              "id": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872",
+              "sequence": 30,
+              "predecessor": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "f34f147979d8d404fb4628536e4a36005ee391f74557e10b5d22cf7d2b7a742d",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.578894999999193
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [
+          "apelido"
+        ],
+        "uncertain": [],
+        "proof": [
+          {
+            "alias": "apelido",
+            "r6_state": "supported",
+            "usable": true,
+            "support_pairs": 4,
+            "divergent_pairs": 0,
+            "witness_ids": [
+              "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+              "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+              "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+              "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+            ],
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3"
+            ]
+          }
+        ],
+        "insufficient_hints": [],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "divergent",
+      "sequence": 40,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": false,
+                      "support_pairs": 4,
+                      "divergent_pairs": 2,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9",
+                        "se6:0142490886793875e594c8d98c5ce14387337116",
+                        "se6:6baa539089c43c466778d2ba48e7c6f485b52e40"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3",
+                        "new-evidence"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": []
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "sequence": 40,
+              "predecessor": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "0bf4773b13621cde6c09d41cc72e169e4b8abc6de22d296806ce0c4cbc999b31",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3",
+                "new-evidence"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.0869749999974374
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": false,
+                      "support_pairs": 4,
+                      "divergent_pairs": 2,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9",
+                        "se6:0142490886793875e594c8d98c5ce14387337116",
+                        "se6:6baa539089c43c466778d2ba48e7c6f485b52e40"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3",
+                        "new-evidence"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "sequence": 40,
+              "predecessor": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "0bf4773b13621cde6c09d41cc72e169e4b8abc6de22d296806ce0c4cbc999b31",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3",
+                "new-evidence"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.7095550000098
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [
+          "apelido"
+        ],
+        "proof": [
+          {
+            "alias": "apelido",
+            "r6_state": "supported",
+            "usable": false,
+            "support_pairs": 4,
+            "divergent_pairs": 2,
+            "witness_ids": [
+              "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+              "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+              "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+              "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9",
+              "se6:0142490886793875e594c8d98c5ce14387337116",
+              "se6:6baa539089c43c466778d2ba48e7c6f485b52e40"
+            ],
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3",
+              "new-evidence"
+            ]
+          }
+        ],
+        "insufficient_hints": [],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "withdrawn",
+      "sequence": 50,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "sequence": 50,
+              "predecessor": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 1.9823410000014974
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": [
+                    {
+                      "alias": "apelido",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+                      "last_observed_sequence": 40,
+                      "previous_status": "uncertain",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3",
+                        "new-evidence"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "sequence": 50,
+              "predecessor": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.7891220000100247
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [
+          "apelido"
+        ],
+        "proof": [],
+        "insufficient_hints": [],
+        "retired_indications": [
+          {
+            "alias": "apelido",
+            "state": "withdrawn_or_no_longer_classified",
+            "last_observed_revision": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+            "last_observed_sequence": 40,
+            "previous_status": "uncertain",
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3",
+              "new-evidence"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "readmitted",
+      "sequence": 60,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "apelido",
+                  "status": "candidates",
+                  "matches": 1
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a",
+                  "surface_kind": "declarative_surface",
+                  "entity": "apelido"
+                }
+              ],
+              "reads": 4,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [
+                    "apelido"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": []
+                }
+              ],
+              "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a"
+            },
+            "identity_revision": {
+              "id": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+              "sequence": 60,
+              "predecessor": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "f34f147979d8d404fb4628536e4a36005ee391f74557e10b5d22cf7d2b7a742d",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.2731540000080486
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "apelido",
+                  "status": "candidates",
+                  "matches": 1
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a",
+                  "surface_kind": "declarative_surface",
+                  "entity": "apelido"
+                }
+              ],
+              "reads": 4,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [
+                    "apelido"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "apelido",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+                        "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+                        "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+                        "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                }
+              ],
+              "observation_id": "structural-event:c3b2a6b005e3123646d4c090d03f88f9fc8ed55a"
+            },
+            "identity_revision": {
+              "id": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+              "sequence": 60,
+              "predecessor": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "f34f147979d8d404fb4628536e4a36005ee391f74557e10b5d22cf7d2b7a742d",
+              "provenance_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 3.257215000004976
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [
+          "apelido"
+        ],
+        "uncertain": [],
+        "proof": [
+          {
+            "alias": "apelido",
+            "r6_state": "supported",
+            "usable": true,
+            "support_pairs": 4,
+            "divergent_pairs": 0,
+            "witness_ids": [
+              "se6:3fd3fd5091ec864fd067877964774d3220ebd10e",
+              "se6:91a9edc5a07f1ce8d73dcd429208fd07d068c02f",
+              "se6:fcd945d88972d42d0c62bac71d108f13dabecd23",
+              "se6:fe5b9faa098d3c3fd1ffa5bb96719055658a7eb9"
+            ],
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3"
+            ]
+          }
+        ],
+        "insufficient_hints": [],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "partial_withdrawal",
+      "sequence": 70,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:2aa430eaa517786d464e58e6903a039489cc77f1",
+              "sequence": 70,
+              "predecessor": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "9f476144584b976f6bcdc68666e30ca10dc8aa0751c7fd3129d21b13670a18ae",
+              "provenance_ids": [
+                "e-0"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.039222999997037
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": [
+                    {
+                      "alias": "apelido",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+                      "last_observed_sequence": 60,
+                      "previous_status": "supported",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:2aa430eaa517786d464e58e6903a039489cc77f1",
+              "sequence": 70,
+              "predecessor": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "9f476144584b976f6bcdc68666e30ca10dc8aa0751c7fd3129d21b13670a18ae",
+              "provenance_ids": [
+                "e-0"
+              ],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 3.182983000002082
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [
+          "apelido"
+        ],
+        "proof": [],
+        "insufficient_hints": [],
+        "retired_indications": [
+          {
+            "alias": "apelido",
+            "state": "withdrawn_or_no_longer_classified",
+            "last_observed_revision": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+            "last_observed_sequence": 60,
+            "previous_status": "supported",
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "historic_unknown",
+      "sequence": 10,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "sequence": 10,
+              "predecessor": null,
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.0267860000018345
+        },
+        "retained": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+              "sequence": 10,
+              "predecessor": null,
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.022234999998318
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [],
+        "proof": [],
+        "insufficient_hints": [],
+        "retired_indications": []
+      }
+    },
+    {
+      "kind": "historic_withdrawn",
+      "sequence": 50,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide04882cfa7ed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "quote": "Minha impressora tem identificação Ida6249bf107a4."
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "quote": "A impressora Ida6249bf107a4 está conectada ao servidor Idac817c8735db."
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "quote": "O endereço do servidor Idac817c8735db é Ide04882cfa7ed."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "ida6249bf107a4"
+                  ],
+                  [
+                    "idac817c8735db"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "ida6249bf107a4",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idac817c8735db",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:4b35f6b3dbe7e5f01e9539faa5c61c146b3c61ff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "ida6249bf107a4"
+                },
+                {
+                  "observation_id": "structural-event:0cabae60da0b300271a7883c90b4cc779a3ca7c7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                },
+                {
+                  "observation_id": "structural-event:dcd6e57582ba24c017038def815c14d56edd8d68",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idac817c8735db"
+                }
+              ],
+              "reads": 3,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": []
+                }
+              ],
+              "scope": "exact_entity_tokens_and_direct_r6",
+              "truth_verified": false
+            },
+            "identity_revision": {
+              "id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "sequence": 50,
+              "predecessor": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.006812000004743
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_uncertain",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "identity": [
+                {
+                  "label": "ida6249bf107a4",
+                  "aliases": [],
+                  "uncertain": [],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": []
+                },
+                {
+                  "label": "idac817c8735db",
+                  "aliases": [],
+                  "uncertain": [
+                    "apelido"
+                  ],
+                  "proof": [],
+                  "insufficient_hints": [],
+                  "retired_indications": [
+                    {
+                      "alias": "apelido",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+                      "last_observed_sequence": 40,
+                      "previous_status": "uncertain",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3",
+                        "new-evidence"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "identity_revision": {
+              "id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+              "sequence": 50,
+              "predecessor": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+              "hierarchy": "mcn-scale",
+              "registry_sha256": "1bc94296fa7c6751938b090dde20149da9926721bf34f86d5a529fc49cdf0364",
+              "provenance_ids": [],
+              "temporal_scope": "identity_registry_only",
+              "truth_verified": false
+            }
+          },
+          "elapsed_ms": 2.7811939999935475
+        }
+      },
+      "resolution": {
+        "label": "idac817c8735db",
+        "aliases": [],
+        "uncertain": [
+          "apelido"
+        ],
+        "proof": [],
+        "insufficient_hints": [],
+        "retired_indications": [
+          {
+            "alias": "apelido",
+            "state": "withdrawn_or_no_longer_classified",
+            "last_observed_revision": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+            "last_observed_sequence": 40,
+            "previous_status": "uncertain",
+            "admitted_evidence_ids": [
+              "e-0",
+              "e-1",
+              "e-2",
+              "e-3",
+              "new-evidence"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "foreign_anchor",
+      "sequence": null,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.05485199999100132
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.04886199999987184
+        }
+      },
+      "resolution": null
+    },
+    {
+      "kind": "unknown_anchor",
+      "sequence": null,
+      "outcomes": {
+        "previous": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.045927000002166096
+        },
+        "retained": {
+          "result": {
+            "status": "unresolved",
+            "reason": "identity_revision_unavailable",
+            "candidate": null,
+            "operations": 0,
+            "admitted": false
+          },
+          "elapsed_ms": 0.06031699999198281
+        }
+      },
+      "resolution": null
+    }
+  ],
+  "revisions": [
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 10,
+      "payload_addresses": [
+        2002204725557880600,
+        10631601300504058000,
+        12218942133649078000,
+        6508440078298056000
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [],
+      "predecessor_revision_id": null
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 20,
+      "payload_addresses": [
+        6857326270566337000,
+        3203967389972484600,
+        4531696246482047500,
+        4263952404693186000
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [
+        "single-0",
+        "single-1",
+        "single-2",
+        "single-3"
+      ],
+      "predecessor_revision_id": "address-revision:20194a7a7ec12b4a87e9995212e8251830050202"
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 30,
+      "payload_addresses": [
+        17532254386344483000,
+        18106203690687412000,
+        6837469150484881000,
+        6711154531242767000
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [
+        "e-0",
+        "e-1",
+        "e-2",
+        "e-3"
+      ],
+      "predecessor_revision_id": "address-revision:bdbc71cd8c72b255aaeedcf13fee08018c4f9a9c"
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 40,
+      "payload_addresses": [
+        861444524346580200,
+        7784986650952473000,
+        5443370279762733000,
+        490342933151193900
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [
+        "e-0",
+        "e-1",
+        "e-2",
+        "e-3",
+        "new-evidence"
+      ],
+      "predecessor_revision_id": "address-revision:9c8bde80b3702427801ab7696b074db6b3d9a872"
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 50,
+      "payload_addresses": [
+        2002204725557880600,
+        10631601300504058000,
+        12218942133649078000,
+        6508440078298056000
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [],
+      "predecessor_revision_id": "address-revision:d8ffe3ec375561bc7f50df882640c65386f923bf"
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 60,
+      "payload_addresses": [
+        17532254386344483000,
+        18106203690687412000,
+        6837469150484881000,
+        6711154531242767000
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [
+        "e-0",
+        "e-1",
+        "e-2",
+        "e-3"
+      ],
+      "predecessor_revision_id": "address-revision:b8dc9fbf8292859887cd8d07fa0cee71362fa845"
+    },
+    {
+      "format": "memoria.ia-evolving-address-revision-v2",
+      "revision_id": "address-revision:2aa430eaa517786d464e58e6903a039489cc77f1",
+      "hierarchy_id": "mcn-scale",
+      "address": 11254203711660650000,
+      "sequence": 70,
+      "payload_addresses": [
+        11477249121544018000,
+        7768083212838047000,
+        993230666248748300,
+        3013500870811326500
+      ],
+      "trajectory_ids": [],
+      "provenance_ids": [
+        "e-0"
+      ],
+      "predecessor_revision_id": "address-revision:d0a4a8b7a3021756d960963cff8629238064a4f1"
+    }
+  ],
+  "cap_check": {
+    "status": "unresolved",
+    "reason": "identity_history_cap",
+    "candidate": null,
+    "operations": 0,
+    "admitted": false
+  },
+  "observations": 10001,
+  "logical_memory_unchanged": true
+}
