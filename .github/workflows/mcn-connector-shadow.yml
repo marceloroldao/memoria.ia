@@ -1,8 +1,5 @@
 name: MCN connector shadow live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/live_connector_shadow.py']
   workflow_dispatch:
 permissions:
   contents: read
