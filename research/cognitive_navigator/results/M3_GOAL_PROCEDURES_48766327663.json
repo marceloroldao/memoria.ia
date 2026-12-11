@@ -1,0 +1,2411 @@
+{
+  "protocol": "mcn-goal-procedure-transfer-v1",
+  "provider_calls": 0,
+  "library_bytes": 2378,
+  "library": {
+    "format": "mcn-goal-procedures-v1",
+    "source_sha": "3c75fd115fc83157029e4768e6443c50fc220810509b569e75256b06574fc010",
+    "programs": [
+      {
+        "name": "compare",
+        "pattern": "compare a investigação do {property} de {entity} na sequência {s1} e na {s2}, nessa ordem.",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s2",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0,
+          1
+        ]
+      },
+      {
+        "name": "historical_property",
+        "pattern": "recupere o {property} de {entity} conforme a memória admitida na sequência {s1}.",
+        "steps": [
+          {
+            "op": "property_names_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1",
+              "property": "$discovered"
+            }
+          }
+        ],
+        "final": [
+          1
+        ]
+      },
+      {
+        "name": "identity",
+        "pattern": "na sequência {s1}, quais outros identificadores estavam sustentados como equivalentes a {entity}?",
+        "steps": [
+          {
+            "op": "identity_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$s1"
+            }
+          }
+        ],
+        "final": [
+          0
+        ]
+      },
+      {
+        "name": "missing",
+        "pattern": "qual é o {property} de {entity} no estado atual?",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$property"
+            }
+          },
+          {
+            "op": "property_names_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current"
+            }
+          }
+        ],
+        "final": [
+          0
+        ]
+      },
+      {
+        "name": "other_domain",
+        "pattern": "qual {property} está registrado para {entity} no estado atual?",
+        "steps": [
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          0
+        ]
+      },
+      {
+        "name": "relative_revision",
+        "pattern": "qual era o resultado da investigação do {property} de {entity} na revisão de propriedades imediatamente anterior à última? descubra a sequência no histórico.",
+        "steps": [
+          {
+            "op": "timeline",
+            "args": {
+              "registry": "property"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$previous",
+              "property": "$property"
+            }
+          }
+        ],
+        "final": [
+          1
+        ]
+      },
+      {
+        "name": "retired_identity",
+        "pattern": "hoje, a memória ainda sustenta equivalências para {entity}, ou há indícios retirados?",
+        "steps": [
+          {
+            "op": "identity_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current"
+            }
+          }
+        ],
+        "final": [
+          0
+        ]
+      },
+      {
+        "name": "uncertain_property",
+        "pattern": "determine o {property} atual de {entity} se as evidências permitirem.",
+        "steps": [
+          {
+            "op": "property_names_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current"
+            }
+          },
+          {
+            "op": "property_at",
+            "args": {
+              "entity": "$entity",
+              "sequence": "$current",
+              "property": "$discovered"
+            }
+          }
+        ],
+        "final": [
+          1
+        ]
+      }
+    ]
+  },
+  "receipt": {
+    "backend": "bdr",
+    "state_id": "mcn-goal-procedure-v1:7af47bacaa6947863169a1991e942bc27e391a5ef5978f68ff407f6fce4463af",
+    "sha256": "7af47bacaa6947863169a1991e942bc27e391a5ef5978f68ff407f6fce4463af"
+  },
+  "cases": [
+    {
+      "seed": 101,
+      "n": 1000,
+      "cases": [
+        {
+          "kind": "identity",
+          "question": "Na sequência 125, quais outros identificadores estavam sustentados como equivalentes a motor101?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor101",
+                "sequence": 125
+              },
+              "status": "hypothesis",
+              "aliases": [
+                "alias101"
+              ],
+              "uncertain": []
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 125
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "direct_aliases",
+                  "revision": "address-revision:299f5c4915bf624b914ba9f004e47db17fc9e92d",
+                  "aliases": [
+                    "alias101"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "alias101",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:4a561abd78fd0b9c45f380d1c2fd59a5afff4740",
+                        "se6:785b7456813a5941297460757c18286e9dac3df1",
+                        "se6:8dfa58e21b7a41b037cc63f6655524b95c9fe1d7",
+                        "se6:989e302bbe96765c582c392b62953728b32438df"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "retired_indications": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 125
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "direct_aliases"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.5655769999961535,
+          "baseline_passed": false,
+          "baseline_ms": 0.2464990000063949
+        },
+        {
+          "kind": "historical",
+          "question": "Recupere o número de motor101 conforme a memória admitida na sequência 112.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor101",
+                "property": "numero",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 112
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor101a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:9b07396106b2dfc153efa28f123398af3bd3fb9e",
+                  "observed_values": [
+                    "valor101a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94",
+                      "source_text": "O numero de motor101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 112
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "numero"
+                  ],
+                  "property_revision": "address-revision:9b07396106b2dfc153efa28f123398af3bd3fb9e"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 112
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "historical_property"
+          },
+          "passed": true,
+          "elapsed_ms": 1.0699629999990634,
+          "baseline_passed": false,
+          "baseline_ms": 0.38188300000285835
+        },
+        {
+          "kind": "relative",
+          "question": "Qual era o resultado da investigação do numero de motor101 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor101",
+                "property": "numero",
+                "sequence": 154
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 154
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:299f5c4915bf624b914ba9f004e47db17fc9e92d",
+                  "property_revision": "address-revision:662c5f15be297840e7d2a9df3c468b1b200620b7",
+                  "observed_values": [
+                    "valor101a",
+                    "valor101b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:04a64e7c647996f8ccdc6d1612ccc15d2172ab7d",
+                    "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:04a64e7c647996f8ccdc6d1612ccc15d2172ab7d",
+                      "source_text": "O numero de alias101 é valor101b."
+                    },
+                    {
+                      "observation_id": "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94",
+                      "source_text": "O numero de motor101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    112,
+                    154,
+                    190
+                  ]
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 154
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "relative_revision"
+          },
+          "passed": true,
+          "elapsed_ms": 1.0729070000010665,
+          "baseline_passed": false,
+          "baseline_ms": 0.004726999996762515
+        },
+        {
+          "kind": "compare",
+          "question": "Compare a investigação do numero de motor101 na sequência 112 e na 154, nessa ordem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor101",
+                "property": "numero",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor101",
+                "property": "numero",
+                "sequence": 154
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 112
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor101a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:9b07396106b2dfc153efa28f123398af3bd3fb9e",
+                  "observed_values": [
+                    "valor101a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94",
+                      "source_text": "O numero de motor101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 154
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:299f5c4915bf624b914ba9f004e47db17fc9e92d",
+                  "property_revision": "address-revision:662c5f15be297840e7d2a9df3c468b1b200620b7",
+                  "observed_values": [
+                    "valor101a",
+                    "valor101b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:04a64e7c647996f8ccdc6d1612ccc15d2172ab7d",
+                    "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:04a64e7c647996f8ccdc6d1612ccc15d2172ab7d",
+                      "source_text": "O numero de alias101 é valor101b."
+                    },
+                    {
+                      "observation_id": "structural-event:c172a832e5e08054b430ef0e73f6b1f8582cbc94",
+                      "source_text": "O numero de motor101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 112
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 154
+                },
+                "handle": "p2",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "compare"
+          },
+          "passed": true,
+          "elapsed_ms": 1.450462999997626,
+          "baseline_passed": false,
+          "baseline_ms": 0.003615999993655805
+        },
+        {
+          "kind": "withdrawn",
+          "question": "Hoje, a memória ainda sustenta equivalências para motor101, ou há indícios retirados?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor101",
+                "sequence": 190
+              },
+              "status": "unresolved",
+              "aliases": [],
+              "uncertain": [
+                "alias101"
+              ]
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 190
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "revision": "address-revision:f2bbb23746f87c705ed40738b29a62c28b405875",
+                  "aliases": [],
+                  "uncertain": [
+                    "alias101"
+                  ],
+                  "proof": [],
+                  "retired_indications": [
+                    {
+                      "alias": "alias101",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:299f5c4915bf624b914ba9f004e47db17fc9e92d",
+                      "last_observed_sequence": 125,
+                      "previous_status": "supported",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 190
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "retired_identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.44527700000429604,
+          "baseline_passed": false,
+          "baseline_ms": 0.003465000006031005
+        },
+        {
+          "kind": "uncertain",
+          "question": "Determine o numero atual de motor101 se as evidências permitirem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor101",
+                "property": "numero",
+                "sequence": 190
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 190
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "value": null,
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor101",
+                  "sequence": 190
+                },
+                "result": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "property_names": []
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor101",
+                  "property": "numero",
+                  "sequence": 190
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "uncertain_property"
+          },
+          "passed": true,
+          "elapsed_ms": 0.9537289999954623,
+          "baseline_passed": false,
+          "baseline_ms": 0.0035850000017489947
+        },
+        {
+          "kind": "other",
+          "question": "Qual serial está registrado para sonda101 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda101",
+                "property": "serial",
+                "sequence": 190
+              },
+              "status": "hypothesis",
+              "value": "serial101"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda101",
+                  "property": "serial",
+                  "sequence": 190
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "serial101",
+                  "identity_revision": "address-revision:f2bbb23746f87c705ed40738b29a62c28b405875",
+                  "property_revision": "address-revision:453d6e3ce35b0125e62d699ba68c65a21e7b5361",
+                  "observed_values": [
+                    "serial101"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:dc3c05854f224fbb697270a66eac6b2a88aa4407"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:dc3c05854f224fbb697270a66eac6b2a88aa4407",
+                      "source_text": "O serial de sonda101 é serial101."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda101",
+                  "property": "serial",
+                  "sequence": 190
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "other_domain"
+          },
+          "passed": true,
+          "elapsed_ms": 0.8191969999984394,
+          "baseline_passed": true,
+          "baseline_ms": 0.7437140000021714
+        },
+        {
+          "kind": "missing",
+          "question": "Qual é o tamanho de sonda101 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda101",
+                "property": "tamanho",
+                "sequence": 190
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda101",
+                  "property": "tamanho",
+                  "sequence": 190
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "no_property_evidence",
+                  "value": null,
+                  "identity_revision": "address-revision:f2bbb23746f87c705ed40738b29a62c28b405875",
+                  "property_revision": "address-revision:453d6e3ce35b0125e62d699ba68c65a21e7b5361",
+                  "eligible_evidence_ids": [],
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda101",
+                  "property": "tamanho",
+                  "sequence": 190
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "no_property_evidence"
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sonda101",
+                  "sequence": 190
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "serial"
+                  ],
+                  "property_revision": "address-revision:453d6e3ce35b0125e62d699ba68c65a21e7b5361"
+                }
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "missing"
+          },
+          "passed": true,
+          "elapsed_ms": 1.085385999999744,
+          "baseline_passed": true,
+          "baseline_ms": 0.5736700000014139
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Me diga o numero de motor101 na sequência 112.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "negated",
+          "question": "Não recupere o número de motor101 conforme a memória admitida na sequência 112.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "future",
+          "question": "Recupere o número de motor101 conforme a memória admitida na sequência 191.",
+          "result": {
+            "status": "unresolved",
+            "reason": "future_cutoff",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "no_previous",
+          "question": "Qual era o resultado da investigação do numero de motor101 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "result": {
+            "status": "unresolved",
+            "reason": "previous_revision_unavailable",
+            "packets": [],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    112
+                  ]
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        }
+      ],
+      "logical_memory_unchanged": true
+    },
+    {
+      "seed": 239,
+      "n": 1000,
+      "cases": [
+        {
+          "kind": "identity",
+          "question": "Na sequência 263, quais outros identificadores estavam sustentados como equivalentes a motor239?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor239",
+                "sequence": 263
+              },
+              "status": "hypothesis",
+              "aliases": [
+                "alias239"
+              ],
+              "uncertain": []
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 263
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "direct_aliases",
+                  "revision": "address-revision:d61fb9740006d28212650f9feb02bdafa7b3794b",
+                  "aliases": [
+                    "alias239"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "alias239",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:00b26f3f61b7c02c9e15e9c86e520bca23aafe97",
+                        "se6:1ace4a9213ba2666acaf2c69011509414f05222d",
+                        "se6:bebd1107e80cbaeb3ab31264258070e3474702a8",
+                        "se6:e0848944ae02cbd1b50433b30f278b7957fdbf9c"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "retired_indications": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 263
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "direct_aliases"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.4775349999945888,
+          "baseline_passed": false,
+          "baseline_ms": 0.004115999999498854
+        },
+        {
+          "kind": "historical",
+          "question": "Recupere o tensão de motor239 conforme a memória admitida na sequência 250.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor239",
+                "property": "tensao",
+                "sequence": 250
+              },
+              "status": "hypothesis",
+              "value": "valor239a"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 250
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor239a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:d6be814da7617a39f1b56173a6c5616b0165c9f7",
+                  "observed_values": [
+                    "valor239a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245",
+                      "source_text": "O tensao de motor239 é valor239a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 250
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "tensao"
+                  ],
+                  "property_revision": "address-revision:d6be814da7617a39f1b56173a6c5616b0165c9f7"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 250
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "historical_property"
+          },
+          "passed": true,
+          "elapsed_ms": 0.7680309999997803,
+          "baseline_passed": false,
+          "baseline_ms": 0.3247269999988589
+        },
+        {
+          "kind": "relative",
+          "question": "Qual era o resultado da investigação do tensao de motor239 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor239",
+                "property": "tensao",
+                "sequence": 292
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 292
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:d61fb9740006d28212650f9feb02bdafa7b3794b",
+                  "property_revision": "address-revision:9720d6202cf20010deb2a96d651703a88fb1ebfc",
+                  "observed_values": [
+                    "valor239a",
+                    "valor239b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:1133fe2a482b2b1eb349f821797124d82ba658af",
+                    "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:1133fe2a482b2b1eb349f821797124d82ba658af",
+                      "source_text": "O tensao de alias239 é valor239b."
+                    },
+                    {
+                      "observation_id": "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245",
+                      "source_text": "O tensao de motor239 é valor239a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    250,
+                    292,
+                    328
+                  ]
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 292
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "relative_revision"
+          },
+          "passed": true,
+          "elapsed_ms": 0.9951709999995728,
+          "baseline_passed": false,
+          "baseline_ms": 0.004697000001385732
+        },
+        {
+          "kind": "compare",
+          "question": "Compare a investigação do tensao de motor239 na sequência 250 e na 292, nessa ordem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor239",
+                "property": "tensao",
+                "sequence": 250
+              },
+              "status": "hypothesis",
+              "value": "valor239a"
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor239",
+                "property": "tensao",
+                "sequence": 292
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 250
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor239a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:d6be814da7617a39f1b56173a6c5616b0165c9f7",
+                  "observed_values": [
+                    "valor239a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245",
+                      "source_text": "O tensao de motor239 é valor239a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 292
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:d61fb9740006d28212650f9feb02bdafa7b3794b",
+                  "property_revision": "address-revision:9720d6202cf20010deb2a96d651703a88fb1ebfc",
+                  "observed_values": [
+                    "valor239a",
+                    "valor239b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:1133fe2a482b2b1eb349f821797124d82ba658af",
+                    "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:1133fe2a482b2b1eb349f821797124d82ba658af",
+                      "source_text": "O tensao de alias239 é valor239b."
+                    },
+                    {
+                      "observation_id": "structural-event:4e64ed3b2ad0d2b5f5fdb4dc955214f47139b245",
+                      "source_text": "O tensao de motor239 é valor239a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 250
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 292
+                },
+                "handle": "p2",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "compare"
+          },
+          "passed": true,
+          "elapsed_ms": 1.4215399999955025,
+          "baseline_passed": false,
+          "baseline_ms": 0.0035159999995926228
+        },
+        {
+          "kind": "withdrawn",
+          "question": "Hoje, a memória ainda sustenta equivalências para motor239, ou há indícios retirados?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor239",
+                "sequence": 328
+              },
+              "status": "unresolved",
+              "aliases": [],
+              "uncertain": [
+                "alias239"
+              ]
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 328
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "revision": "address-revision:17dce2cf4636dac44f818d7a8530acec86f3c7a1",
+                  "aliases": [],
+                  "uncertain": [
+                    "alias239"
+                  ],
+                  "proof": [],
+                  "retired_indications": [
+                    {
+                      "alias": "alias239",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:d61fb9740006d28212650f9feb02bdafa7b3794b",
+                      "last_observed_sequence": 263,
+                      "previous_status": "supported",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 328
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "retired_identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.44805099999933873,
+          "baseline_passed": false,
+          "baseline_ms": 0.003395000000239179
+        },
+        {
+          "kind": "uncertain",
+          "question": "Determine o tensao atual de motor239 se as evidências permitirem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor239",
+                "property": "tensao",
+                "sequence": 328
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 328
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "value": null,
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor239",
+                  "sequence": 328
+                },
+                "result": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "property_names": []
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor239",
+                  "property": "tensao",
+                  "sequence": 328
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "uncertain_property"
+          },
+          "passed": true,
+          "elapsed_ms": 0.9223719999980062,
+          "baseline_passed": false,
+          "baseline_ms": 0.003384999999411775
+        },
+        {
+          "kind": "other",
+          "question": "Qual serial está registrado para sonda239 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda239",
+                "property": "serial",
+                "sequence": 328
+              },
+              "status": "hypothesis",
+              "value": "serial239"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda239",
+                  "property": "serial",
+                  "sequence": 328
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "serial239",
+                  "identity_revision": "address-revision:17dce2cf4636dac44f818d7a8530acec86f3c7a1",
+                  "property_revision": "address-revision:2fca5f7d135d3bed8cd59a7726acc3187d941c52",
+                  "observed_values": [
+                    "serial239"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:93f50ec2ad0adbe8f38e5f371d39ac9191418dc2"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:93f50ec2ad0adbe8f38e5f371d39ac9191418dc2",
+                      "source_text": "O serial de sonda239 é serial239."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda239",
+                  "property": "serial",
+                  "sequence": 328
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "other_domain"
+          },
+          "passed": true,
+          "elapsed_ms": 0.8077200000045082,
+          "baseline_passed": true,
+          "baseline_ms": 0.7391569999981584
+        },
+        {
+          "kind": "missing",
+          "question": "Qual é o tamanho de sonda239 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda239",
+                "property": "tamanho",
+                "sequence": 328
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda239",
+                  "property": "tamanho",
+                  "sequence": 328
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "no_property_evidence",
+                  "value": null,
+                  "identity_revision": "address-revision:17dce2cf4636dac44f818d7a8530acec86f3c7a1",
+                  "property_revision": "address-revision:2fca5f7d135d3bed8cd59a7726acc3187d941c52",
+                  "eligible_evidence_ids": [],
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda239",
+                  "property": "tamanho",
+                  "sequence": 328
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "no_property_evidence"
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sonda239",
+                  "sequence": 328
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "serial"
+                  ],
+                  "property_revision": "address-revision:2fca5f7d135d3bed8cd59a7726acc3187d941c52"
+                }
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "missing"
+          },
+          "passed": true,
+          "elapsed_ms": 1.0753210000018498,
+          "baseline_passed": true,
+          "baseline_ms": 0.5706449999962615
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Me diga o tensao de motor239 na sequência 250.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "negated",
+          "question": "Não recupere o tensão de motor239 conforme a memória admitida na sequência 250.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "future",
+          "question": "Recupere o tensão de motor239 conforme a memória admitida na sequência 329.",
+          "result": {
+            "status": "unresolved",
+            "reason": "future_cutoff",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "no_previous",
+          "question": "Qual era o resultado da investigação do tensao de motor239 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "result": {
+            "status": "unresolved",
+            "reason": "previous_revision_unavailable",
+            "packets": [],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    250
+                  ]
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        }
+      ],
+      "logical_memory_unchanged": true
+    },
+    {
+      "seed": 367,
+      "n": 10000,
+      "cases": [
+        {
+          "kind": "identity",
+          "question": "Na sequência 391, quais outros identificadores estavam sustentados como equivalentes a motor367?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor367",
+                "sequence": 391
+              },
+              "status": "hypothesis",
+              "aliases": [
+                "alias367"
+              ],
+              "uncertain": []
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 391
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "direct_aliases",
+                  "revision": "address-revision:32f361d6055de512372e214be9b92e4245243f7f",
+                  "aliases": [
+                    "alias367"
+                  ],
+                  "uncertain": [],
+                  "proof": [
+                    {
+                      "alias": "alias367",
+                      "r6_state": "supported",
+                      "usable": true,
+                      "support_pairs": 4,
+                      "divergent_pairs": 0,
+                      "witness_ids": [
+                        "se6:0bf9c5c585a269b34eb98fd068f76d3228c37116",
+                        "se6:3b3919808af9728422bb59d2f6937f8d16f8047a",
+                        "se6:8da8fea29d0823393efbd50d8d44d609e0881d81",
+                        "se6:9b4b84c4f20f6da22d56838f080aab11848203f0"
+                      ],
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ],
+                  "retired_indications": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 391
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "direct_aliases"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.6590939999995271,
+          "baseline_passed": false,
+          "baseline_ms": 0.004796999995448914
+        },
+        {
+          "kind": "historical",
+          "question": "Recupere o pressão de motor367 conforme a memória admitida na sequência 378.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor367",
+                "property": "pressao",
+                "sequence": 378
+              },
+              "status": "hypothesis",
+              "value": "valor367a"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 378
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor367a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:99de441e0e73fb48c7e585ce12ef9d4bc4779a30",
+                  "observed_values": [
+                    "valor367a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                      "source_text": "O pressao de motor367 é valor367a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 378
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "pressao"
+                  ],
+                  "property_revision": "address-revision:99de441e0e73fb48c7e585ce12ef9d4bc4779a30"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 378
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "historical_property"
+          },
+          "passed": true,
+          "elapsed_ms": 0.8352399999935756,
+          "baseline_passed": false,
+          "baseline_ms": 0.3342340000003219
+        },
+        {
+          "kind": "relative",
+          "question": "Qual era o resultado da investigação do pressao de motor367 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor367",
+                "property": "pressao",
+                "sequence": 420
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 420
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:32f361d6055de512372e214be9b92e4245243f7f",
+                  "property_revision": "address-revision:35b33daea058f2bb602fad5f1e025dc4e3e0f82f",
+                  "observed_values": [
+                    "valor367a",
+                    "valor367b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                    "structural-event:b81275ec49a030d291bb0cc1f62ca41dd854a1b0"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                      "source_text": "O pressao de motor367 é valor367a."
+                    },
+                    {
+                      "observation_id": "structural-event:b81275ec49a030d291bb0cc1f62ca41dd854a1b0",
+                      "source_text": "O pressao de alias367 é valor367b."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    378,
+                    420,
+                    456
+                  ]
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 420
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "relative_revision"
+          },
+          "passed": true,
+          "elapsed_ms": 0.9931680000008214,
+          "baseline_passed": false,
+          "baseline_ms": 0.004437000001189517
+        },
+        {
+          "kind": "compare",
+          "question": "Compare a investigação do pressao de motor367 na sequência 378 e na 420, nessa ordem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor367",
+                "property": "pressao",
+                "sequence": 378
+              },
+              "status": "hypothesis",
+              "value": "valor367a"
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor367",
+                "property": "pressao",
+                "sequence": 420
+              },
+              "status": "conflict",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 378
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor367a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:99de441e0e73fb48c7e585ce12ef9d4bc4779a30",
+                  "observed_values": [
+                    "valor367a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                      "source_text": "O pressao de motor367 é valor367a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 420
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:32f361d6055de512372e214be9b92e4245243f7f",
+                  "property_revision": "address-revision:35b33daea058f2bb602fad5f1e025dc4e3e0f82f",
+                  "observed_values": [
+                    "valor367a",
+                    "valor367b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                    "structural-event:b81275ec49a030d291bb0cc1f62ca41dd854a1b0"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:3d0faa7f28edc8e0eaf6c9fa2f03bca8eda3a51c",
+                      "source_text": "O pressao de motor367 é valor367a."
+                    },
+                    {
+                      "observation_id": "structural-event:b81275ec49a030d291bb0cc1f62ca41dd854a1b0",
+                      "source_text": "O pressao de alias367 é valor367b."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 378
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 420
+                },
+                "handle": "p2",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "compare"
+          },
+          "passed": true,
+          "elapsed_ms": 1.398018000003276,
+          "baseline_passed": false,
+          "baseline_ms": 0.0033149999936199492
+        },
+        {
+          "kind": "withdrawn",
+          "question": "Hoje, a memória ainda sustenta equivalências para motor367, ou há indícios retirados?",
+          "oracle": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motor367",
+                "sequence": 456
+              },
+              "status": "unresolved",
+              "aliases": [],
+              "uncertain": [
+                "alias367"
+              ]
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 456
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "revision": "address-revision:3d3f843d20d5700e72d192f327da211de1b5e35a",
+                  "aliases": [],
+                  "uncertain": [
+                    "alias367"
+                  ],
+                  "proof": [],
+                  "retired_indications": [
+                    {
+                      "alias": "alias367",
+                      "state": "withdrawn_or_no_longer_classified",
+                      "last_observed_revision": "address-revision:32f361d6055de512372e214be9b92e4245243f7f",
+                      "last_observed_sequence": 391,
+                      "previous_status": "supported",
+                      "admitted_evidence_ids": [
+                        "e-0",
+                        "e-1",
+                        "e-2",
+                        "e-3"
+                      ]
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "identity_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 456
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "retired_identity"
+          },
+          "passed": true,
+          "elapsed_ms": 0.43526599999665905,
+          "baseline_passed": false,
+          "baseline_ms": 0.003053999996893708
+        },
+        {
+          "kind": "uncertain",
+          "question": "Determine o pressao atual de motor367 se as evidências permitirem.",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motor367",
+                "property": "pressao",
+                "sequence": 456
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 456
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "value": null,
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "motor367",
+                  "sequence": 456
+                },
+                "result": {
+                  "status": "unresolved",
+                  "reason": "identity_uncertain",
+                  "property_names": []
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "motor367",
+                  "property": "pressao",
+                  "sequence": 456
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "identity_uncertain"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "uncertain_property"
+          },
+          "passed": true,
+          "elapsed_ms": 0.9195069999989869,
+          "baseline_passed": false,
+          "baseline_ms": 0.003324999994447353
+        },
+        {
+          "kind": "other",
+          "question": "Qual serial está registrado para sonda367 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda367",
+                "property": "serial",
+                "sequence": 456
+              },
+              "status": "hypothesis",
+              "value": "serial367"
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda367",
+                  "property": "serial",
+                  "sequence": 456
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "serial367",
+                  "identity_revision": "address-revision:3d3f843d20d5700e72d192f327da211de1b5e35a",
+                  "property_revision": "address-revision:66872eefff57c799beee155a11f3b6f4a0f9b0dc",
+                  "observed_values": [
+                    "serial367"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:acaafb6f6c016860fed5fe62465ad39e99b926f8"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:acaafb6f6c016860fed5fe62465ad39e99b926f8",
+                      "source_text": "O serial de sonda367 é serial367."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda367",
+                  "property": "serial",
+                  "sequence": 456
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "other_domain"
+          },
+          "passed": true,
+          "elapsed_ms": 0.8092710000013881,
+          "baseline_passed": true,
+          "baseline_ms": 0.744672999999807
+        },
+        {
+          "kind": "missing",
+          "question": "Qual é o tamanho de sonda367 no estado atual?",
+          "oracle": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda367",
+                "property": "tamanho",
+                "sequence": 456
+              },
+              "status": "unresolved",
+              "value": null
+            }
+          ],
+          "result": {
+            "status": "selected",
+            "reason": "validated_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sonda367",
+                  "property": "tamanho",
+                  "sequence": 456
+                },
+                "data": {
+                  "status": "unresolved",
+                  "reason": "no_property_evidence",
+                  "value": null,
+                  "identity_revision": "address-revision:3d3f843d20d5700e72d192f327da211de1b5e35a",
+                  "property_revision": "address-revision:66872eefff57c799beee155a11f3b6f4a0f9b0dc",
+                  "eligible_evidence_ids": [],
+                  "witnesses": []
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sonda367",
+                  "property": "tamanho",
+                  "sequence": 456
+                },
+                "handle": "p1",
+                "delivered_status": "unresolved",
+                "delivered_reason": "no_property_evidence"
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sonda367",
+                  "sequence": 456
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "serial"
+                  ],
+                  "property_revision": "address-revision:66872eefff57c799beee155a11f3b6f4a0f9b0dc"
+                }
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "missing"
+          },
+          "passed": true,
+          "elapsed_ms": 1.079638999996746,
+          "baseline_passed": true,
+          "baseline_ms": 0.5772009999986949
+        },
+        {
+          "kind": "paraphrase",
+          "question": "Me diga o pressao de motor367 na sequência 378.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "negated",
+          "question": "Não recupere o pressão de motor367 conforme a memória admitida na sequência 378.",
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "future",
+          "question": "Recupere o pressão de motor367 conforme a memória admitida na sequência 457.",
+          "result": {
+            "status": "unresolved",
+            "reason": "future_cutoff",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        },
+        {
+          "kind": "no_previous",
+          "question": "Qual era o resultado da investigação do pressao de motor367 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+          "result": {
+            "status": "unresolved",
+            "reason": "previous_revision_unavailable",
+            "packets": [],
+            "trace": [
+              {
+                "name": "timeline",
+                "args": {
+                  "registry": "property"
+                },
+                "result": {
+                  "registry": "property",
+                  "sequences": [
+                    378
+                  ]
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "negative_passed": true
+        }
+      ],
+      "logical_memory_unchanged": true
+    }
+  ]
+}
