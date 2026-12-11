@@ -1,0 +1,53 @@
+{
+  "protocol": "mcn-compact-raw-v1",
+  "n": 1000,
+  "seed": 20261211,
+  "provider_calls": 0,
+  "hierarchical_reused": {
+    "elapsed_ms": 3750.166508,
+    "reopen_ms": 1162.419659,
+    "python_index_fsync_ms": 526.87253,
+    "python_index_fsync_count": 1000,
+    "payload_bytes": 691150,
+    "envelope_digest": "bf0c504abb6514756bf310e2735c806d716a0e12acc1f0365d0a576f757a1390",
+    "index_digest": "a9a9a0fdec1e98fa89e941c4e9dae88143b5d789050d2b3d1218636eba9680d0",
+    "logical_file_bytes": 179647539,
+    "allocated_file_bytes": 179654656,
+    "counts": {
+      "open": 1,
+      "lookup": 1000,
+      "add_durable": 1000,
+      "close": 1
+    },
+    "times_ms": {
+      "open": 0.126323,
+      "lookup": 9.422914,
+      "add_durable": 2835.823774,
+      "close": 162.280761
+    },
+    "trajectory_digest": "0f245d9ae97b30822fecaab7c6b6ef392938307045ffabb7477699c0a543cd80"
+  },
+  "atomic_plain": {
+    "elapsed_ms": 455.612898,
+    "reopen_ms": 35.339523,
+    "envelope_digest": "bf0c504abb6514756bf310e2735c806d716a0e12acc1f0365d0a576f757a1390",
+    "trajectory_digest": "0f245d9ae97b30822fecaab7c6b6ef392938307045ffabb7477699c0a543cd80",
+    "payload_bytes": 691150,
+    "encoded_frame_bytes": 723150,
+    "durable_sequence": 1000,
+    "logical_file_bytes": 956085,
+    "allocated_file_bytes": 958464
+  },
+  "atomic_zlib": {
+    "elapsed_ms": 448.728259,
+    "reopen_ms": 39.996648,
+    "envelope_digest": "bf0c504abb6514756bf310e2735c806d716a0e12acc1f0365d0a576f757a1390",
+    "trajectory_digest": "0f245d9ae97b30822fecaab7c6b6ef392938307045ffabb7477699c0a543cd80",
+    "payload_bytes": 691150,
+    "encoded_frame_bytes": 478925,
+    "durable_sequence": 1000,
+    "logical_file_bytes": 711859,
+    "allocated_file_bytes": 712704
+  },
+  "exact_parity": true
+}
