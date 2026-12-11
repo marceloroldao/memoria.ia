@@ -1,0 +1,47 @@
+name: MCN native learning scale
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/bench_learning_scale.py', '.github/workflows/mcn-learning-scale.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scale:
+    strategy:
+      fail-fast: false
+      matrix:
+        events: [10000, 100000, 1000000]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git "$RUNNER_TEMP/bdr"
+          test "$(git -C "$RUNNER_TEMP/bdr" rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev
+          cmake -S "$RUNNER_TEMP/bdr" -B "$RUNNER_TEMP/bdr-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+          cmake --build "$RUNNER_TEMP/bdr-build" --target bdr_v1_candidate -j2
+          MEMORIA_BUILD_BDR=1 BDR_INCLUDE_DIR="$RUNNER_TEMP/bdr/experimental/api_v86/include" BDR_LIBRARY_FILE="$RUNNER_TEMP/bdr-build/experimental/api_v86/libbdr.a" python -m pip install -e '.[test]'
+      - name: Require native M4.1 recovery gate
+        run: |
+          python -m research.cognitive_navigator.incremental_learning --native | tee recovery-gate.json
+          python -c 'import json; r=json.load(open("recovery-gate.json")); assert r["backend"]=="bdr" and r["state_matches"]==40 and r["crash_processes"]==32 and r["max_replayed"]==63'
+      - name: Native scale benchmark
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.bench_learning_scale --events ${{ matrix.events }} --group 64 | tee scale-summary.json
+          python -c 'import json; r=json.load(open("scale-summary.json")); assert r["events"]==${{ matrix.events }} and r["cold_process"]["integrity"] and r["cold_process"]["replayed"]==r["events"]%64'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-scale-${{ matrix.events }}
+          path: |
+            scale-summary.json
+            recovery-gate.json
+          if-no-files-found: error
