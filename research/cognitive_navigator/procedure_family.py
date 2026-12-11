@@ -49,7 +49,7 @@ def load_family(persistence,receipt):
     if encode_family(f)!=raw: raise ValueError("noncanonical family")
     return f
 
-def replay(f,question,nav,*,max_operations=128,max_witnesses=64,max_paths=64):
+def replay(f,question,nav,*,max_operations=128,max_witnesses=64,max_paths=64,strict_candidates=False):
     validate_family(f)
     if not 1<=max_operations<=256 or not 1<=max_witnesses<=128 or not 1<=max_paths<=128:
         raise ValueError("invalid budgets")
@@ -78,6 +78,7 @@ def replay(f,question,nav,*,max_operations=128,max_witnesses=64,max_paths=64):
                     if w["status"]!="observed" or not isinstance(w.get("source_text"),str):return stop("witness_unavailable")
                     if w["observation_id"] in {c["observation_id"] for c in citations}:continue
                     text=w["source_text"];tokens=tokenize(text)
+                    matched=False
                     for template in alternatives:
                         if len(tokens)!=len(template):continue
                         new=dict(bound);ok=True
@@ -87,10 +88,13 @@ def replay(f,question,nav,*,max_operations=128,max_witnesses=64,max_paths=64):
                                 new[pattern]=value
                             elif pattern!=value:ok=False;break
                         if not ok or len(set(new.values()))!=len(new):continue
+                        matched=True
                         evidence=citations+[{"observation_id":w["observation_id"],"quote":text}]
                         key=canonical_json([new,[c["observation_id"] for c in evidence]])
                         next_paths[key]=(new,evidence)
                         if len(next_paths)>max_paths:return stop("branch_cap")
+                    if strict_candidates and not matched:
+                        return stop("unclassified_candidate")
             paths=list(next_paths.values())
             if not paths:return stop("missing_template")
     except NavigationLimit:return stop("navigator_budget")
