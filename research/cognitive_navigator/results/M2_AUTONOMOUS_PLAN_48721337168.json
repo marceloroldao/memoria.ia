@@ -1,0 +1,1117 @@
+{
+  "cases": [
+    {
+      "case": "scale_indirect",
+      "expected": "Valac60bedc9e71",
+      "logical_memory_unchanged": true,
+      "modes": {
+        "autonomous": {
+          "audit": [
+            {
+              "elapsed_ms": 0.36209399999620473,
+              "operation": "locate_text",
+              "output_bytes": 1820,
+              "request_sha256": "fbe4a207dffbb82ec8f324134415f39a01add8e74097735124e8dbcb06ce3474",
+              "response_sha256": "34bffeeec32fd070880bbd968f6c2a75114c0a4e5cf9bc5a5927da7bea11963c",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.13107699999181932,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "df78ce51a84e09a2d7cc980edc7ac42080a261236f560edd3f71fe826d74f8f3",
+              "response_sha256": "10082c98bdb0aa10b6e6304d587fbac1140f47251190eb4b958f8380e9a7812e",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.049063999995269114,
+              "operation": "witnesses",
+              "output_bytes": 706,
+              "request_sha256": "6e32a7fd2c4ce36134303d98a42c0391c7c328e20619ba427e6a2b1e445899ca",
+              "response_sha256": "7b715428bbb91e1c36cd8b4fa86d8316800edbf9b80a21f1a0d508ecc19889f6",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.054752000011148994,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "5288f68d8d025c5f4d699188ea46bad1af2c846600e34989bcacf98ac8eef01d",
+              "response_sha256": "ad9b1ab0b1ed5da838317ad0f024a560e353224044e019cf01c319530081c072",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.03282899999135225,
+              "operation": "witnesses",
+              "output_bytes": 613,
+              "request_sha256": "adf40b9c7743c3e03b60cba68ca7605f72caf2385aabb0e9f7b44dbc392a5572",
+              "response_sha256": "7ebda77fda644e0f8b567d9d532b1c2cd398f92d8b671be76c21fd105fd0f5d8",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.2599910000071759,
+              "operation": "locate_text",
+              "output_bytes": 530,
+              "request_sha256": "eed7b8e8286b8b84c81369253f5c5b56b6f1fe0a520467ae778b3d6cac23eeb2",
+              "response_sha256": "25f75a923f2dc778623802dff51238d47a7665c6351ec1278df292c8f2fc34af",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.12268500000800486,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "38cd4d3c1a81686465596dbbace3e9ef23e7a78abd49444f31f2e7aae09a53ae",
+              "response_sha256": "36b3fee62175e8c6ad64be085fb1b5b216d23431f706ec7cbc05a307db6c7442",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.04470699997227712,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "09d053d11a1a9b80a08e999becda25abf0a3044ebc9b323f2c4d57b468544ae3",
+              "response_sha256": "202053357d155b53fb6298be0b2385fb1b86f9da9c28deac347c56ae99fc3ee4",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.037254999995184335,
+              "operation": "witnesses",
+              "output_bytes": 705,
+              "request_sha256": "4e130afe2afe5606c07869712825b91271426b83cf0f7a3e63757087f65daee5",
+              "response_sha256": "87e34bf79ce03311bf242613ee850fde5460b2672aefcbe8370d8a7f5b47fc39",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.03651500003343244,
+              "operation": "witnesses",
+              "output_bytes": 705,
+              "request_sha256": "28eb6f20380f70828e6cbcbe1feced72aabff2074aaf735d2c59d87df8e23b56",
+              "response_sha256": "1600c7b921231c113d49e47eecfd01a51019b3916aff28ce842bb37a5806812a",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.175493999961418,
+              "operation": "locate_text",
+              "output_bytes": 530,
+              "request_sha256": "988accf797a092c8c2985bf34ace97c14ba2609b40ded9fd622ccd1a5a1e02de",
+              "response_sha256": "3f6bd2c9b895df1da4ba1b08394ebeed052137bef69413fc1c2c2008581f34f3",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11422200003607941,
+              "operation": "witnesses",
+              "output_bytes": 670,
+              "request_sha256": "19beabe7ab48d94dd460e25542b0ee9fa66d8fd5c0cf3fa4e5cb42935f039af6",
+              "response_sha256": "b53b834bd2547d71a8c34bf9537a0677333139c321a396142b247c5f1d138090",
+              "status": "ok"
+            }
+          ],
+          "required_retrieved": 3,
+          "result": {
+            "answer": "Valac60bedc9e71",
+            "citations": [
+              {
+                "observation_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+                "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+              },
+              {
+                "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+                "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+              },
+              {
+                "observation_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b",
+                "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+              }
+            ],
+            "metrics": {
+              "duplicate_searches": 0,
+              "elapsed_ms": 16522.925815999995,
+              "evidence_path": {
+                "bridges": [
+                  [
+                    "nex3dc73aa5b2ff"
+                  ],
+                  [
+                    "nex33f6a690e1ee"
+                  ]
+                ],
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic"
+              },
+              "finalization_calls": 1,
+              "input_bytes": 57144,
+              "input_tokens": 16463,
+              "model_calls": 7,
+              "model_ms": 16520.484918999926,
+              "navigation_ms": 1.5561259999969934,
+              "no_progress_rounds": 1,
+              "operations": [
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "output_tokens": 641,
+              "tool_calls": 12,
+              "usage_complete": true
+            },
+            "status": "citation_checked"
+          },
+          "reviewed_answer_accepted": true,
+          "reviewed_score_passed": true,
+          "score": {
+            "correct": true,
+            "passed": true,
+            "required_evidence": true
+          },
+          "semantic_review": {
+            "metrics": {
+              "input_bytes": 1168,
+              "input_tokens": 327,
+              "model_calls": 1,
+              "output_tokens": 9,
+              "usage_complete": true
+            },
+            "status": "ok",
+            "supported": true
+          },
+          "trace": [
+            {
+              "arguments": {
+                "fragment": "antena"
+              },
+              "candidate_count": 8,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:e866a0d9a1bf4536b8a205968f850b167783d9ef"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:92e5a9e565358dc55cf1d0bdfc1a48265abe2526"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:b83170e50712cfd3c95451d4de63e90dad25033f"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:ad66bb87b7d78536debfaaf85619e77711fb1e38"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:90f3d6076fcdf6c2abae220c7d714826bf91fddf"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:2240dfcbab922a527a0ccb61ead082cebb977094"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2"
+            },
+            {
+              "arguments": {
+                "fragment": "Nex3dc73aa5b2ff"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:4126b774625412aadfbb4a0e100a9786f8312806"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:6880aa53f481202230f13c56fc0438d3cdb53b34"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:2a8a2df1f0993a6bb8b9d998da47f1def0b2d46e"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:4fb73da707591e9184217938a01d2efd3e45ede5"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:0aa002e53c8baf439a67bda803feb0c176dfeb4e"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:219eab5072e768e4c14e82521f4c8731dfaad9f3"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:0a6c790bbefdd70621e007d999aa286b02693b23"
+            },
+            {
+              "arguments": {
+                "fragment": "Nex33f6a690e1ee"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:8c3a6f59076e48e3f5230f3849ab4a8e1e38da79"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b"
+            }
+          ]
+        },
+        "host": {
+          "audit": [
+            {
+              "elapsed_ms": 0.2808119999713199,
+              "operation": "locate_text",
+              "output_bytes": 1820,
+              "request_sha256": "fbe4a207dffbb82ec8f324134415f39a01add8e74097735124e8dbcb06ce3474",
+              "response_sha256": "34bffeeec32fd070880bbd968f6c2a75114c0a4e5cf9bc5a5927da7bea11963c",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11769700000741068,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "df78ce51a84e09a2d7cc980edc7ac42080a261236f560edd3f71fe826d74f8f3",
+              "response_sha256": "10082c98bdb0aa10b6e6304d587fbac1140f47251190eb4b958f8380e9a7812e",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.0437460000171086,
+              "operation": "witnesses",
+              "output_bytes": 706,
+              "request_sha256": "6e32a7fd2c4ce36134303d98a42c0391c7c328e20619ba427e6a2b1e445899ca",
+              "response_sha256": "7b715428bbb91e1c36cd8b4fa86d8316800edbf9b80a21f1a0d508ecc19889f6",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.0373169999647871,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "5288f68d8d025c5f4d699188ea46bad1af2c846600e34989bcacf98ac8eef01d",
+              "response_sha256": "ad9b1ab0b1ed5da838317ad0f024a560e353224044e019cf01c319530081c072",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.048983999988649884,
+              "operation": "witnesses",
+              "output_bytes": 613,
+              "request_sha256": "adf40b9c7743c3e03b60cba68ca7605f72caf2385aabb0e9f7b44dbc392a5572",
+              "response_sha256": "7ebda77fda644e0f8b567d9d532b1c2cd398f92d8b671be76c21fd105fd0f5d8",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.1682729999856747,
+              "operation": "locate_text",
+              "output_bytes": 530,
+              "request_sha256": "eed7b8e8286b8b84c81369253f5c5b56b6f1fe0a520467ae778b3d6cac23eeb2",
+              "response_sha256": "25f75a923f2dc778623802dff51238d47a7665c6351ec1278df292c8f2fc34af",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11243799997373571,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "38cd4d3c1a81686465596dbbace3e9ef23e7a78abd49444f31f2e7aae09a53ae",
+              "response_sha256": "36b3fee62175e8c6ad64be085fb1b5b216d23431f706ec7cbc05a307db6c7442",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.1711570000111351,
+              "operation": "locate_text",
+              "output_bytes": 530,
+              "request_sha256": "988accf797a092c8c2985bf34ace97c14ba2609b40ded9fd622ccd1a5a1e02de",
+              "response_sha256": "3f6bd2c9b895df1da4ba1b08394ebeed052137bef69413fc1c2c2008581f34f3",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.1148929999885695,
+              "operation": "witnesses",
+              "output_bytes": 670,
+              "request_sha256": "19beabe7ab48d94dd460e25542b0ee9fa66d8fd5c0cf3fa4e5cb42935f039af6",
+              "response_sha256": "b53b834bd2547d71a8c34bf9537a0677333139c321a396142b247c5f1d138090",
+              "status": "ok"
+            }
+          ],
+          "required_retrieved": 3,
+          "result": {
+            "answer": "Valac60bedc9e71",
+            "citations": [
+              {
+                "observation_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+                "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+              },
+              {
+                "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+                "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+              },
+              {
+                "observation_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b",
+                "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+              }
+            ],
+            "metrics": {
+              "duplicate_searches": 0,
+              "elapsed_ms": 12947.440061000008,
+              "evidence_path": {
+                "bridges": [
+                  [
+                    "nex3dc73aa5b2ff"
+                  ],
+                  [
+                    "nex33f6a690e1ee"
+                  ]
+                ],
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic"
+              },
+              "finalization_calls": 1,
+              "input_bytes": 52305,
+              "input_tokens": 14777,
+              "model_calls": 7,
+              "model_ms": 12945.52147799999,
+              "navigation_ms": 1.2308400000620168,
+              "no_progress_rounds": 1,
+              "operations": [
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "output_tokens": 529,
+              "tool_calls": 9,
+              "usage_complete": true
+            },
+            "status": "citation_checked"
+          },
+          "reviewed_answer_accepted": true,
+          "reviewed_score_passed": true,
+          "score": {
+            "correct": true,
+            "passed": true,
+            "required_evidence": true
+          },
+          "semantic_review": {
+            "metrics": {
+              "input_bytes": 1168,
+              "input_tokens": 327,
+              "model_calls": 1,
+              "output_tokens": 9,
+              "usage_complete": true
+            },
+            "status": "ok",
+            "supported": true
+          },
+          "trace": [
+            {
+              "arguments": {
+                "fragment": "antena"
+              },
+              "candidate_count": 8,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:e866a0d9a1bf4536b8a205968f850b167783d9ef"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:92e5a9e565358dc55cf1d0bdfc1a48265abe2526"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:b83170e50712cfd3c95451d4de63e90dad25033f"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:ad66bb87b7d78536debfaaf85619e77711fb1e38"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:90f3d6076fcdf6c2abae220c7d714826bf91fddf"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:2240dfcbab922a527a0ccb61ead082cebb977094"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2"
+            },
+            {
+              "arguments": {
+                "fragment": "Nex3dc73aa5b2ff"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:4126b774625412aadfbb4a0e100a9786f8312806"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4"
+            },
+            {
+              "arguments": {
+                "fragment": "Nex33f6a690e1ee"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:8c3a6f59076e48e3f5230f3849ab4a8e1e38da79"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b"
+            }
+          ]
+        },
+        "original": {
+          "audit": [
+            {
+              "elapsed_ms": 0.5649089999906209,
+              "operation": "locate_text",
+              "output_bytes": 1820,
+              "request_sha256": "fbe4a207dffbb82ec8f324134415f39a01add8e74097735124e8dbcb06ce3474",
+              "response_sha256": "34bffeeec32fd070880bbd968f6c2a75114c0a4e5cf9bc5a5927da7bea11963c",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11772700003120917,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "df78ce51a84e09a2d7cc980edc7ac42080a261236f560edd3f71fe826d74f8f3",
+              "response_sha256": "10082c98bdb0aa10b6e6304d587fbac1140f47251190eb4b958f8380e9a7812e",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.045769000053041964,
+              "operation": "witnesses",
+              "output_bytes": 706,
+              "request_sha256": "6e32a7fd2c4ce36134303d98a42c0391c7c328e20619ba427e6a2b1e445899ca",
+              "response_sha256": "7b715428bbb91e1c36cd8b4fa86d8316800edbf9b80a21f1a0d508ecc19889f6",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.03771699999788325,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "5288f68d8d025c5f4d699188ea46bad1af2c846600e34989bcacf98ac8eef01d",
+              "response_sha256": "ad9b1ab0b1ed5da838317ad0f024a560e353224044e019cf01c319530081c072",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.033160000043608306,
+              "operation": "witnesses",
+              "output_bytes": 613,
+              "request_sha256": "adf40b9c7743c3e03b60cba68ca7605f72caf2385aabb0e9f7b44dbc392a5572",
+              "response_sha256": "7ebda77fda644e0f8b567d9d532b1c2cd398f92d8b671be76c21fd105fd0f5d8",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.5327399999828231,
+              "operation": "locate_text",
+              "output_bytes": 530,
+              "request_sha256": "eed7b8e8286b8b84c81369253f5c5b56b6f1fe0a520467ae778b3d6cac23eeb2",
+              "response_sha256": "25f75a923f2dc778623802dff51238d47a7665c6351ec1278df292c8f2fc34af",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.1171060000046964,
+              "operation": "witnesses",
+              "output_bytes": 704,
+              "request_sha256": "38cd4d3c1a81686465596dbbace3e9ef23e7a78abd49444f31f2e7aae09a53ae",
+              "response_sha256": "36b3fee62175e8c6ad64be085fb1b5b216d23431f706ec7cbc05a307db6c7442",
+              "status": "ok"
+            }
+          ],
+          "required_retrieved": 2,
+          "result": {
+            "answer": "Nex33f6a690e1ee",
+            "citations": [
+              {
+                "observation_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+                "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+              },
+              {
+                "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+                "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+              }
+            ],
+            "metrics": {
+              "duplicate_searches": 0,
+              "elapsed_ms": 15245.265991999986,
+              "finalization_calls": 0,
+              "input_bytes": 33184,
+              "input_tokens": 9656,
+              "model_calls": 5,
+              "model_ms": 15243.34249200001,
+              "navigation_ms": 1.5333050000094772,
+              "no_progress_rounds": 1,
+              "operations": [
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "output_tokens": 392,
+              "tool_calls": 7,
+              "usage_complete": true
+            },
+            "status": "citation_checked"
+          },
+          "reviewed_answer_accepted": true,
+          "reviewed_score_passed": false,
+          "score": {
+            "correct": false,
+            "passed": false,
+            "required_evidence": false
+          },
+          "semantic_review": {
+            "metrics": {
+              "input_bytes": 1018,
+              "input_tokens": 271,
+              "model_calls": 1,
+              "output_tokens": 9,
+              "usage_complete": true
+            },
+            "status": "ok",
+            "supported": true
+          },
+          "trace": [
+            {
+              "arguments": {
+                "fragment": "antena"
+              },
+              "candidate_count": 8,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:e866a0d9a1bf4536b8a205968f850b167783d9ef"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:92e5a9e565358dc55cf1d0bdfc1a48265abe2526"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:b83170e50712cfd3c95451d4de63e90dad25033f"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:ad66bb87b7d78536debfaaf85619e77711fb1e38"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:90f3d6076fcdf6c2abae220c7d714826bf91fddf"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:2240dfcbab922a527a0ccb61ead082cebb977094"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2"
+            },
+            {
+              "arguments": {
+                "fragment": "Nex3dc73aa5b2ff"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:4126b774625412aadfbb4a0e100a9786f8312806"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4"
+            }
+          ]
+        }
+      },
+      "n": 1000,
+      "proposal": {
+        "metrics": {
+          "input_bytes": 749,
+          "input_tokens": 167,
+          "model_calls": 1,
+          "output_tokens": 23,
+          "usage_complete": true
+        },
+        "stages": [
+          "minha antena",
+          "antena conectada",
+          "controlador código"
+        ],
+        "status": "ok"
+      },
+      "question": "Qual é o código do controlador ao qual minha antena está conectada? Responda somente o código.",
+      "required_facts": [
+        "Minha antena tem identificação Nex3dc73aa5b2ff.",
+        "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee.",
+        "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+      ]
+    },
+    {
+      "case": "alternative",
+      "expected": "Id55d45c396821",
+      "logical_memory_unchanged": true,
+      "modes": {
+        "autonomous": {
+          "audit": [
+            {
+              "elapsed_ms": 0.38854300004231845,
+              "operation": "locate_text",
+              "output_bytes": 3125,
+              "request_sha256": "84dd0668106a37327b3b664075459feac8319cf0a82196564964e559042a5e17",
+              "response_sha256": "b87af4b498e7e40d06802f3d5988aedda863863e733539eaf8ec7386490a4985",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.13541399999894566,
+              "operation": "witnesses",
+              "output_bytes": 694,
+              "request_sha256": "1a73797a10265d130349c1929143a3ba6b07c0fdd7cc01dce29f074ce1f32688",
+              "response_sha256": "b613f36b0ce65952de09585a469b525e4dd2a2a0e97c918c281697c83ff5513d",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.045288000023901986,
+              "operation": "witnesses",
+              "output_bytes": 691,
+              "request_sha256": "92a88f0992cf3d868c3166b3abec53430a0a71b39c9955f23eec06a07998bb64",
+              "response_sha256": "6cbc43e683227e0655920214e109b1213290bb2750b1cf1cc6fa96833721b035",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.03691500000968517,
+              "operation": "witnesses",
+              "output_bytes": 689,
+              "request_sha256": "9d96f1f3c5a3afcdc48641197fdcce24520dedfbdd6c68d3d2f410ed51a5f504",
+              "response_sha256": "faf76d22c01601846250fce668146bb881be0046f8fa288b37fd63c35011c4c2",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.03451100002394014,
+              "operation": "witnesses",
+              "output_bytes": 691,
+              "request_sha256": "3e91f2cc5ddf030652490fbc14f5f80fb72abab1bf7250311e10903d223f49b0",
+              "response_sha256": "991945c0e3f7c1001a03b690720dee2bbd033b222a3ffef6d6dc9a727a6a47e1",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.17033599999649596,
+              "operation": "refine_text",
+              "output_bytes": 339,
+              "request_sha256": "071d501802110e6796e365dfbc5150d7aa3bc1eb41fba059cbe4eace23a21ccd",
+              "response_sha256": "12eb823fc271083543234a0441c91492899d72f54869a85c461ee8fb9add73bc",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11306999999760592,
+              "operation": "witnesses",
+              "output_bytes": 614,
+              "request_sha256": "e4e47c555c102b9575e61c6bfae112ef304d0e9d06d6b63ee27a3f63bc4639cf",
+              "response_sha256": "2bb7e9dfb3aaccedc0f0ecf5dcb2da50dea1efef8ca847494c4b16cd9cbc9566",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.17470199998115277,
+              "operation": "locate_text",
+              "output_bytes": 533,
+              "request_sha256": "639e823a3e9be89c5e87cd206828d8b710a4e11803f65866c234c4c3729bf6b0",
+              "response_sha256": "4c15c0c5212ec0090c15073c58a46dd27fe2faa1bf8da9695cb162a6d47c7e8b",
+              "status": "ok"
+            },
+            {
+              "elapsed_ms": 0.11991000002353758,
+              "operation": "witnesses",
+              "output_bytes": 711,
+              "request_sha256": "b9c298dd3b6114322a75bf3fe40a994076c81374a0c3b414dc01f4f922242223",
+              "response_sha256": "fb2ba961573f0d30a4bb1b058584b2cf6929486a2d0763032bb7134d813fc725",
+              "status": "ok"
+            }
+          ],
+          "required_retrieved": 2,
+          "result": {
+            "answer": "",
+            "citations": [],
+            "metrics": {
+              "duplicate_searches": 0,
+              "elapsed_ms": 11675.865363000014,
+              "finalization_calls": 1,
+              "input_bytes": 60827,
+              "input_tokens": 17805,
+              "model_calls": 7,
+              "model_ms": 11673.823938999989,
+              "navigation_ms": 1.3311189999285489,
+              "no_progress_rounds": 2,
+              "operations": [
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "locate_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "output_tokens": 347,
+              "tool_calls": 9,
+              "usage_complete": true
+            },
+            "status": "unresolved"
+          },
+          "score": {
+            "correct": false,
+            "passed": false,
+            "required_evidence": false
+          },
+          "trace": [
+            {
+              "arguments": {
+                "fragment": "microscópio"
+              },
+              "candidate_count": 14,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:fbee6d01a0a712d51c8ab4c9ad3839da983156c8"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:e3c46d4a1223b8f5d3e98aabb4a440717e03f9f2"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:f947bc74c6b459ba346e785793c74aec78406590"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:5920d2c08a275f793ef21744bfa38226c003027e"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:e9b8ec2db2c075ef0e9bf0012113eaed351c46a3"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:590bf205e03bf5df320a882c43bd85a656ae2def"
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:bc68512163584053a2e65ff19d7d4d43ddaf8159"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:f63c73c43048dc75c2275a2207ff20b81438f75e"
+            },
+            {
+              "arguments": {
+                "fragment": "meu microscópio"
+              },
+              "candidate_count": 1,
+              "data_status": "candidates",
+              "operation": "refine_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:0f2d6b90a29e1cba7c27812f202ad45bee8c4b81"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:acfa62de31247b2fe24e01e72c9c82c73c8da210"
+            },
+            {
+              "arguments": {
+                "fragment": "Id15d244ad7841"
+              },
+              "candidate_count": 2,
+              "data_status": "candidates",
+              "operation": "locate_text",
+              "response_status": "ok",
+              "witness_id": null
+            },
+            {
+              "arguments": {
+                "trajectory_id": "trajectory:6a753b7b4f81e4123cf9bb373126a9183e2805fe"
+              },
+              "candidate_count": 0,
+              "data_status": "observed",
+              "operation": "witnesses",
+              "response_status": "ok",
+              "witness_id": "structural-event:cb8798079815e3210aa6695a4cd41fc5c6dcd5fa"
+            }
+          ]
+        }
+      },
+      "n": 10000,
+      "proposal": {
+        "metrics": {
+          "input_bytes": 721,
+          "input_tokens": 159,
+          "model_calls": 1,
+          "output_tokens": 24,
+          "usage_complete": true
+        },
+        "stages": [
+          "meu microscópio",
+          "microscópio laboratório",
+          "senha laboratório"
+        ],
+        "status": "ok"
+      },
+      "question": "Qual é a senha do laboratório onde está instalado meu microscópio?",
+      "required_facts": [
+        "Meu microscópio possui etiqueta Id15d244ad7841.",
+        "O microscópio Id15d244ad7841 está instalado no laboratório Id775a72e89c16.",
+        "A senha do laboratório Id775a72e89c16 é Id55d45c396821."
+      ]
+    }
+  ],
+  "fresh_seed": "6613289583678709091",
+  "max_provider_calls": 34,
+  "model": "gpt-6.1-terra",
+  "protocol": "mcn-autonomous-plan-v1",
+  "status": "completed",
+  "usage": {
+    "input_tokens": 59952,
+    "model_calls": 31,
+    "output_tokens": 1983,
+    "usage_complete": true
+  }
+}
