@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from memoria_resolutiva.structural_observation import StructuralObservationStore
 from memoria_resolutiva.structural_association_runtime import StructuralAssociationRuntime
 from memoria_resolutiva.structural_text_recall import StructuralTextRecall
@@ -16,14 +17,28 @@ from .agent import ModelReply, run_agent
 class OpenAIModel:
     def __init__(self, api_key, model):
         self.key, self.model = api_key, model
+        self.failure = None
 
     def complete(self, instructions, prompt):
         body=json.dumps({"model":self.model,"instructions":instructions,"input":prompt,
-                         "store":False,"max_output_tokens":512}).encode()
+                         "store":False,"max_output_tokens":512,"reasoning":{"effort":"none"}}).encode()
         request=Request("https://api.openai.com/v1/responses",data=body,method="POST",
                         headers={"Authorization":"Bearer "+self.key,"Content-Type":"application/json"})
-        with urlopen(request,timeout=20) as response:
-            data=json.loads(response.read(2**20))
+        try:
+            with urlopen(request,timeout=20) as response:
+                data=json.loads(response.read(2**20))
+        except HTTPError as exc:
+            self.failure={"http_status":exc.code}
+            try:
+                code=json.loads(exc.read(4096)).get("error",{}).get("code")
+                if code in ("model_not_found","invalid_api_key","insufficient_quota","rate_limit_exceeded","unsupported_parameter","invalid_request_error","billing_hard_limit_reached"):
+                    self.failure["code"]=code
+            except Exception:
+                pass
+            raise RuntimeError("provider HTTP error") from None
+        except (URLError,TimeoutError):
+            self.failure={"category":"transport_error"}
+            raise RuntimeError("provider transport error") from None
         parts=[p["text"] for item in data.get("output",[]) if item.get("type")=="message"
                for p in item.get("content",[]) if p.get("type")=="output_text"]
         usage=data.get("usage",{})
@@ -68,12 +83,15 @@ def experiment(model, *, backend="sqlite"):
 
 def main():
     key=os.environ.get("OPENAI_API_KEY")
-    model=os.environ.get("MCN_MODEL","gpt-5.6-luna")
+    model=os.environ.get("MCN_MODEL","gpt-6.1-terra")
     report={"experiment":"MCN M2 live synthetic smoke","model":model}
     if not key:
         report.update(status="blocked_missing_provider_key",model_calls=0)
     else:
-        report.update(experiment(OpenAIModel(key,model)))
+        provider=OpenAIModel(key,model)
+        report.update(experiment(provider))
+        if provider.failure:
+            report['provider_failure']=provider.failure
     target=Path("benchmark-results/mcn-m2-live.json")
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n","utf-8")

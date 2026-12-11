@@ -22,7 +22,7 @@ jobs:
       - name: Single synthetic model experiment
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          MCN_MODEL: gpt-5.6-luna
+          MCN_MODEL: gpt-6.1-terra
         run: python -m research.cognitive_navigator.live_m2
       - uses: actions/upload-artifact@v4
         with:

@@ -52,6 +52,7 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
             reply = model.complete(INSTRUCTIONS, prompt)
         except Exception:
             metrics["model_ms"] += (monotonic()-t)*1000
+            metrics["usage_complete"] = False
             return finish("provider_error")
         metrics["model_ms"] += (monotonic()-t)*1000
         for field in ("input_tokens","output_tokens"):
