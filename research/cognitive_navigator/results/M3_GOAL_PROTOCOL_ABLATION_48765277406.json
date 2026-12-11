@@ -1,0 +1,1851 @@
+{
+  "cases": [
+    {
+      "case": {
+        "name": "identity",
+        "question": "Na sequência 20, quais outros identificadores estavam sustentados como equivalentes a equip7b6a9cc2?",
+        "goals": [
+          {
+            "tool": "identity_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "sequence": 20
+            },
+            "status": "hypothesis",
+            "aliases": [
+              "apelc8f00785"
+            ],
+            "uncertain": []
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 0.7464729999995257,
+        "packets": [
+          {
+            "tool": "identity_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "sequence": 20
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "direct_aliases",
+              "revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+              "aliases": [
+                "apelc8f00785"
+              ],
+              "uncertain": [],
+              "proof": [
+                {
+                  "alias": "apelc8f00785",
+                  "r6_state": "supported",
+                  "usable": true,
+                  "support_pairs": 4,
+                  "divergent_pairs": 0,
+                  "witness_ids": [
+                    "se6:19f1f22832e776a7b8feb1e756cf894bd08582d7",
+                    "se6:344b5dc3911c383f61ae58282e20896c843a1c7a",
+                    "se6:412133507332c82bacd03291ead7cd7f533ddc06",
+                    "se6:b826ad56e95697991b79c39002df29281ab81eaf"
+                  ],
+                  "admitted_evidence_ids": [
+                    "e-0",
+                    "e-1",
+                    "e-2",
+                    "e-3"
+                  ]
+                }
+              ],
+              "retired_indications": []
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 20
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 922,
+            "output_tokens": 38,
+            "usage_complete": true,
+            "elapsed_ms": 4747.504438
+          },
+          "passed": false
+        },
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 20
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "direct_aliases",
+                "revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "aliases": [
+                  "apelc8f00785"
+                ],
+                "uncertain": [],
+                "proof": [
+                  {
+                    "alias": "apelc8f00785",
+                    "r6_state": "supported",
+                    "usable": true,
+                    "support_pairs": 4,
+                    "divergent_pairs": 0,
+                    "witness_ids": [
+                      "se6:19f1f22832e776a7b8feb1e756cf894bd08582d7",
+                      "se6:344b5dc3911c383f61ae58282e20896c843a1c7a",
+                      "se6:412133507332c82bacd03291ead7cd7f533ddc06",
+                      "se6:b826ad56e95697991b79c39002df29281ab81eaf"
+                    ],
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ],
+                "retired_indications": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 20
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1148,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 3343.199836000004
+          },
+          "passed": true
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 20
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "direct_aliases",
+                "revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "aliases": [
+                  "apelc8f00785"
+                ],
+                "uncertain": [],
+                "proof": [
+                  {
+                    "alias": "apelc8f00785",
+                    "r6_state": "supported",
+                    "usable": true,
+                    "support_pairs": 4,
+                    "divergent_pairs": 0,
+                    "witness_ids": [
+                      "se6:19f1f22832e776a7b8feb1e756cf894bd08582d7",
+                      "se6:344b5dc3911c383f61ae58282e20896c843a1c7a",
+                      "se6:412133507332c82bacd03291ead7cd7f533ddc06",
+                      "se6:b826ad56e95697991b79c39002df29281ab81eaf"
+                    ],
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ],
+                "retired_indications": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 20
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1394,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 3445.201037000004
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "historical_property",
+        "question": "Recupere o código de equip7b6a9cc2 conforme a memória admitida na sequência 10.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 10
+            },
+            "status": "hypothesis",
+            "value": "codb8bf76db"
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 1.6228650000016387,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 10
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "codb8bf76db",
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+              "observed_values": [
+                "codb8bf76db"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                  "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "código",
+                "sequence": 10
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "no_property_evidence",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+                "eligible_evidence_ids": [],
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "código",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1020,
+            "output_tokens": 46,
+            "usage_complete": true,
+            "elapsed_ms": 2859.1544260000037
+          },
+          "passed": false
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "codb8bf76db",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+                "observed_values": [
+                  "codb8bf76db"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 10
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "codigo"
+                ],
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2074,
+            "output_tokens": 76,
+            "usage_complete": true,
+            "elapsed_ms": 5158.385291000002
+          },
+          "passed": true
+        },
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "código",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 794,
+            "output_tokens": 43,
+            "usage_complete": true,
+            "elapsed_ms": 2252.5894819999903
+          },
+          "passed": false
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "relative_revision",
+        "question": "Qual era o resultado da investigação do codigo de equip7b6a9cc2 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 30
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 2.183239000004278,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 30
+            },
+            "data": {
+              "status": "conflict",
+              "reason": "competing_admitted_values",
+              "value": null,
+              "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+              "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+              "observed_values": [
+                "codb8bf76db",
+                "code7e92085"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "source_text": "O codigo de apelc8f00785 é code7e92085."
+                },
+                {
+                  "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                  "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  30,
+                  40
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2078,
+            "output_tokens": 63,
+            "usage_complete": true,
+            "elapsed_ms": 3683.514181000007
+          },
+          "passed": true
+        },
+        "original": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  30,
+                  40
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 1370,
+            "output_tokens": 63,
+            "usage_complete": true,
+            "elapsed_ms": 3950.1027259999973
+          },
+          "passed": true
+        },
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  30,
+                  40
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 1709,
+            "output_tokens": 63,
+            "usage_complete": true,
+            "elapsed_ms": 3425.060294000005
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "compare",
+        "question": "Compare a investigação do codigo de equip7b6a9cc2 na sequência 10 e na 30, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 10
+            },
+            "status": "hypothesis",
+            "value": "codb8bf76db"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 30
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 3.1634959999990997,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 10
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "codb8bf76db",
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+              "observed_values": [
+                "codb8bf76db"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                  "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 30
+            },
+            "data": {
+              "status": "conflict",
+              "reason": "competing_admitted_values",
+              "value": null,
+              "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+              "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+              "observed_values": [
+                "codb8bf76db",
+                "code7e92085"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "source_text": "O codigo de apelc8f00785 é code7e92085."
+                },
+                {
+                  "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                  "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "codb8bf76db",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+                "observed_values": [
+                  "codb8bf76db"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 1814,
+            "output_tokens": 88,
+            "usage_complete": true,
+            "elapsed_ms": 4351.154641999998
+          },
+          "passed": true
+        },
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "codb8bf76db",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+                "observed_values": [
+                  "codb8bf76db"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2153,
+            "output_tokens": 82,
+            "usage_complete": true,
+            "elapsed_ms": 4418.177104999998
+          },
+          "passed": true
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "codb8bf76db",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:291fd5700d7ccf34aaa867fb052d77cfed36fa5f",
+                "observed_values": [
+                  "codb8bf76db"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                "property_revision": "address-revision:4d04457d83f124fad5a1bac8831c2ddd630d7316",
+                "observed_values": [
+                  "codb8bf76db",
+                  "code7e92085"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                  "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:739452dc7ef3a96c78b883459b593fcfa18e3728",
+                    "source_text": "O codigo de apelc8f00785 é code7e92085."
+                  },
+                  {
+                    "observation_id": "structural-event:f23fc2fc2be4fd51555eff3a1a22764bb5e52172",
+                    "source_text": "O codigo de equip7b6a9cc2 é codb8bf76db."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 10
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 30
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2522,
+            "output_tokens": 82,
+            "usage_complete": true,
+            "elapsed_ms": 3905.3903570000016
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "retired_identity",
+        "question": "Hoje, a memória ainda sustenta equivalências para equip7b6a9cc2, ou há indícios retirados?",
+        "goals": [
+          {
+            "tool": "identity_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "sequence": 40
+            },
+            "status": "unresolved",
+            "aliases": [],
+            "uncertain": [
+              "apelc8f00785"
+            ]
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 0.9987019999897484,
+        "packets": [
+          {
+            "tool": "identity_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "sequence": 40
+            },
+            "data": {
+              "status": "unresolved",
+              "reason": "identity_uncertain",
+              "revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+              "aliases": [],
+              "uncertain": [
+                "apelc8f00785"
+              ],
+              "proof": [],
+              "retired_indications": [
+                {
+                  "alias": "apelc8f00785",
+                  "state": "withdrawn_or_no_longer_classified",
+                  "last_observed_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                  "last_observed_sequence": 20,
+                  "previous_status": "supported",
+                  "admitted_evidence_ids": [
+                    "e-0",
+                    "e-1",
+                    "e-2",
+                    "e-3"
+                  ]
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "aliases": [],
+                "uncertain": [
+                  "apelc8f00785"
+                ],
+                "proof": [],
+                "retired_indications": [
+                  {
+                    "alias": "apelc8f00785",
+                    "state": "withdrawn_or_no_longer_classified",
+                    "last_observed_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                    "last_observed_sequence": 20,
+                    "previous_status": "supported",
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1081,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 2789.427855999989
+          },
+          "passed": true
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "aliases": [],
+                "uncertain": [
+                  "apelc8f00785"
+                ],
+                "proof": [],
+                "retired_indications": [
+                  {
+                    "alias": "apelc8f00785",
+                    "state": "withdrawn_or_no_longer_classified",
+                    "last_observed_revision": "address-revision:3f1cf82d940557b79011dbc885864b3913451024",
+                    "last_observed_sequence": 20,
+                    "previous_status": "supported",
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1327,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 1943.1053550000001
+          },
+          "passed": true
+        },
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 855,
+            "output_tokens": 38,
+            "usage_complete": true,
+            "elapsed_ms": 2254.653215000005
+          },
+          "passed": false
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "uncertain_property",
+        "question": "Determine o codigo atual de equip7b6a9cc2 se as evidências permitirem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 40
+            },
+            "status": "unresolved",
+            "value": null
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 1.268745000004401,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equip7b6a9cc2",
+              "property": "codigo",
+              "sequence": 40
+            },
+            "data": {
+              "status": "unresolved",
+              "reason": "identity_uncertain",
+              "value": null,
+              "witnesses": []
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "sequence": 40
+              },
+              "result": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "property_names": []
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 1825,
+            "output_tokens": 76,
+            "usage_complete": true,
+            "elapsed_ms": 3662.504618
+          },
+          "passed": true
+        },
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 718,
+            "output_tokens": 42,
+            "usage_complete": true,
+            "elapsed_ms": 2334.2030860000023
+          },
+          "passed": false
+        },
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "identity_uncertain",
+                "value": null,
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equip7b6a9cc2",
+                "property": "codigo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "identity_uncertain"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 944,
+            "output_tokens": 45,
+            "usage_complete": true,
+            "elapsed_ms": 2288.6789540000054
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "other_domain",
+        "question": "Qual modelo está registrado para sensor86518525 no estado atual?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor86518525",
+              "property": "modelo",
+              "sequence": 40
+            },
+            "status": "hypothesis",
+            "value": "m4fd324ea"
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 1.9660839999886548,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor86518525",
+              "property": "modelo",
+              "sequence": 40
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "m4fd324ea",
+              "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+              "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+              "observed_values": [
+                "m4fd324ea"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0",
+                  "source_text": "O modelo de sensor86518525 é m4fd324ea."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "modelo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 864,
+            "output_tokens": 38,
+            "usage_complete": true,
+            "elapsed_ms": 2478.0923959999936
+          },
+          "passed": false
+        },
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "modelo",
+                "sequence": 40
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "m4fd324ea",
+                "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+                "observed_values": [
+                  "m4fd324ea"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0",
+                    "source_text": "O modelo de sensor86518525 é m4fd324ea."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "modelo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1090,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 2669.4313060000068
+          },
+          "passed": true
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "modelo",
+                "sequence": 40
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "m4fd324ea",
+                "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+                "observed_values": [
+                  "m4fd324ea"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9a3907d6a627fcd4267506f216c4e24645232df0",
+                    "source_text": "O modelo de sensor86518525 é m4fd324ea."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "modelo",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1336,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 2264.1851619999898
+          },
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "missing",
+        "question": "Qual é o peso de sensor86518525 no estado atual?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor86518525",
+              "property": "peso",
+              "sequence": 40
+            },
+            "status": "unresolved",
+            "value": null
+          }
+        ]
+      },
+      "host_control": {
+        "passed": true,
+        "elapsed_ms": 1.594251000000213,
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor86518525",
+              "property": "peso",
+              "sequence": 40
+            },
+            "data": {
+              "status": "unresolved",
+              "reason": "no_property_evidence",
+              "value": null,
+              "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+              "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+              "eligible_evidence_ids": [],
+              "witnesses": []
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ]
+      },
+      "arms": {
+        "explicit": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "peso",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "no_property_evidence",
+                "value": null,
+                "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+                "eligible_evidence_ids": [],
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "peso",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 994,
+            "output_tokens": 41,
+            "usage_complete": true,
+            "elapsed_ms": 2812.607065999998
+          },
+          "passed": true
+        },
+        "vocabulary": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "peso",
+                "sequence": 40
+              },
+              "data": {
+                "status": "unresolved",
+                "reason": "no_property_evidence",
+                "value": null,
+                "identity_revision": "address-revision:beb38ebc73d91e7d2e393ffb4836c6fe6f01fe2b",
+                "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2",
+                "eligible_evidence_ids": [],
+                "witnesses": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "peso",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor86518525",
+                "sequence": 40
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "modelo"
+                ],
+                "property_revision": "address-revision:8fb34c976586423a551893df8a3badc42fe570e2"
+              }
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2014,
+            "output_tokens": 68,
+            "usage_complete": true,
+            "elapsed_ms": 4240.5666219999885
+          },
+          "passed": true
+        },
+        "original": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor86518525",
+                "property": "peso",
+                "sequence": 40
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 768,
+            "output_tokens": 38,
+            "usage_complete": true,
+            "elapsed_ms": 2400.09508
+          },
+          "passed": false
+        }
+      }
+    }
+  ],
+  "n": 1000,
+  "logical_memory_unchanged": true,
+  "protocol": "mcn-goal-protocol-ablation-v1",
+  "model": "gpt-6.1-terra",
+  "provider_status": "attempted",
+  "provider_calls": 57,
+  "input_tokens": 32814,
+  "output_tokens": 1276,
+  "usage_complete": true
+}
