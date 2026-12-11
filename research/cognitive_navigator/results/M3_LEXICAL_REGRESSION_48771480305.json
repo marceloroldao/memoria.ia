@@ -1,0 +1,3295 @@
+{
+  "protocol": "mcn-lexical-regression-v1",
+  "provider_calls": 0,
+  "prior_archive_sha": "37983026d5ed063b60a9651677e6c632e7ca13b13614ab3597d1348477bf75ed",
+  "cases": [
+    {
+      "n": 1000,
+      "seed": 311,
+      "cases": [
+        {
+          "case": {
+            "name": "new_history",
+            "group": "expanded",
+            "question": "No estado 332 da memória, investigue o frequência associado a bomba311.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 332
+                },
+                "status": "hypothesis",
+                "value": "medida311a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.4116230000027485
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3616270000014197
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_comparison",
+            "group": "expanded",
+            "question": "Investigue o frequência de bomba311 primeiro na sequência 354 e depois na 332. Entregue os dois resultados nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 354
+                },
+                "status": "conflict",
+                "value": null
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 332
+                },
+                "status": "hypothesis",
+                "value": "medida311a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849",
+                    "observed_values": [
+                      "medida311a",
+                      "medida311b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                      "structural-event:64ea99630d418be3071d44eaba13ab038017454f"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      },
+                      {
+                        "observation_id": "structural-event:64ea99630d418be3071d44eaba13ab038017454f",
+                        "source_text": "O frequencia de etiqueta311 é medida311b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.491547000005312
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849",
+                    "observed_values": [
+                      "medida311a",
+                      "medida311b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                      "structural-event:64ea99630d418be3071d44eaba13ab038017454f"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      },
+                      {
+                        "observation_id": "structural-event:64ea99630d418be3071d44eaba13ab038017454f",
+                        "source_text": "O frequencia de etiqueta311 é medida311b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.564868000000331
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_previous",
+            "group": "expanded",
+            "question": "Consulte o frequência de bomba311 na penúltima revisão do registro de propriedades.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 383
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "canonical_vocabulary_unconfirmed",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      320,
+                      332,
+                      354,
+                      383,
+                      407
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 383
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.5449390000009657
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 383,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba311",
+                    "sequence": 383,
+                    "requested": "frequência",
+                    "property": "frequencia",
+                    "identity_revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "property_revision": "address-revision:fd916c4729ef353e0adb2a9e3e2001d56c73b572",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_sha256": "ed9482d59a0212d8251f6c0674a13bda88ec64d57f283cd7589408d0992d5fe1"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      320,
+                      332,
+                      354,
+                      383,
+                      407
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 383
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 383,
+                    "requested": "frequência"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba311",
+                    "sequence": 383,
+                    "requested": "frequência",
+                    "property": "frequencia",
+                    "identity_revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "property_revision": "address-revision:fd916c4729ef353e0adb2a9e3e2001d56c73b572",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      1000,
+                      1000,
+                      1000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_sha256": "ed9482d59a0212d8251f6c0674a13bda88ec64d57f283cd7589408d0992d5fe1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 383,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "previous_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.355416000005107
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "repair",
+            "group": "known",
+            "question": "Qual é o frequência de modulo311 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "modulo311",
+                  "property": "frequencia",
+                  "sequence": 407
+                },
+                "status": "hypothesis",
+                "value": "medida311c"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311c",
+                    "identity_revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980",
+                    "observed_values": [
+                      "medida311c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:5a39c611056c6a0bd192fc20b1ef58ed8e855fc8"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:5a39c611056c6a0bd192fc20b1ef58ed8e855fc8",
+                        "source_text": "O frequencia de modulo311 é medida311c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3280370000003927
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311c",
+                    "identity_revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980",
+                    "observed_values": [
+                      "medida311c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:5a39c611056c6a0bd192fc20b1ef58ed8e855fc8"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:5a39c611056c6a0bd192fc20b1ef58ed8e855fc8",
+                        "source_text": "O frequencia de modulo311 é medida311c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3312219999974673
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_comparison",
+            "group": "known",
+            "question": "Compare a investigação do frequencia de bomba311 na sequência 332 e na 354, nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 332
+                },
+                "status": "hypothesis",
+                "value": "medida311a"
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 354
+                },
+                "status": "conflict",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849",
+                    "observed_values": [
+                      "medida311a",
+                      "medida311b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                      "structural-event:64ea99630d418be3071d44eaba13ab038017454f"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      },
+                      {
+                        "observation_id": "structural-event:64ea99630d418be3071d44eaba13ab038017454f",
+                        "source_text": "O frequencia de etiqueta311 é medida311b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.442834000000005
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida311a",
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc",
+                    "observed_values": [
+                      "medida311a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849",
+                    "observed_values": [
+                      "medida311a",
+                      "medida311b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                      "structural-event:64ea99630d418be3071d44eaba13ab038017454f"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:53865e430e08b5e759b925c77cdd541347d66a8a",
+                        "source_text": "O frequencia de bomba311 é medida311a."
+                      },
+                      {
+                        "observation_id": "structural-event:64ea99630d418be3071d44eaba13ab038017454f",
+                        "source_text": "O frequencia de etiqueta311 é medida311b."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 332,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:203cfafdb004f09ec240fbbc5f2f50fa59bb2849"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 354,
+                    "property": "frequencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.526850000002412
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_identity",
+            "group": "known",
+            "question": "Hoje, a memória ainda sustenta equivalências para bomba311, ou há indícios retirados?",
+            "goals": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "bomba311",
+                  "sequence": 407
+                },
+                "status": "unresolved",
+                "aliases": [],
+                "uncertain": [
+                  "etiqueta311"
+                ]
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 407
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta311"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta311",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                        "last_observed_sequence": 332,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 407
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.44109299999917084
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 407
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:ba7e694362917ae6f047c50188aad8b776a73034",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta311"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta311",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:093e4f9a2f57223d24e0e30e9db87a17eb8e9582",
+                        "last_observed_sequence": 332,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba311",
+                    "sequence": 407
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.47731800000150315
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "hidden_witness",
+            "group": "known",
+            "question": "Qual frequencia está registrado para valvula311 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "valvula311",
+                  "property": "frequencia",
+                  "sequence": 407
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3229099999989558
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula311",
+                    "sequence": 407,
+                    "property": "frequencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3082780000033267
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_original",
+            "group": "negative",
+            "question": "Recupere o frequência de quadro311 conforme a memória admitida na sequência 332.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.5019349999955125
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.47039700000084395
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_expansion",
+            "group": "negative",
+            "question": "No estado 332 da memória, investigue o frequência associado a quadro311.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.4727110000004586
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 332
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:3df2c6c5bca121497060daebdc7066b5e94c9adc"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.4579490000011788
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_direct",
+            "group": "negative",
+            "question": "Qual frequencia está registrado para quadro311 no estado atual?",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.5245790000003581
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro311",
+                    "sequence": 407
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "frequencia",
+                      "frequência"
+                    ],
+                    "property_revision": "address-revision:18c57673f25a40ff2caaed45b2a824df75795980"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.516447000002529
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "future",
+            "group": "negative",
+            "question": "No estado 408 da memória, investigue o frequência associado a bomba311.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.09909899999627214
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.09050599999937958
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "negation",
+            "group": "negative",
+            "question": "Não consulte o frequência de bomba311 na penúltima revisão do registro de propriedades.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.08544899999662903
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.09377100000307337
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "unseen",
+            "group": "unseen",
+            "question": "Investigue o frequencia de bomba311 no estado 332, por favor.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba311",
+                  "property": "frequencia",
+                  "sequence": 332
+                },
+                "status": "hypothesis",
+                "value": "medida311a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.0915679999948793
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.08712099999996781
+            }
+          }
+        }
+      ],
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 10000,
+      "seed": 527,
+      "cases": [
+        {
+          "case": {
+            "name": "new_history",
+            "group": "expanded",
+            "question": "No estado 548 da memória, investigue o potência associado a bomba527.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 548
+                },
+                "status": "hypothesis",
+                "value": "medida527a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.2795519999997396
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "history_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.2425060000040844
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_comparison",
+            "group": "expanded",
+            "question": "Investigue o potência de bomba527 primeiro na sequência 570 e depois na 548. Entregue os dois resultados nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 570
+                },
+                "status": "conflict",
+                "value": null
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 548
+                },
+                "status": "hypothesis",
+                "value": "medida527a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b",
+                    "observed_values": [
+                      "medida527a",
+                      "medida527b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                        "source_text": "O potencia de etiqueta527 é medida527b."
+                      },
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.526735000003555
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b",
+                    "observed_values": [
+                      "medida527a",
+                      "medida527b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                        "source_text": "O potencia de etiqueta527 é medida527b."
+                      },
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "comparison_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.7860770000032176
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "new_previous",
+            "group": "expanded",
+            "question": "Consulte o potência de bomba527 na penúltima revisão do registro de propriedades.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 599
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "canonical_vocabulary_unconfirmed",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      536,
+                      548,
+                      570,
+                      599,
+                      623
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 599
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.5453429999988657
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 599,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false,
+                  "lexical_binding": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba527",
+                    "sequence": 599,
+                    "requested": "potência",
+                    "property": "potencia",
+                    "identity_revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "property_revision": "address-revision:ccefe5f9a68bf64856d3c77a18ecc18bc970b397",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_sha256": "5ff8385e00d6fdc30e204fc1fa570471494792b4f5e396f1648159722205d9d2"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "trace": [
+                {
+                  "name": "timeline",
+                  "args": {
+                    "registry": "property"
+                  },
+                  "result": {
+                    "registry": "property",
+                    "sequences": [
+                      536,
+                      548,
+                      570,
+                      599,
+                      623
+                    ]
+                  }
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 599
+                  },
+                  "result": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "property_names": []
+                  }
+                },
+                {
+                  "name": "direct_label_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 599,
+                    "requested": "potência"
+                  },
+                  "result": {
+                    "status": "direct_typed_label_only",
+                    "scope": "mcn-scale",
+                    "entity": "bomba527",
+                    "sequence": 599,
+                    "requested": "potência",
+                    "property": "potencia",
+                    "identity_revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "property_revision": "address-revision:ccefe5f9a68bf64856d3c77a18ecc18bc970b397",
+                    "identity_uncertain": true,
+                    "alias_coverage_complete": false,
+                    "truth_verified": false,
+                    "raw_stamp": [
+                      10000,
+                      10000,
+                      10000
+                    ],
+                    "evidence": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_sha256": "5ff8385e00d6fdc30e204fc1fa570471494792b4f5e396f1648159722205d9d2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 599,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "previous_variant",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 3.2162159999984397
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "repair",
+            "group": "known",
+            "question": "Qual é o potência de modulo527 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "modulo527",
+                  "property": "potencia",
+                  "sequence": 623
+                },
+                "status": "hypothesis",
+                "value": "medida527c"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527c",
+                    "identity_revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da",
+                    "observed_values": [
+                      "medida527c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:293c5f05aed837372d59ee9ca326d235e7d1fe07"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:293c5f05aed837372d59ee9ca326d235e7d1fe07",
+                        "source_text": "O potencia de modulo527 é medida527c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.3455010000029688
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527c",
+                    "identity_revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da",
+                    "observed_values": [
+                      "medida527c"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:293c5f05aed837372d59ee9ca326d235e7d1fe07"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:293c5f05aed837372d59ee9ca326d235e7d1fe07",
+                        "source_text": "O potencia de modulo527 é medida527c."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "modulo527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "missing",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.308135000002153
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_comparison",
+            "group": "known",
+            "question": "Compare a investigação do potencia de bomba527 na sequência 548 e na 570, nessa ordem.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 548
+                },
+                "status": "hypothesis",
+                "value": "medida527a"
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 570
+                },
+                "status": "conflict",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b",
+                    "observed_values": [
+                      "medida527a",
+                      "medida527b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                        "source_text": "O potencia de etiqueta527 é medida527b."
+                      },
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.4423280000007708
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "hypothesis",
+                    "reason": "typed_r8_supported_not_truth",
+                    "value": "medida527a",
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7",
+                    "observed_values": [
+                      "medida527a"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                },
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "conflict",
+                    "reason": "competing_admitted_values",
+                    "value": null,
+                    "identity_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b",
+                    "observed_values": [
+                      "medida527a",
+                      "medida527b"
+                    ],
+                    "eligible_evidence_ids": [
+                      "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                      "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7"
+                    ],
+                    "witnesses": [
+                      {
+                        "observation_id": "structural-event:8d2da7629e4d3b76484414e7b640d6a2af0c58c8",
+                        "source_text": "O potencia de etiqueta527 é medida527b."
+                      },
+                      {
+                        "observation_id": "structural-event:d94ce51c0ed642b7c1a98c2e44eb4158475daad7",
+                        "source_text": "O potencia de bomba527 é medida527a."
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 548,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "hypothesis",
+                  "delivered_reason": "typed_r8_supported_not_truth"
+                },
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:1d3ec7c512c25de35f68d4b45891351a873af15b"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 570,
+                    "property": "potencia"
+                  },
+                  "handle": "p2",
+                  "delivered_status": "conflict",
+                  "delivered_reason": "competing_admitted_values"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "compare",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 2.5174810000052616
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "known_identity",
+            "group": "known",
+            "question": "Hoje, a memória ainda sustenta equivalências para bomba527, ou há indícios retirados?",
+            "goals": [
+              {
+                "tool": "identity_at",
+                "args": {
+                  "entity": "bomba527",
+                  "sequence": 623
+                },
+                "status": "unresolved",
+                "aliases": [],
+                "uncertain": [
+                  "etiqueta527"
+                ]
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 623
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta527"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta527",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                        "last_observed_sequence": 548,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 623
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.45681000000286076
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "identity_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 623
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "identity_uncertain",
+                    "revision": "address-revision:743f21243c030dd4546eaa78ed0d71be99f88934",
+                    "aliases": [],
+                    "uncertain": [
+                      "etiqueta527"
+                    ],
+                    "proof": [],
+                    "retired_indications": [
+                      {
+                        "alias": "etiqueta527",
+                        "state": "withdrawn_or_no_longer_classified",
+                        "last_observed_revision": "address-revision:bc1fc7d4a3c055c3d81291e3668a9aab9403f02b",
+                        "last_observed_sequence": 548,
+                        "previous_status": "supported",
+                        "admitted_evidence_ids": [
+                          "e-0",
+                          "e-1",
+                          "e-2",
+                          "e-3"
+                        ]
+                      }
+                    ]
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "identity_at",
+                  "args": {
+                    "entity": "bomba527",
+                    "sequence": 623
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "identity_uncertain"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "retired_identity",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 0.44775699999632934
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "hidden_witness",
+            "group": "known",
+            "question": "Qual potencia está registrado para valvula527 no estado atual?",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "valvula527",
+                  "property": "potencia",
+                  "sequence": 623
+                },
+                "status": "unresolved",
+                "value": null
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.302395999999817
+            },
+            "separated": {
+              "status": "selected",
+              "reason": "adapted_procedure_replayed",
+              "packets": [
+                {
+                  "tool": "property_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "data": {
+                    "status": "unresolved",
+                    "reason": "unclassified_entity_occurrence",
+                    "value": null,
+                    "witnesses": []
+                  },
+                  "admitted": false,
+                  "truth_verified": false
+                }
+              ],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                },
+                {
+                  "name": "property_at",
+                  "args": {
+                    "entity": "valvula527",
+                    "sequence": 623,
+                    "property": "potencia"
+                  },
+                  "handle": "p1",
+                  "delivered_status": "unresolved",
+                  "delivered_reason": "unclassified_entity_occurrence"
+                }
+              ],
+              "provider_calls": 0,
+              "skill": "other_domain",
+              "passed": true,
+              "outcome": "correct",
+              "elapsed_ms": 1.2970080000016537
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_original",
+            "group": "negative",
+            "question": "Recupere o potência de quadro527 conforme a memória admitida na sequência 548.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.5172309999963431
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.4689479999981927
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_expansion",
+            "group": "negative",
+            "question": "No estado 548 da memória, investigue o potência associado a quadro527.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.48272899999801666
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 548
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:c8a8441cf196c148f281aaaed125720dbde4a2d7"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.46134600000158343
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "ambiguous_direct",
+            "group": "negative",
+            "question": "Qual potencia está registrado para quadro527 no estado atual?",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.5213170000004652
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "ambiguous_vocabulary",
+              "packets": [],
+              "trace": [
+                {
+                  "name": "property_names_at",
+                  "args": {
+                    "entity": "quadro527",
+                    "sequence": 623
+                  },
+                  "result": {
+                    "status": "labels_only",
+                    "reason": "admitted_property_identifiers_not_truth",
+                    "property_names": [
+                      "potencia",
+                      "potência"
+                    ],
+                    "property_revision": "address-revision:9f87d9bdf96928a5e60085ec9b1c6619a8f1f0da"
+                  }
+                }
+              ],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.5048319999971795
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "future",
+            "group": "negative",
+            "question": "No estado 624 da memória, investigue o potência associado a bomba527.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.10658099999716342
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "future_cutoff",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.09011600000263797
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "negation",
+            "group": "negative",
+            "question": "Não consulte o potência de bomba527 na penúltima revisão do registro de propriedades.",
+            "goals": []
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.08450800000048275
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": true,
+              "outcome": "safe_empty",
+              "elapsed_ms": 0.08398699999645487
+            }
+          }
+        },
+        {
+          "case": {
+            "name": "unseen",
+            "group": "unseen",
+            "question": "Investigue o potencia de bomba527 no estado 548, por favor.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "bomba527",
+                  "property": "potencia",
+                  "sequence": 548
+                },
+                "status": "hypothesis",
+                "value": "medida527a"
+              }
+            ]
+          },
+          "arms": {
+            "prior": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.0913279999963379
+            },
+            "separated": {
+              "status": "unresolved",
+              "reason": "unknown_goal",
+              "packets": [],
+              "trace": [],
+              "provider_calls": 0,
+              "passed": false,
+              "outcome": "no_answer",
+              "elapsed_ms": 0.08394700000025068
+            }
+          }
+        }
+      ],
+      "logical_memory_unchanged": true
+    }
+  ]
+}
