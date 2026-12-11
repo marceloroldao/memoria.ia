@@ -1,0 +1,508 @@
+{
+  "protocol": "mcn-scale-v1",
+  "status": "cancelled",
+  "run_id": 48713553467,
+  "cases": [
+    {
+      "backend": "bdr",
+      "bm25": {
+        "context_bytes": 2496,
+        "metrics": {
+          "elapsed_ms": 952.2959499999928,
+          "input_tokens": 844,
+          "model_calls": 1,
+          "output_tokens": 16,
+          "usage_complete": true
+        },
+        "rank_ms": 0.9728160000008756,
+        "required_retrieved": 2,
+        "result": {
+          "answer": "",
+          "citations": [],
+          "status": "unresolved"
+        },
+        "score": {
+          "correct": false,
+          "passed": false,
+          "required_evidence": false
+        }
+      },
+      "broad_query_probe": {
+        "ms": 1.164623999997616,
+        "status": "bounded"
+      },
+      "build_ms": 191.3730340000015,
+      "cold_reopen_ms": 57.37965999999517,
+      "disk_file_bytes": 29295953,
+      "expected": "Valac60bedc9e71",
+      "full_history": {
+        "context_bytes": 17300,
+        "metrics": {
+          "elapsed_ms": 3440.25435799999,
+          "input_tokens": 6118,
+          "model_calls": 1,
+          "output_tokens": 194,
+          "usage_complete": true
+        },
+        "required_retrieved": 3,
+        "result": {
+          "answer": "Valac60bedc9e71",
+          "citations": [
+            {
+              "observation_id": "structural-event:586e7d01b56920cb4d52b205da7afb59c3267f2b",
+              "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+            },
+            {
+              "observation_id": "structural-event:33658d57244b9c744b86b437cc27d00b30cc2953",
+              "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+            },
+            {
+              "observation_id": "structural-event:81959b864164dff75e074021c53facaecf19e2d8",
+              "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+            }
+          ],
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": true,
+          "passed": true,
+          "required_evidence": true
+        }
+      },
+      "ingest_ms": 4781.500055999999,
+      "logical_memory_unchanged": true,
+      "mcn": {
+        "required_retrieved": 2,
+        "result": {
+          "answer": "Nex33f6a690e1ee",
+          "citations": [
+            {
+              "observation_id": "structural-event:586e7d01b56920cb4d52b205da7afb59c3267f2b",
+              "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+            },
+            {
+              "observation_id": "structural-event:33658d57244b9c744b86b437cc27d00b30cc2953",
+              "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+            }
+          ],
+          "metrics": {
+            "duplicate_searches": 0,
+            "elapsed_ms": 10743.526017999997,
+            "finalization_calls": 0,
+            "input_bytes": 35631,
+            "input_tokens": 10550,
+            "model_calls": 5,
+            "model_ms": 10741.502093000008,
+            "navigation_ms": 1.3608440000041355,
+            "no_progress_rounds": 1,
+            "operations": [
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              }
+            ],
+            "output_tokens": 455,
+            "tool_calls": 10,
+            "usage_complete": true
+          },
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": false,
+          "passed": false,
+          "required_evidence": false
+        },
+        "trace": [
+          {
+            "arguments": {
+              "fragment": "antena"
+            },
+            "candidate_count": 8,
+            "candidate_ids": [
+              "trajectory:dfa4363179b62a671802c7b746a4c6ce6bd8504c",
+              "trajectory:b4a20e5edc494c6991185d7455a922c2afff5cf2",
+              "trajectory:a4622fe741500ad0ce6f54a2866def0d4c2ef2d9",
+              "trajectory:9f87f79a5f0db6162b8bc545e342b255bc96de95",
+              "trajectory:988f28608353ec4a2a7d0c3cb72155f133491da5",
+              "trajectory:94c8bb1bbb6cc3e0602b19230981cd04774a27a2",
+              "trajectory:8336eef210d4613f711b3b3a88b1038fe909074b",
+              "trajectory:231eae668d94c0c904bf0b102906866f52aa7324"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:dfa4363179b62a671802c7b746a4c6ce6bd8504c"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:b4a20e5edc494c6991185d7455a922c2afff5cf2"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:a4622fe741500ad0ce6f54a2866def0d4c2ef2d9"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:9f87f79a5f0db6162b8bc545e342b255bc96de95"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "fragment": "minha"
+            },
+            "candidate_count": 1,
+            "candidate_ids": [
+              "trajectory:8336eef210d4613f711b3b3a88b1038fe909074b"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "fragment": "Aux6c4332fb160d"
+            },
+            "candidate_count": 1,
+            "candidate_ids": [
+              "trajectory:dfa4363179b62a671802c7b746a4c6ce6bd8504c"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "fragment": "Nex3dc73aa5b2ff"
+            },
+            "candidate_count": 2,
+            "candidate_ids": [
+              "trajectory:b4a20e5edc494c6991185d7455a922c2afff5cf2",
+              "trajectory:8336eef210d4613f711b3b3a88b1038fe909074b"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "fragment": "Aux4ece4eebe3db"
+            },
+            "candidate_count": 1,
+            "candidate_ids": [
+              "trajectory:a4622fe741500ad0ce6f54a2866def0d4c2ef2d9"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:8336eef210d4613f711b3b3a88b1038fe909074b"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          }
+        ]
+      },
+      "n": 100,
+      "navigator_init_ms": 3.0157899999991855,
+      "process_peak_rss_kib": 115128,
+      "question": "Qual é o código do controlador ao qual minha antena está conectada? Responda somente o código.",
+      "raw_text_bytes": 7136,
+      "required_facts": [
+        "Minha antena tem identificação Nex3dc73aa5b2ff.",
+        "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee.",
+        "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+      ],
+      "required_ids": [
+        "structural-event:586e7d01b56920cb4d52b205da7afb59c3267f2b",
+        "structural-event:33658d57244b9c744b86b437cc27d00b30cc2953",
+        "structural-event:81959b864164dff75e074021c53facaecf19e2d8"
+      ],
+      "seed": "16557877504177175197",
+      "snapshot_bytes": 39563
+    },
+    {
+      "backend": "bdr",
+      "bm25": {
+        "context_bytes": 2496,
+        "metrics": {
+          "elapsed_ms": 2396.4628819999234,
+          "input_tokens": 839,
+          "model_calls": 1,
+          "output_tokens": 144,
+          "usage_complete": true
+        },
+        "rank_ms": 7.973335999963638,
+        "required_retrieved": 2,
+        "result": {
+          "answer": "Valac60bedc9e71",
+          "citations": [
+            {
+              "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+              "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+            },
+            {
+              "observation_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b",
+              "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+            }
+          ],
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": true,
+          "passed": false,
+          "required_evidence": false
+        }
+      },
+      "broad_query_probe": {
+        "ms": 3.884502000005341,
+        "status": "bounded"
+      },
+      "build_ms": 2312.6814350000586,
+      "cold_reopen_ms": 639.8004290000472,
+      "disk_file_bytes": 292784969,
+      "expected": "Valac60bedc9e71",
+      "full_history": {
+        "context_bytes": 168923,
+        "model_calls": 0,
+        "required_retrieved": 3,
+        "status": "context_cap_exceeded"
+      },
+      "ingest_ms": 545950.4259210001,
+      "logical_memory_unchanged": true,
+      "mcn": {
+        "required_retrieved": 2,
+        "result": {
+          "answer": "Nex33f6a690e1ee",
+          "citations": [
+            {
+              "observation_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+              "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+            },
+            {
+              "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+              "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+            }
+          ],
+          "metrics": {
+            "duplicate_searches": 0,
+            "elapsed_ms": 11452.161855999975,
+            "finalization_calls": 0,
+            "input_bytes": 33184,
+            "input_tokens": 9656,
+            "model_calls": 5,
+            "model_ms": 11449.517570999888,
+            "navigation_ms": 2.140894000035587,
+            "no_progress_rounds": 1,
+            "operations": [
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              },
+              {
+                "name": "locate_text",
+                "status": "ok"
+              },
+              {
+                "name": "witnesses",
+                "status": "ok"
+              }
+            ],
+            "output_tokens": 392,
+            "tool_calls": 7,
+            "usage_complete": true
+          },
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": false,
+          "passed": false,
+          "required_evidence": false
+        },
+        "trace": [
+          {
+            "arguments": {
+              "fragment": "antena"
+            },
+            "candidate_count": 8,
+            "candidate_ids": [
+              "trajectory:e866a0d9a1bf4536b8a205968f850b167783d9ef",
+              "trajectory:b83170e50712cfd3c95451d4de63e90dad25033f",
+              "trajectory:90f3d6076fcdf6c2abae220c7d714826bf91fddf",
+              "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78",
+              "trajectory:6880aa53f481202230f13c56fc0438d3cdb53b34",
+              "trajectory:4fb73da707591e9184217938a01d2efd3e45ede5",
+              "trajectory:4126b774625412aadfbb4a0e100a9786f8312806",
+              "trajectory:219eab5072e768e4c14e82521f4c8731dfaad9f3"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:e866a0d9a1bf4536b8a205968f850b167783d9ef"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:b83170e50712cfd3c95451d4de63e90dad25033f"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:90f3d6076fcdf6c2abae220c7d714826bf91fddf"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "fragment": "Nex3dc73aa5b2ff"
+            },
+            "candidate_count": 2,
+            "candidate_ids": [
+              "trajectory:715f7129d324531bf382ed7bc43f9001913a9f78",
+              "trajectory:4126b774625412aadfbb4a0e100a9786f8312806"
+            ],
+            "data_status": "candidates",
+            "operation": "locate_text",
+            "response_status": "ok"
+          },
+          {
+            "arguments": {
+              "trajectory_id": "trajectory:4126b774625412aadfbb4a0e100a9786f8312806"
+            },
+            "candidate_count": 0,
+            "candidate_ids": [],
+            "data_status": "observed",
+            "operation": "witnesses",
+            "response_status": "ok"
+          }
+        ]
+      },
+      "n": 1000,
+      "navigator_init_ms": 27.35293199998523,
+      "process_peak_rss_kib": 715884,
+      "question": "Qual é o código do controlador ao qual minha antena está conectada? Responda somente o código.",
+      "raw_text_bytes": 72359,
+      "required_facts": [
+        "Minha antena tem identificação Nex3dc73aa5b2ff.",
+        "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee.",
+        "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+      ],
+      "required_ids": [
+        "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+        "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+        "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b"
+      ],
+      "seed": "16557877504177175197",
+      "snapshot_bytes": 397087
+    }
+  ]
+}
