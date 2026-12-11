@@ -40,7 +40,7 @@ def memory(root,case,raw):
     rt=AtomicTrajectoryRuntime(raw,root/"traj")
     return ids,rt,raw.ordered_from(0)
 
-def learn(root,case):
+def learn(root,case,supervised_bridges):
     """Synthetic supervised experience; oracle selects the reference witnesses,
     then actual navigator verifies them. No claim of autonomous discovery."""
     with CompactObservationStore(root/"raw",compress=True) as raw:
@@ -54,6 +54,11 @@ def learn(root,case):
             citations.append({"observation_id":w["observation_id"],"quote":w["source_text"]})
         contract=EvidenceContract(nav,case["question"],STAGES)
         verification=contract.verify(case["expected"],citations,{c["observation_id"]:c["quote"] for c in citations})
+        # The training oracle independently labels entity bridges; do not infer
+        # which rare token is an entity when the structural gate is ambiguous.
+        assert verification["passed"] and len(supervised_bridges)==len(verification["bridges"])
+        assert all(token.casefold() in candidates for token,candidates in zip(supervised_bridges,verification["bridges"]))
+        verification={**verification,"candidate_bridges":verification["bridges"],"bridges":[[token.casefold()] for token in supervised_bridges]}
         result={"status":"citation_checked","answer":case["expected"],"citations":citations,"metrics":{"evidence_path":verification}}
         assert score(case,ids,result,set())["passed"] and verification["passed"]
         return compile_validated(case["question"],STAGES,result,oracle_passed=True)
@@ -78,7 +83,10 @@ def main():
     with TemporaryDirectory() as tmp:
         root=Path(tmp);programs=[trained()]
         for i,mask in enumerate(TRAIN[1:]):
-            programs.append(learn(root/("train"+str(i)),variant(73100+i,100,mask)))
+            seed=73100+i
+            canonical=fixture(seed,100)
+            bridges=[canonical["facts"][j].rstrip(".").split()[-1] for j in canonical["required"][:2]]
+            programs.append(learn(root/("train"+str(i)),variant(seed,100,mask),bridges))
         families=[];p=AtomicSnapshotPersistence(root/"families",namespace="mcn-procedure-families-v1")
         for i in range(1,4):
             f=merge(programs[:i]);receipt=save_family(p,f)
