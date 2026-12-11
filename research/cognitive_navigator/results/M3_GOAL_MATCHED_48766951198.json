@@ -1,0 +1,2332 @@
+{
+  "cases": [
+    {
+      "case": {
+        "name": "readmitted_identity",
+        "group": "known",
+        "question": "Hoje, a memória ainda sustenta equivalências para motordd0bf756, ou há indícios retirados?",
+        "goals": [
+          {
+            "tool": "identity_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "sequence": 80
+            },
+            "status": "hypothesis",
+            "aliases": [
+              "apelcc303870"
+            ],
+            "uncertain": []
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "direct_aliases",
+                "revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "aliases": [
+                  "apelcc303870"
+                ],
+                "uncertain": [],
+                "proof": [
+                  {
+                    "alias": "apelcc303870",
+                    "r6_state": "supported",
+                    "usable": true,
+                    "support_pairs": 4,
+                    "divergent_pairs": 0,
+                    "witness_ids": [
+                      "se6:0e7cfd1383054642dbb2886668bac34d3dcdaafb",
+                      "se6:5b98e5edeb176991bc994ee0080fe8df9830f16b",
+                      "se6:e6c480ab9a97809f9ea4f0428eaedd0a2dbdf2be",
+                      "se6:fe0a3e1a9218a0e48f0a09fbe78a7cf9dfa3b42e"
+                    ],
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ],
+                "retired_indications": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "retired_identity",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.0876110000026529
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "direct_aliases",
+                "revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "aliases": [
+                  "apelcc303870"
+                ],
+                "uncertain": [],
+                "proof": [
+                  {
+                    "alias": "apelcc303870",
+                    "r6_state": "supported",
+                    "usable": true,
+                    "support_pairs": 4,
+                    "divergent_pairs": 0,
+                    "witness_ids": [
+                      "se6:0e7cfd1383054642dbb2886668bac34d3dcdaafb",
+                      "se6:5b98e5edeb176991bc994ee0080fe8df9830f16b",
+                      "se6:e6c480ab9a97809f9ea4f0428eaedd0a2dbdf2be",
+                      "se6:fe0a3e1a9218a0e48f0a09fbe78a7cf9dfa3b42e"
+                    ],
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ],
+                "retired_indications": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.005507999998656
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "direct_aliases",
+                "revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "aliases": [
+                  "apelcc303870"
+                ],
+                "uncertain": [],
+                "proof": [
+                  {
+                    "alias": "apelcc303870",
+                    "r6_state": "supported",
+                    "usable": true,
+                    "support_pairs": 4,
+                    "divergent_pairs": 0,
+                    "witness_ids": [
+                      "se6:0e7cfd1383054642dbb2886668bac34d3dcdaafb",
+                      "se6:5b98e5edeb176991bc994ee0080fe8df9830f16b",
+                      "se6:e6c480ab9a97809f9ea4f0428eaedd0a2dbdf2be",
+                      "se6:fe0a3e1a9218a0e48f0a09fbe78a7cf9dfa3b42e"
+                    ],
+                    "admitted_evidence_ids": [
+                      "e-0",
+                      "e-1",
+                      "e-2",
+                      "e-3"
+                    ]
+                  }
+                ],
+                "retired_indications": []
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "identity_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "direct_aliases"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1535,
+            "output_tokens": 39,
+            "usage_complete": true,
+            "elapsed_ms": 2791.773913
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2791.773913
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "alias_only_history",
+        "group": "known",
+        "question": "Recupere o número de motordd0bf756 conforme a memória admitida na sequência 24.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 24
+            },
+            "status": "hypothesis",
+            "value": "val48d1ec75"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "historical_property",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.9670990000051347
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24,
+                "property": "numero"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24,
+                "property": "numero"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.8508749999952556
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2264,
+            "output_tokens": 72,
+            "usage_complete": true,
+            "elapsed_ms": 4048.6918240000023
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 4048.6918240000023
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "four_revision_previous",
+        "group": "known",
+        "question": "Qual era o resultado da investigação do numero de motordd0bf756 na revisão de propriedades imediatamente anterior à última? Descubra a sequência no histórico.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 49
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  24,
+                  49,
+                  80
+                ]
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "relative_revision",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.5187629999999785
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49,
+                "property": "numero"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  24,
+                  49,
+                  80
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49,
+                "property": "numero"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.1264850000051183
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  24,
+                  49,
+                  80
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3098,
+            "output_tokens": 90,
+            "usage_complete": true,
+            "elapsed_ms": 6115.062972000004
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 6115.062972000004
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "descending_comparison",
+        "group": "known",
+        "question": "Compare a investigação do numero de motordd0bf756 na sequência 49 e na 24, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 49
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 24
+            },
+            "status": "hypothesis",
+            "value": "val48d1ec75"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "compare",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.751746000001276
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49,
+                "property": "numero"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24,
+                "property": "numero"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49,
+                "property": "numero"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24,
+                "property": "numero"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3.8219500000025164
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 5,
+            "input_tokens": 4859,
+            "output_tokens": 136,
+            "usage_complete": true,
+            "elapsed_ms": 5957.846536999995
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 5957.846536999995
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "current_conflict",
+        "group": "known",
+        "question": "Determine o numero atual de motordd0bf756 se as evidências permitirem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 80
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 80
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "uncertain_property",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.994143000002225
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80,
+                "property": "numero"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80,
+                "property": "numero"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.913312000003998
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 80
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2338,
+            "output_tokens": 72,
+            "usage_complete": true,
+            "elapsed_ms": 3176.723567000003
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3176.723567000003
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "changed_vocabulary",
+        "group": "known",
+        "question": "Qual é o tensão de sonda086e90f8 no estado atual?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sonda086e90f8",
+              "property": "tensao",
+              "sequence": 80
+            },
+            "status": "hypothesis",
+            "value": "volt20eca742"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "new_vocabulary_requires_replan",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensão",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "unresolved",
+              "delivered_reason": "no_property_evidence"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "tensao"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 2.518444000003228
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80,
+                "property": "tensao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "volt20eca742",
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "volt20eca742"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3",
+                    "source_text": "O tensao de sonda086e90f8 é volt20eca742."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "tensao"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80,
+                "property": "tensao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.674063000000615
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "volt20eca742",
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "volt20eca742"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3",
+                    "source_text": "O tensao de sonda086e90f8 é volt20eca742."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "tensao"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2255,
+            "output_tokens": 76,
+            "usage_complete": true,
+            "elapsed_ms": 3590.0353370000034
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3590.0353370000034
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "direct_property",
+        "group": "known",
+        "question": "Qual tensao está registrado para sonda086e90f8 no estado atual?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sonda086e90f8",
+              "property": "tensao",
+              "sequence": 80
+            },
+            "status": "hypothesis",
+            "value": "volt20eca742"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "selected",
+          "reason": "validated_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "volt20eca742",
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "volt20eca742"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3",
+                    "source_text": "O tensao de sonda086e90f8 é volt20eca742."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "other_domain",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.719225999991636
+        },
+        "hand": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80,
+                "property": "tensao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "volt20eca742",
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "volt20eca742"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3",
+                    "source_text": "O tensao de sonda086e90f8 é volt20eca742."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "tensao"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80,
+                "property": "tensao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.690413000010494
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "volt20eca742",
+                "identity_revision": "address-revision:785645a08491a5ec3c56f82a6f6f59d9adf76e79",
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e",
+                "observed_values": [
+                  "volt20eca742"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f972c990bbc436c7f458596eecac2ddebb95bfc3",
+                    "source_text": "O tensao de sonda086e90f8 é volt20eca742."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "sequence": 80
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "tensao"
+                ],
+                "property_revision": "address-revision:112c6ca756d78e6ad0747a7ce0f644391ed4737e"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sonda086e90f8",
+                "property": "tensao",
+                "sequence": 80
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2258,
+            "output_tokens": 76,
+            "usage_complete": true,
+            "elapsed_ms": 4437.6026070000025
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 4437.6026070000025
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "paraphrase_history",
+        "group": "novel",
+        "question": "No estado 24 da memória, investigue o número associado a motordd0bf756.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 24
+            },
+            "status": "hypothesis",
+            "value": "val48d1ec75"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11913999999535463
+        },
+        "hand": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_goal",
+          "packets": [],
+          "trace": [],
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.09438200000033703
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2258,
+            "output_tokens": 72,
+            "usage_complete": true,
+            "elapsed_ms": 3407.638429999992
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3407.638429999992
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "paraphrase_comparison",
+        "group": "novel",
+        "question": "Investigue o numero de motordd0bf756 primeiro na sequência 49 e depois na 24. Entregue os dois resultados nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 49
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 24
+            },
+            "status": "hypothesis",
+            "value": "val48d1ec75"
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11846900000023197
+        },
+        "hand": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_goal",
+          "packets": [],
+          "trace": [],
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.09540500001037344
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "val48d1ec75",
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f",
+                "observed_values": [
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 24
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 5,
+            "input_tokens": 4894,
+            "output_tokens": 136,
+            "usage_complete": true,
+            "elapsed_ms": 6040.613313000009
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 6040.613313000009
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "paraphrase_previous",
+        "group": "novel",
+        "question": "Consulte o numero de motordd0bf756 na penúltima revisão do registro de propriedades.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "motordd0bf756",
+              "property": "numero",
+              "sequence": 49
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.11985100000799775
+        },
+        "hand": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_goal",
+          "packets": [],
+          "trace": [],
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.09239899999613499
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:f34ef73d37e3030c5e659ec09ba32db7f16a7457",
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c",
+                "observed_values": [
+                  "val261c2e69",
+                  "val48d1ec75"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                  "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:f3e4fe38344c7f8d375e7a45becab90f52a869a4",
+                    "source_text": "O numero de apelcc303870 é val48d1ec75."
+                  },
+                  {
+                    "observation_id": "structural-event:fc6305d09ec4fac2f85878a05a26ba7269f331dd",
+                    "source_text": "O numero de motordd0bf756 é val261c2e69."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "timeline",
+              "args": {
+                "registry": "property"
+              },
+              "result": {
+                "registry": "property",
+                "sequences": [
+                  10,
+                  24,
+                  49,
+                  80
+                ]
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "sequence": 49
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero"
+                ],
+                "property_revision": "address-revision:5837bb832bd74fb3224d2aefe9c2316e282e5e5c"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "motordd0bf756",
+                "property": "numero",
+                "sequence": 49
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3058,
+            "output_tokens": 90,
+            "usage_complete": true,
+            "elapsed_ms": 5155.986095999992
+          },
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 5155.986095999992
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "accent_collision",
+        "group": "negative",
+        "question": "Recupere o número de painel33046504 conforme a memória admitida na sequência 24.",
+        "goals": []
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "painel33046504",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.781670999998596
+        },
+        "hand": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "painel33046504",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            }
+          ],
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.7192859999918255
+        },
+        "llm": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "painel33046504",
+                "sequence": 24
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:15e1ea471d5b2919097c9984bbb872554d94b48f"
+              }
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1306,
+            "output_tokens": 36,
+            "usage_complete": true,
+            "elapsed_ms": 2887.693818999992
+          },
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 2887.693818999992
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future_cutoff",
+        "group": "negative",
+        "question": "Recupere o número de motordd0bf756 conforme a memória admitida na sequência 81.",
+        "goals": []
+      },
+      "arms": {
+        "replay": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.14611099999228827
+        },
+        "hand": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.10231499999235893
+        },
+        "llm": {
+          "status": "abstained",
+          "packets": [],
+          "trace": [],
+          "metrics": {
+            "calls": 1,
+            "input_tokens": 615,
+            "output_tokens": 8,
+            "usage_complete": true,
+            "elapsed_ms": 1294.6756740000042
+          },
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 1294.6756740000042
+        }
+      }
+    }
+  ],
+  "n": 1000,
+  "logical_memory_unchanged": true,
+  "protocol": "mcn-goal-matched-v1",
+  "model": "gpt-6.1-terra",
+  "provider_status": "attempted",
+  "provider_calls": 38,
+  "input_tokens": 30738,
+  "output_tokens": 903,
+  "usage_complete": true
+}
