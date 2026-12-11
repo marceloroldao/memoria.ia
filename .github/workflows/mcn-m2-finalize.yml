@@ -1,8 +1,5 @@
 name: MCN M2 finalization regression
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/finalize_m2.py']
   workflow_dispatch:
 permissions:
   contents: read
