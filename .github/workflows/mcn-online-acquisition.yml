@@ -1,8 +1,5 @@
 name: MCN online goal acquisition live
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/live_online_goal_acquisition.py']
   workflow_dispatch:
 permissions:
   contents: read
