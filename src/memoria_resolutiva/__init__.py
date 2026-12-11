@@ -3,7 +3,7 @@ from .distributed_consensus import ConsensusDecision, KnowledgeDescriptor
 from .layers import LayerSpec, layer_bits
 from .store import ResolutiveMemory
 
-__version__ = "1.0.0rc1"
+__version__ = "2.0.0rc4"
 
 __all__ = [
     "MemoryConfig",

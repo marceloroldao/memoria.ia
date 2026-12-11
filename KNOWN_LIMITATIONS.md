@@ -1,18 +1,21 @@
-# Known Limitations — memoria.ia v0.95.0rc1
+# Known Limitations — Memoria.ia v2.0.0-rc4
 
-This document records known scientific and engineering limitations for the v0.95 release-candidate line.
+This document records known scientific and engineering limitations for the v2 release-candidate line.
 
 ## Scope
 
 - The project implements experimental structured memory, not a general intelligence system.
 - No claim is made that the architecture replaces neural networks, LLMs, perception models, or general-purpose reasoning systems.
 - Semantic consolidation and polysemy handling remain experimental.
+- Verified evidence currently covers exact, explicitly asserted structured relations. Source authenticity, free-text entailment, natural-language question interpretation, paraphrase, and open-ended inference require separate validation.
+- Graph traversal can return the original texts as provenance. The structured verification endpoint returns source passages only for an exact supported request within its structured contract.
 
 ## Persistence
 
 - Persisted payloads and trajectory nodes must currently be JSON-serializable.
 - The compact MI93 snapshot optimizes storage/transmission and may require more CPU during encoding.
 - Compression ratios depend strongly on data redundancy. Results observed in repository benchmarks must not be treated as universal compression guarantees.
+- In the external-episode persistence mode described in the RC3 notes, SQLite remains authoritative. The native BDR mirror remains experimental.
 
 ## Distributed memory
 
@@ -39,4 +42,4 @@ This document records known scientific and engineering limitations for the v0.95
 
 ## Release status
 
-v0.95.0rc1 is a release candidate gate. A stable v1.0 requires final complete-suite validation, release metadata review, immutable release/tag preparation, and archival publication preparation.
+See the [RC4 release notes](RELEASE_NOTES_v2.0.0-rc4.md) for the release status and the comprehension acceptance criteria.
