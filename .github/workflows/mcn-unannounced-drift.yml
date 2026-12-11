@@ -1,0 +1,28 @@
+name: MCN unannounced drift
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/drift_reliability.py', '.github/workflows/mcn-unannounced-drift.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.drift_reliability | tee drift-summary.txt
+          grep -Fx 'sha256 f0ebb7c9b296176d9879cb8a41fd076a2c60f842d3b9a32e678ad880c3a23bce' drift-summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drift-summary
+          path: drift-summary.txt
+          if-no-files-found: error
