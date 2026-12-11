@@ -335,6 +335,39 @@ answerable questions and 0/82 emissions on labelled unanswerable
 questions. All 407 frozen Phase A rows and contexts also reproduced
 byte for byte.
 
+### Causal question paraphrases
+
+At `35b97dc`, the registration check missed the forms “what prompted”,
+“what motivated”, and “what led” followed by a named participant and
+a registration action. With a prepared event request, the frozen worker
+returned only the registration sentence in nine agent-authored controls.
+Six cases lacked a same-turn link and three contained a linked motive
+that the selection omitted. A deliberately misprojected request also
+returned another person's registration.
+
+The new shapes enter the same diagnostic as the existing why questions.
+It checks the named speaker, original predicate and roles, event
+uniqueness, activity type, complete topic, and explicit motive. The
+replay now preserves both original phrases in all three supported
+cases. It abstains in all six cases without an eligible same-turn link
+and in the case with a mismatched speaker. An extra companion role
+falls outside this grammar and also causes abstention. This limits
+coverage even when a broader proof could support an answer.
+
+These controls isolate preservation of the requested answer type and
+check the semantics of the authored sources. Their event requests were
+prepared for the tests. Automatic projection of the registration
+predicate, temporal qualifiers, and additional roles remains outside the
+demonstrated capability.
+
+The 357-question LoCoMo replay contained zero questions in the three
+new registration forms. Two replays reproduced the prior arm metrics
+and evidence digests. The linked-reason arm retained 6/275 labelled-turn
+hits, 260/275 abstentions on labelled answerable questions, and 0/82
+emissions on labelled unanswerable questions. The frozen baseline
+retained 1/275 labelled-turn hits. All 407 Phase A rows and contexts
+matched the frozen baseline byte for byte.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

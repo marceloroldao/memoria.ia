@@ -136,6 +136,48 @@ def test_repeated_mentions_needing_coreference_abstain(diagnostic):
     assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) is None
 
 
+@pytest.fixture
+def replay_with_frozen_worker(diagnostic, monkeypatch):
+    lab = os.environ.get("RC4_LAB_DIRECTORY")
+    if not lab:
+        pytest.skip("set RC4_LAB_DIRECTORY to replay synthetic turns with the frozen worker")
+    monkeypatch.syspath_prepend(lab)
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    worker = importlib.import_module("compreensao_worker")
+    assembly = importlib.import_module("assembly")
+    common = importlib.import_module("compreensao_common")
+
+    def normalize(text):
+        return tuple(common.stem(word) for word in common.tokenize(text) if word not in common.STOPWORDS)
+
+    original_resolver = worker.resolve_pronouns_in_triples
+
+    def bind(triples, links):
+        return [diagnostic._bind_speaker(triple, ["iris"]) for triple in original_resolver(triples, links)]
+
+    monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
+    original_match = assembly.match_triple
+
+    def replay(question, turns_text, *, linked=True):
+        turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
+        sessions = [worker.sessions_from_turns(turns[0])]
+        request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
+        check, _ = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
+        monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
+            original_match, sessions, diagnostic._topic(question, normalize),
+            bool(diagnostic._REASON_QUESTION.match(question)), normalize,
+            reason_phrase=check if linked else None,
+        ))
+        result = worker.verify_question(question, sessions, request)
+        if linked and check:
+            diagnostic._include_reason_witness(result, sessions, check)
+        evidence = [(item["phrase"], item["text"]) for item in result["items"]]
+        assert all(sessions[0][index]["texto"] == text for index, text in evidence)
+        return evidence
+
+    return replay
+
+
 @pytest.mark.parametrize(
     ("turns_text", "linked", "expected"),
     [
@@ -167,37 +209,40 @@ def test_repeated_mentions_needing_coreference_abstain(diagnostic):
           "I signed up for a course about solar cells. " + REASON], True, [2, 3]),
     ],
 )
-def test_frozen_worker_with_synthetic_turns(diagnostic, monkeypatch, turns_text, linked, expected):
-    lab = os.environ.get("RC4_LAB_DIRECTORY")
-    if not lab:
-        pytest.skip("set RC4_LAB_DIRECTORY to replay synthetic turns with the frozen worker")
-    monkeypatch.syspath_prepend(lab)
-    monkeypatch.setattr(sys, "dont_write_bytecode", True)
-    worker = importlib.import_module("compreensao_worker")
-    assembly = importlib.import_module("assembly")
-    common = importlib.import_module("compreensao_common")
-
-    def normalize(text):
-        return tuple(common.stem(word) for word in common.tokenize(text) if word not in common.STOPWORDS)
-
-    turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
-    sessions = [worker.sessions_from_turns(turns[0])]
+def test_frozen_worker_with_synthetic_turns(replay_with_frozen_worker, turns_text, linked, expected):
     question = "Why did Iris sign up for the course concerning solar cells?"
-    request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
-    check, _ = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
+    evidence = replay_with_frozen_worker(question, turns_text, linked=linked)
+    assert [index for index, _ in evidence] == expected
 
-    original_resolver = worker.resolve_pronouns_in_triples
 
-    def bind(triples, links):
-        return [diagnostic._bind_speaker(triple, ["iris"]) for triple in original_resolver(triples, links)]
+PARAPHRASED_EVENT = "I signed up for a course about solar cells."
 
-    monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
-    monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
-        assembly.match_triple, sessions, diagnostic._topic(question, normalize), True,
-        normalize, reason_phrase=check if linked else None,
-    ))
-    result = worker.verify_question(question, sessions, request)
-    if linked:
-        diagnostic._include_reason_witness(result, sessions, check)
-    assert [item["phrase"] for item in result["items"]] == expected
-    assert [item["text"] for item in result["items"]] == [sessions[0][pi]["texto"] for pi in expected]
+
+@pytest.mark.parametrize("question", [
+    "What prompted Iris to sign up for the course concerning solar cells?",
+    "What motivated Iris to sign up for the course about solar cells?",
+    "What led Iris to sign up for the course regarding solar cells?",
+])
+@pytest.mark.parametrize("turns_text, expected", [
+    pytest.param([PARAPHRASED_EVENT], [], id="event-only"),
+    pytest.param([PARAPHRASED_EVENT, REASON], [], id="motivation-crosses-turns"),
+    pytest.param(
+        [f"{PARAPHRASED_EVENT} {REASON}"], [(0, PARAPHRASED_EVENT), (1, REASON)],
+        id="two-original-evidence-phrases",
+    ),
+])
+def test_causal_paraphrase_requires_linked_motivation(replay_with_frozen_worker, question, turns_text, expected):
+    assert replay_with_frozen_worker(question, turns_text) == expected
+
+
+def test_causal_paraphrase_with_unresolved_qualifier_abstains(replay_with_frozen_worker):
+    question = "What prompted Iris to sign up for the course about solar cells, with Lena?"
+    evidence = replay_with_frozen_worker(question, [
+        "I signed up for a course about solar cells with Lena because I needed lab credit.",
+    ])
+    assert evidence == []
+
+
+def test_causal_paraphrase_with_wrong_speaker_abstains(replay_with_frozen_worker):
+    question = "What prompted Irene to sign up for the course about solar cells?"
+    assert replay_with_frozen_worker(question, [f"{PARAPHRASED_EVENT} {REASON}"]) == []

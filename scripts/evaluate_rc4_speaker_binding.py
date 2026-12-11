@@ -43,6 +43,11 @@ _WHY_REGISTRATION = re.compile(
     r"why\s+did\s+(?P<speaker>[a-z][a-z -]*?)\s+(?:register|enroll|sign up)\s+"
     + _REGISTRATION_OBJECT + r"\?", re.IGNORECASE,
 )
+_CAUSAL_REGISTRATION = re.compile(
+    r"what\s+(?:prompted|motivated|led)\s+(?P<speaker>[a-z][a-z -]*?)\s+to\s+"
+    r"(?:register|enroll|sign up)\b", re.IGNORECASE,
+)
+_REGISTRATION_SCOPE = re.compile(r"\s+" + _REGISTRATION_OBJECT + r"\?", re.IGNORECASE)
 _EVENT = r"I\s+(?:registered|enrolled|signed up)\s+" + _REGISTRATION_OBJECT
 _REGISTRATION = re.compile(_EVENT + r"\.", re.IGNORECASE)
 _INLINE_PURPOSE = re.compile(
@@ -67,10 +72,15 @@ def _canonical(text: str) -> str:
 
 def _registration_reason(question, sessions, turns, tokenize, normalize):
     """Return the proof check and whether multiple event mentions fit the request."""
-    asked = _WHY_REGISTRATION.fullmatch(question.strip())
+    question = question.strip()
+    causal = _CAUSAL_REGISTRATION.match(question)
+    asked = (_REGISTRATION_SCOPE.fullmatch(question, causal.end()) if causal
+             else _WHY_REGISTRATION.fullmatch(question))
     if not asked:
-        return None, False
-    subject = _canonical(asked["speaker"])
+        # Keep the causal answer type even when the scope falls outside
+        # the grammar. The topic-only control cannot verify this question.
+        return (lambda _: None, False) if causal else (None, False)
+    subject = _canonical((causal or asked)["speaker"])
     topic = _canonical(asked["topic"])
     activity = asked["object"].casefold()
     candidates = []
@@ -224,7 +234,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     original_coreference = worker.resolve_pronouns_in_triples
     original_match = assembly.match_triple
     constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0,
-                                ambiguous_registration=0)
+                                ambiguous_registration=0, causal_registration=0)
     linked_witnesses = 0
 
     @lru_cache(maxsize=32768)
@@ -266,6 +276,9 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
             for check, ambiguous in registration_checks.values():
                 constraint_counts["registration_reason"] += check is not None
                 constraint_counts["ambiguous_registration"] += ambiguous
+            constraint_counts["causal_registration"] += sum(
+                bool(_CAUSAL_REGISTRATION.match(manifest[key]["question_text"].strip())) for key in keys
+            )
             for topic, reason in constraints.values():
                 constraint_counts["topic"] += bool(topic)
                 constraint_counts["reason"] += reason
