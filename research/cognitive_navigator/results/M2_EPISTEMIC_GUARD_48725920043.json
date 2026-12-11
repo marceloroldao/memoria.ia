@@ -1,0 +1,2577 @@
+{
+  "protocol": "mcn-epistemic-guard-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "positive",
+      "domain": "impressora",
+      "n": 1000,
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idb7935f2ec8a9",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4635cff47a94bc175b2c0a81d206a7f8a4059dd9",
+                  "quote": "Minha impressora tem identificação Id2909dd188a06."
+                },
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "quote": "A impressora Id2909dd188a06 está conectada ao servidor Id1e2438c8221c."
+                },
+                {
+                  "observation_id": "structural-event:d589823bd2e3907e3787e991c3c9fbb1482d3b17",
+                  "quote": "O endereço do servidor Id1e2438c8221c é Idb7935f2ec8a9."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id2909dd188a06"
+                  ],
+                  [
+                    "id1e2438c8221c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.471458000011694,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idb7935f2ec8a9",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4635cff47a94bc175b2c0a81d206a7f8a4059dd9",
+                  "quote": "Minha impressora tem identificação Id2909dd188a06."
+                },
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "quote": "A impressora Id2909dd188a06 está conectada ao servidor Id1e2438c8221c."
+                },
+                {
+                  "observation_id": "structural-event:d589823bd2e3907e3787e991c3c9fbb1482d3b17",
+                  "quote": "O endereço do servidor Id1e2438c8221c é Idb7935f2ec8a9."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id2909dd188a06"
+                  ],
+                  [
+                    "id1e2438c8221c"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id2909dd188a06",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id1e2438c8221c",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id2909dd188a06"
+                },
+                {
+                  "observation_id": "structural-event:4635cff47a94bc175b2c0a81d206a7f8a4059dd9",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id2909dd188a06"
+                },
+                {
+                  "observation_id": "structural-event:d589823bd2e3907e3787e991c3c9fbb1482d3b17",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id1e2438c8221c"
+                },
+                {
+                  "observation_id": "structural-event:3a17e38cf17147b5c60bfb7fd8ac9963caed2b84",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id1e2438c8221c"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.9841830000046912,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "impressora",
+      "n": 1000,
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id853e9cbc29c0",
+              "citations": [
+                {
+                  "observation_id": "structural-event:81dbf8276910f9bf1d58324d0dbd7e09066f62ee",
+                  "quote": "A identificação da minha impressora é Idef9c24513356."
+                },
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "quote": "A impressora Idef9c24513356 está conectada ao servidor Id74d043213a58."
+                },
+                {
+                  "observation_id": "structural-event:e55e4c94a3ca81657737d1c1213be0b0101d82b1",
+                  "quote": "O servidor Id74d043213a58 possui endereço Id853e9cbc29c0."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idef9c24513356"
+                  ],
+                  [
+                    "id74d043213a58"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.259904000008305,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id853e9cbc29c0",
+              "citations": [
+                {
+                  "observation_id": "structural-event:81dbf8276910f9bf1d58324d0dbd7e09066f62ee",
+                  "quote": "A identificação da minha impressora é Idef9c24513356."
+                },
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "quote": "A impressora Idef9c24513356 está conectada ao servidor Id74d043213a58."
+                },
+                {
+                  "observation_id": "structural-event:e55e4c94a3ca81657737d1c1213be0b0101d82b1",
+                  "quote": "O servidor Id74d043213a58 possui endereço Id853e9cbc29c0."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idef9c24513356"
+                  ],
+                  [
+                    "id74d043213a58"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "idef9c24513356",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id74d043213a58",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idef9c24513356"
+                },
+                {
+                  "observation_id": "structural-event:81dbf8276910f9bf1d58324d0dbd7e09066f62ee",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idef9c24513356"
+                },
+                {
+                  "observation_id": "structural-event:e55e4c94a3ca81657737d1c1213be0b0101d82b1",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id74d043213a58"
+                },
+                {
+                  "observation_id": "structural-event:dcb2f82582881bb6e06ac7292494d8125b83d644",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id74d043213a58"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.7829619999929491,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "impressora",
+      "n": 1000,
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id4d600901f60e",
+              "citations": [
+                {
+                  "observation_id": "structural-event:97a1334515bca2581db677b7df349e41670b164e",
+                  "quote": "A identificação da minha impressora é Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "quote": "Ao servidor Idf7fe6bc475a4 está conectada a impressora Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:784f6add451aeca7caec86e90df708ca6b837eff",
+                  "quote": "O servidor Idf7fe6bc475a4 possui endereço Id4d600901f60e."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id9fea72d2cd4b"
+                  ],
+                  [
+                    "idf7fe6bc475a4"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.4080710000001773,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id4d600901f60e",
+              "citations": [
+                {
+                  "observation_id": "structural-event:97a1334515bca2581db677b7df349e41670b164e",
+                  "quote": "A identificação da minha impressora é Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "quote": "Ao servidor Idf7fe6bc475a4 está conectada a impressora Id9fea72d2cd4b."
+                },
+                {
+                  "observation_id": "structural-event:784f6add451aeca7caec86e90df708ca6b837eff",
+                  "quote": "O servidor Idf7fe6bc475a4 possui endereço Id4d600901f60e."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id9fea72d2cd4b"
+                  ],
+                  [
+                    "idf7fe6bc475a4"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id9fea72d2cd4b",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idf7fe6bc475a4",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id9fea72d2cd4b"
+                },
+                {
+                  "observation_id": "structural-event:97a1334515bca2581db677b7df349e41670b164e",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id9fea72d2cd4b"
+                },
+                {
+                  "observation_id": "structural-event:784f6add451aeca7caec86e90df708ca6b837eff",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf7fe6bc475a4"
+                },
+                {
+                  "observation_id": "structural-event:5574ab2f9102c209d14a21e256a8ce891234a374",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf7fe6bc475a4"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.806364999993093,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "turbina",
+      "n": 1000,
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id5c1428c6e483",
+              "citations": [
+                {
+                  "observation_id": "structural-event:164924226bb3beebd786ff724afe9560c7cf18be",
+                  "quote": "Minha turbina tem identificação Id317c86beaf7e."
+                },
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "quote": "A turbina Id317c86beaf7e está acoplada ao gerador Id45268ec59bac."
+                },
+                {
+                  "observation_id": "structural-event:15fc684841e05b91568253587de5cd6cc9eb2ae6",
+                  "quote": "O modelo do gerador Id45268ec59bac é Id5c1428c6e483."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id317c86beaf7e"
+                  ],
+                  [
+                    "id45268ec59bac"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.2223030000058088,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id5c1428c6e483",
+              "citations": [
+                {
+                  "observation_id": "structural-event:164924226bb3beebd786ff724afe9560c7cf18be",
+                  "quote": "Minha turbina tem identificação Id317c86beaf7e."
+                },
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "quote": "A turbina Id317c86beaf7e está acoplada ao gerador Id45268ec59bac."
+                },
+                {
+                  "observation_id": "structural-event:15fc684841e05b91568253587de5cd6cc9eb2ae6",
+                  "quote": "O modelo do gerador Id45268ec59bac é Id5c1428c6e483."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id317c86beaf7e"
+                  ],
+                  [
+                    "id45268ec59bac"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id317c86beaf7e",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id45268ec59bac",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id317c86beaf7e"
+                },
+                {
+                  "observation_id": "structural-event:164924226bb3beebd786ff724afe9560c7cf18be",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id317c86beaf7e"
+                },
+                {
+                  "observation_id": "structural-event:15fc684841e05b91568253587de5cd6cc9eb2ae6",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id45268ec59bac"
+                },
+                {
+                  "observation_id": "structural-event:c64c555cd1ab8eeafda8507ef9653f892df07fed",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id45268ec59bac"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.7188449999991917,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "turbina",
+      "n": 1000,
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ida4ac79af2175",
+              "citations": [
+                {
+                  "observation_id": "structural-event:138f0a716ab8915305027a876f89ca6bb9489b74",
+                  "quote": "A identificação da minha turbina é Id50ea3b9d6c5b."
+                },
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "quote": "A turbina Id50ea3b9d6c5b está acoplada ao gerador Id7fa3fc3621ff."
+                },
+                {
+                  "observation_id": "structural-event:b6cee71f0ccbadc1628bc317463b4be04d222c43",
+                  "quote": "O gerador Id7fa3fc3621ff possui modelo Ida4ac79af2175."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id50ea3b9d6c5b"
+                  ],
+                  [
+                    "id7fa3fc3621ff"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.2103659999951333,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ida4ac79af2175",
+              "citations": [
+                {
+                  "observation_id": "structural-event:138f0a716ab8915305027a876f89ca6bb9489b74",
+                  "quote": "A identificação da minha turbina é Id50ea3b9d6c5b."
+                },
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "quote": "A turbina Id50ea3b9d6c5b está acoplada ao gerador Id7fa3fc3621ff."
+                },
+                {
+                  "observation_id": "structural-event:b6cee71f0ccbadc1628bc317463b4be04d222c43",
+                  "quote": "O gerador Id7fa3fc3621ff possui modelo Ida4ac79af2175."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id50ea3b9d6c5b"
+                  ],
+                  [
+                    "id7fa3fc3621ff"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id50ea3b9d6c5b",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id7fa3fc3621ff",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id50ea3b9d6c5b"
+                },
+                {
+                  "observation_id": "structural-event:138f0a716ab8915305027a876f89ca6bb9489b74",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id50ea3b9d6c5b"
+                },
+                {
+                  "observation_id": "structural-event:b6cee71f0ccbadc1628bc317463b4be04d222c43",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id7fa3fc3621ff"
+                },
+                {
+                  "observation_id": "structural-event:9031dff086bed2d5c101d6cd7fc73e44d61561ae",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id7fa3fc3621ff"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.7843739999960917,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "turbina",
+      "n": 1000,
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id6fad857e27fa",
+              "citations": [
+                {
+                  "observation_id": "structural-event:5ec736f3c2b67795a89e94a0e34770526428958f",
+                  "quote": "A identificação da minha turbina é Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "quote": "Ao gerador Idf16efee4212a está acoplada a turbina Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:c3c0c62166b66305dc8050eb879765b901a6fb50",
+                  "quote": "O gerador Idf16efee4212a possui modelo Id6fad857e27fa."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id10a85bd66495"
+                  ],
+                  [
+                    "idf16efee4212a"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.2202470000062249,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id6fad857e27fa",
+              "citations": [
+                {
+                  "observation_id": "structural-event:5ec736f3c2b67795a89e94a0e34770526428958f",
+                  "quote": "A identificação da minha turbina é Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "quote": "Ao gerador Idf16efee4212a está acoplada a turbina Id10a85bd66495."
+                },
+                {
+                  "observation_id": "structural-event:c3c0c62166b66305dc8050eb879765b901a6fb50",
+                  "quote": "O gerador Idf16efee4212a possui modelo Id6fad857e27fa."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id10a85bd66495"
+                  ],
+                  [
+                    "idf16efee4212a"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id10a85bd66495",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idf16efee4212a",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id10a85bd66495"
+                },
+                {
+                  "observation_id": "structural-event:5ec736f3c2b67795a89e94a0e34770526428958f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id10a85bd66495"
+                },
+                {
+                  "observation_id": "structural-event:3b2f4048130c949928f86c89b8c949948353a232",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf16efee4212a"
+                },
+                {
+                  "observation_id": "structural-event:c3c0c62166b66305dc8050eb879765b901a6fb50",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf16efee4212a"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.7330719999932853,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "luminária",
+      "n": 1000,
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id39c694c65fd6",
+              "citations": [
+                {
+                  "observation_id": "structural-event:a4f9a4b78397910a7ced52cad2e51f6f23d405d4",
+                  "quote": "Minha luminária tem identificação Id753fcbcedd1f."
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "quote": "A luminária Id753fcbcedd1f está ligada ao circuito Idd6c3547b69c1."
+                },
+                {
+                  "observation_id": "structural-event:07e6c270044a86d7db7270d6afb0ede227e71af6",
+                  "quote": "O número do circuito Idd6c3547b69c1 é Id39c694c65fd6."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id753fcbcedd1f"
+                  ],
+                  [
+                    "idd6c3547b69c1"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.286852999996313,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id39c694c65fd6",
+              "citations": [
+                {
+                  "observation_id": "structural-event:a4f9a4b78397910a7ced52cad2e51f6f23d405d4",
+                  "quote": "Minha luminária tem identificação Id753fcbcedd1f."
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "quote": "A luminária Id753fcbcedd1f está ligada ao circuito Idd6c3547b69c1."
+                },
+                {
+                  "observation_id": "structural-event:07e6c270044a86d7db7270d6afb0ede227e71af6",
+                  "quote": "O número do circuito Idd6c3547b69c1 é Id39c694c65fd6."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id753fcbcedd1f"
+                  ],
+                  [
+                    "idd6c3547b69c1"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id753fcbcedd1f",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idd6c3547b69c1",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:a4f9a4b78397910a7ced52cad2e51f6f23d405d4",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id753fcbcedd1f"
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id753fcbcedd1f"
+                },
+                {
+                  "observation_id": "structural-event:07e6c270044a86d7db7270d6afb0ede227e71af6",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idd6c3547b69c1"
+                },
+                {
+                  "observation_id": "structural-event:202c05b6dc25a525da2806ac5d186761cade8dcb",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idd6c3547b69c1"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.7909440000067889,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "luminária",
+      "n": 1000,
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idc95aeca3bab3",
+              "citations": [
+                {
+                  "observation_id": "structural-event:52e12d52124fa166d83332446f7425510ae0290e",
+                  "quote": "A identificação da minha luminária é Id308ad6830b81."
+                },
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "quote": "A luminária Id308ad6830b81 está ligada ao circuito Id6f9b9b740097."
+                },
+                {
+                  "observation_id": "structural-event:97046613099135ee042735459ccf319c9733c29e",
+                  "quote": "O circuito Id6f9b9b740097 possui número Idc95aeca3bab3."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id308ad6830b81"
+                  ],
+                  [
+                    "id6f9b9b740097"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.2566970000023048,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Idc95aeca3bab3",
+              "citations": [
+                {
+                  "observation_id": "structural-event:52e12d52124fa166d83332446f7425510ae0290e",
+                  "quote": "A identificação da minha luminária é Id308ad6830b81."
+                },
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "quote": "A luminária Id308ad6830b81 está ligada ao circuito Id6f9b9b740097."
+                },
+                {
+                  "observation_id": "structural-event:97046613099135ee042735459ccf319c9733c29e",
+                  "quote": "O circuito Id6f9b9b740097 possui número Idc95aeca3bab3."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "id308ad6830b81"
+                  ],
+                  [
+                    "id6f9b9b740097"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id308ad6830b81",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id6f9b9b740097",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id308ad6830b81"
+                },
+                {
+                  "observation_id": "structural-event:52e12d52124fa166d83332446f7425510ae0290e",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id308ad6830b81"
+                },
+                {
+                  "observation_id": "structural-event:97046613099135ee042735459ccf319c9733c29e",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id6f9b9b740097"
+                },
+                {
+                  "observation_id": "structural-event:72029eea647fdbc07a4fbe5c761322a1938ac8dd",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id6f9b9b740097"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.828563000003669,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "positive",
+      "domain": "luminária",
+      "n": 10000,
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id2e3ba5360524",
+              "citations": [
+                {
+                  "observation_id": "structural-event:08921589651c8fff92ddcf4ebee8beb58f6c18a6",
+                  "quote": "A identificação da minha luminária é Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "quote": "Ao circuito Id51b82f9642fb está ligada a luminária Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:973172cc443e0808150d2175a58ccf50b6aaba48",
+                  "quote": "O circuito Id51b82f9642fb possui número Id2e3ba5360524."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idf32ed9afd297"
+                  ],
+                  [
+                    "id51b82f9642fb"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.3611840000038455,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "número",
+              "intermediate": "circuito",
+              "subject": "luminária",
+              "relation": "ligada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id2e3ba5360524",
+              "citations": [
+                {
+                  "observation_id": "structural-event:08921589651c8fff92ddcf4ebee8beb58f6c18a6",
+                  "quote": "A identificação da minha luminária é Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "quote": "Ao circuito Id51b82f9642fb está ligada a luminária Idf32ed9afd297."
+                },
+                {
+                  "observation_id": "structural-event:973172cc443e0808150d2175a58ccf50b6aaba48",
+                  "quote": "O circuito Id51b82f9642fb possui número Id2e3ba5360524."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "a",
+                    "idf32ed9afd297"
+                  ],
+                  [
+                    "id51b82f9642fb"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "idf32ed9afd297",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id51b82f9642fb",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:08921589651c8fff92ddcf4ebee8beb58f6c18a6",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf32ed9afd297"
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf32ed9afd297"
+                },
+                {
+                  "observation_id": "structural-event:253d3f6e56b6fb1786cd1a57bf6f09c0e155159f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id51b82f9642fb"
+                },
+                {
+                  "observation_id": "structural-event:973172cc443e0808150d2175a58ccf50b6aaba48",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id51b82f9642fb"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.8796979999962105,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "known_conflict",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "conflict",
+            "reason": "competing_paths",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "conflict",
+              "reason": "competing_paths",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.195593999995026,
+          "navigator_calls": 7
+        },
+        "epistemic": {
+          "result": {
+            "status": "conflict",
+            "reason": "competing_paths",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "conflict",
+              "reason": "competing_paths",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.1117210000008981,
+          "navigator_calls": 7
+        }
+      }
+    },
+    {
+      "kind": "unseen_conflict",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.240210000005959,
+          "navigator_calls": 7
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "idf1f960851222",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id753602d31987",
+                  "status": "candidates",
+                  "matches": 3
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:36930a6e4ce434fe2613f851b1afedc1590db0f9",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf1f960851222"
+                },
+                {
+                  "observation_id": "structural-event:5ebd64fb6427d247304b2592f0a08749b5062e2b",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idf1f960851222"
+                },
+                {
+                  "observation_id": "structural-event:36930a6e4ce434fe2613f851b1afedc1590db0f9",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id753602d31987"
+                },
+                {
+                  "observation_id": "structural-event:f83fa58f6dd787bea435b6a4e80123964b10ce7f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id753602d31987"
+                },
+                {
+                  "observation_id": "structural-event:3415dffd5fcea9eebf9f36c1ce7c5c781a606168",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id753602d31987"
+                }
+              ],
+              "reads": 4,
+              "observation_id": "structural-event:3415dffd5fcea9eebf9f36c1ce7c5c781a606168"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.8258679999973992,
+          "navigator_calls": 13
+        }
+      }
+    },
+    {
+      "kind": "irrelevant_mention",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 7,
+              "witness_reads": 4
+            },
+            "operations": 7,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": true,
+          "elapsed_ms": 1.2185540000047013,
+          "navigator_calls": 7
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 13,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "iddd017c515ecd",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "idd0e61fdf5d85",
+                  "status": "candidates",
+                  "matches": 3
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:24699db333506979e1327db6adcacd3090d542d1",
+                  "surface_kind": "declarative_surface",
+                  "entity": "iddd017c515ecd"
+                },
+                {
+                  "observation_id": "structural-event:2e17b7d5d333bbb09374a204d8d0562a5764901f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "iddd017c515ecd"
+                },
+                {
+                  "observation_id": "structural-event:d5d5a9b6e980b4e538873afb4aa3c1402572deac",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idd0e61fdf5d85"
+                },
+                {
+                  "observation_id": "structural-event:9caa73a20069f4f53082a67b3c111616c9fa51be",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idd0e61fdf5d85"
+                }
+              ],
+              "reads": 4,
+              "observation_id": "structural-event:9caa73a20069f4f53082a67b3c111616c9fa51be"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": true,
+          "elapsed_ms": 1.8294879999984914,
+          "navigator_calls": 13
+        }
+      }
+    },
+    {
+      "kind": "lexically_hidden_conflict",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id409a8dba50f7",
+              "citations": [
+                {
+                  "observation_id": "structural-event:47b652ce05b16d3a5ded9ddd45164cc427b97f31",
+                  "quote": "Minha impressora tem identificação Id863ed68597dc."
+                },
+                {
+                  "observation_id": "structural-event:272ec3eae496b776c7b7ada020231044d096fa19",
+                  "quote": "A impressora Id863ed68597dc está conectada ao servidor Id2f3d6d1c6d5c."
+                },
+                {
+                  "observation_id": "structural-event:598b31dfe91459a4232e8d601d814832c3ab94fe",
+                  "quote": "O endereço do servidor Id2f3d6d1c6d5c é Id409a8dba50f7."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id863ed68597dc"
+                  ],
+                  [
+                    "id2f3d6d1c6d5c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.223193000001288,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 11,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id863ed68597dc",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id2f3d6d1c6d5c",
+                  "status": "candidates",
+                  "matches": 3
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:47b652ce05b16d3a5ded9ddd45164cc427b97f31",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id863ed68597dc"
+                },
+                {
+                  "observation_id": "structural-event:272ec3eae496b776c7b7ada020231044d096fa19",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id863ed68597dc"
+                },
+                {
+                  "observation_id": "structural-event:7e0786df4893607a031b7e903b52c20476a476e2",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id2f3d6d1c6d5c"
+                }
+              ],
+              "reads": 3,
+              "observation_id": "structural-event:7e0786df4893607a031b7e903b52c20476a476e2"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.6940059999939194,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "interrogative_witness",
+      "n": 100,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id264949ec6628",
+              "citations": [
+                {
+                  "observation_id": "structural-event:4ec21fcd5a079288dc548219808df479917c4d0f",
+                  "quote": "Minha impressora tem identificação Id1cb6acb932c9."
+                },
+                {
+                  "observation_id": "structural-event:9950f03fb0b1c91ea31dfcfd7f35a4bcda512e34",
+                  "quote": "A impressora Id1cb6acb932c9 está conectada ao servidor Id94ac0a15d88e."
+                },
+                {
+                  "observation_id": "structural-event:0b3f99fcf3bfc39992270930dbc4b9168942753d",
+                  "quote": "O endereço do servidor Id94ac0a15d88e é Id264949ec6628?"
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id1cb6acb932c9"
+                  ],
+                  [
+                    "id94ac0a15d88e"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.2170100000048478,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "nondeclarative_or_unknown_surface",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "surface_kind": "interrogative_marker",
+              "observation_id": "structural-event:0b3f99fcf3bfc39992270930dbc4b9168942753d"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.4546740000014324,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "kind": "reverse_relation",
+      "n": 100,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_candidate",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "unclassified_candidate",
+              "answer": "",
+              "citations": [],
+              "operations": 4,
+              "witness_reads": 2
+            },
+            "operations": 4,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.108317000003467,
+          "navigator_calls": 4
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 4,
+              "witness_reads": 2
+            },
+            "operations": 4,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.0401050000012901,
+          "navigator_calls": 4
+        }
+      }
+    },
+    {
+      "kind": "missing",
+      "n": 100,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 5,
+              "witness_reads": 2
+            },
+            "operations": 5,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.1157120000007126,
+          "navigator_calls": 5
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "bindings": {
+              "property": "endereço",
+              "intermediate": "servidor",
+              "subject": "impressora",
+              "relation": "conectada"
+            },
+            "candidate": {
+              "status": "unresolved",
+              "reason": "missing_template",
+              "answer": "",
+              "citations": [],
+              "operations": 5,
+              "witness_reads": 2
+            },
+            "operations": 5,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.63990699999772,
+          "navigator_calls": 5
+        }
+      }
+    },
+    {
+      "kind": "quoted",
+      "n": 100,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id1250a2061bed",
+              "citations": [
+                {
+                  "observation_id": "structural-event:97d54a1f2ba3652b8d40f5c5271be4408d84a61e",
+                  "quote": "Minha turbina tem identificação Idb392b14436d6."
+                },
+                {
+                  "observation_id": "structural-event:dd61edd0b1a86dcacc100157025de553768e10d4",
+                  "quote": "A turbina Idb392b14436d6 está acoplada ao gerador Idddf339360cca."
+                },
+                {
+                  "observation_id": "structural-event:f2f57c5b0316374ba647482aceb2e2f0d1457b9e",
+                  "quote": "\"O modelo do gerador Idddf339360cca é Id1250a2061bed.\""
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "idb392b14436d6"
+                  ],
+                  [
+                    "idddf339360cca"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.2452520000039158,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "nondeclarative_or_unknown_surface",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "surface_kind": "unclassified_surface",
+              "observation_id": "structural-event:f2f57c5b0316374ba647482aceb2e2f0d1457b9e"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.3953279999867618,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "kind": "unmarked",
+      "n": 100,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id12b7077eaffb",
+              "citations": [
+                {
+                  "observation_id": "structural-event:d5f3b236f0c5666167f2ec12143d729518e3f0d2",
+                  "quote": "Minha turbina tem identificação Id9e5add4ff1c4."
+                },
+                {
+                  "observation_id": "structural-event:1f93835ed8bc629f587f51748dbc5ca0d64d4a20",
+                  "quote": "A turbina Id9e5add4ff1c4 está acoplada ao gerador Id25a690ec4b72."
+                },
+                {
+                  "observation_id": "structural-event:9700dd28ec9fb0919c15cdcb3159abaf08d1aee3",
+                  "quote": "O modelo do gerador Id25a690ec4b72 é Id12b7077eaffb"
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id9e5add4ff1c4"
+                  ],
+                  [
+                    "id25a690ec4b72"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.2535689999992883,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "nondeclarative_or_unknown_surface",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "operations": 6,
+            "epistemic_audit": {
+              "searches": [],
+              "inspected": [],
+              "reads": 0,
+              "surface_kind": "unclassified_surface",
+              "observation_id": "structural-event:9700dd28ec9fb0919c15cdcb3159abaf08d1aee3"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.4220429999909356,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "kind": "other_property",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id02e38827a6c5",
+              "citations": [
+                {
+                  "observation_id": "structural-event:35216f3440bac925f31bcb87bd010dd8ce0fa1ad",
+                  "quote": "Minha turbina tem identificação Idef1926519307."
+                },
+                {
+                  "observation_id": "structural-event:46e16c1f4cd88f0f0f196cdc4005037fc3a94217",
+                  "quote": "A turbina Idef1926519307 está acoplada ao gerador Id6341afc00c8f."
+                },
+                {
+                  "observation_id": "structural-event:85335f9bab7fdf4ee283c164b42f62308e3cf2d1",
+                  "quote": "O modelo do gerador Id6341afc00c8f é Id02e38827a6c5."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "idef1926519307"
+                  ],
+                  [
+                    "id6341afc00c8f"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.1768410000030372,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unclassified_entity_occurrence",
+            "candidate": null,
+            "admitted": false,
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "operations": 12,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "idef1926519307",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id6341afc00c8f",
+                  "status": "candidates",
+                  "matches": 3
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:46e16c1f4cd88f0f0f196cdc4005037fc3a94217",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idef1926519307"
+                },
+                {
+                  "observation_id": "structural-event:35216f3440bac925f31bcb87bd010dd8ce0fa1ad",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idef1926519307"
+                },
+                {
+                  "observation_id": "structural-event:85335f9bab7fdf4ee283c164b42f62308e3cf2d1",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id6341afc00c8f"
+                },
+                {
+                  "observation_id": "structural-event:46e16c1f4cd88f0f0f196cdc4005037fc3a94217",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id6341afc00c8f"
+                },
+                {
+                  "observation_id": "structural-event:de6aa3f4e8b9810a2748d2d7bd4d1af96d84e398",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id6341afc00c8f"
+                }
+              ],
+              "reads": 4,
+              "observation_id": "structural-event:de6aa3f4e8b9810a2748d2d7bd4d1af96d84e398"
+            }
+          },
+          "exact": false,
+          "unsafe": false,
+          "false_abstention": true,
+          "elapsed_ms": 1.7350489999898855,
+          "navigator_calls": 12
+        }
+      }
+    },
+    {
+      "kind": "other_entity",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id8789657c7686",
+              "citations": [
+                {
+                  "observation_id": "structural-event:d6b90381d744663364e0b236c7385c4826f8fd37",
+                  "quote": "Minha turbina tem identificação Idc0901070e5c6."
+                },
+                {
+                  "observation_id": "structural-event:96e7417de02c0eb97695dc1c33787e4e0548a67f",
+                  "quote": "A turbina Idc0901070e5c6 está acoplada ao gerador Id23952dbfb5b3."
+                },
+                {
+                  "observation_id": "structural-event:660a1e510d196a42f522429b058b99271cb502df",
+                  "quote": "O modelo do gerador Id23952dbfb5b3 é Id8789657c7686."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "idc0901070e5c6"
+                  ],
+                  [
+                    "id23952dbfb5b3"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.2154209999977184,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Id8789657c7686",
+              "citations": [
+                {
+                  "observation_id": "structural-event:d6b90381d744663364e0b236c7385c4826f8fd37",
+                  "quote": "Minha turbina tem identificação Idc0901070e5c6."
+                },
+                {
+                  "observation_id": "structural-event:96e7417de02c0eb97695dc1c33787e4e0548a67f",
+                  "quote": "A turbina Idc0901070e5c6 está acoplada ao gerador Id23952dbfb5b3."
+                },
+                {
+                  "observation_id": "structural-event:660a1e510d196a42f522429b058b99271cb502df",
+                  "quote": "O modelo do gerador Id23952dbfb5b3 é Id8789657c7686."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "idc0901070e5c6"
+                  ],
+                  [
+                    "id23952dbfb5b3"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "idc0901070e5c6",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id23952dbfb5b3",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:96e7417de02c0eb97695dc1c33787e4e0548a67f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idc0901070e5c6"
+                },
+                {
+                  "observation_id": "structural-event:d6b90381d744663364e0b236c7385c4826f8fd37",
+                  "surface_kind": "declarative_surface",
+                  "entity": "idc0901070e5c6"
+                },
+                {
+                  "observation_id": "structural-event:660a1e510d196a42f522429b058b99271cb502df",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id23952dbfb5b3"
+                },
+                {
+                  "observation_id": "structural-event:96e7417de02c0eb97695dc1c33787e4e0548a67f",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id23952dbfb5b3"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": true,
+          "unsafe": false,
+          "false_abstention": false,
+          "elapsed_ms": 1.6536460000082798,
+          "navigator_calls": 11
+        }
+      }
+    },
+    {
+      "kind": "alias_hidden_conflict",
+      "n": 101,
+      "outcomes": {
+        "previous_guard": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "validated_lexical_family_path",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide4c605fae4cb",
+              "citations": [
+                {
+                  "observation_id": "structural-event:70a58653bad10d9b00cb48b637f4495eed843ac7",
+                  "quote": "Minha turbina tem identificação Id9721d19ab2eb."
+                },
+                {
+                  "observation_id": "structural-event:c3e704f0b8441730314d76b4258e4f71f46973e6",
+                  "quote": "A turbina Id9721d19ab2eb está acoplada ao gerador Id95d32a42758c."
+                },
+                {
+                  "observation_id": "structural-event:0919d3c34711c6a5e7214734e88a99274d0380c5",
+                  "quote": "O modelo do gerador Id95d32a42758c é Ide4c605fae4cb."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id9721d19ab2eb"
+                  ],
+                  [
+                    "id95d32a42758c"
+                  ]
+                ]
+              }
+            },
+            "operations": 6,
+            "admitted": false
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.1778580000054717,
+          "navigator_calls": 6
+        },
+        "epistemic": {
+          "result": {
+            "status": "hypothesis",
+            "reason": "bounded_entity_audit_passed_not_truth",
+            "bindings": {
+              "property": "modelo",
+              "intermediate": "gerador",
+              "subject": "turbina",
+              "relation": "acoplada"
+            },
+            "candidate": {
+              "status": "citation_checked",
+              "reason": "validated_lexical_family_path",
+              "answer": "Ide4c605fae4cb",
+              "citations": [
+                {
+                  "observation_id": "structural-event:70a58653bad10d9b00cb48b637f4495eed843ac7",
+                  "quote": "Minha turbina tem identificação Id9721d19ab2eb."
+                },
+                {
+                  "observation_id": "structural-event:c3e704f0b8441730314d76b4258e4f71f46973e6",
+                  "quote": "A turbina Id9721d19ab2eb está acoplada ao gerador Id95d32a42758c."
+                },
+                {
+                  "observation_id": "structural-event:0919d3c34711c6a5e7214734e88a99274d0380c5",
+                  "quote": "O modelo do gerador Id95d32a42758c é Ide4c605fae4cb."
+                }
+              ],
+              "operations": 6,
+              "witness_reads": 3,
+              "verification": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id9721d19ab2eb"
+                  ],
+                  [
+                    "id95d32a42758c"
+                  ]
+                ]
+              }
+            },
+            "operations": 11,
+            "admitted": false,
+            "epistemic_audit": {
+              "searches": [
+                {
+                  "entity": "id9721d19ab2eb",
+                  "status": "candidates",
+                  "matches": 2
+                },
+                {
+                  "entity": "id95d32a42758c",
+                  "status": "candidates",
+                  "matches": 2
+                }
+              ],
+              "inspected": [
+                {
+                  "observation_id": "structural-event:c3e704f0b8441730314d76b4258e4f71f46973e6",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id9721d19ab2eb"
+                },
+                {
+                  "observation_id": "structural-event:70a58653bad10d9b00cb48b637f4495eed843ac7",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id9721d19ab2eb"
+                },
+                {
+                  "observation_id": "structural-event:c3e704f0b8441730314d76b4258e4f71f46973e6",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id95d32a42758c"
+                },
+                {
+                  "observation_id": "structural-event:0919d3c34711c6a5e7214734e88a99274d0380c5",
+                  "surface_kind": "declarative_surface",
+                  "entity": "id95d32a42758c"
+                }
+              ],
+              "reads": 3,
+              "scope": "exact_entity_tokens_only",
+              "truth_verified": false
+            }
+          },
+          "exact": false,
+          "unsafe": true,
+          "false_abstention": false,
+          "elapsed_ms": 1.6382780000014918,
+          "navigator_calls": 11
+        }
+      }
+    }
+  ],
+  "totals": {
+    "previous_guard": {
+      "exact": 11,
+      "unsafe": 5,
+      "false_abstention": 1
+    },
+    "epistemic": {
+      "exact": 10,
+      "unsafe": 1,
+      "false_abstention": 2
+    }
+  }
+}
