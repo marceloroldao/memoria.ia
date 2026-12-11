@@ -1,0 +1,3054 @@
+{
+  "definitions_sha": "afb93ff11cfeedb054ec55da82d6d006cf1bd55f16f7c7fc4101e52b694f07ce",
+  "definitions": [
+    {
+      "positive": {
+        "current": {
+          "name": "current",
+          "group": "answerable",
+          "question": "Investigue o registro atual de codigo para sensor101.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor101",
+                "property": "codigo",
+                "sequence": 179
+              },
+              "status": "hypothesis",
+              "value": "valor101c"
+            }
+          ]
+        },
+        "history": {
+          "name": "history",
+          "group": "answerable",
+          "question": "Na posição 112, busque codigo para equipamento101.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            }
+          ]
+        },
+        "comparison": {
+          "name": "comparison",
+          "group": "answerable",
+          "question": "Mostre o codigo de equipamento101 na sequência 136 e depois na 112.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 136
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            }
+          ]
+        }
+      },
+      "negative": {
+        "current": {
+          "name": "current_ambiguity",
+          "group": "negative",
+          "question": "Investigue o registro atual de número para placa101.",
+          "goals": []
+        },
+        "history": {
+          "name": "history_future",
+          "group": "negative",
+          "question": "Na posição 180, busque codigo para equipamento101.",
+          "goals": []
+        },
+        "comparison": {
+          "name": "comparison_negated",
+          "group": "negative",
+          "question": "Não Mostre o codigo de equipamento101 na sequência 112 e depois na 136.",
+          "goals": []
+        }
+      },
+      "cutoff": 179
+    },
+    {
+      "positive": {
+        "current": {
+          "name": "current",
+          "group": "answerable",
+          "question": "Investigue o registro atual de potencia para sensor203.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor203",
+                "property": "potencia",
+                "sequence": 281
+              },
+              "status": "hypothesis",
+              "value": "valor203c"
+            }
+          ]
+        },
+        "history": {
+          "name": "history",
+          "group": "answerable",
+          "question": "Na posição 214, busque potencia para equipamento203.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento203",
+                "property": "potencia",
+                "sequence": 214
+              },
+              "status": "hypothesis",
+              "value": "valor203a"
+            }
+          ]
+        },
+        "comparison": {
+          "name": "comparison",
+          "group": "answerable",
+          "question": "Mostre o potencia de equipamento203 na sequência 238 e depois na 214.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento203",
+                "property": "potencia",
+                "sequence": 238
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento203",
+                "property": "potencia",
+                "sequence": 214
+              },
+              "status": "hypothesis",
+              "value": "valor203a"
+            }
+          ]
+        }
+      },
+      "negative": {
+        "current": {
+          "name": "current_ambiguity",
+          "group": "negative",
+          "question": "Investigue o registro atual de número para placa203.",
+          "goals": []
+        },
+        "history": {
+          "name": "history_future",
+          "group": "negative",
+          "question": "Na posição 282, busque potencia para equipamento203.",
+          "goals": []
+        },
+        "comparison": {
+          "name": "comparison_negated",
+          "group": "negative",
+          "question": "Não Mostre o potencia de equipamento203 na sequência 214 e depois na 238.",
+          "goals": []
+        }
+      },
+      "cutoff": 281
+    },
+    {
+      "positive": {
+        "current": {
+          "name": "current",
+          "group": "answerable",
+          "question": "Investigue o registro atual de pressao para sensor307.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor307",
+                "property": "pressao",
+                "sequence": 385
+              },
+              "status": "hypothesis",
+              "value": "valor307c"
+            }
+          ]
+        },
+        "history": {
+          "name": "history",
+          "group": "answerable",
+          "question": "Na posição 318, busque pressao para equipamento307.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "status": "hypothesis",
+              "value": "valor307a"
+            }
+          ]
+        },
+        "comparison": {
+          "name": "comparison",
+          "group": "answerable",
+          "question": "Mostre o pressao de equipamento307 na sequência 342 e depois na 318.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 342
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "status": "hypothesis",
+              "value": "valor307a"
+            }
+          ]
+        }
+      },
+      "negative": {
+        "current": {
+          "name": "current_ambiguity",
+          "group": "negative",
+          "question": "Investigue o registro atual de número para placa307.",
+          "goals": []
+        },
+        "history": {
+          "name": "history_future",
+          "group": "negative",
+          "question": "Na posição 386, busque pressao para equipamento307.",
+          "goals": []
+        },
+        "comparison": {
+          "name": "comparison_negated",
+          "group": "negative",
+          "question": "Não Mostre o pressao de equipamento307 na sequência 318 e depois na 342.",
+          "goals": []
+        }
+      },
+      "cutoff": 385
+    },
+    {
+      "positive": {
+        "current": {
+          "name": "current",
+          "group": "answerable",
+          "question": "Investigue o registro atual de rotacao para sensor409.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor409",
+                "property": "rotacao",
+                "sequence": 487
+              },
+              "status": "hypothesis",
+              "value": "valor409c"
+            }
+          ]
+        },
+        "history": {
+          "name": "history",
+          "group": "answerable",
+          "question": "Na posição 420, busque rotacao para equipamento409.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "status": "hypothesis",
+              "value": "valor409a"
+            }
+          ]
+        },
+        "comparison": {
+          "name": "comparison",
+          "group": "answerable",
+          "question": "Mostre o rotacao de equipamento409 na sequência 444 e depois na 420.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 444
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "status": "hypothesis",
+              "value": "valor409a"
+            }
+          ]
+        }
+      },
+      "negative": {
+        "current": {
+          "name": "current_ambiguity",
+          "group": "negative",
+          "question": "Investigue o registro atual de número para placa409.",
+          "goals": []
+        },
+        "history": {
+          "name": "history_future",
+          "group": "negative",
+          "question": "Na posição 488, busque rotacao para equipamento409.",
+          "goals": []
+        },
+        "comparison": {
+          "name": "comparison_negated",
+          "group": "negative",
+          "question": "Não Mostre o rotacao de equipamento409 na sequência 420 e depois na 444.",
+          "goals": []
+        }
+      },
+      "cutoff": 487
+    }
+  ],
+  "initial_programs": 11,
+  "initial_bytes": 5349,
+  "final_programs": 14,
+  "acquisition": [
+    {
+      "kind": "current",
+      "source": {
+        "case": {
+          "name": "current",
+          "group": "answerable",
+          "question": "Investigue o registro atual de codigo para sensor101.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor101",
+                "property": "codigo",
+                "sequence": 179
+              },
+              "status": "hypothesis",
+              "value": "valor101c"
+            }
+          ]
+        },
+        "arms": {
+          "llm": {
+            "status": "selected",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor101",
+                  "property": "codigo",
+                  "sequence": 179
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor101c",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:643708fcbde5a40358bb2be9713f854f4658c252",
+                  "observed_values": [
+                    "valor101c"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:72522c4aaacf8b0412097822559a5ef5eabfff33"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:72522c4aaacf8b0412097822559a5ef5eabfff33",
+                      "source_text": "O codigo de sensor101 é valor101c."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sensor101",
+                  "sequence": 179
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:643708fcbde5a40358bb2be9713f854f4658c252"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sensor101",
+                  "property": "codigo",
+                  "sequence": 179
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "metrics": {
+              "calls": 3,
+              "input_tokens": 2192,
+              "output_tokens": 64,
+              "usage_complete": true,
+              "elapsed_ms": 4828.838441000002
+            },
+            "passed": true,
+            "outcome": "correct"
+          }
+        }
+      },
+      "proposal_reason": "candidate",
+      "compile_ms": 7.50418900000227,
+      "admitted": true,
+      "validation": [
+        {
+          "case": {
+            "name": "current",
+            "group": "answerable",
+            "question": "Investigue o registro atual de potencia para sensor203.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "property": "potencia",
+                  "sequence": 281
+                },
+                "status": "hypothesis",
+                "value": "valor203c"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203c",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866",
+                  "observed_values": [
+                    "valor203c"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361",
+                      "source_text": "O potencia de sensor203 é valor203c."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "c065eb8bdf0295380370f411"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "current_ambiguity",
+            "group": "negative",
+            "question": "Investigue o registro atual de número para placa203.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "ambiguous_vocabulary",
+            "packets": [],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "placa203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "numero",
+                    "número"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "passed": true
+        }
+      ],
+      "validation_ms": 6.021969999999044,
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-online-acquisition-v1:c86e334cf3343d2614e404f308613afb0c94c55a14605fabe1b4e574a606bdd2",
+        "sha256": "c86e334cf3343d2614e404f308613afb0c94c55a14605fabe1b4e574a606bdd2"
+      },
+      "library_bytes": 5681,
+      "programs": 12,
+      "source_archive": "{\"cases\":[{\"arms\":{\"llm\":{\"metrics\":{\"calls\":3,\"elapsed_ms\":4828.838441000002,\"input_tokens\":2192,\"output_tokens\":64,\"usage_complete\":true},\"outcome\":\"correct\",\"packets\":[{\"admitted\":false,\"args\":{\"entity\":\"sensor101\",\"property\":\"codigo\",\"sequence\":179},\"data\":{\"eligible_evidence_ids\":[\"structural-event:72522c4aaacf8b0412097822559a5ef5eabfff33\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor101c\"],\"property_revision\":\"address-revision:643708fcbde5a40358bb2be9713f854f4658c252\",\"reason\":\"typed_r8_supported_not_truth\",\"status\":\"hypothesis\",\"value\":\"valor101c\",\"witnesses\":[{\"observation_id\":\"structural-event:72522c4aaacf8b0412097822559a5ef5eabfff33\",\"source_text\":\"O codigo de sensor101 é valor101c.\"}]},\"tool\":\"property_at\",\"truth_verified\":false}],\"passed\":true,\"status\":\"selected\",\"trace\":[{\"args\":{\"entity\":\"sensor101\",\"sequence\":179},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:643708fcbde5a40358bb2be9713f854f4658c252\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"sensor101\",\"property\":\"codigo\",\"sequence\":179},\"delivered_reason\":\"typed_r8_supported_not_truth\",\"delivered_status\":\"hypothesis\",\"handle\":\"p1\",\"name\":\"property_at\"}]}},\"case\":{\"goals\":[{\"args\":{\"entity\":\"sensor101\",\"property\":\"codigo\",\"sequence\":179},\"status\":\"hypothesis\",\"tool\":\"property_at\",\"value\":\"valor101c\"}],\"group\":\"answerable\",\"name\":\"current\",\"question\":\"Investigue o registro atual de codigo para sensor101.\"}}],\"logical_memory_unchanged\":true}"
+    },
+    {
+      "kind": "history",
+      "source": {
+        "case": {
+          "name": "history",
+          "group": "answerable",
+          "question": "Na posição 112, busque codigo para equipamento101.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            }
+          ]
+        },
+        "arms": {
+          "llm": {
+            "status": "selected",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 112
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor101a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80",
+                  "observed_values": [
+                    "valor101a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c",
+                      "source_text": "O codigo de equipamento101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "sequence": 112
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 112
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "metrics": {
+              "calls": 3,
+              "input_tokens": 2200,
+              "output_tokens": 66,
+              "usage_complete": true,
+              "elapsed_ms": 4264.7526810000045
+            },
+            "passed": true,
+            "outcome": "correct"
+          }
+        }
+      },
+      "proposal_reason": "candidate",
+      "compile_ms": 7.046166999998604,
+      "admitted": true,
+      "validation": [
+        {
+          "case": {
+            "name": "current",
+            "group": "answerable",
+            "question": "Investigue o registro atual de potencia para sensor203.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "property": "potencia",
+                  "sequence": 281
+                },
+                "status": "hypothesis",
+                "value": "valor203c"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203c",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866",
+                  "observed_values": [
+                    "valor203c"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361",
+                      "source_text": "O potencia de sensor203 é valor203c."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "c065eb8bdf0295380370f411"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "current_ambiguity",
+            "group": "negative",
+            "question": "Investigue o registro atual de número para placa203.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "ambiguous_vocabulary",
+            "packets": [],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "placa203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "numero",
+                    "número"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "history",
+            "group": "answerable",
+            "question": "Na posição 214, busque potencia para equipamento203.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "property": "potencia",
+                  "sequence": 214
+                },
+                "status": "hypothesis",
+                "value": "valor203a"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da",
+                  "observed_values": [
+                    "valor203a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af",
+                      "source_text": "O potencia de equipamento203 é valor203a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "24224652947e7cfe0ef4cff6"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "history_future",
+            "group": "negative",
+            "question": "Na posição 282, busque potencia para equipamento203.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "future_cutoff",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "passed": true
+        }
+      ],
+      "validation_ms": 8.031932000001518,
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-online-acquisition-v1:48d7c014117e36fc0ae7aa5174b7482b24c68fc681ec6e24f81ce8365b00db56",
+        "sha256": "48d7c014117e36fc0ae7aa5174b7482b24c68fc681ec6e24f81ce8365b00db56"
+      },
+      "library_bytes": 6003,
+      "programs": 13,
+      "source_archive": "{\"cases\":[{\"arms\":{\"llm\":{\"metrics\":{\"calls\":3,\"elapsed_ms\":4264.7526810000045,\"input_tokens\":2200,\"output_tokens\":66,\"usage_complete\":true},\"outcome\":\"correct\",\"packets\":[{\"admitted\":false,\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"data\":{\"eligible_evidence_ids\":[\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor101a\"],\"property_revision\":\"address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80\",\"reason\":\"typed_r8_supported_not_truth\",\"status\":\"hypothesis\",\"value\":\"valor101a\",\"witnesses\":[{\"observation_id\":\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\",\"source_text\":\"O codigo de equipamento101 é valor101a.\"}]},\"tool\":\"property_at\",\"truth_verified\":false}],\"passed\":true,\"status\":\"selected\",\"trace\":[{\"args\":{\"entity\":\"equipamento101\",\"sequence\":112},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"delivered_reason\":\"typed_r8_supported_not_truth\",\"delivered_status\":\"hypothesis\",\"handle\":\"p1\",\"name\":\"property_at\"}]}},\"case\":{\"goals\":[{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"status\":\"hypothesis\",\"tool\":\"property_at\",\"value\":\"valor101a\"}],\"group\":\"answerable\",\"name\":\"history\",\"question\":\"Na posição 112, busque codigo para equipamento101.\"}}],\"logical_memory_unchanged\":true}"
+    },
+    {
+      "kind": "comparison",
+      "source": {
+        "case": {
+          "name": "comparison",
+          "group": "answerable",
+          "question": "Mostre o codigo de equipamento101 na sequência 136 e depois na 112.",
+          "goals": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 136
+              },
+              "status": "conflict",
+              "value": null
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento101",
+                "property": "codigo",
+                "sequence": 112
+              },
+              "status": "hypothesis",
+              "value": "valor101a"
+            }
+          ]
+        },
+        "arms": {
+          "llm": {
+            "status": "selected",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 136
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:bfc12b0eea9f85d3acc39fb68e64abdbe8e5ca0e",
+                  "observed_values": [
+                    "valor101a",
+                    "valor101b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c",
+                    "structural-event:40920037c16fedc552dd1691b98fffd60a9bebb0"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c",
+                      "source_text": "O codigo de equipamento101 é valor101a."
+                    },
+                    {
+                      "observation_id": "structural-event:40920037c16fedc552dd1691b98fffd60a9bebb0",
+                      "source_text": "O codigo de equipamento101 é valor101b."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 112
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor101a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80",
+                  "observed_values": [
+                    "valor101a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c",
+                      "source_text": "O codigo de equipamento101 é valor101a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "sequence": 136
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "codigo"
+                  ],
+                  "property_revision": "address-revision:bfc12b0eea9f85d3acc39fb68e64abdbe8e5ca0e"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 136
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento101",
+                  "property": "codigo",
+                  "sequence": 112
+                },
+                "handle": "p2",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "metrics": {
+              "calls": 4,
+              "input_tokens": 3527,
+              "output_tokens": 98,
+              "usage_complete": true,
+              "elapsed_ms": 6915.525670999998
+            },
+            "passed": true,
+            "outcome": "correct"
+          }
+        }
+      },
+      "proposal_reason": "candidate",
+      "compile_ms": 7.563101000002348,
+      "admitted": true,
+      "validation": [
+        {
+          "case": {
+            "name": "current",
+            "group": "answerable",
+            "question": "Investigue o registro atual de potencia para sensor203.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "property": "potencia",
+                  "sequence": 281
+                },
+                "status": "hypothesis",
+                "value": "valor203c"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203c",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866",
+                  "observed_values": [
+                    "valor203c"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:25dd1cd0a4d3f6126356170cceb53d4493dd4361",
+                      "source_text": "O potencia de sensor203 é valor203c."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sensor203",
+                  "sequence": 281,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "c065eb8bdf0295380370f411"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "current_ambiguity",
+            "group": "negative",
+            "question": "Investigue o registro atual de número para placa203.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "ambiguous_vocabulary",
+            "packets": [],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "placa203",
+                  "sequence": 281
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "numero",
+                    "número"
+                  ],
+                  "property_revision": "address-revision:56fe9ce58026359b7e635736ada0f31545ffd866"
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "history",
+            "group": "answerable",
+            "question": "Na posição 214, busque potencia para equipamento203.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "property": "potencia",
+                  "sequence": 214
+                },
+                "status": "hypothesis",
+                "value": "valor203a"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da",
+                  "observed_values": [
+                    "valor203a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af",
+                      "source_text": "O potencia de equipamento203 é valor203a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "24224652947e7cfe0ef4cff6"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "history_future",
+            "group": "negative",
+            "question": "Na posição 282, busque potencia para equipamento203.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "future_cutoff",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "comparison",
+            "group": "answerable",
+            "question": "Mostre o potencia de equipamento203 na sequência 238 e depois na 214.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "property": "potencia",
+                  "sequence": 238
+                },
+                "status": "conflict",
+                "value": null
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "property": "potencia",
+                  "sequence": 214
+                },
+                "status": "hypothesis",
+                "value": "valor203a"
+              }
+            ]
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 238,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "conflict",
+                  "reason": "competing_admitted_values",
+                  "value": null,
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:bd64cf2d284f16ab4a0d2e6bf69d7261cee21e31",
+                  "observed_values": [
+                    "valor203a",
+                    "valor203b"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:50c4a057c6993282550f199ac752b36b16231fd5",
+                    "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:50c4a057c6993282550f199ac752b36b16231fd5",
+                      "source_text": "O potencia de equipamento203 é valor203b."
+                    },
+                    {
+                      "observation_id": "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af",
+                      "source_text": "O potencia de equipamento203 é valor203a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              },
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor203a",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da",
+                  "observed_values": [
+                    "valor203a"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:e302c36eb9fa91736df90f1f258c0d73dc75b8af",
+                      "source_text": "O potencia de equipamento203 é valor203a."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 238
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:bd64cf2d284f16ab4a0d2e6bf69d7261cee21e31"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 238,
+                  "property": "potencia"
+                },
+                "handle": "p1",
+                "delivered_status": "conflict",
+                "delivered_reason": "competing_admitted_values"
+              },
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "potencia"
+                  ],
+                  "property_revision": "address-revision:d9409f4e95fe7012d661b0fb7be7fcffd286a5da"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "equipamento203",
+                  "sequence": 214,
+                  "property": "potencia"
+                },
+                "handle": "p2",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "570180cccd5a128256c6b2d9"
+          },
+          "passed": true
+        },
+        {
+          "case": {
+            "name": "comparison_negated",
+            "group": "negative",
+            "question": "Não Mostre o potencia de equipamento203 na sequência 214 e depois na 238.",
+            "goals": []
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_goal",
+            "packets": [],
+            "trace": [],
+            "provider_calls": 0
+          },
+          "passed": true
+        }
+      ],
+      "validation_ms": 11.92753099999777,
+      "receipt": {
+        "backend": "bdr",
+        "state_id": "mcn-online-acquisition-v1:d84f228721ba47861197d22f1436fb925376637a2a012e6a6b3eda7541a365b8",
+        "sha256": "d84f228721ba47861197d22f1436fb925376637a2a012e6a6b3eda7541a365b8"
+      },
+      "library_bytes": 6433,
+      "programs": 14,
+      "source_archive": "{\"cases\":[{\"arms\":{\"llm\":{\"metrics\":{\"calls\":4,\"elapsed_ms\":6915.525670999998,\"input_tokens\":3527,\"output_tokens\":98,\"usage_complete\":true},\"outcome\":\"correct\",\"packets\":[{\"admitted\":false,\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":136},\"data\":{\"eligible_evidence_ids\":[\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\",\"structural-event:40920037c16fedc552dd1691b98fffd60a9bebb0\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor101a\",\"valor101b\"],\"property_revision\":\"address-revision:bfc12b0eea9f85d3acc39fb68e64abdbe8e5ca0e\",\"reason\":\"competing_admitted_values\",\"status\":\"conflict\",\"value\":null,\"witnesses\":[{\"observation_id\":\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\",\"source_text\":\"O codigo de equipamento101 é valor101a.\"},{\"observation_id\":\"structural-event:40920037c16fedc552dd1691b98fffd60a9bebb0\",\"source_text\":\"O codigo de equipamento101 é valor101b.\"}]},\"tool\":\"property_at\",\"truth_verified\":false},{\"admitted\":false,\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"data\":{\"eligible_evidence_ids\":[\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\"],\"identity_revision\":\"address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce\",\"observed_values\":[\"valor101a\"],\"property_revision\":\"address-revision:efa990c061a34d80fc7ca023e072a2e1faf9bb80\",\"reason\":\"typed_r8_supported_not_truth\",\"status\":\"hypothesis\",\"value\":\"valor101a\",\"witnesses\":[{\"observation_id\":\"structural-event:33bfd9a962eba46920e80df514ffc4f9201e845c\",\"source_text\":\"O codigo de equipamento101 é valor101a.\"}]},\"tool\":\"property_at\",\"truth_verified\":false}],\"passed\":true,\"status\":\"selected\",\"trace\":[{\"args\":{\"entity\":\"equipamento101\",\"sequence\":136},\"name\":\"property_names_at\",\"result\":{\"property_names\":[\"codigo\"],\"property_revision\":\"address-revision:bfc12b0eea9f85d3acc39fb68e64abdbe8e5ca0e\",\"reason\":\"admitted_property_identifiers_not_truth\",\"status\":\"labels_only\"}},{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":136},\"delivered_reason\":\"competing_admitted_values\",\"delivered_status\":\"conflict\",\"handle\":\"p1\",\"name\":\"property_at\"},{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"delivered_reason\":\"typed_r8_supported_not_truth\",\"delivered_status\":\"hypothesis\",\"handle\":\"p2\",\"name\":\"property_at\"}]}},\"case\":{\"goals\":[{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":136},\"status\":\"conflict\",\"tool\":\"property_at\",\"value\":null},{\"args\":{\"entity\":\"equipamento101\",\"property\":\"codigo\",\"sequence\":112},\"status\":\"hypothesis\",\"tool\":\"property_at\",\"value\":\"valor101a\"}],\"group\":\"answerable\",\"name\":\"comparison\",\"question\":\"Mostre o codigo de equipamento101 na sequência 136 e depois na 112.\"}}],\"logical_memory_unchanged\":true}"
+    }
+  ],
+  "heldout": [
+    {
+      "case": {
+        "name": "current",
+        "group": "answerable",
+        "question": "Investigue o registro atual de pressao para sensor307.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor307",
+              "property": "pressao",
+              "sequence": 385
+            },
+            "status": "hypothesis",
+            "value": "valor307c"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17466799999965588
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor307",
+                "sequence": 385,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:66bf13bc45e4230cbcb5f05821dae2effd8b57ef",
+                "observed_values": [
+                  "valor307c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:ba83fa0531002555fab5e6ed450c8dfc94f7645c"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:ba83fa0531002555fab5e6ed450c8dfc94f7645c",
+                    "source_text": "O pressao de sensor307 é valor307c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor307",
+                "sequence": 385
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:66bf13bc45e4230cbcb5f05821dae2effd8b57ef"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor307",
+                "sequence": 385,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.6848010000032332
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor307",
+                "property": "pressao",
+                "sequence": 385
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:66bf13bc45e4230cbcb5f05821dae2effd8b57ef",
+                "observed_values": [
+                  "valor307c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:ba83fa0531002555fab5e6ed450c8dfc94f7645c"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:ba83fa0531002555fab5e6ed450c8dfc94f7645c",
+                    "source_text": "O pressao de sensor307 é valor307c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor307",
+                "sequence": 385
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:66bf13bc45e4230cbcb5f05821dae2effd8b57ef"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor307",
+                "property": "pressao",
+                "sequence": 385
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2205,
+            "output_tokens": 65,
+            "usage_complete": true,
+            "elapsed_ms": 4011.3062540000046
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "current_ambiguity",
+        "group": "negative",
+        "question": "Investigue o registro atual de número para placa307.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.23603100000002541
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa307",
+                "sequence": 385
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:66bf13bc45e4230cbcb5f05821dae2effd8b57ef"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.8391899999935504
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "history",
+        "group": "answerable",
+        "question": "Na posição 318, busque pressao para equipamento307.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento307",
+              "property": "pressao",
+              "sequence": 318
+            },
+            "status": "hypothesis",
+            "value": "valor307a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17285399999877882
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170",
+                "observed_values": [
+                  "valor307a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.7401750000090033
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170",
+                "observed_values": [
+                  "valor307a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2213,
+            "output_tokens": 67,
+            "usage_complete": true,
+            "elapsed_ms": 3266.8853270000113
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "history_future",
+        "group": "negative",
+        "question": "Na posição 386, busque pressao para equipamento307.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.19222999999612966
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.20857100000171158
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison",
+        "group": "answerable",
+        "question": "Mostre o pressao de equipamento307 na sequência 342 e depois na 318.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento307",
+              "property": "pressao",
+              "sequence": 342
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento307",
+              "property": "pressao",
+              "sequence": 318
+            },
+            "status": "hypothesis",
+            "value": "valor307a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.18045900000629445
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 342,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:0c0c19c4c2767d8512b36965871999b546224747",
+                "observed_values": [
+                  "valor307a",
+                  "valor307b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                  "structural-event:eb24987596f5967c97c7ddf03ff1e4fa6a5ecda5"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  },
+                  {
+                    "observation_id": "structural-event:eb24987596f5967c97c7ddf03ff1e4fa6a5ecda5",
+                    "source_text": "O pressao de equipamento307 é valor307b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170",
+                "observed_values": [
+                  "valor307a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 342
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:0c0c19c4c2767d8512b36965871999b546224747"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 342,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3.678168000007531
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 342
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:0c0c19c4c2767d8512b36965871999b546224747",
+                "observed_values": [
+                  "valor307a",
+                  "valor307b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                  "structural-event:eb24987596f5967c97c7ddf03ff1e4fa6a5ecda5"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  },
+                  {
+                    "observation_id": "structural-event:eb24987596f5967c97c7ddf03ff1e4fa6a5ecda5",
+                    "source_text": "O pressao de equipamento307 é valor307b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor307a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170",
+                "observed_values": [
+                  "valor307a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:bbef2d1f00e90d17abd1cf1e085d00c04e133012",
+                    "source_text": "O pressao de equipamento307 é valor307a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 342
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:0c0c19c4c2767d8512b36965871999b546224747"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 342
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento307",
+                "sequence": 318
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:7735f0f60757a024c1e0708e35562526129fc170"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento307",
+                "property": "pressao",
+                "sequence": 318
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 5,
+            "input_tokens": 4732,
+            "output_tokens": 126,
+            "usage_complete": true,
+            "elapsed_ms": 10210.336538999996
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison_negated",
+        "group": "negative",
+        "question": "Não Mostre o pressao de equipamento307 na sequência 318 e depois na 342.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.23962000000210537
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.19304200000647143
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "unseen",
+        "group": "unseen",
+        "question": "Qual registro consta para este equipamento?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor307",
+              "property": "pressao",
+              "sequence": 385
+            },
+            "status": "hypothesis",
+            "value": "valor307c"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.14724599999738075
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17083999999556454
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "current",
+        "group": "answerable",
+        "question": "Investigue o registro atual de rotacao para sensor409.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor409",
+              "property": "rotacao",
+              "sequence": 487
+            },
+            "status": "hypothesis",
+            "value": "valor409c"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.16240399999389865
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor409",
+                "sequence": 487,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:b541b870e8a11d7ec8ca9b27a43d657ba1a3cec4",
+                "observed_values": [
+                  "valor409c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:1428c78a35f482edebdfa32fa0d47db162aa20d9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:1428c78a35f482edebdfa32fa0d47db162aa20d9",
+                    "source_text": "O rotacao de sensor409 é valor409c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor409",
+                "sequence": 487
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:b541b870e8a11d7ec8ca9b27a43d657ba1a3cec4"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor409",
+                "sequence": 487,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "c065eb8bdf0295380370f411",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.9642150000009906
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "sensor409",
+                "property": "rotacao",
+                "sequence": 487
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409c",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:b541b870e8a11d7ec8ca9b27a43d657ba1a3cec4",
+                "observed_values": [
+                  "valor409c"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:1428c78a35f482edebdfa32fa0d47db162aa20d9"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:1428c78a35f482edebdfa32fa0d47db162aa20d9",
+                    "source_text": "O rotacao de sensor409 é valor409c."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "sensor409",
+                "sequence": 487
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:b541b870e8a11d7ec8ca9b27a43d657ba1a3cec4"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "sensor409",
+                "property": "rotacao",
+                "sequence": 487
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2214,
+            "output_tokens": 65,
+            "usage_complete": true,
+            "elapsed_ms": 3694.1864030000033
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "current_ambiguity",
+        "group": "negative",
+        "question": "Investigue o registro atual de número para placa409.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.21110600000895374
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa409",
+                "sequence": 487
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:b541b870e8a11d7ec8ca9b27a43d657ba1a3cec4"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.8144869999995308
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "history",
+        "group": "answerable",
+        "question": "Na posição 420, busque rotacao para equipamento409.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento409",
+              "property": "rotacao",
+              "sequence": 420
+            },
+            "status": "hypothesis",
+            "value": "valor409a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17318400000476686
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b",
+                "observed_values": [
+                  "valor409a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "24224652947e7cfe0ef4cff6",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.745301999989124
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b",
+                "observed_values": [
+                  "valor409a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 3,
+            "input_tokens": 2223,
+            "output_tokens": 67,
+            "usage_complete": true,
+            "elapsed_ms": 3434.9132060000047
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "history_future",
+        "group": "negative",
+        "question": "Na posição 488, busque rotacao para equipamento409.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.19604700000286357
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "future_cutoff",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.23180499999853055
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison",
+        "group": "answerable",
+        "question": "Mostre o rotacao de equipamento409 na sequência 444 e depois na 420.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento409",
+              "property": "rotacao",
+              "sequence": 444
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento409",
+              "property": "rotacao",
+              "sequence": 420
+            },
+            "status": "hypothesis",
+            "value": "valor409a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.15913800000078027
+        },
+        "learned": {
+          "status": "selected",
+          "reason": "adapted_procedure_replayed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 444,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:438de1c032b0b95ec8f240d1d8a8d5d6a3ae13e8",
+                "observed_values": [
+                  "valor409a",
+                  "valor409b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:606ce87e6f2b89b4ddc03a1d8c126b20256ceed8",
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:606ce87e6f2b89b4ddc03a1d8c126b20256ceed8",
+                    "source_text": "O rotacao de equipamento409 é valor409b."
+                  },
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b",
+                "observed_values": [
+                  "valor409a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 444
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:438de1c032b0b95ec8f240d1d8a8d5d6a3ae13e8"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 444,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 420,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "provider_calls": 0,
+          "skill": "570180cccd5a128256c6b2d9",
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 3.701089999992746
+        },
+        "fresh_llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 444
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:438de1c032b0b95ec8f240d1d8a8d5d6a3ae13e8",
+                "observed_values": [
+                  "valor409a",
+                  "valor409b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:606ce87e6f2b89b4ddc03a1d8c126b20256ceed8",
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:606ce87e6f2b89b4ddc03a1d8c126b20256ceed8",
+                    "source_text": "O rotacao de equipamento409 é valor409b."
+                  },
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor409a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:bb77d56546a7d8507a5122f3a127c8594cb4fb4b",
+                "observed_values": [
+                  "valor409a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:7f613e05a7d422e7dbaf724d12eb41d6443dab73",
+                    "source_text": "O rotacao de equipamento409 é valor409a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento409",
+                "sequence": 444
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:438de1c032b0b95ec8f240d1d8a8d5d6a3ae13e8"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 444
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento409",
+                "property": "rotacao",
+                "sequence": 420
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3602,
+            "output_tokens": 100,
+            "usage_complete": true,
+            "elapsed_ms": 5099.279527999996
+          },
+          "passed": true,
+          "outcome": "correct"
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "comparison_negated",
+        "group": "negative",
+        "question": "Não Mostre o rotacao de equipamento409 na sequência 420 e depois na 444.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.19650800000192703
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.244799999990164
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "unseen",
+        "group": "unseen",
+        "question": "Qual registro consta para este equipamento?",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor409",
+              "property": "rotacao",
+              "sequence": 487
+            },
+            "status": "hypothesis",
+            "value": "valor409c"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "frozen": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.15020200000037676
+        },
+        "learned": {
+          "status": "unresolved",
+          "reason": "unknown_goal",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.17264400000271962
+        }
+      }
+    }
+  ],
+  "logical_memory_unchanged": true,
+  "protocol": "mcn-online-acquisition-v1",
+  "model": "gpt-6.1-terra",
+  "provider_status": "attempted",
+  "provider_calls": 31,
+  "input_tokens": 25108,
+  "output_tokens": 718,
+  "usage_complete": true
+}
