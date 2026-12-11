@@ -1,0 +1,28 @@
+name: MCN hidden context synthetic pilot
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/hidden_context.py', '.github/workflows/mcn-hidden-context.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.hidden_context | tee hidden-context-summary.txt
+          grep -Fx 'sha256 42008d827e8fba73faa37dbb98be6c45d058d214ce316b884257a9c50a8cb99b' hidden-context-summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-hidden-context-summary
+          path: hidden-context-summary.txt
+          if-no-files-found: error
