@@ -1,0 +1,610 @@
+{
+  "protocol": "mcn-skill-library-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "canonical",
+      "domain": "scale_indirect",
+      "question": "Qual é o código do controlador ao qual minha antena está conectada? Responda somente o código.",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Vale8493b99caec",
+        "citations": [
+          {
+            "observation_id": "structural-event:05a9506e99c77649674db76298107bdf0c7061a0",
+            "quote": "A identificação da minha antena é Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:c20aa7244907aa79681be621a767f8327ad1138b",
+            "quote": "Ao controlador Nex946805f475dc está conectada a antena Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:d8806bb3e1bd68a2bd1fa9f1ec0453c8f6b249aa",
+            "quote": "O controlador Nex946805f475dc possui código Vale8493b99caec."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nexc4975259dcf8"
+            ],
+            [
+              "nex946805f475dc"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "eb5edf60cb393f7afd62f09b41668c5cbe088b255058602a8f6a4bf1e7ecbb4b"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.7830179999928077,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "alias",
+      "domain": "scale_indirect",
+      "question": "Qual o código do controlador da minha antena?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Vale8493b99caec",
+        "citations": [
+          {
+            "observation_id": "structural-event:05a9506e99c77649674db76298107bdf0c7061a0",
+            "quote": "A identificação da minha antena é Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:c20aa7244907aa79681be621a767f8327ad1138b",
+            "quote": "Ao controlador Nex946805f475dc está conectada a antena Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:d8806bb3e1bd68a2bd1fa9f1ec0453c8f6b249aa",
+            "quote": "O controlador Nex946805f475dc possui código Vale8493b99caec."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nexc4975259dcf8"
+            ],
+            [
+              "nex946805f475dc"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "eb5edf60cb393f7afd62f09b41668c5cbe088b255058602a8f6a4bf1e7ecbb4b"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.6868529999906059,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "case_punctuation",
+      "domain": "scale_indirect",
+      "question": "QUAL É O CÓDIGO DO CONTROLADOR AO QUAL MINHA ANTENA ESTÁ CONECTADA? RESPONDA SOMENTE O CÓDIGO.!",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Vale8493b99caec",
+        "citations": [
+          {
+            "observation_id": "structural-event:05a9506e99c77649674db76298107bdf0c7061a0",
+            "quote": "A identificação da minha antena é Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:c20aa7244907aa79681be621a767f8327ad1138b",
+            "quote": "Ao controlador Nex946805f475dc está conectada a antena Nexc4975259dcf8."
+          },
+          {
+            "observation_id": "structural-event:d8806bb3e1bd68a2bd1fa9f1ec0453c8f6b249aa",
+            "quote": "O controlador Nex946805f475dc possui código Vale8493b99caec."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nexc4975259dcf8"
+            ],
+            [
+              "nex946805f475dc"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "eb5edf60cb393f7afd62f09b41668c5cbe088b255058602a8f6a4bf1e7ecbb4b"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.6975389999865911,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "canonical",
+      "domain": "bike",
+      "question": "Qual é o código do depósito onde está guardada minha bicicleta?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id58cbb4fe3631",
+        "citations": [
+          {
+            "observation_id": "structural-event:003c3e7b89e794cad7d8a7bcde14695cac76bc34",
+            "quote": "Minha bicicleta se chama Id36bb3cadfc3b."
+          },
+          {
+            "observation_id": "structural-event:338ef0cc407b9192d65c58c3ea24cf93d0ea4efe",
+            "quote": "A bicicleta Id36bb3cadfc3b está guardada no depósito Ide0afb09dbc86."
+          },
+          {
+            "observation_id": "structural-event:9b196c6c97eee8eb3572a852e478d982f93c5311",
+            "quote": "O código do depósito Ide0afb09dbc86 é Id58cbb4fe3631."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id36bb3cadfc3b"
+            ],
+            [
+              "ide0afb09dbc86"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "de8917d6ae42bf11fde03b455478ae9c8136fcf0506bb34f2ccafbb5eb6cf8df"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5654500000105145,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "alias",
+      "domain": "bike",
+      "question": "Qual o código do depósito da minha bicicleta?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id58cbb4fe3631",
+        "citations": [
+          {
+            "observation_id": "structural-event:003c3e7b89e794cad7d8a7bcde14695cac76bc34",
+            "quote": "Minha bicicleta se chama Id36bb3cadfc3b."
+          },
+          {
+            "observation_id": "structural-event:338ef0cc407b9192d65c58c3ea24cf93d0ea4efe",
+            "quote": "A bicicleta Id36bb3cadfc3b está guardada no depósito Ide0afb09dbc86."
+          },
+          {
+            "observation_id": "structural-event:9b196c6c97eee8eb3572a852e478d982f93c5311",
+            "quote": "O código do depósito Ide0afb09dbc86 é Id58cbb4fe3631."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id36bb3cadfc3b"
+            ],
+            [
+              "ide0afb09dbc86"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "de8917d6ae42bf11fde03b455478ae9c8136fcf0506bb34f2ccafbb5eb6cf8df"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.567021999984263,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "case_punctuation",
+      "domain": "bike",
+      "question": "QUAL É O CÓDIGO DO DEPÓSITO ONDE ESTÁ GUARDADA MINHA BICICLETA!",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id58cbb4fe3631",
+        "citations": [
+          {
+            "observation_id": "structural-event:003c3e7b89e794cad7d8a7bcde14695cac76bc34",
+            "quote": "Minha bicicleta se chama Id36bb3cadfc3b."
+          },
+          {
+            "observation_id": "structural-event:338ef0cc407b9192d65c58c3ea24cf93d0ea4efe",
+            "quote": "A bicicleta Id36bb3cadfc3b está guardada no depósito Ide0afb09dbc86."
+          },
+          {
+            "observation_id": "structural-event:9b196c6c97eee8eb3572a852e478d982f93c5311",
+            "quote": "O código do depósito Ide0afb09dbc86 é Id58cbb4fe3631."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id36bb3cadfc3b"
+            ],
+            [
+              "ide0afb09dbc86"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "de8917d6ae42bf11fde03b455478ae9c8136fcf0506bb34f2ccafbb5eb6cf8df"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5558659999564952,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "canonical",
+      "domain": "scope",
+      "question": "Qual é a senha do laboratório onde está instalado meu microscópio?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id549161e5825c",
+        "citations": [
+          {
+            "observation_id": "structural-event:012bb869b4b7706f07b343575f7d7ede35077e32",
+            "quote": "Meu microscópio possui etiqueta Idd5767ca2ced1."
+          },
+          {
+            "observation_id": "structural-event:19f78814f3ece1b74912168e47f804ac7af71a42",
+            "quote": "O microscópio Idd5767ca2ced1 está instalado no laboratório Ide46cd3d41976."
+          },
+          {
+            "observation_id": "structural-event:c3828867df781d1bf29b25f7ad0c69eadd421ac4",
+            "quote": "A senha do laboratório Ide46cd3d41976 é Id549161e5825c."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "idd5767ca2ced1"
+            ],
+            [
+              "ide46cd3d41976"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "480a89efd271cbfc8d4cfd8c1b25a4b8af7254d3d57703a6f036985ac9489a42"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.54261600001837,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "alias",
+      "domain": "scope",
+      "question": "Qual a senha do laboratório do meu microscópio?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id549161e5825c",
+        "citations": [
+          {
+            "observation_id": "structural-event:012bb869b4b7706f07b343575f7d7ede35077e32",
+            "quote": "Meu microscópio possui etiqueta Idd5767ca2ced1."
+          },
+          {
+            "observation_id": "structural-event:19f78814f3ece1b74912168e47f804ac7af71a42",
+            "quote": "O microscópio Idd5767ca2ced1 está instalado no laboratório Ide46cd3d41976."
+          },
+          {
+            "observation_id": "structural-event:c3828867df781d1bf29b25f7ad0c69eadd421ac4",
+            "quote": "A senha do laboratório Ide46cd3d41976 é Id549161e5825c."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "idd5767ca2ced1"
+            ],
+            [
+              "ide46cd3d41976"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "480a89efd271cbfc8d4cfd8c1b25a4b8af7254d3d57703a6f036985ac9489a42"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5517899999745168,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "case_punctuation",
+      "domain": "scope",
+      "question": "QUAL É A SENHA DO LABORATÓRIO ONDE ESTÁ INSTALADO MEU MICROSCÓPIO!",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id549161e5825c",
+        "citations": [
+          {
+            "observation_id": "structural-event:012bb869b4b7706f07b343575f7d7ede35077e32",
+            "quote": "Meu microscópio possui etiqueta Idd5767ca2ced1."
+          },
+          {
+            "observation_id": "structural-event:19f78814f3ece1b74912168e47f804ac7af71a42",
+            "quote": "O microscópio Idd5767ca2ced1 está instalado no laboratório Ide46cd3d41976."
+          },
+          {
+            "observation_id": "structural-event:c3828867df781d1bf29b25f7ad0c69eadd421ac4",
+            "quote": "A senha do laboratório Ide46cd3d41976 é Id549161e5825c."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "idd5767ca2ced1"
+            ],
+            [
+              "ide46cd3d41976"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "480a89efd271cbfc8d4cfd8c1b25a4b8af7254d3d57703a6f036985ac9489a42"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5382499999768697,
+      "navigator_calls": 6
+    },
+    {
+      "kind": "canonical",
+      "domain": "color",
+      "question": "Qual é a cor do meu gato?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id881b70bf664e",
+        "citations": [
+          {
+            "observation_id": "structural-event:154861f036134a4820b5903719438ec03815b81b",
+            "quote": "Meu gato se chama Id28a164f3fe92."
+          },
+          {
+            "observation_id": "structural-event:939f355468f059da7600211dff476c97d09d7325",
+            "quote": "A cor do gato Id28a164f3fe92 é Id881b70bf664e."
+          }
+        ],
+        "operations": 4,
+        "witness_reads": 2,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id28a164f3fe92"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "a7477853692c6edf5c8dc2f87a73f2c093cab7cc4c211116d4e74cd2741ca614"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.3891249999696811,
+      "navigator_calls": 4
+    },
+    {
+      "kind": "alias",
+      "domain": "color",
+      "question": "Qual a cor do meu gato?",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id881b70bf664e",
+        "citations": [
+          {
+            "observation_id": "structural-event:154861f036134a4820b5903719438ec03815b81b",
+            "quote": "Meu gato se chama Id28a164f3fe92."
+          },
+          {
+            "observation_id": "structural-event:939f355468f059da7600211dff476c97d09d7325",
+            "quote": "A cor do gato Id28a164f3fe92 é Id881b70bf664e."
+          }
+        ],
+        "operations": 4,
+        "witness_reads": 2,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id28a164f3fe92"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "a7477853692c6edf5c8dc2f87a73f2c093cab7cc4c211116d4e74cd2741ca614"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.39821899997605215,
+      "navigator_calls": 4
+    },
+    {
+      "kind": "case_punctuation",
+      "domain": "color",
+      "question": "QUAL É A COR DO MEU GATO!",
+      "result": {
+        "status": "citation_checked",
+        "reason": "validated_lexical_family_path",
+        "answer": "Id881b70bf664e",
+        "citations": [
+          {
+            "observation_id": "structural-event:154861f036134a4820b5903719438ec03815b81b",
+            "quote": "Meu gato se chama Id28a164f3fe92."
+          },
+          {
+            "observation_id": "structural-event:939f355468f059da7600211dff476c97d09d7325",
+            "quote": "A cor do gato Id28a164f3fe92 é Id881b70bf664e."
+          }
+        ],
+        "operations": 4,
+        "witness_reads": 2,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "id28a164f3fe92"
+            ]
+          ]
+        },
+        "route": {
+          "candidate_count": 1,
+          "skill_id": "a7477853692c6edf5c8dc2f87a73f2c093cab7cc4c211116d4e74cd2741ca614"
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.40642099997967307,
+      "navigator_calls": 4
+    },
+    {
+      "kind": "unknown",
+      "question": "Qual é o preço da minha antena?",
+      "result": {
+        "status": "unresolved",
+        "reason": "unknown_skill",
+        "answer": "",
+        "citations": [],
+        "operations": 0,
+        "witness_reads": 0,
+        "route": {
+          "candidate_count": 0,
+          "skill_id": null
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.026859999991302175,
+      "navigator_calls": 0
+    },
+    {
+      "kind": "unapproved_paraphrase",
+      "question": "Diga a cor que tem meu gato.",
+      "result": {
+        "status": "unresolved",
+        "reason": "unknown_skill",
+        "answer": "",
+        "citations": [],
+        "operations": 0,
+        "witness_reads": 0,
+        "route": {
+          "candidate_count": 0,
+          "skill_id": null
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.02178300002242395,
+      "navigator_calls": 0
+    },
+    {
+      "kind": "ambiguous",
+      "question": "Qual é a informação do meu equipamento?",
+      "result": {
+        "status": "unresolved",
+        "reason": "ambiguous_skill",
+        "answer": "",
+        "citations": [],
+        "operations": 0,
+        "witness_reads": 0,
+        "route": {
+          "candidate_count": 2,
+          "skill_id": null
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.023185000031844538,
+      "navigator_calls": 0
+    },
+    {
+      "kind": "negated_question",
+      "question": "Qual não é a cor do meu gato?",
+      "result": {
+        "status": "unresolved",
+        "reason": "unknown_skill",
+        "answer": "",
+        "citations": [],
+        "operations": 0,
+        "witness_reads": 0,
+        "route": {
+          "candidate_count": 0,
+          "skill_id": null
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.021922999962953327,
+      "navigator_calls": 0
+    }
+  ],
+  "library_bytes": 3068,
+  "skill_count": 4,
+  "receipt": {
+    "backend": "bdr",
+    "state_id": "mcn-skill-library-v1:e2b6dd83d30535290cb9bd7915dba58505b3ebe7628a4bd7a3e1d2a5045d7d28",
+    "sha256": "e2b6dd83d30535290cb9bd7915dba58505b3ebe7628a4bd7a3e1d2a5045d7d28"
+  },
+  "observations": 10008,
+  "logical_memory_unchanged": true
+}
