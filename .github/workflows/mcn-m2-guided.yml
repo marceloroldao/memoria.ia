@@ -1,8 +1,5 @@
 name: MCN M2 guided follow-up
 on:
-  push:
-    branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/guided_m2.py']
   workflow_dispatch:
 permissions:
   contents: read
