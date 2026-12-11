@@ -47,8 +47,9 @@ class EpistemicShadow:
     considered classified; any extra occurrence is a reason to abstain. This
     intentionally sacrifices recall; it is not an equivalence or conflict proof.
     """
-    def __init__(self,schema):
+    def __init__(self,schema,*,identity_view=None):
         self.base=ShadowTransfer(schema,guarded=False)
+        self.identity_view=identity_view
     def propose(self,question,nav,*,max_audit_reads=64,max_operations=128):
         if not 1<=max_audit_reads<=128 or not 1<=max_operations<=256:
             raise ValueError("invalid epistemic budget")
@@ -57,12 +58,12 @@ class EpistemicShadow:
         if proposal["status"]!="hypothesis":return proposal
         family=instantiate(self.base.schema,proposal["bindings"])
         citations=proposal["candidate"]["citations"]
-        inspected=[];searches=[];reads=0
+        inspected=[];searches=[];reads=0;identity_audit=[]
         def operations():return len(nav.audit)-start
         def stop(reason,**details):
             return {"status":"unresolved","reason":reason,"candidate":None,"admitted":False,
                     "bindings":proposal["bindings"],"operations":operations(),
-                    "epistemic_audit":{"searches":searches,"inspected":inspected,"reads":reads,**details}}
+                    "epistemic_audit":{"searches":searches,"inspected":inspected,"reads":reads,"identity":identity_audit,**details}}
         for c in citations:
             kind=surface_kind(c["quote"])
             if kind!="declarative_surface":
@@ -70,6 +71,15 @@ class EpistemicShadow:
         bound=recover_bindings(family,citations)
         if bound is None:return stop("ambiguous_binding")
         entities=[bound["$"+str(i)] for i in range(len(family["alternatives"])-1)]
+        direct_entities=set(entities)
+        if self.identity_view is not None:
+            if self.identity_view.hierarchy_id!=nav._hierarchy:return stop("identity_scope_mismatch")
+            for entity in tuple(entities):
+                resolution=self.identity_view.resolve(entity)
+                identity_audit.append(resolution)
+                if resolution["uncertain"]:return stop("identity_uncertain")
+                entities.extend(resolution["aliases"])
+            entities=list(dict.fromkeys(entities))
         expected={c["observation_id"]:c["quote"] for c in citations}
         seen=set();cache={}
         try:
@@ -77,6 +87,7 @@ class EpistemicShadow:
                 if operations()>=max_operations:return stop("operation_cap")
                 result=nav.refine_text(entity)
                 searches.append({"entity":entity,"status":result["status"],"matches":len(result["matches"])})
+                if result["status"]=="unresolved" and entity not in direct_entities:continue
                 if result["status"]!="candidates":return stop("entity_coverage_unavailable")
                 for hit in result["matches"]:
                     tid=hit["trajectory_id"]
@@ -96,4 +107,4 @@ class EpistemicShadow:
         if seen!=set(expected):return stop("incomplete_entity_coverage")
         return {**proposal,"reason":"bounded_entity_audit_passed_not_truth","operations":operations(),
                 "epistemic_audit":{"searches":searches,"inspected":inspected,"reads":reads,
-                                    "scope":"exact_entity_tokens_only","truth_verified":False}}
+                                    "identity":identity_audit,"scope":"exact_entity_tokens_and_direct_r6" if self.identity_view is not None else "exact_entity_tokens_only","truth_verified":False}}
