@@ -155,7 +155,9 @@ the matcher fixed apart from the explicitly bound roles.
 Of 222 annotated spans, 161 could be anchored to a turn under this rule.
 Binding changed extracted roles in 32 questions. Direct matches rose from
 2/178 to 8/178. Six questions gained a lexical match and both earlier matches
-held. The inputs use annotated passages, so these numbers do not establish
+held. A negative control assigned each bound role to the other participant
+and matched only the two earlier cases. The inputs use annotated passages,
+so these numbers do not establish
 valid entailment, end-to-end recall, or a change in any release gate. In
 particular, a speaker label alone cannot resolve first-person references in
 reported speech without quotation marks.

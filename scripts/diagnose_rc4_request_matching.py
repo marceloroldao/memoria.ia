@@ -148,13 +148,18 @@ def diagnose(directory: Path, dataset_directory: Path | None = None) -> dict:
                 raise ValueError("speaker metadata does not match the frozen manifest")
             if len(extraction["by_phrase"]) != len(passages):
                 raise ValueError("speaker control requires unique session and phrase identifiers")
+            alternate = {conversation["speaker_a"]: conversation["speaker_b"],
+                         conversation["speaker_b"]: conversation["speaker_a"]}
             bound = []
+            swapped = []
             for witness in passages:
                 session, phrase = witness["sessao"], witness["frase"]
                 original = extraction["by_phrase"][(session, phrase)]["triples"]
                 speaker = _speaker_for_span(conversation[f"session_{session + 1}"], witness)
                 tokens = tokenize(speaker) if speaker else []
                 bound.extend(_bind_speaker(triple, tokens) if tokens else triple for triple in original)
+                other = tokenize(alternate[speaker]) if speaker in alternate else []
+                swapped.extend(_bind_speaker(triple, other) if other else triple for triple in original)
                 binding["anchored_spans"] += bool(tokens)
                 binding["spans"] += 1
             if len(bound) != len(triples):
@@ -163,6 +168,9 @@ def diagnose(directory: Path, dataset_directory: Path | None = None) -> dict:
             before = matches[0]
             outcome = ("both" if after else "lost") if before else ("gained" if after else "neither")
             binding[outcome] += 1
+            wrong = any(match_triple(automatic, triple, paraphrases)["matched"] for triple in swapped)
+            binding["swapped_speaker_matches"] += wrong
+            binding["matches_in_both_binding_arms"] += after and wrong
             binding["questions_with_changed_roles"] += bound != triples
     report = {
         "datasets": totals,
