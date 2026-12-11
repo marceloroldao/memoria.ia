@@ -39,10 +39,14 @@ class Script:
         state=json.loads(prompt);history=state.get("tool_history",[])
         self.calls+=1
         witnessed=[x["result"]["data"] for x in history if x["call"]["name"]=="witnesses" and x["result"].get("data",{}).get("status")=="observed"]
+        if state.get("phase")=="final_only":
+            witnessed=state["witnesses"]
         if len(witnessed)==3 or (len(witnessed)==2 and self.mode=="premature"):
             final={"status":"answered","answer":witnessed[-1]["source_text"].rstrip(".").split()[-1],
                    "citations":[{"observation_id":w["observation_id"],"quote":w["source_text"]} for w in witnessed]}
             action={"final":final}
+        elif state.get("phase")=="final_only":
+            action={"final":{"status":"unresolved","answer":"","citations":[]}}
         elif not history or history[-1]["call"]["name"]=="witnesses":
             i=len(witnessed)
             fragment=self.fragments[i]
@@ -71,7 +75,7 @@ def evaluate(case,fragments,root):
             outputs[mode]={"result":result,"score":score(case,ids,result,set()),"script_calls":model.calls,
                            "tool_audit":gate.audit}
         assert before==runtime.snapshot_bytes() and rows==raw.ordered_from(0) and seq==raw.last_sequence
-        assert outputs["complete"]["score"]["passed"]
+        assert outputs["complete"]["score"]["passed"], outputs["complete"]
         assert outputs["premature"]["result"]["status"]=="unresolved"
         assert outputs["premature"]["result"]["metrics"]["evidence_path"]["reason"]=="missing_or_extra_stage"
         return {"n":len(rows),"case":case["name"],"expected":case["expected"],"modes":outputs,"logical_memory_unchanged":True,
