@@ -280,6 +280,30 @@ no independent adjudication of pilot entailment or answer correctness.
 The pilot cohorts, original labels, author attributions, and release
 thresholds remain fixed.
 
+### Temporal attachment and contrasted motives
+
+At `c2456c4`, literal backspace characters disabled the word boundaries
+in the topic and motive checks. New agent-authored controls reproduced
+five unsupported acceptances across four distinct cases. Two matched
+temporal phrases as though the event's time were established, and two
+accepted a motive despite the speaker disavowing it. The frozen worker
+also reproduced the second-sentence failure end to end.
+
+Restoring the word boundaries makes all five checks abstain. A distinct
+legitimate contrast still causes a conservative abstention. The tests keep
+that known miss visible. Positive controls retain a topic with the letters
+`but` inside a word and a paraphrased explicit motive competing with a
+different course from the same speaker.
+
+Two replays across 357 LoCoMo questions produced identical reports and
+selection digests, including comparison with the pre-fix arm. Coverage
+remained 2/357, and evidence retrieval remained 6/275 labelled turns
+against 1/275 in the frozen baseline. The arm retained 260/275 labelled
+answerable abstentions and 0/82 labelled unanswerable emissions. The
+407-question frozen run and all contexts also reproduced byte for byte.
+The synthetic controls establish the selected cases' semantic findings.
+Pilot entailment and answer correctness remain unadjudicated.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

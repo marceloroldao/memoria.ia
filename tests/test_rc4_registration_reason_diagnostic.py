@@ -48,6 +48,17 @@ def reason_check(diagnostic, question, phrases, speakers):
         ("Why did she enroll for the course concerning solar cells?", [EVENT, REASON], [0, 0], ["Iris"], None),
         ("Why did Iris enroll for the course concerning solar cells on Tuesday?", [EVENT, REASON], [0, 0],
          ["Iris"], None),
+        ("Why did Iris enroll for the course concerning solar cells on Tuesday?",
+         ["I enrolled for a course about solar cells on Tuesday.", REASON], [0, 0], ["Iris"], None),
+        ("Why did Iris enroll for the course about solar cells after school?",
+         ["I enrolled for a course regarding solar cells after school.", REASON], [0, 0], ["Iris"], None),
+        (QUESTION, [EVENT, "I did so to study panel efficiency but that was a cover story."],
+         [0, 0], ["Iris"], None),
+        (QUESTION, ["I enrolled for a course about solar cells because I needed lab credit "
+                    "although that explanation was invented."], [0], ["Iris"], None),
+        ("Why did Iris enroll for the course concerning butterfly migration?",
+         ["I enrolled for a course about butterfly migration.", "I did so to study butterfly populations."],
+         [0, 0], ["Iris"], 1),
         (QUESTION, [EVENT, "That was because I."], [0, 0], ["Iris"], None),
         (QUESTION, [EVENT, 'That was because I heard "lab credit".'], [0, 0], ["Iris"], None),
         (QUESTION, [EVENT, "The class looked difficult.", REASON], [0, 0, 0], ["Iris"], None),
@@ -59,6 +70,14 @@ def test_reason_requires_bound_event_and_motivation(diagnostic, question, texts,
     phrases = [{"texto": text, "turno": turn} for text, turn in zip(texts, turn_ids)]
     check = reason_check(diagnostic, question, phrases, speakers)
     assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) == expected
+
+
+def test_valid_motive_with_contrast_is_outside_supported_grammar(diagnostic):
+    # The second clause does not undermine the stated motive. The diagnostic
+    # abstains because it cannot verify how the two clauses relate.
+    text = "I enrolled for a course about solar cells because I needed lab credit although the course was hard."
+    check = reason_check(diagnostic, QUESTION, [{"texto": text, "turno": 0}], ["Iris"])
+    assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) is None
 
 
 @pytest.mark.parametrize("question", [
@@ -100,6 +119,11 @@ def test_original_role_gate_and_two_raw_witnesses(diagnostic):
         (["I signed up for a course about solar cells. " + REASON], True, [0, 1]),
         (["I signed up for a course about solar cells.", REASON], True, []),
         (["I signed up for a course about solar cells. I hoped to study panel efficiency."], True, []),
+        (["I signed up for a course about solar cells. "
+          "I did so to study panel efficiency but that was a cover story."], True, []),
+        (["I signed up for a course about wind turbines. I did so to test generators.",
+          "I signed up for a course regarding solar cells. "
+          "By doing so, I hoped to study panel efficiency."], True, [2, 3]),
         (["I signed up for a course about wind turbines. I did so to test generators.",
           "I signed up for a course about solar cells. " + REASON], True, [2, 3]),
     ],

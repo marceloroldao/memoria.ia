@@ -55,9 +55,9 @@ _LINKED_PURPOSE = re.compile(
     re.IGNORECASE,
 )
 _TOPIC_BOUNDARY = re.compile(
-    r"(?:and|or|but|because|when|while|after|before|on|at|during)", re.IGNORECASE,
+    r"\b(?:and|or|but|because|when|while|after|before|on|at|during)\b", re.IGNORECASE,
 )
-_MOTIVE_CONTRAST = re.compile(r"(?:but|however|although)", re.IGNORECASE)
+_MOTIVE_CONTRAST = re.compile(r"\b(?:but|however|although)\b", re.IGNORECASE)
 _QUOTES = ('"', '“', '”')
 
 
