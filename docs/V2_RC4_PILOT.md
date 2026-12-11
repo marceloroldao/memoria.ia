@@ -141,6 +141,25 @@ source-bound participants and prepared typed premises to distinguish weak
 role binding from errors in the extracted spans. This projection is a
 different experiment from the reserved human-annotated four-arm design.
 
+### Speaker binding control
+
+Add `--dataset-directory PATH` to replay the 178 paired LoCoMo cases against
+the original conversations. The conversation checksum must match the frozen
+manifest. The control replaces an extracted role consisting solely of `I` or
+`me` with the speaker's name when the witness bytes occur at the recorded
+position inside a single turn. Turns with double quotation marks are excluded
+from that binding. Other pronouns and unresolved spans retain their original
+tokens. This control keeps the automatic request, the extracted triples and
+the matcher fixed apart from the explicitly bound roles.
+
+Of 222 annotated spans, 161 could be anchored to a turn under this rule.
+Binding changed extracted roles in 32 questions. Direct matches rose from
+2/178 to 8/178. Six questions gained a lexical match and both earlier matches
+held. The inputs use annotated passages, so these numbers do not establish
+valid entailment, end-to-end recall, or a change in any release gate. In
+particular, a speaker label alone cannot resolve first-person references in
+reported speech without quotation marks.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
