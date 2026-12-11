@@ -23,6 +23,18 @@ stored UTF-8 source. The verifier replays the same rule after cold reopen.
 The rule confirms what the preserved source asserts. Source trust remains a
 separate property.
 
+`POST /api/v1/evidence/verified-calculation` takes the `subject` of a stored
+calculation plan with optional `namespace` and `epoch`. The plan is a verified
+`calculation_plan` assertion whose object is a JSON string with `operation`,
+`operands`, and `unit`. The operands are distinct subjects with verified
+`quantity` assertions. For example, an operand object can be `11.25 USD`. A
+plan can specify a sum of two to 32 operands or the ordered difference of two
+operands. The result cites the plan and each quantity. Missing support,
+ambiguity, conflicting polarity, and mismatched units yield `[]`. The proof
+applies to the declared expression. Whether that expression represents a
+natural-language question or a complete real-world set requires independent
+support.
+
 `POST /api/v1/evidence/infer` continues to expose structural paths and their
 raw provenance. Those paths carry `evidence_verified: false`. Existing episode
 persistence accepts historical data. The RC3 experimental BDR mirror remains

@@ -28,6 +28,41 @@ changing input rows or proof rules.
 The structured API verifier uses a separate rule and can be checked with
 `python -m pytest -q tests/test_product_evidence_v1_candidate.py`.
 
+## Session timestamps and quantities
+
+Pass `--dataset-directory PATH` to the audit script to compare annotated
+session-date cases with the original split input. The file checksum must
+match the frozen manifest. The diagnostic uses the dataset's labelled turns
+after the run. It cannot count as an automatic answer or a G2 gain.
+
+| Diagnostic across the six date cases | Recorded cases |
+| --- | ---: |
+| Event time requires evidence beyond the session timestamp | 4 |
+| Labelled media turn agrees with the question's speaker and session date | 1 |
+| Labelled media turn contradicts the question's speaker | 1 |
+
+One labelled session is outside the top eight. The matching media turn shares
+its date and speaker with another media turn in the same session. The session
+date is an anchor for when the message was shared. It neither identifies the
+intended media item by itself nor dates a past event described in a message.
+The speaker mismatch is a candidate label defect. Keep it visible in a label
+audit while retaining the original cohort and thresholds for comparison.
+
+The structured calculation verifier accepts an explicit stored operand list
+and replays exact sums or ordered differences over verified quantities of
+the same unit. Its proof cites the plan and the quantities. The calculation
+does not validate entity identity, temporal scope, or the completeness of
+the operand list in natural language. In a retrospective diagnostic, five of
+the eight flagged LongMemEval-S arithmetic cases returned the expected value
+using plans and operands prepared by an agent with access to the annotations.
+Each cited source span replayed byte for byte against the frozen UTF-8
+witness interval. The other three
+were left unformalized because a minimum sale price, cross-session item
+identity, or total listened-episode count was unresolved. This diagnostic
+does not measure automatic extraction or alter the pilot score. Even an
+optimistic recovery of all eight cases would raise the v1.1 LongMemEval-S
+ceiling from 28/47 to at most 36/47, below the required 44/47.
+
 ## Protocol v1.2 decisions for follow-up experiments
 
 - An exclusion-based negative answer requires evidence for explicit identity,
@@ -48,9 +83,9 @@ The structured API verifier uses a separate rule and can be checked with
   184/275 for top-eight retrieval and 207/275 for full history. Confirm these
   fields case by case before adopting v1.2 totals.
 
-Missing rules include session date resolution, numeric addition and
-subtraction, composition beyond two sentences, temporal proximity and time
-differences, domain-specific causal rules, cross-session coreference,
+Missing natural-language rules include session date resolution, grounding
+numeric operands, composition beyond two sentences, temporal proximity and
+time differences, domain-specific causal rules, cross-session coreference,
 appositive identity, counterfactuals, and cross-session plan identity. Each
 requires a versioned definition and supported operands before it can enter a
 proof. The research inventory retains dates subtraction, buy/sell inversion,

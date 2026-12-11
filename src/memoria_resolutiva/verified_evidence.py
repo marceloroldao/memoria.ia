@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 import hashlib
 import json
@@ -77,8 +78,16 @@ def verify_relation(
     checks that assertion, without adjudicating the source's real-world truth.
     """
     claim = (subject.strip(), predicate.strip(), object.strip())
+    return _verify_assertion(core.active_edges(namespace=namespace, epoch=epoch), claim, polarity)
+
+
+def _verify_assertion(
+    edges: Iterable[EvidenceEdge],
+    claim: tuple[str, str, str],
+    polarity: Polarity,
+) -> list[VerifiedEvidence]:
     witnesses: list[tuple[EvidenceEdge, bytes]] = []
-    for edge in core.active_edges(namespace=namespace, epoch=epoch):
+    for edge in edges:
         if (edge.subject, edge.predicate, edge.object) != claim:
             continue
         asserted = _asserted_polarity(edge)

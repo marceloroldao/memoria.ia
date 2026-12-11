@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .evidence_core import EvidenceCore
 from .evidence_state import EvidenceCorePersistence, EvidenceStateReceipt
+from .verified_calculation import verify_calculation
 from .verified_evidence import Polarity, verify_relation
 
 
@@ -45,6 +46,14 @@ class EvidenceVerifyRequest(BaseModel):
     predicate: str = Field(min_length=1, max_length=128)
     object: str = Field(min_length=1, max_length=512)
     polarity: Polarity = "positive"
+    namespace: str | None = Field(default=None, max_length=256)
+    epoch: int | None = Field(default=None, ge=0)
+
+
+class EvidenceCalculationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subject: str = Field(min_length=1, max_length=512)
     namespace: str | None = Field(default=None, max_length=256)
     epoch: int | None = Field(default=None, ge=0)
 
@@ -155,6 +164,10 @@ def attach_evidence_routes(
     @app.post("/api/v1/evidence/verified", dependencies=[Depends(require_admin)])
     def verified(request: EvidenceVerifyRequest):
         return [asdict(proof) for proof in verify_relation(service.core, **request.model_dump())]
+
+    @app.post("/api/v1/evidence/verified-calculation", dependencies=[Depends(require_admin)])
+    def verified_calculation(request: EvidenceCalculationRequest):
+        return [asdict(proof) for proof in verify_calculation(service.core, **request.model_dump())]
 
     @app.post("/api/v1/evidence/infer", dependencies=[Depends(require_admin)])
     def infer(request: EvidenceInferRequest):

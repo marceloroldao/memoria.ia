@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +12,11 @@ from pathlib import Path
 
 DATASETS = {"longmemeval_s": (47, 44), "locomo": (275, 211)}
 NEGATIVE_CASES = {"pred": 20, "roles": 20, "neg": 19, "data": 20}
+_MONTHS = {
+    name: i for i, name in enumerate(
+        "January February March April May June July August September October November December".split(), 1
+    )
+}
 
 
 def jsonl(data: bytes, field: str) -> dict[str, dict]:
@@ -33,7 +39,76 @@ def partition(row: dict) -> str:
     return "representable_top8" if complete_top8 else "representable_history_only"
 
 
-def audit(directory: Path) -> dict:
+def _calendar_date(value: str) -> date | None:
+    parts = value.replace(",", "").rsplit(maxsplit=3)[-3:]
+    if len(parts) != 3:
+        return None
+    first, second, year = parts
+    month, day = (first, second) if first in _MONTHS else (second, first)
+    try:
+        return date(int(year), _MONTHS[month], int(day))
+    except (KeyError, ValueError):
+        return None
+
+
+def audit_session_dates(dataset_directory: Path, manifest: dict, annotations: dict) -> dict:
+    """Check role, session provenance, and date type of the six frozen cases."""
+    checked: dict[str, dict] = {}
+    counts: Counter[str] = Counter()
+    for key, row in annotations.items():
+        if row["dataset"] != "locomo" or row["regra_em_falta"] != "resolucao-de-data-da-sessao":
+            continue
+        sample = key.partition("::")[0]
+        source = (dataset_directory / "locomo" / "conversations" / f"{sample}.json").read_bytes()
+        if hashlib.sha256(source).hexdigest() != manifest[key]["question_file_sha256"]:
+            raise ValueError("session-date dataset does not match the frozen manifest")
+        if sample not in checked:
+            checked[sample] = json.loads(source)
+        record = checked[sample]
+        conversation = record["conversation"]
+        question, = (q for q in record["qa"] if q["question"] == manifest[key]["question_text"])
+        evidence_ids = set(question.get("evidence", []))
+        evidence = [
+            (int(name.removeprefix("session_")) - 1, conversation.get(f"{name}_date_time", ""), turn)
+            for name, turns in conversation.items()
+            if name.startswith("session_") and isinstance(turns, list)
+            for turn in turns if turn.get("dia_id") in evidence_ids
+        ]
+        counts["cases"] += 1
+        if not evidence_ids or {turn["dia_id"] for _, _, turn in evidence} != evidence_ids:
+            counts["missing_labelled_turn"] += 1
+            continue
+        if any(index not in manifest[key]["session_indices"] for index, _, _ in evidence):
+            counts["labelled_session_outside_top8"] += 1
+        if any(_calendar_date(timestamp) is None for _, timestamp, _ in evidence):
+            counts["missing_or_invalid_session_timestamp"] += 1
+            continue
+        subject = {name.casefold() for name in row["pedido"]["papeis"]["S"]}
+        if subject and any(turn["speaker"].casefold() not in subject for _, _, turn in evidence):
+            counts["labelled_speaker_mismatch"] += 1
+            continue
+        if row["pedido"]["variavel"] == "quando":
+            counts["event_time_needs_separate_proof"] += 1
+            continue
+        requested = _calendar_date(row["pedido"].get("escopo_temporal") or "")
+        if requested is None or any(_calendar_date(timestamp) != requested for _, timestamp, _ in evidence):
+            counts["session_date_mismatch"] += 1
+            continue
+        if any(turn.get("blip_caption") or turn.get("img_url") for _, _, turn in evidence):
+            counts["dated_media_turn_with_matching_speaker"] += 1
+            same_session_media = {
+                turn["dia_id"] for index, _, labelled in evidence
+                for turn in conversation[f"session_{index + 1}"]
+                if turn["speaker"] == labelled["speaker"] and (turn.get("blip_caption") or turn.get("img_url"))
+            }
+            if same_session_media - evidence_ids:
+                counts["other_media_from_same_speaker_and_session"] += 1
+        else:
+            counts["dated_turn_with_matching_speaker"] += 1
+    return dict(counts)
+
+
+def audit(directory: Path, dataset_directory: Path | None = None) -> dict:
     digests: dict[str, str] = {}
 
     def read(name: str) -> bytes:
@@ -96,7 +171,7 @@ def audit(directory: Path) -> dict:
             "cases": expected,
             "emissions": sum(not row["abstained"] for row in rows.values()),
         }
-    return {
+    report = {
         "questions": len(manifest),
         "by_dataset": by_dataset,
         "raw_g1_emissions": len(matches - answerable),
@@ -107,13 +182,17 @@ def audit(directory: Path) -> dict:
         "recorded_counter_tests": negative_cases,
         "sha256": digests,
     }
+    if dataset_directory is not None:
+        report["annotated_session_date_diagnostic"] = audit_session_dates(dataset_directory, manifest, annotations)
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab-directory", required=True, type=Path)
+    parser.add_argument("--dataset-directory", type=Path, help="Original split dataset for the session-date diagnostic")
     args = parser.parse_args()
-    print(json.dumps(audit(args.lab_directory), indent=2, sort_keys=True))
+    print(json.dumps(audit(args.lab_directory, args.dataset_directory), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
