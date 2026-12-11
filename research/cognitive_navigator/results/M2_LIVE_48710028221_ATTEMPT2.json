@@ -1,0 +1,180 @@
+{
+  "experiment": "MCN M2 live synthetic smoke",
+  "model": "gpt-6.1-terra",
+  "status": "citation_checked",
+  "correct": true,
+  "required_witnesses_present": true,
+  "logical_memory_unchanged": true,
+  "backend": "sqlite",
+  "metrics": {
+    "model_calls": 5,
+    "tool_calls": 11,
+    "input_bytes": 18699,
+    "input_tokens": 5352,
+    "output_tokens": 480,
+    "usage_complete": true,
+    "model_ms": 11273.793421,
+    "navigation_ms": 0.693178999998878,
+    "operations": [
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "witnesses",
+        "status": "ok"
+      },
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "locate_text",
+        "status": "ok"
+      },
+      {
+        "name": "witnesses",
+        "status": "ok"
+      },
+      {
+        "name": "witnesses",
+        "status": "ok"
+      },
+      {
+        "name": "witnesses",
+        "status": "ok"
+      },
+      {
+        "name": "witnesses",
+        "status": "ok"
+      }
+    ],
+    "elapsed_ms": 11274.758107000003
+  },
+  "expected_answer": "Cor0d2febab",
+  "fixture": [
+    "Meu gato se chama Nex31d22ee1",
+    "Nex31d22ee1 era da cor Cor0d2febab",
+    "Nex31d22ee1 ficou da cor Cor41420e6d",
+    "Meu cachorro se chama Veldor",
+    "Veldor era da cor verde",
+    "Veldor ficou da cor cinza"
+  ],
+  "answer": "Cor0d2febab",
+  "citations": [
+    {
+      "observation_id": "structural-event:cbc0c00ada842c6298a3f80ec36f6c646d7a0b4e",
+      "quote": "Meu gato se chama Nex31d22ee1"
+    },
+    {
+      "observation_id": "structural-event:007b95f55c7480ea513613b4a45299085e34ae8c",
+      "quote": "Nex31d22ee1 era da cor Cor0d2febab"
+    },
+    {
+      "observation_id": "structural-event:88c41a6ad61ac42db64e1f9fc32040c2fc77c912",
+      "quote": "Nex31d22ee1 ficou da cor Cor41420e6d"
+    }
+  ],
+  "tool_audit": [
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "a869f9300b6ef4498d6b6be86e42b7563a24052ba34426b572a9576e8ed170b1",
+      "response_sha256": "d0599a39fe4ad306118c6061eb739e551e3c805e0f43f4146fe6909ef4e06e8b",
+      "output_bytes": 310,
+      "elapsed_ms": 0.12892499999850315
+    },
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "45c880b4bc5514c4691fd6b87a9b7393b02b06cf9fb00efaee018ad00958eb26",
+      "response_sha256": "848f675c5529c39f0e1884e540e48005d915f287644f5748e8323ff1c94f3754",
+      "output_bytes": 102,
+      "elapsed_ms": 0.025878999998951713
+    },
+    {
+      "operation": "witnesses",
+      "status": "ok",
+      "request_sha256": "06ecad427f66c3a32ec033679aa37e9c4fd8c3e7f0fb2769813993996507eded",
+      "response_sha256": "f4435ba9679b71ab0162a2db3241bcf5a93239b74796888dab3ca65791a4ff31",
+      "output_bytes": 584,
+      "elapsed_ms": 0.10310500000088041
+    },
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "37c936d8ee33d0f44d41d8c520be4f321bea98ac7ded25d03cb12e070c14dea1",
+      "response_sha256": "66d03ad4e5b48de72ead65243f38e735aae68f1bebf66da6027e1cff7f72a109",
+      "output_bytes": 728,
+      "elapsed_ms": 0.14905500000139682
+    },
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "611fa67a9a4ac55dc729b3cb5477f45f7c330f4c3e0c11f08b476e3a3fecc387",
+      "response_sha256": "1ce23b8d4f4cc109c757fe84bfbd30d641842068532c6c3b44fdb6473c44a6b8",
+      "output_bytes": 937,
+      "elapsed_ms": 0.051328000001404916
+    },
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "806ebff9ddbc8ce3b061d241ffce358091dde161fde08b5671937d27544fe137",
+      "response_sha256": "a2c9b9ce73779a234e72c0370f4464072bcec257ff46cf84fc2f9d7cb78459bc",
+      "output_bytes": 102,
+      "elapsed_ms": 0.017677000002436216
+    },
+    {
+      "operation": "locate_text",
+      "status": "ok",
+      "request_sha256": "7f4e3ba14fce1ab60cc42cc3216a08721c3d08809eff81deb852aae7f8bea7d6",
+      "response_sha256": "814656674c34a22e2547dd7e0736d9072d9d55308f0af763166543537d2fa37d",
+      "output_bytes": 101,
+      "elapsed_ms": 0.015873999998916588
+    },
+    {
+      "operation": "witnesses",
+      "status": "ok",
+      "request_sha256": "5f7e8208d58698e15d9732cd8b501162807beab140eaacc2f590e50ac5e9be5b",
+      "response_sha256": "d46f0cd70e5af0c058a945673d0359d5b7f0e7ec076199d851b9172560d7bec0",
+      "output_bytes": 590,
+      "elapsed_ms": 0.10065200000042296
+    },
+    {
+      "operation": "witnesses",
+      "status": "ok",
+      "request_sha256": "f5c8f3ec02bb035d4300e29af09b4e18e856fdabee6e457cdd08a886e3c1c689",
+      "response_sha256": "0f1e56c23d64dfe4aefe9af5c968fe300689fddf328ddb13b0b04c157e6928ae",
+      "output_bytes": 593,
+      "elapsed_ms": 0.031637999999389876
+    },
+    {
+      "operation": "witnesses",
+      "status": "ok",
+      "request_sha256": "3a4d58d970fb01419635251550050464f74a169b3817d0b569085e90a32a3e77",
+      "response_sha256": "33338f36f639ea1e7795e06f4859420de6908bacc41d2aae274a9d21da968b9f",
+      "output_bytes": 580,
+      "elapsed_ms": 0.025367999999303947
+    },
+    {
+      "operation": "witnesses",
+      "status": "ok",
+      "request_sha256": "f0cf7ddbf49664ae7808aa9cac450c84e4dd969c1d2436d88b0846435be479c2",
+      "response_sha256": "5877636d6b79ca0cc78d4717624c4eb9e8bfc4414fe4e8b4d83c2edec5c396d6",
+      "output_bytes": 581,
+      "elapsed_ms": 0.022694000001877157
+    }
+  ]
+}
