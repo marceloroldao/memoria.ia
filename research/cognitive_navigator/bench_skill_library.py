@@ -66,7 +66,7 @@ def main():
         antenna=json.loads(ARCHIVE.read_text())["families"][-1]["program"]
         entries=[(antenna,[ANTENNA_ALIAS,AMBIGUOUS],"validated antenna family run 48722837993")]
         for i,domain in enumerate(DOMAINS):
-            f=train(root/("train"+domain),8100+i)
+            f=train(root/("train"+domain),domain,8100+i)
             aliases=[DOMAINS[domain]["alias"]]+([AMBIGUOUS] if domain=="bike" else [])
             entries.append((f,aliases,"supervised synthetic training "+domain))
         library=build_library(entries)
