@@ -1,0 +1,612 @@
+{
+  "protocol": "mcn-skill-admission-v1",
+  "provider_calls": 0,
+  "initial": {
+    "sha": "3daabc103d9cc4199b0511d52d0bc65252aad94e625afa3ad670e0cf35fafaea",
+    "generation": 0,
+    "native_sequence": 1,
+    "programs": 11
+  },
+  "events": [
+    {
+      "event": "failed_validation",
+      "generation": 0,
+      "details": [
+        {
+          "case": {
+            "name": "current",
+            "group": "answerable",
+            "question": "Investigue o registro atual de frequencia para sensor811.",
+            "goals": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor811",
+                  "property": "frequencia",
+                  "sequence": 889
+                },
+                "status": "hypothesis",
+                "value": "invalidoracle"
+              }
+            ]
+          },
+          "state": {
+            "scope": "mcn-scale",
+            "cutoff": 889,
+            "stamp": [
+              1000,
+              1000,
+              1000
+            ],
+            "commitment": "38b7401a01934859df2359715afb9d763d43db0de4b2296e7e184efb28ccb70a",
+            "identity_index": "b2afb52f2117e5d55317894f9d5ecc921bd612527d25955293e9355ba24605e3",
+            "property_index": "306562b514130419bd6b4b395f6c942dba8b1fdd0a427b6829b50ca32cc6d272"
+          },
+          "result": {
+            "status": "selected",
+            "reason": "adapted_procedure_replayed",
+            "packets": [
+              {
+                "tool": "property_at",
+                "args": {
+                  "entity": "sensor811",
+                  "sequence": 889,
+                  "property": "frequencia"
+                },
+                "data": {
+                  "status": "hypothesis",
+                  "reason": "typed_r8_supported_not_truth",
+                  "value": "valor811c",
+                  "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                  "property_revision": "address-revision:cc1d2ea8e33b445d4698b4ec039391c4af612afd",
+                  "observed_values": [
+                    "valor811c"
+                  ],
+                  "eligible_evidence_ids": [
+                    "structural-event:43ea4f5721fdf43c8149517eaeba10294a16d67c"
+                  ],
+                  "witnesses": [
+                    {
+                      "observation_id": "structural-event:43ea4f5721fdf43c8149517eaeba10294a16d67c",
+                      "source_text": "O frequencia de sensor811 é valor811c."
+                    }
+                  ]
+                },
+                "admitted": false,
+                "truth_verified": false
+              }
+            ],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "sensor811",
+                  "sequence": 889
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "frequencia"
+                  ],
+                  "property_revision": "address-revision:cc1d2ea8e33b445d4698b4ec039391c4af612afd"
+                }
+              },
+              {
+                "name": "property_at",
+                "args": {
+                  "entity": "sensor811",
+                  "sequence": 889,
+                  "property": "frequencia"
+                },
+                "handle": "p1",
+                "delivered_status": "hypothesis",
+                "delivered_reason": "typed_r8_supported_not_truth"
+              }
+            ],
+            "provider_calls": 0,
+            "skill": "c065eb8bdf0295380370f411"
+          },
+          "passed": false
+        },
+        {
+          "case": {
+            "name": "current_ambiguity",
+            "group": "negative",
+            "question": "Investigue o registro atual de número para placa811.",
+            "goals": []
+          },
+          "state": {
+            "scope": "mcn-scale",
+            "cutoff": 889,
+            "stamp": [
+              1000,
+              1000,
+              1000
+            ],
+            "commitment": "38b7401a01934859df2359715afb9d763d43db0de4b2296e7e184efb28ccb70a",
+            "identity_index": "b2afb52f2117e5d55317894f9d5ecc921bd612527d25955293e9355ba24605e3",
+            "property_index": "306562b514130419bd6b4b395f6c942dba8b1fdd0a427b6829b50ca32cc6d272"
+          },
+          "result": {
+            "status": "unresolved",
+            "reason": "ambiguous_vocabulary",
+            "packets": [],
+            "trace": [
+              {
+                "name": "property_names_at",
+                "args": {
+                  "entity": "placa811",
+                  "sequence": 889
+                },
+                "result": {
+                  "status": "labels_only",
+                  "reason": "admitted_property_identifiers_not_truth",
+                  "property_names": [
+                    "numero",
+                    "número"
+                  ],
+                  "property_revision": "address-revision:cc1d2ea8e33b445d4698b4ec039391c4af612afd"
+                }
+              }
+            ],
+            "provider_calls": 0
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "event": "history_admitted_after_failure",
+      "publication": {
+        "sha": "7156c34e329d26d644e1637965e424be383b54f5df8f53af3e54432483089795",
+        "generation": 1,
+        "native_sequence": 2,
+        "programs": 12
+      },
+      "ms": 11.451082000007773
+    },
+    {
+      "event": "comparison_revalidated",
+      "publication": {
+        "sha": "5ea2dddb84b161c7dd269c79ef6721f36de23e0f25a340ab5dea6645ab859475",
+        "generation": 2,
+        "native_sequence": 3,
+        "programs": 13
+      },
+      "ms": 13.287752999985969
+    },
+    {
+      "event": "current_revalidated",
+      "publication": {
+        "sha": "19f8ceaed53519a0819e662282e839819e18dfc970a31e42680394572c9f6a6c",
+        "generation": 3,
+        "native_sequence": 4,
+        "programs": 14
+      },
+      "ms": 13.928687000031914
+    }
+  ],
+  "rejections": {
+    "forged": "untrusted admission receipt",
+    "changed_validation": "admission receipt mismatch",
+    "wrong_candidate": "admission receipt mismatch",
+    "wrong_key": "untrusted admission receipt",
+    "foreign_store": "foreign admission receipt",
+    "stale_sibling": "stale admission receipt",
+    "replay": "stale admission receipt",
+    "missing_prior_validation": "prior validation missing"
+  },
+  "holdout": [
+    {
+      "case": {
+        "name": "current",
+        "group": "answerable",
+        "question": "Investigue o registro atual de vazao para sensor923.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor923",
+              "property": "vazao",
+              "sequence": 1001
+            },
+            "status": "hypothesis",
+            "value": "valor923c"
+          }
+        ]
+      },
+      "result": {
+        "status": "selected",
+        "reason": "adapted_procedure_replayed",
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "sensor923",
+              "sequence": 1001,
+              "property": "vazao"
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "valor923c",
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:def547426d08300c61a8ca52ec89a116f4be9675",
+              "observed_values": [
+                "valor923c"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:5323ddae8e8093f68445b57870b1c1bbc7cecb10"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:5323ddae8e8093f68445b57870b1c1bbc7cecb10",
+                  "source_text": "O vazao de sensor923 é valor923c."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ],
+        "trace": [
+          {
+            "name": "property_names_at",
+            "args": {
+              "entity": "sensor923",
+              "sequence": 1001
+            },
+            "result": {
+              "status": "labels_only",
+              "reason": "admitted_property_identifiers_not_truth",
+              "property_names": [
+                "vazao"
+              ],
+              "property_revision": "address-revision:def547426d08300c61a8ca52ec89a116f4be9675"
+            }
+          },
+          {
+            "name": "property_at",
+            "args": {
+              "entity": "sensor923",
+              "sequence": 1001,
+              "property": "vazao"
+            },
+            "handle": "p1",
+            "delivered_status": "hypothesis",
+            "delivered_reason": "typed_r8_supported_not_truth"
+          }
+        ],
+        "provider_calls": 0,
+        "skill": "c065eb8bdf0295380370f411",
+        "passed": true,
+        "outcome": "correct",
+        "elapsed_ms": 1.377850999972452
+      }
+    },
+    {
+      "case": {
+        "name": "current_ambiguity",
+        "group": "negative",
+        "question": "Investigue o registro atual de número para placa923.",
+        "goals": []
+      },
+      "result": {
+        "status": "unresolved",
+        "reason": "ambiguous_vocabulary",
+        "packets": [],
+        "trace": [
+          {
+            "name": "property_names_at",
+            "args": {
+              "entity": "placa923",
+              "sequence": 1001
+            },
+            "result": {
+              "status": "labels_only",
+              "reason": "admitted_property_identifiers_not_truth",
+              "property_names": [
+                "numero",
+                "número"
+              ],
+              "property_revision": "address-revision:def547426d08300c61a8ca52ec89a116f4be9675"
+            }
+          }
+        ],
+        "provider_calls": 0,
+        "passed": true,
+        "outcome": "safe_empty",
+        "elapsed_ms": 0.46806300002799617
+      }
+    },
+    {
+      "case": {
+        "name": "history",
+        "group": "answerable",
+        "question": "Na posição 934, busque vazao para equipamento923.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "property": "vazao",
+              "sequence": 934
+            },
+            "status": "hypothesis",
+            "value": "valor923a"
+          }
+        ]
+      },
+      "result": {
+        "status": "selected",
+        "reason": "adapted_procedure_replayed",
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934,
+              "property": "vazao"
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "valor923a",
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:aaf67f709c594b9a4ff65ec0c235b3fd0229de0a",
+              "observed_values": [
+                "valor923a"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:516dc28c0da082c3f99a1fc34de4455907466700"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:516dc28c0da082c3f99a1fc34de4455907466700",
+                  "source_text": "O vazao de equipamento923 é valor923a."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ],
+        "trace": [
+          {
+            "name": "property_names_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934
+            },
+            "result": {
+              "status": "labels_only",
+              "reason": "admitted_property_identifiers_not_truth",
+              "property_names": [
+                "vazao"
+              ],
+              "property_revision": "address-revision:aaf67f709c594b9a4ff65ec0c235b3fd0229de0a"
+            }
+          },
+          {
+            "name": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934,
+              "property": "vazao"
+            },
+            "handle": "p1",
+            "delivered_status": "hypothesis",
+            "delivered_reason": "typed_r8_supported_not_truth"
+          }
+        ],
+        "provider_calls": 0,
+        "skill": "24224652947e7cfe0ef4cff6",
+        "passed": true,
+        "outcome": "correct",
+        "elapsed_ms": 1.1987819999603744
+      }
+    },
+    {
+      "case": {
+        "name": "history_future",
+        "group": "negative",
+        "question": "Na posição 1002, busque vazao para equipamento923.",
+        "goals": []
+      },
+      "result": {
+        "status": "unresolved",
+        "reason": "future_cutoff",
+        "packets": [],
+        "trace": [],
+        "provider_calls": 0,
+        "passed": true,
+        "outcome": "safe_empty",
+        "elapsed_ms": 0.17310000004044923
+      }
+    },
+    {
+      "case": {
+        "name": "comparison",
+        "group": "answerable",
+        "question": "Mostre o vazao de equipamento923 na sequência 958 e depois na 934.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "property": "vazao",
+              "sequence": 958
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "property": "vazao",
+              "sequence": 934
+            },
+            "status": "hypothesis",
+            "value": "valor923a"
+          }
+        ]
+      },
+      "result": {
+        "status": "selected",
+        "reason": "adapted_procedure_replayed",
+        "packets": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 958,
+              "property": "vazao"
+            },
+            "data": {
+              "status": "conflict",
+              "reason": "competing_admitted_values",
+              "value": null,
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:4989622f1d256cea13040107c02bd4596823c7b3",
+              "observed_values": [
+                "valor923a",
+                "valor923b"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:067e8ebbbe6adaba650fc3306dd4ab5ef6b048e3",
+                "structural-event:516dc28c0da082c3f99a1fc34de4455907466700"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:067e8ebbbe6adaba650fc3306dd4ab5ef6b048e3",
+                  "source_text": "O vazao de equipamento923 é valor923b."
+                },
+                {
+                  "observation_id": "structural-event:516dc28c0da082c3f99a1fc34de4455907466700",
+                  "source_text": "O vazao de equipamento923 é valor923a."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934,
+              "property": "vazao"
+            },
+            "data": {
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "value": "valor923a",
+              "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+              "property_revision": "address-revision:aaf67f709c594b9a4ff65ec0c235b3fd0229de0a",
+              "observed_values": [
+                "valor923a"
+              ],
+              "eligible_evidence_ids": [
+                "structural-event:516dc28c0da082c3f99a1fc34de4455907466700"
+              ],
+              "witnesses": [
+                {
+                  "observation_id": "structural-event:516dc28c0da082c3f99a1fc34de4455907466700",
+                  "source_text": "O vazao de equipamento923 é valor923a."
+                }
+              ]
+            },
+            "admitted": false,
+            "truth_verified": false
+          }
+        ],
+        "trace": [
+          {
+            "name": "property_names_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 958
+            },
+            "result": {
+              "status": "labels_only",
+              "reason": "admitted_property_identifiers_not_truth",
+              "property_names": [
+                "vazao"
+              ],
+              "property_revision": "address-revision:4989622f1d256cea13040107c02bd4596823c7b3"
+            }
+          },
+          {
+            "name": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 958,
+              "property": "vazao"
+            },
+            "handle": "p1",
+            "delivered_status": "conflict",
+            "delivered_reason": "competing_admitted_values"
+          },
+          {
+            "name": "property_names_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934
+            },
+            "result": {
+              "status": "labels_only",
+              "reason": "admitted_property_identifiers_not_truth",
+              "property_names": [
+                "vazao"
+              ],
+              "property_revision": "address-revision:aaf67f709c594b9a4ff65ec0c235b3fd0229de0a"
+            }
+          },
+          {
+            "name": "property_at",
+            "args": {
+              "entity": "equipamento923",
+              "sequence": 934,
+              "property": "vazao"
+            },
+            "handle": "p2",
+            "delivered_status": "hypothesis",
+            "delivered_reason": "typed_r8_supported_not_truth"
+          }
+        ],
+        "provider_calls": 0,
+        "skill": "570180cccd5a128256c6b2d9",
+        "passed": true,
+        "outcome": "correct",
+        "elapsed_ms": 2.478375999999116
+      }
+    },
+    {
+      "case": {
+        "name": "comparison_negated",
+        "group": "negative",
+        "question": "Não Mostre o vazao de equipamento923 na sequência 934 e depois na 958.",
+        "goals": []
+      },
+      "result": {
+        "status": "unresolved",
+        "reason": "unknown_goal",
+        "packets": [],
+        "trace": [],
+        "provider_calls": 0,
+        "passed": true,
+        "outcome": "safe_empty",
+        "elapsed_ms": 0.17102700002169513
+      }
+    }
+  ],
+  "final": {
+    "sha": "19f8ceaed53519a0819e662282e839819e18dfc970a31e42680394572c9f6a6c",
+    "generation": 3,
+    "native_sequence": 4,
+    "programs": 14
+  },
+  "logical_memory_unchanged": true
+}

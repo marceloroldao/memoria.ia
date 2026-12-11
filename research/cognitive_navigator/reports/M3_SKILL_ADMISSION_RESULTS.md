@@ -1,0 +1,17 @@
+# M3 Authenticated skill admission — measured results
+
+Implementation a2bc23ff3433365f3ff19488af619783e7a15510; native dedicated run https://github.com/marceloroldao/memoria.ia/actions/runs/48774689118 succeeded, three specific test instances passed (two process exit boundaries and approval requirement). Native regression https://github.com/marceloroldao/memoria.ia/actions/runs/48774688983 146 passed in 7.52 s, peak regression process RSS 88484 KiB; structural 34 passed/1 skipped, MCN 97 passed/44 skipped without native binding. Suites overlap.
+
+Reused three real successful LLM traces from archived acquisition run 48773369817, zero new provider calls. Independent native validation corpus 1000 observations and holdout 10000. An intentionally incorrect expected value was injected to test a genuine failed validation check, not a naturally observed acquisition error. No receipt issued and active generation/native sequence unchanged. Next valid history candidate succeeds despite failure; sibling comparison receipt becomes stale, reissued against new parent; original current candidate revalidated with correct oracle. Cumulative earlier validation cases required. All three published in one durable native BDR batch each, native sequence 1 -> 4, active generation 0 -> 3, 11 -> 14 programs. Cold reopen recompiles from persisted sources and verifies authenticated active pointer and signed admission binding.
+
+| Successful publication | Generation | Programs | Publication ms |
+|---|---:|---:|---:|
+| history_admitted_after_failure | 1 | 12 | 11.451 |
+| comparison_revalidated | 2 | 13 | 13.288 |
+| current_revalidated | 3 | 14 | 13.929 |
+
+Eight expected rejection checks: forged, changed_validation, wrong_candidate, wrong_key, foreign_store, stale_sibling, replay, missing_prior_validation. None changed active state. Wrong-key check is read rejection; foreign-store test targets a distinct initialized store. Process exit immediately before batch and after confirmed durable batch recovered expected generations; no actual power-loss test. Approval still explicitly required. Validation receipt binds source/candidate/parent/store/validation result hashes, and result includes validation scope/cutoff, raw stamp/commitment and registry index hashes. This is authentication of a trusted host validation event, not a public-key certificate or proof of general correctness. Validation policy and oracle remain trusted; negative checks need not prove all semantic ambiguities. Validation corpus recorded as historical, not live state freshness guarantee after receipt issuance. Single trusted writer only; no interprocess CAS, external monotonic rollback anchor or hostile filesystem guarantee. Full snapshots and source archives retained per generation; storage/retention overhead not measured.
+
+Holdout 3/3 positive and 3/3 negative after cold reopen, no wrong packets, logical raw/journal invariants preserved. Positive replay latency 1.199–2.478 ms, single samples excluding preparation. No evidence of general semantic understanding or autonomous admission. No core/RC4 changes.
+
+Next: investigate multi-example induction of controlled paraphrase families and explicit conflicts in temporal-role hypotheses, using frozen holdout before acquisition, compare exact templates vs generalized matcher and score false acceptance/abstention. Retain supervisor-issued admission gate; do not trade precision for coverage without measured evidence.
