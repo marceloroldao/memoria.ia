@@ -49,7 +49,16 @@ _CAUSAL_REGISTRATION = re.compile(
     r"(?:register|enroll|sign up)\b", re.IGNORECASE,
 )
 _REGISTRATION_SCOPE = re.compile(r"\s+" + _REGISTRATION_OBJECT + r"\?", re.IGNORECASE)
-_EVENT = r"I\s+(?:registered|enrolled|signed up)\s+" + _REGISTRATION_OBJECT
+_COMPANION_NAME = r"(?-i:[A-Z][a-z]+(?:[ -][A-Z][a-z]+){0,2})"
+_TOPIC_COMPANION = re.compile(
+    r"\s+with\s+(?P<companion>" + _COMPANION_NAME + r"|pets)$", re.IGNORECASE,
+)
+_EVENT = (
+    r"I\s+(?:registered|enrolled|signed up)\s+"
+    r"(?:(?:(?P<joint>together\s+with|alongside)|with)\s+"
+    r"(?P<companion>" + _COMPANION_NAME + r"|(?:my\s+)?pets)\s+)?"
+    + _REGISTRATION_OBJECT
+)
 _REGISTRATION = re.compile(_EVENT + r"\.", re.IGNORECASE)
 _INLINE_PURPOSE = re.compile(
     _EVENT + r"\s+(?:because\s+I|so\s+that\s+I|in\s+order\s+to)\s+"
@@ -77,6 +86,14 @@ def _canonical(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+def _topic_and_companion(text):
+    text = text.strip()
+    match = _TOPIC_COMPANION.search(text)
+    if match:
+        return _canonical(text[:match.start()]), _canonical(match["companion"])
+    return _canonical(text), ""
+
+
 def _next_phrase_in_turn(phrases, index):
     following = index + 1
     if following < len(phrases) and phrases[following]["turno"] == phrases[index]["turno"]:
@@ -95,7 +112,7 @@ def _registration_reason(question, sessions, turns, tokenize, normalize):
         # the grammar. The topic-only control cannot verify this question.
         return (lambda _: None, False) if causal else (None, False)
     subject = _canonical((causal or asked)["speaker"])
-    topic = _canonical(asked["topic"])
+    topic, companion = _topic_and_companion(asked["topic"])
     activity = asked["object"].casefold()
     candidates = []
     if normalize(topic) and not _TOPIC_BOUNDARY.search(topic):
@@ -107,8 +124,19 @@ def _registration_reason(question, sessions, turns, tokenize, normalize):
                 if _canonical(turn["speaker"]) != subject or any(mark in turn["text"] for mark in _QUOTES):
                     continue
                 stated = _INLINE_PURPOSE.fullmatch(event["texto"]) or _REGISTRATION.fullmatch(event["texto"])
-                if stated and (stated["object"].casefold(), _canonical(stated["topic"])) == (activity, topic):
-                    candidates.append((si, pi, stated, turn["speaker"]))
+                if not stated or stated["object"].casefold() != activity:
+                    continue
+                stated_companion = _canonical(stated["companion"]).removeprefix("my ") if stated["joint"] else ""
+                if companion and stated_companion and stated_companion != companion:
+                    continue
+                # A trailing name can identify the topic rather than a
+                # participant. Use the topic for ambiguity, not the role.
+                if companion:
+                    stated_topic, _ = _topic_and_companion(stated["topic"])
+                else:
+                    stated_topic = _canonical(stated["topic"])
+                if stated_topic == topic:
+                    candidates.append((si, pi, stated, turn["speaker"], stated_companion))
 
     def has_motive(text):
         return len(normalize(text)) >= 2 and not _MOTIVE_CONTRAST.search(text)
@@ -116,7 +144,9 @@ def _registration_reason(question, sessions, turns, tokenize, normalize):
     def reason_phrase(triple):
         if len(candidates) != 1:
             return None
-        si, pi, stated, speaker = candidates[0]
+        si, pi, stated, speaker, stated_companion = candidates[0]
+        if companion and stated_companion != companion:
+            return None
         if ((triple["session"], triple["phrase"]) != (si, pi)
                 or triple["s"] != tokenize(speaker) or triple["polarity"] != "affirmative"):
             return None
@@ -270,7 +300,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     original_coreference = worker.resolve_pronouns_in_triples
     original_match = assembly.match_triple
     constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0,
-                                ambiguous_registration=0, causal_registration=0)
+                                ambiguous_registration=0, causal_registration=0, companion_registration=0)
     linked_witnesses = Counter()
 
     @lru_cache(maxsize=32768)
@@ -309,9 +339,12 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                                           common.tokenize, normalize)
                 for key in keys
             }
-            for check, ambiguous in registration_checks.values():
+            for key, (check, ambiguous) in registration_checks.items():
                 constraint_counts["registration_reason"] += check is not None
                 constraint_counts["ambiguous_registration"] += ambiguous
+                if check is not None:
+                    question = manifest[key]["question_text"].strip().removesuffix("?").rstrip()
+                    constraint_counts["companion_registration"] += bool(_TOPIC_COMPANION.search(question))
             constraint_counts["causal_registration"] += sum(
                 bool(_CAUSAL_REGISTRATION.match(manifest[key]["question_text"].strip())) for key in keys
             )

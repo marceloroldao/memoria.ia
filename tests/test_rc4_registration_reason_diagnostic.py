@@ -279,3 +279,40 @@ def test_anticipation_ablation_can_accept_unrelated_intent(replay_with_frozen_wo
     assert replay_with_frozen_worker(question, [
         f"I signed up for a course about wind turbines. {unrelated}",
     ], anticipation=True) == []
+
+
+@pytest.mark.parametrize(("companion", "event", "expected"), [
+    pytest.param("Leo", "I signed up together with Leo for a course about solar cells.", True, id="named-companion"),
+    pytest.param("pets", "I signed up alongside my pets for a course about solar cells.", True, id="stated-category"),
+    pytest.param("Leo", "I signed up for a course about solar cells with Leo.", False, id="ambiguous-attachment"),
+    pytest.param("pets", "I signed up for a course about solar cells with pets.", False, id="category-in-topic"),
+    pytest.param("Leo", "I signed up together with Lia for a course about solar cells.", False, id="wrong-companion"),
+    pytest.param("Leo", "I signed up with Leo for a course about solar cells.", False, id="possible-registrar"),
+    pytest.param("Leo", PARAPHRASED_EVENT, False, id="missing-companion"),
+])
+def test_companion_role_needs_its_own_event_slot(replay_with_frozen_worker, companion, event, expected):
+    question = f"Why did Iris sign up for the course concerning solar cells with {companion}?"
+    assert replay_with_frozen_worker(question, [f"{event} {REASON}"]) == (
+        [(0, event), (1, REASON)] if expected else []
+    )
+
+
+def test_different_explicit_companions_distinguish_event_mentions(replay_with_frozen_worker):
+    question = "What prompted Iris to sign up for the course concerning solar cells with Leo?"
+    event = "I signed up together with Leo for a course about solar cells."
+    assert replay_with_frozen_worker(question, [
+        "I signed up together with Lia for a course about solar cells. That was because I wanted lab credit.",
+        f"{event} {REASON}",
+    ]) == [(2, event), (3, REASON)]
+
+
+def test_unresolved_companion_can_still_be_a_competing_event(replay_with_frozen_worker):
+    question = "Why did Iris sign up for the course about solar cells with Leo?"
+    event = "I signed up together with Leo for a course about solar cells."
+    assert replay_with_frozen_worker(question, [PARAPHRASED_EVENT, f"{event} {REASON}"]) == []
+
+
+def test_companion_binding_with_space_before_question_mark(replay_with_frozen_worker):
+    question = "Why did Iris sign up for the course about solar cells with Leo ?"
+    event = "I signed up for a course about solar cells with Leo."
+    assert replay_with_frozen_worker(question, [f"{event} {REASON}"]) == []

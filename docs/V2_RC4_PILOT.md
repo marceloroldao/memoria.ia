@@ -415,6 +415,41 @@ The 407-question frozen Phase A replay and its contexts reproduced
 byte for byte. Independent semantic adjudication and the release
 criteria remain open.
 
+### Companions as an event role
+
+At `c4bdf0c` the registration grammar read a trailing companion as
+part of the topic. In agent-authored tests this let two ambiguous
+mentions through and missed three supported references. A trailing
+“with” phrase can qualify the topic. A bare “with” beside the action
+can identify the person handling registration.
+
+The strict arm separates a supported companion form at the end of the
+question and requires explicit joint participation attached to the
+registration in the source, using “together with” or “alongside”.
+The other event fields and same-turn reason still require evidence.
+An explicitly different companion distinguishes similar registrations
+from the same speaker. A matching event with an unresolved companion
+still competes for the reference. The original event and motive
+sentences retain their source positions.
+
+Both cases with ambiguous attachment now abstain, including a
+spacing variant. The three supported controls return both original
+sentences. The authored cases use prepared
+event requests and cover an exact name and a literal category. The rule
+does not resolve identity across names or infer category membership from
+individual descriptions. The anticipation ablation retains its earlier
+definition for comparison.
+
+The 357-question LoCoMo replay routed two questions to the strict
+grammar and recognized one companion request. That question still
+lacked an eligible companion expression and a linked motive. The
+strict arm retained 6/275 labelled turns, 260/275 abstentions on
+labelled answerable questions, and 0/82 emissions on labelled
+unanswerable questions. The frozen baseline retained 1/275 labelled
+turns. The anticipation ablation retained 7/275. Two repetitions
+agreed on all counts and evidence digests. The frozen 407-question
+Phase A replay and contexts also matched byte for byte.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
