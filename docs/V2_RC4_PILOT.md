@@ -233,6 +233,53 @@ implicit explanations and does not establish a causal relation on its own.
 The experiment measures evidence selection only and leaves the production
 architecture, the frozen baseline, and the RC4 acceptance thresholds intact.
 
+### Explicit motivation in the next sentence
+
+The same `--question-constraints` replay adds a registration-reason arm.
+For its restricted question form, the candidate must pass the existing
+predicate and role check and independently bind the named speaker, event
+object, and complete topic. The motivation must follow the event directly
+in the same sentence or use an explicit reference back to the event in the
+next sentence of the same turn. A match through the latter path keeps both
+original sentences and their source coordinates. A stand-alone expression
+of intent can occur alongside an unrelated event, so adjacency alone does
+not qualify. The rest of the cohort uses the topic-and-reason control.
+
+| LoCoMo condition | Exact labelled turns / 275 | Abstentions / 275 | Emissions / 82 labelled unanswerable |
+| --- | ---: | ---: | ---: |
+| Frozen baseline | 1 | 270 | 0 |
+| Swapped speaker | 1 | 264 | 0 |
+| Recorded speaker | 7 | 259 | 1 |
+| Topic only | 7 | 259 | 0 |
+| Topic and same-sentence reason | 6 | 260 | 0 |
+| Explicit registration reason | 6 | 260 | 0 |
+
+Two LoCoMo replays produced identical reports. The new arm routed 2 of 357
+questions to the registration check, recovered no adjacent motivation in the
+pilot, and kept the same selected evidence as the topic-and-reason control.
+It still misses the previously recovered labelled turn when its next
+sentence expresses what the speaker hoped to learn without a recognized
+explicit link. Six of 16 emitted passages on answerable questions came
+from labelled sessions. The 260 abstentions are counted against
+answerability labels. That count includes cases with incomplete evidence.
+
+Run the agent-authored synthetic controls with
+`RC4_LAB_DIRECTORY=PATH python -m pytest -q tests/test_rc4_registration_reason_diagnostic.py`.
+The frozen worker recovers both source phrases for an explicit linked
+purpose that the earlier matcher misses. The controls also check different
+topics for the same speaker, wrong or unresolved identity, missing roles
+or motives, unlinked intent, and a motivation in another turn. The
+registration grammar is narrow and retrieval still depends on the frozen
+extractor and request matcher.
+
+**Understanding.** The synthetic cases test preservation of the requested
+topic, type of answer, and relation to the event. Pilot turn hits measure
+evidence retrieval. **Semantic correctness.** The synthetic expectations
+check the supported relation for the controlled texts. This experiment has
+no independent adjudication of pilot entailment or answer correctness.
+The pilot cohorts, original labels, author attributions, and release
+thresholds remain fixed.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

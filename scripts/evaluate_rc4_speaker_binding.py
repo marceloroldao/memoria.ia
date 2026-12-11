@@ -29,9 +29,91 @@ _FILES = {
 }
 _ARMS = ("baseline", "source_speaker", "swapped_speaker")
 _CONSTRAINT_ARMS = ("keep_topic", "require_reason", "keep_topic_and_reason")
+_LINKED_REASON_ARM = "linked_registration_reason"
 _TOPIC = re.compile(r"\b(?:about|concerning|regarding)\s+([^?!.;]+)", re.IGNORECASE)
 _REASON_QUESTION = re.compile(r"^\s*(?:why\b|what\s+(?:was|is)\s+the\s+reason\b)", re.IGNORECASE)
 _REASON_CUE = re.compile(r"\b(?:because|so\s+that|in\s+order\s+to)\s+([^?!.;]+)", re.IGNORECASE)
+
+
+_REGISTRATION_OBJECT = (
+    r"for\s+(?:a|an|the)\s+(?P<object>workshop|class|course|seminar)\s+"
+    r"(?:about|concerning|regarding)\s+(?P<topic>[^.!?,;:\"“”]+?)"
+)
+_WHY_REGISTRATION = re.compile(
+    r"why\s+did\s+(?P<speaker>[a-z][a-z -]*?)\s+(?:register|enroll|sign up)\s+"
+    + _REGISTRATION_OBJECT + r"\?", re.IGNORECASE,
+)
+_EVENT = r"I\s+(?:registered|enrolled|signed up)\s+" + _REGISTRATION_OBJECT
+_REGISTRATION = re.compile(_EVENT + r"\.", re.IGNORECASE)
+_INLINE_PURPOSE = re.compile(
+    _EVENT + r"\s+(?:because\s+I|so\s+that\s+I|in\s+order\s+to)\s+"
+    r"(?P<motive>[^.!?,;:\"“”]+)[.!]", re.IGNORECASE,
+)
+_LINKED_PURPOSE = re.compile(
+    r"(?:That\s+(?:is|was)\s+because\s+I|I\s+did\s+so\s+to|"
+    r"By\s+doing\s+so,\s+I\s+hoped?\s+to)\s+(?P<motive>[^.!?,;:\"“”]+)[.!]",
+    re.IGNORECASE,
+)
+_TOPIC_BOUNDARY = re.compile(
+    r"(?:and|or|but|because|when|while|after|before|on|at|during)", re.IGNORECASE,
+)
+_MOTIVE_CONTRAST = re.compile(r"(?:but|however|although)", re.IGNORECASE)
+_QUOTES = ('"', '“', '”')
+
+
+def _canonical(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def _registration_reason(question, sessions, turns, tokenize, normalize):
+    """Build a proof check for complete questions in this diagnostic grammar."""
+    asked = _WHY_REGISTRATION.fullmatch(question.strip())
+    if not asked:
+        return None
+    subject = _canonical(asked["speaker"])
+    topic = _canonical(asked["topic"])
+    activity = asked["object"].casefold()
+    bounded_topic = bool(normalize(topic)) and not _TOPIC_BOUNDARY.search(topic)
+
+    def has_motive(text):
+        return len(normalize(text)) >= 2 and not _MOTIVE_CONTRAST.search(text)
+
+    def reason_phrase(triple):
+        si, pi = triple["session"], triple["phrase"]
+        phrases = sessions[si]
+        event = phrases[pi]
+        turn = turns[si][event["turno"]]
+        if (not bounded_topic or _canonical(turn["speaker"]) != subject
+                or triple["s"] != tokenize(turn["speaker"])
+                or triple["polarity"] != "affirmative" or any(mark in turn["text"] for mark in _QUOTES)):
+            return None
+        for pattern in (_INLINE_PURPOSE, _REGISTRATION):
+            stated = pattern.fullmatch(event["texto"])
+            if not stated or (stated["object"].casefold(), _canonical(stated["topic"])) != (activity, topic):
+                continue
+            if pattern is _INLINE_PURPOSE:
+                return pi if has_motive(stated["motive"]) else None
+            if pi + 1 < len(phrases) and phrases[pi + 1]["turno"] == event["turno"]:
+                link = _LINKED_PURPOSE.fullmatch(phrases[pi + 1]["texto"])
+                if link and has_motive(link["motive"]):
+                    return pi + 1
+        return None
+
+    return reason_phrase
+
+
+def _include_reason_witness(result, sessions, reason_phrase):
+    witness = result["witness"]
+    if not witness:
+        return None
+    pi = reason_phrase(witness["triple"])
+    if pi is None or pi == witness["phrase"]:
+        return None
+    si = witness["session"]
+    if not any((item["session_index"], item["phrase"]) == (si, pi) for item in result["items"]):
+        result["items"].append({"session_index": si, "phrase": pi, "text": sessions[si][pi]["texto"]})
+        result["items"].sort(key=lambda item: (item["session_index"], item["phrase"]))
+    return pi
 
 
 def _topic(text: str, normalize) -> tuple[str, ...]:
@@ -47,10 +129,14 @@ def _contains_topic(phrase: str, topic: tuple[str, ...], normalize) -> bool:
     return False
 
 
-def _match_with_constraints(original, sessions, topic, reason_required, normalize):
+def _match_with_constraints(original, sessions, topic, reason_required, normalize, *, reason_phrase=None):
     def match(request, triple, paraphrases, *, ablate=None):
         result = original(request, triple, paraphrases, ablate=ablate)
         if not result["matched"]:
+            return result
+        if reason_phrase is not None:
+            if reason_phrase(triple) is None:
+                return {**result, "matched": False, "reason": "registration_reason_missing"}
             return result
         phrase = sessions[triple["session"]][triple["phrase"]]["texto"]
         if topic and not _contains_topic(phrase, topic, normalize):
@@ -124,13 +210,15 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     keys_by_sample: dict[str, list[str]] = {}
     for key in manifest:
         keys_by_sample.setdefault(key.partition("::")[0], []).append(key)
-    arms = _ARMS + _CONSTRAINT_ARMS if question_constraints else _ARMS
+    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM,)
+    arms = _ARMS + constraint_arms if question_constraints else _ARMS
     outputs: dict[str, dict] = {arm: {} for arm in arms}
     labels = {}
     data_hashes = {}
     original_coreference = worker.resolve_pronouns_in_triples
     original_match = assembly.match_triple
-    constraint_counts = Counter(topic=0, reason=0, both=0)
+    constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0)
+    linked_witnesses = 0
 
     @lru_cache(maxsize=32768)
     def normalize(text: str) -> tuple[str, ...]:
@@ -156,13 +244,19 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
             "swapped_speaker": {a: common.tokenize(b), b: common.tokenize(a)},
         }
         if question_constraints:
-            for arm in _CONSTRAINT_ARMS:
+            for arm in constraint_arms:
                 token_maps[arm] = token_maps["source_speaker"]
             constraints = {
                 key: (_topic(manifest[key]["question_text"], normalize),
                       bool(_REASON_QUESTION.match(manifest[key]["question_text"])))
                 for key in keys
             }
+            registration_checks = {
+                key: _registration_reason(manifest[key]["question_text"], sessions, turns,
+                                          common.tokenize, normalize)
+                for key in keys
+            }
+            constraint_counts["registration_reason"] += sum(check is not None for check in registration_checks.values())
             for topic, reason in constraints.values():
                 constraint_counts["topic"] += bool(topic)
                 constraint_counts["reason"] += reason
@@ -173,7 +267,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
             for triple in original_coreference(triples, links):
                 turn = turns[triple["session"]][triple["turn"]]
                 tokens = names.get(turn["speaker"])
-                if tokens and not any(mark in turn["text"] for mark in ('"', '“', '”')):
+                if tokens and not any(mark in turn["text"] for mark in _QUOTES):
                     triple = _bind_speaker(triple, tokens)
                 bound.append(triple)
             return bound
@@ -185,21 +279,34 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                 for key in sorted(keys):
                     row = requests[key]
                     guard = nullcontext()
-                    if arm in _CONSTRAINT_ARMS:
+                    reason_phrase = None
+                    if arm == _LINKED_REASON_ARM:
+                        reason_phrase = registration_checks[key]
+                        if reason_phrase is None:
+                            outputs[arm][key] = outputs["keep_topic_and_reason"][key]
+                            continue
+                    if arm in constraint_arms:
                         raw_topic, raw_reason = constraints[key]
                         topic = raw_topic if arm != "require_reason" else ()
                         require_reason = raw_reason and arm != "keep_topic"
-                        if not topic and not require_reason:
+                        if not topic and not require_reason and reason_phrase is None:
                             outputs[arm][key] = outputs["source_speaker"][key]
                             continue
-                        matcher = _match_with_constraints(original_match, sessions, topic, require_reason, normalize)
+                        matcher = _match_with_constraints(
+                            original_match, sessions, topic, require_reason, normalize, reason_phrase=reason_phrase,
+                        )
                         guard = patch.object(assembly, "match_triple", matcher)
                     with guard:
                         result = worker.verify_question(
                             manifest[key]["question_text"], sessions, row["request"],
                             coref_by_session=row.get("coref_by_session"), cache_keys=cache_keys,
                         )
-                    outputs[arm][key] = _record_result(result, sessions, turns)
+                    reason_index = _include_reason_witness(result, sessions, reason_phrase) if reason_phrase else None
+                    recorded = _record_result(result, sessions, turns)
+                    if reason_index is not None:
+                        recorded["adjacent_reason_phrase"] = reason_index
+                        linked_witnesses += 1
+                    outputs[arm][key] = recorded
 
         for key, label in label_by_key.items():
             answerable = label["category"] != 5
@@ -226,9 +333,10 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
               "nltk_version": version("nltk"), "dataset_sha256": data_hashes, "arms": results}
     if question_constraints:
         report["question_constraint_coverage"] = dict(constraint_counts)
+        results[_LINKED_REASON_ARM]["adjacent_reason_witnesses"] = linked_witnesses
         control = outputs["source_speaker"]
         control_hits = _labelled_turn_hits(control, labels)
-        for arm in _CONSTRAINT_ARMS:
+        for arm in constraint_arms:
             arm_hits = _labelled_turn_hits(outputs[arm], labels)
             results[arm]["retained_source_speaker_turn_hits"] = len(control_hits & arm_hits)
             results[arm]["new_labelled_turn_hits"] = len(arm_hits - control_hits)

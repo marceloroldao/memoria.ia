@@ -1,0 +1,140 @@
+"""Synthetic controls for the diagnostic proof check, with no pilot inputs."""
+
+import importlib
+import os
+from pathlib import Path
+import re
+import sys
+
+import pytest
+
+
+QUESTION = "Why did Iris enroll for the course concerning solar cells?"
+EVENT = "I enrolled for a course about solar cells."
+REASON = "I did so to study panel efficiency."
+
+
+@pytest.fixture
+def diagnostic(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    return importlib.import_module("evaluate_rc4_speaker_binding")
+
+
+def tokenize(text):
+    return re.findall(r"[a-z]+", text.casefold())
+
+
+def reason_check(diagnostic, question, phrases, speakers):
+    turns = [[{"speaker": speaker, "text": " ".join(
+        phrase["texto"] for phrase in phrases if phrase["turno"] == i
+    )} for i, speaker in enumerate(speakers)]]
+    return diagnostic._registration_reason(question, [phrases], turns, tokenize, tokenize)
+
+
+@pytest.mark.parametrize(
+    ("question", "texts", "turn_ids", "speakers", "expected"),
+    [
+        (QUESTION, [EVENT, REASON], [0, 0], ["Iris"], 1),
+        (QUESTION, [EVENT, "That was because I needed lab credit."], [0, 0], ["Iris"], 1),
+        (QUESTION, [EVENT, "By doing so, I hoped to study panel efficiency."], [0, 0], ["Iris"], 1),
+        (QUESTION, ["I enrolled for a course about solar cells because I needed lab credit."],
+         [0], ["Iris"], 0),
+        (QUESTION, [EVENT, "I hoped to study panel efficiency."], [0, 0], ["Iris"], None),
+        (QUESTION, ["I enrolled for a course about wind turbines.", REASON], [0, 0], ["Iris"], None),
+        (QUESTION, [EVENT, REASON], [0, 0], ["Irene"], None),
+        (QUESTION, [EVENT, REASON], [0, 1], ["Iris", "Iris"], None),
+        (QUESTION, [EVENT, REASON], [0, 1], ["Iris", "Irene"], None),
+        (QUESTION, [EVENT], [0], ["Iris"], None),
+        ("Why did she enroll for the course concerning solar cells?", [EVENT, REASON], [0, 0], ["Iris"], None),
+        ("Why did Iris enroll for the course concerning solar cells on Tuesday?", [EVENT, REASON], [0, 0],
+         ["Iris"], None),
+        (QUESTION, [EVENT, "That was because I."], [0, 0], ["Iris"], None),
+        (QUESTION, [EVENT, 'That was because I heard "lab credit".'], [0, 0], ["Iris"], None),
+        (QUESTION, [EVENT, "The class looked difficult.", REASON], [0, 0, 0], ["Iris"], None),
+        (QUESTION, ["I enrolled for a course about solar cells but stayed home because I was sick."],
+         [0], ["Iris"], None),
+    ],
+)
+def test_reason_requires_bound_event_and_motivation(diagnostic, question, texts, turn_ids, speakers, expected):
+    phrases = [{"texto": text, "turno": turn} for text, turn in zip(texts, turn_ids)]
+    check = reason_check(diagnostic, question, phrases, speakers)
+    assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) == expected
+
+
+@pytest.mark.parametrize("question", [
+    "When did Iris enroll for the course concerning solar cells?",
+    "Why did Iris enroll for the course about solar cells, after Irene left?",
+])
+def test_questions_outside_the_grammar(diagnostic, question):
+    assert reason_check(diagnostic, question, [{"texto": EVENT, "turno": 0}], ["Iris"]) is None
+
+
+def test_original_role_gate_and_two_raw_witnesses(diagnostic):
+    phrases = [{"texto": EVENT, "turno": 0}, {"texto": REASON, "turno": 0}]
+    check = reason_check(diagnostic, QUESTION, phrases, ["Iris"])
+    triple = {"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}
+
+    def original(request, triple, paraphrases, *, ablate=None):
+        return {"matched": bool(request["object_supported"]), "reason": "roles"}
+
+    before = diagnostic._match_with_constraints(original, [phrases], (), True, tokenize)
+    after = diagnostic._match_with_constraints(original, [phrases], (), True, tokenize, reason_phrase=check)
+    assert not before({"object_supported": True}, triple, {})["matched"]
+    assert not after({"object_supported": False}, triple, {})["matched"]
+    assert not after({"object_supported": True}, {**triple, "s": ["irene"]}, {})["matched"]
+    assert after({"object_supported": True}, triple, {})["matched"]
+
+    result = {"witness": {"session": 0, "phrase": 0, "triple": triple},
+              "items": [{"session_index": 0, "phrase": 0, "text": EVENT}]}
+    assert diagnostic._include_reason_witness(result, [phrases], check)
+    assert result["items"] == [
+        {"session_index": 0, "phrase": 0, "text": EVENT},
+        {"session_index": 0, "phrase": 1, "text": REASON},
+    ]
+
+
+@pytest.mark.parametrize(
+    ("turns_text", "linked", "expected"),
+    [
+        (["I signed up for a course about solar cells. " + REASON], False, []),
+        (["I signed up for a course about solar cells. " + REASON], True, [0, 1]),
+        (["I signed up for a course about solar cells.", REASON], True, []),
+        (["I signed up for a course about solar cells. I hoped to study panel efficiency."], True, []),
+        (["I signed up for a course about wind turbines. I did so to test generators.",
+          "I signed up for a course about solar cells. " + REASON], True, [2, 3]),
+    ],
+)
+def test_frozen_worker_with_synthetic_turns(diagnostic, monkeypatch, turns_text, linked, expected):
+    lab = os.environ.get("RC4_LAB_DIRECTORY")
+    if not lab:
+        pytest.skip("set RC4_LAB_DIRECTORY to replay synthetic turns with the frozen worker")
+    monkeypatch.syspath_prepend(lab)
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    worker = importlib.import_module("compreensao_worker")
+    assembly = importlib.import_module("assembly")
+    common = importlib.import_module("compreensao_common")
+
+    def normalize(text):
+        return tuple(common.stem(word) for word in common.tokenize(text) if word not in common.STOPWORDS)
+
+    turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
+    sessions = [worker.sessions_from_turns(turns[0])]
+    question = "Why did Iris sign up for the course concerning solar cells?"
+    request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
+    check = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
+
+    original_resolver = worker.resolve_pronouns_in_triples
+
+    def bind(triples, links):
+        return [diagnostic._bind_speaker(triple, ["iris"]) for triple in original_resolver(triples, links)]
+
+    monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
+    monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
+        assembly.match_triple, sessions, diagnostic._topic(question, normalize), True,
+        normalize, reason_phrase=check if linked else None,
+    ))
+    result = worker.verify_question(question, sessions, request)
+    if linked:
+        diagnostic._include_reason_witness(result, sessions, check)
+    assert [item["phrase"] for item in result["items"]] == expected
+    assert [item["text"] for item in result["items"]] == [sessions[0][pi]["texto"] for pi in expected]
