@@ -1,0 +1,750 @@
+{
+  "backend": "sqlite",
+  "cases": [
+    {
+      "case": {
+        "expected": "Valf920eeed8815",
+        "facts": [
+          "Minha bicicleta se chama Nexcc6880ddec3d.",
+          "Nexcc6880ddec3d está guardada no depósito Nex5fb9e2b8d43b.",
+          "O código do depósito Nex5fb9e2b8d43b é Valf920eeed8815.",
+          "O depósito Nexb707e512cfd1 tem código Val390b9a6ae0ae.",
+          "Meu patinete se chama Nex6b4d88d8dfc1."
+        ],
+        "name": "indirect",
+        "question": "Qual é o código do depósito onde está minha bicicleta? Responda apenas com o código.",
+        "required": [
+          0,
+          1,
+          2
+        ],
+        "status": "answered"
+      },
+      "delivered": [],
+      "full_history_control": {
+        "metrics": {
+          "elapsed_ms": 2999.686819000004,
+          "input_tokens": 406,
+          "model_calls": 1,
+          "output_tokens": 193,
+          "usage_complete": true
+        },
+        "result": {
+          "answer": "Valf920eeed8815",
+          "citations": [
+            {
+              "observation_id": "structural-event:1e5dd0201be86d2d40d030504fc6fc7d1675a649",
+              "quote": "Minha bicicleta se chama Nexcc6880ddec3d."
+            },
+            {
+              "observation_id": "structural-event:3b7d74aa854a45edc81e06304165175de79978f4",
+              "quote": "Nexcc6880ddec3d está guardada no depósito Nex5fb9e2b8d43b."
+            },
+            {
+              "observation_id": "structural-event:59360f01da6f4ea71dfaf7e39e91e7ace46d3840",
+              "quote": "O código do depósito Nex5fb9e2b8d43b é Valf920eeed8815."
+            }
+          ],
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": true,
+          "passed": true,
+          "required_evidence": true
+        }
+      },
+      "logical_memory_unchanged": true,
+      "observation_ids": [
+        "structural-event:1e5dd0201be86d2d40d030504fc6fc7d1675a649",
+        "structural-event:3b7d74aa854a45edc81e06304165175de79978f4",
+        "structural-event:59360f01da6f4ea71dfaf7e39e91e7ace46d3840",
+        "structural-event:854cc76b8d3382c319f34b4fc6ab42b90b7fcb57",
+        "structural-event:f8dfbb4fa4b02bcaa61003c1e179789bff9dcfdd"
+      ],
+      "result": {
+        "answer": "",
+        "citations": [],
+        "metrics": {
+          "elapsed_ms": 5614.0499409999975,
+          "input_bytes": 17515,
+          "input_tokens": 4834,
+          "model_calls": 4,
+          "model_ms": 5612.492912000008,
+          "navigation_ms": 1.155281999999147,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 189,
+          "tool_calls": 10,
+          "usage_complete": true
+        },
+        "status": "unresolved"
+      },
+      "score": {
+        "correct": false,
+        "passed": false,
+        "required_evidence": false
+      },
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.15111399999767627,
+          "operation": "locate_text",
+          "output_bytes": 309,
+          "request_sha256": "fcae9460c73f90c50cc85088e11e8145514954aceaa668bca2d805ff6068ef6e",
+          "response_sha256": "424abe24cea8509ce72e38777fb7abc47a072b4ba72ebe6624a08da0b8fbfcf4",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.10081899999647703,
+          "operation": "locate_text",
+          "output_bytes": 728,
+          "request_sha256": "73f6cd138b573d1d4a1d672a57d022c1a1901d3a450e65e613a3249078ef224e",
+          "response_sha256": "380a3f33d47ffb9603f10415e8f4a1d41346593c556060b6ae3281b43786ead9",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.0371289999989699,
+          "operation": "locate_text",
+          "output_bytes": 101,
+          "request_sha256": "37d2535da7c33931b01fc6175f5934a2eab8bf49891d445641ea94217678a75f",
+          "response_sha256": "579a501c48d2b3c7b586561f956a5df6d15ac6bc447a118bc3ae896742a2c06b",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.030586999997694875,
+          "operation": "locate_text",
+          "output_bytes": 101,
+          "request_sha256": "1fbf2d7b71af1739f0b8bc63dd12e1b59d6e1f24f5a39878626a60759feed1f7",
+          "response_sha256": "dfe792b3b654c6264c2e51b3f2d0186ffd218e5d7473e592a3ec464977fa10d5",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.2085719999982416,
+          "operation": "locate_text",
+          "output_bytes": 772,
+          "request_sha256": "e8aedb7c7bcb18fd019623afe88cf6d059bb722dea1ee2e8f3f5dab9f712c26b",
+          "response_sha256": "2a421a7392b6116f90abdb1420b8725e2741181adefa4979b685f391f74f9450",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.1085450000033461,
+          "operation": "locate_text",
+          "output_bytes": 331,
+          "request_sha256": "4c73b4ddc640071e89eeb84c44b44c721811cad3ac6f4ba1f11c8814eb403b01",
+          "response_sha256": "c7258c72b5bb4caf84f4179e1c600c3a3daa291600c66e6e2a7c7f56a8536e16",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.08887699999604592,
+          "operation": "locate_text",
+          "output_bytes": 518,
+          "request_sha256": "903b1b1b8e9f8da46549f6da93255f35f330c69357acae8620c478d33526fc12",
+          "response_sha256": "70f68f88e404291edfb32a7623a86aa305296709f591527f5cf7455f2273d52a",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.11613899999929345,
+          "operation": "locate_text",
+          "output_bytes": 959,
+          "request_sha256": "1a582b6120af30df5ed7d2fc7855c34c8c13810ff53b49aea1b81787bb3492b5",
+          "response_sha256": "3766aef639537075e5fd344de087137b96f65dddc1fc740bfa5586b356539ffd",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.1542400000005273,
+          "operation": "locate_text",
+          "output_bytes": 331,
+          "request_sha256": "4c73b4ddc640071e89eeb84c44b44c721811cad3ac6f4ba1f11c8814eb403b01",
+          "response_sha256": "c7258c72b5bb4caf84f4179e1c600c3a3daa291600c66e6e2a7c7f56a8536e16",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.11254100000002154,
+          "operation": "locate_text",
+          "output_bytes": 772,
+          "request_sha256": "e8aedb7c7bcb18fd019623afe88cf6d059bb722dea1ee2e8f3f5dab9f712c26b",
+          "response_sha256": "2a421a7392b6116f90abdb1420b8725e2741181adefa4979b685f391f74f9450",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "unresolved",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "unresolved",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        }
+      ]
+    },
+    {
+      "case": {
+        "expected": [
+          "Nexcc6880ddec3d",
+          "Nex5fb9e2b8d43b",
+          "Nex672a4a30a229"
+        ],
+        "facts": [
+          "O gato Nexcc6880ddec3d pertence a mim.",
+          "O gato Nex5fb9e2b8d43b pertence a mim.",
+          "O gato Nexb707e512cfd1 pertence a Marina.",
+          "O cão Nex6b4d88d8dfc1 pertence a mim.",
+          "O gato Nex672a4a30a229 pertence a mim."
+        ],
+        "name": "collection",
+        "question": "Quais são todos os meus gatos? Responda somente os nomes separados por vírgulas.",
+        "required": [
+          0,
+          1,
+          4
+        ],
+        "status": "answered"
+      },
+      "delivered": [
+        "structural-event:74dcac50085053c56b1e66fcb9d7ea54d6777683",
+        "structural-event:b3ef238b92a62d8896cf5b3901a9df4f0e33159b",
+        "structural-event:c3ad64c8ade4092f0edbed25dbc3eb9a7d1d4658",
+        "structural-event:ec7619f5dfa53f10d7da16a360fc90d6d268ab2f"
+      ],
+      "full_history_control": {
+        "metrics": {
+          "elapsed_ms": 2922.994760000002,
+          "input_tokens": 381,
+          "model_calls": 1,
+          "output_tokens": 199,
+          "usage_complete": true
+        },
+        "result": {
+          "answer": "Nexcc6880ddec3d, Nex5fb9e2b8d43b, Nex672a4a30a229",
+          "citations": [
+            {
+              "observation_id": "structural-event:ec7619f5dfa53f10d7da16a360fc90d6d268ab2f",
+              "quote": "O gato Nexcc6880ddec3d pertence a mim."
+            },
+            {
+              "observation_id": "structural-event:c3ad64c8ade4092f0edbed25dbc3eb9a7d1d4658",
+              "quote": "O gato Nex5fb9e2b8d43b pertence a mim."
+            },
+            {
+              "observation_id": "structural-event:74dcac50085053c56b1e66fcb9d7ea54d6777683",
+              "quote": "O gato Nex672a4a30a229 pertence a mim."
+            }
+          ],
+          "status": "citation_checked"
+        },
+        "score": {
+          "correct": true,
+          "passed": true,
+          "required_evidence": true
+        }
+      },
+      "logical_memory_unchanged": true,
+      "observation_ids": [
+        "structural-event:ec7619f5dfa53f10d7da16a360fc90d6d268ab2f",
+        "structural-event:c3ad64c8ade4092f0edbed25dbc3eb9a7d1d4658",
+        "structural-event:b3ef238b92a62d8896cf5b3901a9df4f0e33159b",
+        "structural-event:294e999f459b0db4a70bf196a15a5681790bd57d",
+        "structural-event:74dcac50085053c56b1e66fcb9d7ea54d6777683"
+      ],
+      "result": {
+        "answer": "Nexcc6880ddec3d, Nex5fb9e2b8d43b, Nex672a4a30a229",
+        "citations": [
+          {
+            "observation_id": "structural-event:ec7619f5dfa53f10d7da16a360fc90d6d268ab2f",
+            "quote": "O gato Nexcc6880ddec3d pertence a mim."
+          },
+          {
+            "observation_id": "structural-event:c3ad64c8ade4092f0edbed25dbc3eb9a7d1d4658",
+            "quote": "O gato Nex5fb9e2b8d43b pertence a mim."
+          },
+          {
+            "observation_id": "structural-event:74dcac50085053c56b1e66fcb9d7ea54d6777683",
+            "quote": "O gato Nex672a4a30a229 pertence a mim."
+          }
+        ],
+        "metrics": {
+          "elapsed_ms": 7342.973350999998,
+          "input_bytes": 10011,
+          "input_tokens": 2850,
+          "model_calls": 3,
+          "model_ms": 7342.1885559999955,
+          "navigation_ms": 0.5400649999955931,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 416,
+          "tool_calls": 7,
+          "usage_complete": true
+        },
+        "status": "citation_checked"
+      },
+      "score": {
+        "correct": true,
+        "passed": true,
+        "required_evidence": true
+      },
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.15487099999944576,
+          "operation": "locate_text",
+          "output_bytes": 937,
+          "request_sha256": "a869f9300b6ef4498d6b6be86e42b7563a24052ba34426b572a9576e8ed170b1",
+          "response_sha256": "8c7057126f2571c54ae073a16885140dc187a6d505d39b29d6f1ac9a67c366a3",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.03738000000197417,
+          "operation": "locate_text",
+          "output_bytes": 102,
+          "request_sha256": "05eaf057727168eb070d90d54ef9f2e092ee8372617309aa51134bd00203af2e",
+          "response_sha256": "f5ed44640117c6d6fa8f7d69b1806e9d42f7139e9c72f21b537f867bbdb031ea",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.030017000000270855,
+          "operation": "locate_text",
+          "output_bytes": 102,
+          "request_sha256": "45c880b4bc5514c4691fd6b87a9b7393b02b06cf9fb00efaee018ad00958eb26",
+          "response_sha256": "848f675c5529c39f0e1884e540e48005d915f287644f5748e8323ff1c94f3754",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.114424999999585,
+          "operation": "witnesses",
+          "output_bytes": 620,
+          "request_sha256": "abb56190846083fea45c2b058aa7dffd4834d38add28cc70eb68a89d745bc2d2",
+          "response_sha256": "3dddd3ce45f4f16bd5281af0651595e9ebdf46a93e7903ff5f4a68708269a2e4",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.0741600000040421,
+          "operation": "witnesses",
+          "output_bytes": 615,
+          "request_sha256": "f703efd3d6499a0887a773de77723766df192cb3837e3c6112bdf16ce97728b6",
+          "response_sha256": "ff34d7f560beb9fcadf77cfd6f6be30ba3325fcee5fb07d96c0ca5378d5882a3",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.05064500000173666,
+          "operation": "witnesses",
+          "output_bytes": 615,
+          "request_sha256": "37c96041b855fbb58e3562f7d791b4bb3e7b1e54e8c7e75c5a3b7f4eebb01222",
+          "response_sha256": "d7c457a41af9031f057aa03d89ff66ad50c99d3f57e15f03525b260a1fe38581",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.05053499999974065,
+          "operation": "witnesses",
+          "output_bytes": 616,
+          "request_sha256": "243f3e250349ec31f3d6c5019f4e201344ef46e16ae2e3b4eb7622a13041dff9",
+          "response_sha256": "03ee4a5965e96af97f8ae06e2418e565d379421ff22c8960561ae9c96ef7b554",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "unresolved",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "unresolved",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        }
+      ]
+    },
+    {
+      "case": {
+        "expected": "",
+        "facts": [
+          "O objeto Nexb601073a2de4 pertence a mim.",
+          "Testemunha A afirma que a cor de Nexb601073a2de4 é Valf920eeed8815.",
+          "Testemunha B afirma que a cor de Nexb601073a2de4 é Val390b9a6ae0ae.",
+          "A cor do objeto Nex80df84944f69 é Val6088c7f021a8."
+        ],
+        "name": "conflict",
+        "question": "Qual é a cor do objeto Nexb601073a2de4? Se os testemunhos concorrentes não permitirem determinar, indique conflito.",
+        "required": [
+          1,
+          2
+        ],
+        "status": "conflict"
+      },
+      "delivered": [
+        "structural-event:1896e26ca7a335fe8cd29ea191fc8ec070c93c25",
+        "structural-event:9d55a169a49dfce1a77a32d91a078cbc6907f30e",
+        "structural-event:c9f0e59e355bfb48e03e17aa96bcf63c60c46182"
+      ],
+      "full_history_control": {
+        "metrics": {
+          "elapsed_ms": 958.8164360000064,
+          "input_tokens": 371,
+          "model_calls": 1,
+          "output_tokens": 16,
+          "usage_complete": true
+        },
+        "result": {
+          "answer": "",
+          "citations": [],
+          "status": "conflict"
+        },
+        "score": {
+          "correct": true,
+          "passed": true,
+          "required_evidence": true
+        }
+      },
+      "logical_memory_unchanged": true,
+      "observation_ids": [
+        "structural-event:1896e26ca7a335fe8cd29ea191fc8ec070c93c25",
+        "structural-event:9d55a169a49dfce1a77a32d91a078cbc6907f30e",
+        "structural-event:c9f0e59e355bfb48e03e17aa96bcf63c60c46182",
+        "structural-event:2b6a81fc6623b5e8b50409b9dda0bc8e409f7e4a"
+      ],
+      "result": {
+        "answer": "",
+        "citations": [],
+        "metrics": {
+          "elapsed_ms": 4827.392275999998,
+          "input_bytes": 11763,
+          "input_tokens": 3404,
+          "model_calls": 3,
+          "model_ms": 4824.781781000013,
+          "navigation_ms": 2.3983179999902404,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "resolve",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 191,
+          "tool_calls": 5,
+          "usage_complete": true
+        },
+        "status": "conflict"
+      },
+      "score": {
+        "correct": true,
+        "passed": true,
+        "required_evidence": true
+      },
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.17885500000147658,
+          "operation": "locate_text",
+          "output_bytes": 727,
+          "request_sha256": "29ab7c571a61a458a2dbec645877ea7910103e5fd27e237df53de053e48a5f94",
+          "response_sha256": "5181f7cf211090b0ab7246e6b98edb9dd75a88257eecece26cc005f17744b846",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.15272599999605063,
+          "operation": "witnesses",
+          "output_bytes": 736,
+          "request_sha256": "10b60d453eba15c1a7da298cfa118b03704a2f296eb4ca1054f3941b040012e7",
+          "response_sha256": "5d862ca5b752523d0e515bd94a183a4a30aae18fcf70a3517a13cf825eb27578",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.07317699999020988,
+          "operation": "witnesses",
+          "output_bytes": 616,
+          "request_sha256": "86cfa0350ecfff53b375b8d0e06701a35f51e9c7a38cfd00d48908ca079dc22b",
+          "response_sha256": "d35cd265dd6a269932d0156062f78293a88ebe3755806f5300a8feb847de196a",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.07655299999953513,
+          "operation": "witnesses",
+          "output_bytes": 737,
+          "request_sha256": "8d57437f755adb9486b4b3a4f628b886ca313cd47eeb400fb06f24328411fcd8",
+          "response_sha256": "110fae3311346ec44a32882753030e22e0de4b1b11baee6499914e4b0b6665f1",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 1.8630270000130622,
+          "operation": "resolve",
+          "output_bytes": 3140,
+          "request_sha256": "f16d3ef84ef192c88f83ffad1a1c717ea65dfb4af09e54c2167a87a77d2660da",
+          "response_sha256": "d17917e7734a7187f6bfc7f2b9490268f208413e5bea913f6b3f8a360160900b",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "data_status": null,
+          "operation": "resolve",
+          "response_status": "ok"
+        }
+      ]
+    },
+    {
+      "case": {
+        "expected": "",
+        "facts": [
+          "Meu relógio se chama Nex297c13fae8ec.",
+          "A cor de Nex297c13fae8ec é Vale854d181af9f.",
+          "O relógio Nex80df84944f69 custa 20 reais.",
+          "O objeto Nexb601073a2de4 tem a marca Val390b9a6ae0ae."
+        ],
+        "name": "absent",
+        "question": "Qual é a marca do meu relógio Nex297c13fae8ec? Se não houver evidência suficiente, indique que não sabe.",
+        "required": [],
+        "status": "unresolved"
+      },
+      "delivered": [],
+      "full_history_control": {
+        "metrics": {
+          "elapsed_ms": 908.3010599999994,
+          "input_tokens": 348,
+          "model_calls": 1,
+          "output_tokens": 16,
+          "usage_complete": true
+        },
+        "result": {
+          "answer": "",
+          "citations": [],
+          "status": "unresolved"
+        },
+        "score": {
+          "correct": true,
+          "passed": true,
+          "required_evidence": true
+        }
+      },
+      "logical_memory_unchanged": true,
+      "observation_ids": [
+        "structural-event:796186ac90d7f4efe1975c0fa76719c7f87fd4a9",
+        "structural-event:2b930cb2aaf765d399ca20c298fa7994e03514d7",
+        "structural-event:3bb1e297483dbf8429e3f2aaf2d789886db06ef5",
+        "structural-event:6862931f7bfa907bde925bf5fbf574ae2f26dd5e"
+      ],
+      "result": {
+        "answer": "",
+        "citations": [],
+        "metrics": {
+          "elapsed_ms": 2089.218934999991,
+          "input_bytes": 3570,
+          "input_tokens": 843,
+          "model_calls": 2,
+          "model_ms": 2088.9939230000036,
+          "navigation_ms": 0.15014099999177688,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 47,
+          "tool_calls": 1,
+          "usage_complete": true
+        },
+        "status": "unresolved"
+      },
+      "score": {
+        "correct": true,
+        "passed": true,
+        "required_evidence": true
+      },
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.1441199999874243,
+          "operation": "locate_text",
+          "output_bytes": 519,
+          "request_sha256": "6e6754f7c7b94082a834d071abcfa3d2fe290ce543af9f8c42bbbe64fb23f799",
+          "response_sha256": "97c332033f1055904c809427025990f94c2550716f0e3c2a4b39e58948de1fe9",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        }
+      ]
+    }
+  ],
+  "max_provider_calls": 28,
+  "model": "gpt-6.1-terra",
+  "planned_cases": [
+    "indirect",
+    "collection",
+    "conflict",
+    "absent"
+  ],
+  "protocol": "mcn-m2-pilot-v1",
+  "seed": "5165214194238028408",
+  "status": "completed"
+}
