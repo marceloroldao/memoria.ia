@@ -41,6 +41,7 @@ class FileTest:
     def close(self): pass
 
 def open_db(path,native):
+    path=Path(path)
     if native:
         from memoria_resolutiva._bdr_native import Database
         path.mkdir(parents=True,exist_ok=True)
