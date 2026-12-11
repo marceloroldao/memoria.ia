@@ -1,0 +1,1131 @@
+{
+  "protocol": "mcn-role-transfer-v1",
+  "provider_calls": 0,
+  "target_training_examples": 0,
+  "cases": [
+    {
+      "domain": "bomba",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.02158200000224042,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Idf4af2a12d4dc",
+            "citations": [
+              {
+                "observation_id": "structural-event:7e73f9ce2eb249a264fcbd2ec7643f624b6d9d6e",
+                "quote": "Minha bomba tem identificação Idc53bfdc70600."
+              },
+              {
+                "observation_id": "structural-event:fd005533a30994f2514433253b1c21bb6d427364",
+                "quote": "A bomba Idc53bfdc70600 está ligada ao motor Id230b98f1ef16."
+              },
+              {
+                "observation_id": "structural-event:7a8cf470fce9b483859089027aa93cbef3a6e70b",
+                "quote": "O número do motor Id230b98f1ef16 é Idf4af2a12d4dc."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "idc53bfdc70600"
+                ],
+                [
+                  "id230b98f1ef16"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.8680920000045944,
+          "navigator_calls": 6
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Idf4af2a12d4dc",
+            "citations": [
+              {
+                "observation_id": "structural-event:7e73f9ce2eb249a264fcbd2ec7643f624b6d9d6e",
+                "quote": "Minha bomba tem identificação Idc53bfdc70600."
+              },
+              {
+                "observation_id": "structural-event:fd005533a30994f2514433253b1c21bb6d427364",
+                "quote": "A bomba Idc53bfdc70600 está ligada ao motor Id230b98f1ef16."
+              },
+              {
+                "observation_id": "structural-event:7a8cf470fce9b483859089027aa93cbef3a6e70b",
+                "quote": "O número do motor Id230b98f1ef16 é Idf4af2a12d4dc."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "idc53bfdc70600"
+                ],
+                [
+                  "id230b98f1ef16"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0390150000034737,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "bomba",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.024457000009192598,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.5821499999996149,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Ida14915df9945",
+            "citations": [
+              {
+                "observation_id": "structural-event:85ec41e4db7a07dcb66a5c159c9b4e573f982b17",
+                "quote": "A identificação da minha bomba é Idaaf272031005."
+              },
+              {
+                "observation_id": "structural-event:7086c49c0aa26cda81625347cd6f0cbfd5faa07d",
+                "quote": "A bomba Idaaf272031005 está ligada ao motor Ida709cfb3e7de."
+              },
+              {
+                "observation_id": "structural-event:86f4be146ab0e343bdefd2472da2ee1baf3f3451",
+                "quote": "O motor Ida709cfb3e7de possui número Ida14915df9945."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "idaaf272031005"
+                ],
+                [
+                  "ida709cfb3e7de"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.078813000006562,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "bomba",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.020491000000788517,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.5440540000023475,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Idb86ea5c1999b",
+            "citations": [
+              {
+                "observation_id": "structural-event:af334e3a8165c8eb39801eba0872aeb9819b0131",
+                "quote": "A identificação da minha bomba é Id8cb9aebe8b8c."
+              },
+              {
+                "observation_id": "structural-event:6bc2d3a41e6eb3bf5b3377e162744b1feed40b24",
+                "quote": "Ao motor Idb10f39f3a327 está ligada a bomba Id8cb9aebe8b8c."
+              },
+              {
+                "observation_id": "structural-event:8b2ab08a0568c33da300c2ecef29311cf5d787e6",
+                "quote": "O motor Idb10f39f3a327 possui número Idb86ea5c1999b."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "id8cb9aebe8b8c"
+                ],
+                [
+                  "idb10f39f3a327"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "número",
+              "intermediate": "motor",
+              "subject": "bomba",
+              "relation": "ligada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.003511999996931,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "câmera",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.02344500001072447,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id8fc05377c58a",
+            "citations": [
+              {
+                "observation_id": "structural-event:d8845b31a4185b1bc7ae0db2dbf87df1a7d5cccf",
+                "quote": "Minha câmera tem identificação Idc98009b7ecf7."
+              },
+              {
+                "observation_id": "structural-event:d82c0c1fb5eb07a54bc955f9389bcb6c55b9c43f",
+                "quote": "A câmera Idc98009b7ecf7 está associada ao gravador Id21f17c6043bc."
+              },
+              {
+                "observation_id": "structural-event:02694be4159886ef584da6a410de781353d2a59e",
+                "quote": "O modelo do gravador Id21f17c6043bc é Id8fc05377c58a."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "idc98009b7ecf7"
+                ],
+                [
+                  "id21f17c6043bc"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.7569280000012668,
+          "navigator_calls": 6
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id8fc05377c58a",
+            "citations": [
+              {
+                "observation_id": "structural-event:d8845b31a4185b1bc7ae0db2dbf87df1a7d5cccf",
+                "quote": "Minha câmera tem identificação Idc98009b7ecf7."
+              },
+              {
+                "observation_id": "structural-event:d82c0c1fb5eb07a54bc955f9389bcb6c55b9c43f",
+                "quote": "A câmera Idc98009b7ecf7 está associada ao gravador Id21f17c6043bc."
+              },
+              {
+                "observation_id": "structural-event:02694be4159886ef584da6a410de781353d2a59e",
+                "quote": "O modelo do gravador Id21f17c6043bc é Id8fc05377c58a."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "idc98009b7ecf7"
+                ],
+                [
+                  "id21f17c6043bc"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0927539999983082,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "câmera",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.01853700000253866,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.5524460000003728,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id97906a34e341",
+            "citations": [
+              {
+                "observation_id": "structural-event:92b074e6b4f5e1139c769981ed0bd8735cf50073",
+                "quote": "A identificação da minha câmera é Id5f42022d8a64."
+              },
+              {
+                "observation_id": "structural-event:c8d0785f4503a2dc8f41f4fce3d88e5e9f22af09",
+                "quote": "A câmera Id5f42022d8a64 está associada ao gravador Id136c785e4d2f."
+              },
+              {
+                "observation_id": "structural-event:b47bb2a25a16ef6e202e295329e1f2c267c15290",
+                "quote": "O gravador Id136c785e4d2f possui modelo Id97906a34e341."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "id5f42022d8a64"
+                ],
+                [
+                  "id136c785e4d2f"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0192560000064077,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "câmera",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.017616000008047195,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.567047000004095,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id31bbc297317e",
+            "citations": [
+              {
+                "observation_id": "structural-event:6091dcfa69ba4dc83d3360380ae438bd83cb2da0",
+                "quote": "A identificação da minha câmera é Id9f59b3688ee9."
+              },
+              {
+                "observation_id": "structural-event:b2c48f483723dcfb7a1f07f163b9cce70dcee337",
+                "quote": "Ao gravador Id6f21c25c4ea1 está associada a câmera Id9f59b3688ee9."
+              },
+              {
+                "observation_id": "structural-event:eb1b254bd5ebeea9443c3df16bac4de2c0df5ed5",
+                "quote": "O gravador Id6f21c25c4ea1 possui modelo Id31bbc297317e."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "id9f59b3688ee9"
+                ],
+                [
+                  "id6f21c25c4ea1"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "modelo",
+              "intermediate": "gravador",
+              "subject": "câmera",
+              "relation": "associada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0465860000010707,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "sonda",
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.017816000010384414,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Idcf251e6adbad",
+            "citations": [
+              {
+                "observation_id": "structural-event:9baccf30a86731058c77293596c93afe8755de77",
+                "quote": "Minha sonda tem identificação Id8d634210c77c."
+              },
+              {
+                "observation_id": "structural-event:0619fb3e2a8ba085c6422597e30d0fe818bc90fd",
+                "quote": "A sonda Id8d634210c77c está acoplada ao módulo Idd016e1346e56."
+              },
+              {
+                "observation_id": "structural-event:c5f5fbcd247e0906d638238807cb50e09cc22a7a",
+                "quote": "O serial do módulo Idd016e1346e56 é Idcf251e6adbad."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "id8d634210c77c"
+                ],
+                [
+                  "idd016e1346e56"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.7569779999982984,
+          "navigator_calls": 6
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Idcf251e6adbad",
+            "citations": [
+              {
+                "observation_id": "structural-event:9baccf30a86731058c77293596c93afe8755de77",
+                "quote": "Minha sonda tem identificação Id8d634210c77c."
+              },
+              {
+                "observation_id": "structural-event:0619fb3e2a8ba085c6422597e30d0fe818bc90fd",
+                "quote": "A sonda Id8d634210c77c está acoplada ao módulo Idd016e1346e56."
+              },
+              {
+                "observation_id": "structural-event:c5f5fbcd247e0906d638238807cb50e09cc22a7a",
+                "quote": "O serial do módulo Idd016e1346e56 é Idcf251e6adbad."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "id8d634210c77c"
+                ],
+                [
+                  "idd016e1346e56"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0056059999925537,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "sonda",
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.017444999997451305,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.5930559999995921,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id74dbed4e7524",
+            "citations": [
+              {
+                "observation_id": "structural-event:984dfcf915acaa6b0bef38ea77ef658da3310244",
+                "quote": "A identificação da minha sonda é Id82f43e503dcc."
+              },
+              {
+                "observation_id": "structural-event:46e9bb15a40f4441cda5b9f37b8d483311e0e17d",
+                "quote": "A sonda Id82f43e503dcc está acoplada ao módulo Idcef132bc3acf."
+              },
+              {
+                "observation_id": "structural-event:4ece26b801532cfc4215c9f9876620489caa922c",
+                "quote": "O módulo Idcef132bc3acf possui serial Id74dbed4e7524."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "id82f43e503dcc"
+                ],
+                [
+                  "idcef132bc3acf"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.0654550000026575,
+          "navigator_calls": 6
+        }
+      }
+    },
+    {
+      "domain": "sonda",
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 10000,
+      "outcomes": {
+        "no_transfer": {
+          "result": {
+            "status": "unresolved",
+            "reason": "unknown_skill",
+            "answer": "",
+            "citations": [],
+            "operations": 0,
+            "witness_reads": 0,
+            "route": {
+              "candidate_count": 0,
+              "skill_id": null
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.030293999998320942,
+          "navigator_calls": 0
+        },
+        "single_template": {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1,
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": false,
+          "elapsed_ms": 0.6215479999980289,
+          "navigator_calls": 2
+        },
+        "family_transfer": {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Id76a78960c953",
+            "citations": [
+              {
+                "observation_id": "structural-event:164cd6bf9fbd0b29d16fbb08f6ccdea8ae418ed9",
+                "quote": "A identificação da minha sonda é Id9d1232af9218."
+              },
+              {
+                "observation_id": "structural-event:b95a96268da2e491b875c596b885c09d6f417e8f",
+                "quote": "Ao módulo Idd19aec9fd725 está acoplada a sonda Id9d1232af9218."
+              },
+              {
+                "observation_id": "structural-event:78daf1b63eaaa5756e05c7d936ba8109734c7295",
+                "quote": "O módulo Idd19aec9fd725 possui serial Id76a78960c953."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "id9d1232af9218"
+                ],
+                [
+                  "idd19aec9fd725"
+                ]
+              ]
+            },
+            "transfer_bindings": {
+              "property": "serial",
+              "intermediate": "módulo",
+              "subject": "sonda",
+              "relation": "acoplada"
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 1.1584920000018428,
+          "navigator_calls": 6
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "kind": "missing",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 5,
+          "witness_reads": 2,
+          "transfer_bindings": {
+            "property": "número",
+            "intermediate": "motor",
+            "subject": "bomba",
+            "relation": "ligada"
+          }
+        },
+        "correct": true,
+        "elapsed_ms": 0.929071999991038,
+        "navigator_calls": 5
+      }
+    },
+    {
+      "kind": "conflict",
+      "outcome": {
+        "result": {
+          "status": "conflict",
+          "reason": "competing_paths",
+          "answer": "",
+          "citations": [],
+          "operations": 7,
+          "witness_reads": 4,
+          "transfer_bindings": {
+            "property": "número",
+            "intermediate": "motor",
+            "subject": "bomba",
+            "relation": "ligada"
+          }
+        },
+        "correct": true,
+        "elapsed_ms": 1.0219400000011092,
+        "navigator_calls": 7
+      }
+    },
+    {
+      "kind": "negation",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 6,
+          "witness_reads": 3,
+          "transfer_bindings": {
+            "property": "número",
+            "intermediate": "motor",
+            "subject": "bomba",
+            "relation": "ligada"
+          }
+        },
+        "correct": true,
+        "elapsed_ms": 0.9784049999979061,
+        "navigator_calls": 6
+      }
+    },
+    {
+      "kind": "unapproved",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "unapproved_transfer",
+          "answer": "",
+          "citations": [],
+          "operations": 0,
+          "witness_reads": 0
+        },
+        "correct": true
+      }
+    },
+    {
+      "kind": "repeated_property_mismatch",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "unapproved_transfer",
+          "answer": "",
+          "citations": [],
+          "operations": 0,
+          "witness_reads": 0
+        },
+        "correct": true
+      }
+    },
+    {
+      "kind": "negated_question",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "unapproved_transfer",
+          "answer": "",
+          "citations": [],
+          "operations": 0,
+          "witness_reads": 0
+        },
+        "correct": true
+      }
+    }
+  ],
+  "schema_bytes": 762,
+  "receipt": {
+    "backend": "bdr",
+    "state_id": "mcn-transfer-v1:59865132c311fe58b7d0768ba5d286c7a2aec793cdb2f009322cd24b97fa8e3e",
+    "sha256": "59865132c311fe58b7d0768ba5d286c7a2aec793cdb2f009322cd24b97fa8e3e"
+  },
+  "schema": {
+    "alternatives": [
+      [
+        [
+          "a",
+          "identificação",
+          "da",
+          "minha",
+          "@subject",
+          "é",
+          "$0"
+        ],
+        [
+          "minha",
+          "@subject",
+          "tem",
+          "identificação",
+          "$0"
+        ]
+      ],
+      [
+        [
+          "a",
+          "@subject",
+          "$0",
+          "está",
+          "@relation",
+          "ao",
+          "@intermediate",
+          "$1"
+        ],
+        [
+          "ao",
+          "@intermediate",
+          "$1",
+          "está",
+          "@relation",
+          "a",
+          "@subject",
+          "$0"
+        ]
+      ],
+      [
+        [
+          "o",
+          "@intermediate",
+          "$1",
+          "possui",
+          "@property",
+          "$2"
+        ],
+        [
+          "o",
+          "@property",
+          "do",
+          "@intermediate",
+          "$1",
+          "é",
+          "$2"
+        ]
+      ]
+    ],
+    "format": "mcn-transfer-v1",
+    "output": "$2",
+    "question": [
+      "qual",
+      "é",
+      "o",
+      "@property",
+      "do",
+      "@intermediate",
+      "ao",
+      "qual",
+      "minha",
+      "@subject",
+      "está",
+      "@relation",
+      "responda",
+      "somente",
+      "o",
+      "@property"
+    ],
+    "source_roles": {
+      "intermediate": "controlador",
+      "property": "código",
+      "relation": "conectada",
+      "subject": "antena"
+    },
+    "stages": [
+      [
+        "minha",
+        "@subject"
+      ],
+      [
+        "@subject",
+        "@relation"
+      ],
+      [
+        "@intermediate",
+        "@property"
+      ]
+    ]
+  },
+  "counts": {
+    "no_transfer": 0,
+    "single_template": 3,
+    "family_transfer": 9
+  }
+}
