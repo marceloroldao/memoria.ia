@@ -30,6 +30,7 @@ _FILES = {
 _ARMS = ("baseline", "source_speaker", "swapped_speaker")
 _CONSTRAINT_ARMS = ("keep_topic", "require_reason", "keep_topic_and_reason")
 _LINKED_REASON_ARM = "linked_registration_reason"
+_ANTICIPATION_ARM = "unverified_adjacent_anticipation"
 _TOPIC = re.compile(r"\b(?:about|concerning|regarding)\s+([^?!.;]+)", re.IGNORECASE)
 _REASON_QUESTION = re.compile(r"^\s*(?:why\b|what\s+(?:was|is)\s+the\s+reason\b)", re.IGNORECASE)
 _REASON_CUE = re.compile(r"\b(?:because|so\s+that|in\s+order\s+to)\s+([^?!.;]+)", re.IGNORECASE)
@@ -59,6 +60,12 @@ _LINKED_PURPOSE = re.compile(
     r"By\s+doing\s+so,\s+I\s+hoped?\s+to)\s+(?P<motive>[^.!?,;:\"“”]+)[.!]",
     re.IGNORECASE,
 )
+_ANTICIPATION = r"(?:I\s+)?can(?:not|['’]t)\s+wait\s+to\s+(?P<motive>[^.!?,;:\"“”]+?)"
+_BARE_ANTICIPATION = re.compile(_ANTICIPATION + r"[.!]", re.IGNORECASE)
+_EXPLICIT_ANTICIPATION = re.compile(
+    _ANTICIPATION + r",\s+(?:which|and that)\s+is\s+why\s+I\s+(?:signed up|registered|enrolled)[.!]",
+    re.IGNORECASE,
+)
 _TOPIC_BOUNDARY = re.compile(
     r"\b(?:and|or|but|because|when|while|after|before|on|at|during)\b", re.IGNORECASE,
 )
@@ -68,6 +75,13 @@ _QUOTES = ('"', '“', '”')
 
 def _canonical(text: str) -> str:
     return " ".join(text.casefold().split())
+
+
+def _next_phrase_in_turn(phrases, index):
+    following = index + 1
+    if following < len(phrases) and phrases[following]["turno"] == phrases[index]["turno"]:
+        return phrases[following]["texto"]
+    return ""
 
 
 def _registration_reason(question, sessions, turns, tokenize, normalize):
@@ -108,11 +122,10 @@ def _registration_reason(question, sessions, turns, tokenize, normalize):
             return None
         if stated.re is _INLINE_PURPOSE:
             return pi if has_motive(stated["motive"]) else None
-        phrases = sessions[si]
-        if pi + 1 < len(phrases) and phrases[pi + 1]["turno"] == phrases[pi]["turno"]:
-            link = _LINKED_PURPOSE.fullmatch(phrases[pi + 1]["texto"])
-            if link and has_motive(link["motive"]):
-                return pi + 1
+        following = _next_phrase_in_turn(sessions[si], pi)
+        link = _LINKED_PURPOSE.fullmatch(following) or _EXPLICIT_ANTICIPATION.fullmatch(following)
+        if link and has_motive(link["motive"]):
+            return pi + 1
         return None
 
     return reason_phrase, len(candidates) > 1
@@ -143,6 +156,29 @@ def _contains_topic(phrase: str, topic: tuple[str, ...], normalize) -> bool:
         if any(terms[i:i + len(topic)] == topic for i in range(len(terms) - len(topic) + 1)):
             return True
     return False
+
+
+def _anticipation_control(sessions, turns, topic, tokenize, normalize):
+    """Ablation only: allow bare anticipation beside a matched event."""
+    def reason_phrase(triple):
+        si, pi = triple["session"], triple["phrase"]
+        phrases = sessions[si]
+        event = phrases[pi]
+        text = event["texto"]
+        if topic and not _contains_topic(text, topic, normalize):
+            return None
+        if any(len(normalize(cue[1])) >= 2 for cue in _REASON_CUE.finditer(text)):
+            return pi
+        turn = turns[si][event["turno"]]
+        if (triple["s"] != tokenize(turn["speaker"]) or triple["polarity"] != "affirmative"
+                or any(mark in turn["text"] for mark in _QUOTES)):
+            return None
+        motive = _BARE_ANTICIPATION.fullmatch(_next_phrase_in_turn(phrases, pi))
+        if motive and len(normalize(motive["motive"])) >= 2:
+            return pi + 1
+        return None
+
+    return reason_phrase
 
 
 def _match_with_constraints(original, sessions, topic, reason_required, normalize, *, reason_phrase=None):
@@ -226,7 +262,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     keys_by_sample: dict[str, list[str]] = {}
     for key in manifest:
         keys_by_sample.setdefault(key.partition("::")[0], []).append(key)
-    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM,)
+    constraint_arms = _CONSTRAINT_ARMS + (_LINKED_REASON_ARM, _ANTICIPATION_ARM)
     arms = _ARMS + constraint_arms if question_constraints else _ARMS
     outputs: dict[str, dict] = {arm: {} for arm in arms}
     labels = {}
@@ -235,7 +271,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     original_match = assembly.match_triple
     constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0,
                                 ambiguous_registration=0, causal_registration=0)
-    linked_witnesses = 0
+    linked_witnesses = Counter()
 
     @lru_cache(maxsize=32768)
     def normalize(text: str) -> tuple[str, ...]:
@@ -311,6 +347,11 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                         raw_topic, raw_reason = constraints[key]
                         topic = raw_topic if arm != "require_reason" else ()
                         require_reason = raw_reason and arm != "keep_topic"
+                        if arm == _ANTICIPATION_ARM:
+                            if not require_reason:
+                                outputs[arm][key] = outputs["keep_topic_and_reason"][key]
+                                continue
+                            reason_phrase = _anticipation_control(sessions, turns, topic, common.tokenize, normalize)
                         if not topic and not require_reason and reason_phrase is None:
                             outputs[arm][key] = outputs["source_speaker"][key]
                             continue
@@ -327,7 +368,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                     recorded = _record_result(result, sessions, turns)
                     if reason_index is not None:
                         recorded["adjacent_reason_phrase"] = reason_index
-                        linked_witnesses += 1
+                        linked_witnesses[arm] += 1
                     outputs[arm][key] = recorded
 
         for key, label in label_by_key.items():
@@ -355,7 +396,8 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
               "nltk_version": version("nltk"), "dataset_sha256": data_hashes, "arms": results}
     if question_constraints:
         report["question_constraint_coverage"] = dict(constraint_counts)
-        results[_LINKED_REASON_ARM]["adjacent_reason_witnesses"] = linked_witnesses
+        for arm in (_LINKED_REASON_ARM, _ANTICIPATION_ARM):
+            results[arm]["adjacent_reason_witnesses"] = linked_witnesses[arm]
         control = outputs["source_speaker"]
         control_hits = _labelled_turn_hits(control, labels)
         for arm in constraint_arms:

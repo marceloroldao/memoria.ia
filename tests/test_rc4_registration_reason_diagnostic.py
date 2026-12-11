@@ -158,13 +158,16 @@ def replay_with_frozen_worker(diagnostic, monkeypatch):
     monkeypatch.setattr(worker, "resolve_pronouns_in_triples", bind)
     original_match = assembly.match_triple
 
-    def replay(question, turns_text, *, linked=True):
+    def replay(question, turns_text, *, linked=True, anticipation=False):
         turns = [[{"text": text, "speaker": "Iris"} for text in turns_text]]
         sessions = [worker.sessions_from_turns(turns[0])]
         request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
         check, _ = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
+        topic = diagnostic._topic(question, normalize)
+        if anticipation:
+            check = diagnostic._anticipation_control(sessions, turns, topic, common.tokenize, normalize)
         monkeypatch.setattr(assembly, "match_triple", diagnostic._match_with_constraints(
-            original_match, sessions, diagnostic._topic(question, normalize),
+            original_match, sessions, topic,
             bool(diagnostic._REASON_QUESTION.match(question)), normalize,
             reason_phrase=check if linked else None,
         ))
@@ -246,3 +249,33 @@ def test_causal_paraphrase_with_unresolved_qualifier_abstains(replay_with_frozen
 def test_causal_paraphrase_with_wrong_speaker_abstains(replay_with_frozen_worker):
     question = "What prompted Irene to sign up for the course about solar cells?"
     assert replay_with_frozen_worker(question, [f"{PARAPHRASED_EVENT} {REASON}"]) == []
+
+
+def test_anticipation_with_explicit_cause_links_to_registration(replay_with_frozen_worker):
+    question = "Why did Iris sign up for the course concerning solar cells?"
+    motive = "I can't wait to study panel efficiency, which is why I signed up."
+    assert replay_with_frozen_worker(question, [f"{PARAPHRASED_EVENT} {motive}"]) == [
+        (0, PARAPHRASED_EVENT), (1, motive),
+    ]
+
+
+@pytest.mark.parametrize("motive", [
+    "Can't wait to learn French for my trip.",
+    "I can't wait to study panel efficiency.",
+    "I can't wait to study panel efficiency, which is why I joined the club.",
+])
+def test_anticipation_without_explicit_event_link_still_abstains(replay_with_frozen_worker, motive):
+    question = "Why did Iris sign up for the course concerning solar cells?"
+    assert replay_with_frozen_worker(question, [f"{PARAPHRASED_EVENT} {motive}"]) == []
+
+
+def test_anticipation_ablation_can_accept_unrelated_intent(replay_with_frozen_worker):
+    question = "Why did Iris sign up for the course concerning solar cells?"
+    unrelated = "Can't wait to learn French for my trip."
+    assert replay_with_frozen_worker(question, [f"{PARAPHRASED_EVENT} {unrelated}"], anticipation=True) == [
+        (0, PARAPHRASED_EVENT), (1, unrelated),
+    ]
+    assert replay_with_frozen_worker(question, [PARAPHRASED_EVENT, unrelated], anticipation=True) == []
+    assert replay_with_frozen_worker(question, [
+        f"I signed up for a course about wind turbines. {unrelated}",
+    ], anticipation=True) == []

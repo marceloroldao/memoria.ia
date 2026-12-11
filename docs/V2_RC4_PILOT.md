@@ -368,6 +368,53 @@ emissions on labelled unanswerable questions. The frozen baseline
 retained 1/275 labelled-turn hits. All 407 Phase A rows and contexts
 matched the frozen baseline byte for byte.
 
+### Anticipation and explicit causal links
+
+A comparison of the speaker and reason controls isolated the lost
+LoCoMo turn. The labelled turn contains adjacent registration and
+anticipation statements. The anticipation has no explicit reference
+that makes it the reason for that registration. The question also
+specifies a companion role that the lexical topic check does not
+independently verify.
+
+The strict registration arm now accepts an anticipation clause ending
+in an explicit causal link to the registration, such as an authored
+example using “which is why I signed up”. The candidate still requires
+a unique event, the recorded speaker, predicate and role agreement,
+complete topic, and a following phrase in the same turn. At
+`4329fe3`, the frozen worker missed that supported synthetic case.
+The new check retains both original phrases. Bare anticipation and
+a link naming a different action still yield empty context.
+
+The `unverified_adjacent_anticipation` arm is an ablation of the
+topic-and-reason control. It additionally allows a matched event
+followed immediately by a bare anticipation in the same recorded
+turn. It isolates the retrieval effect of dropping the causal link.
+An independent synthetic negative shows that it accepts anticipation
+about an unrelated activity even when the speaker and turn agree.
+A separate control still abstains when the anticipation is in a
+different turn. The ablation cannot establish the requested motive.
+
+Two LoCoMo replays produced identical reports. The ablation applied
+to 12 reason questions among the 357 and recovered one additional
+labelled turn relative to the topic-and-reason control. It selected
+both sentences from that turn. This is agreement with the retrieval
+label. The synthetic counterexample shows why the extra hit cannot
+be credited as a semantic correction.
+
+| LoCoMo condition | Labelled turns / 275 | Abstentions / 275 | Emissions / 82 labelled unanswerable |
+| --- | ---: | ---: | ---: |
+| Frozen baseline | 1 | 270 | 0 |
+| Topic and same-sentence reason | 6 | 260 | 0 |
+| Strict registration reason | 6 | 260 | 0 |
+| Unverified adjacent anticipation | 7 | 259 | 0 |
+
+The earlier arms retained their selection digests. The strict grammar
+covered 2 questions and found zero new explicit links in the cohort.
+The 407-question frozen Phase A replay and its contexts reproduced
+byte for byte. Independent semantic adjudication and the release
+criteria remain open.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.
