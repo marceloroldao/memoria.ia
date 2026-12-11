@@ -1,0 +1,31 @@
+name: MCN M2 isolated live smoke
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/live_m2.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.ref == 'refs/heads/research/cognitive-navigator-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Single synthetic model experiment
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MCN_MODEL: gpt-5.6-luna
+        run: python -m research.cognitive_navigator.live_m2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-m2-live
+          path: benchmark-results/mcn-m2-live.json
+          if-no-files-found: error
