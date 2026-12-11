@@ -1,0 +1,237 @@
+{
+  "protocol": "mcn-checkpoint-rotation-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "initial_n": 100,
+      "rounds": [
+        {
+          "generation": 1,
+          "n": 100,
+          "retained": 1,
+          "rotation_bytes": 9254,
+          "unbounded_bytes": 8090,
+          "publish_ms": 13.296943000000283,
+          "recover_ms": 2.135860000002765,
+          "current_raw_reads": 0,
+          "previous_raw_reads": null,
+          "parity": true
+        },
+        {
+          "generation": 2,
+          "n": 110,
+          "retained": 2,
+          "rotation_bytes": 18827,
+          "unbounded_bytes": 16784,
+          "publish_ms": 49.31627499999536,
+          "recover_ms": 2.337292999996521,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 3,
+          "n": 120,
+          "retained": 2,
+          "rotation_bytes": 20158,
+          "unbounded_bytes": 26136,
+          "publish_ms": 17.660170999995728,
+          "recover_ms": 2.50515500000148,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 4,
+          "n": 130,
+          "retained": 2,
+          "rotation_bytes": 21470,
+          "unbounded_bytes": 36142,
+          "publish_ms": 18.64339899999834,
+          "recover_ms": 2.507589000003918,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 5,
+          "n": 140,
+          "retained": 2,
+          "rotation_bytes": 22779,
+          "unbounded_bytes": 46803,
+          "publish_ms": 19.138572999999326,
+          "recover_ms": 2.6054659999985574,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 6,
+          "n": 150,
+          "retained": 2,
+          "rotation_bytes": 24081,
+          "unbounded_bytes": 58111,
+          "publish_ms": 20.522622999997964,
+          "recover_ms": 2.80698899999976,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        }
+      ]
+    },
+    {
+      "initial_n": 1000,
+      "rounds": [
+        {
+          "generation": 1,
+          "n": 1000,
+          "retained": 1,
+          "rotation_bytes": 88447,
+          "unbounded_bytes": 87280,
+          "publish_ms": 96.30014700000089,
+          "recover_ms": 17.915805000001228,
+          "current_raw_reads": 0,
+          "previous_raw_reads": null,
+          "parity": true
+        },
+        {
+          "generation": 2,
+          "n": 1010,
+          "retained": 2,
+          "rotation_bytes": 177233,
+          "unbounded_bytes": 175184,
+          "publish_ms": 117.91774600000338,
+          "recover_ms": 18.781136000001197,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 3,
+          "n": 1020,
+          "retained": 2,
+          "rotation_bytes": 178657,
+          "unbounded_bytes": 263819,
+          "publish_ms": 119.40701399999654,
+          "recover_ms": 19.146605000003092,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 4,
+          "n": 1030,
+          "retained": 2,
+          "rotation_bytes": 180111,
+          "unbounded_bytes": 353177,
+          "publish_ms": 120.61080199999452,
+          "recover_ms": 19.62384199999434,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 5,
+          "n": 1040,
+          "retained": 2,
+          "rotation_bytes": 181559,
+          "unbounded_bytes": 443260,
+          "publish_ms": 143.14423799999787,
+          "recover_ms": 19.851865000006796,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 6,
+          "n": 1050,
+          "retained": 2,
+          "rotation_bytes": 182948,
+          "unbounded_bytes": 534007,
+          "publish_ms": 135.80305499999668,
+          "recover_ms": 20.37969799999928,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        }
+      ]
+    },
+    {
+      "initial_n": 10000,
+      "rounds": [
+        {
+          "generation": 1,
+          "n": 10000,
+          "retained": 1,
+          "rotation_bytes": 901175,
+          "unbounded_bytes": 900005,
+          "publish_ms": 1029.118442000005,
+          "recover_ms": 203.94255000000072,
+          "current_raw_reads": 0,
+          "previous_raw_reads": null,
+          "parity": true
+        },
+        {
+          "generation": 2,
+          "n": 10010,
+          "retained": 2,
+          "rotation_bytes": 1802916,
+          "unbounded_bytes": 1800861,
+          "publish_ms": 1217.8212350000024,
+          "recover_ms": 229.4651259999938,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 3,
+          "n": 10020,
+          "retained": 2,
+          "rotation_bytes": 1804709,
+          "unbounded_bytes": 2702590,
+          "publish_ms": 1335.208558000005,
+          "recover_ms": 232.74000700000386,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 4,
+          "n": 10030,
+          "retained": 2,
+          "rotation_bytes": 1806247,
+          "unbounded_bytes": 3604984,
+          "publish_ms": 1306.980695000007,
+          "recover_ms": 242.07503499999916,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 5,
+          "n": 10040,
+          "retained": 2,
+          "rotation_bytes": 1807472,
+          "unbounded_bytes": 4507938,
+          "publish_ms": 1318.1020869999998,
+          "recover_ms": 225.91359300000136,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        },
+        {
+          "generation": 6,
+          "n": 10050,
+          "retained": 2,
+          "rotation_bytes": 1808957,
+          "unbounded_bytes": 5411817,
+          "publish_ms": 1300.2379810000093,
+          "recover_ms": 228.7547769999918,
+          "current_raw_reads": 0,
+          "previous_raw_reads": 10,
+          "parity": true
+        }
+      ]
+    }
+  ]
+}
