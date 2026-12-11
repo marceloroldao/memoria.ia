@@ -1,0 +1,805 @@
+{
+  "backend": "bdr",
+  "cases": [
+    {
+      "backend": "bdr",
+      "fixture": {
+        "foreign": "Valbb53dd214a8c",
+        "name": "Nex13b82015b0a5",
+        "raw_order": [
+          2,
+          0,
+          1
+        ],
+        "values": [
+          "Valf70e25bc0e84",
+          "Valc785b7436f6e",
+          "Val145dd174e005"
+        ]
+      },
+      "foreign_leak": false,
+      "logical_memory_unchanged": true,
+      "observation_ids": {
+        "0": "structural-event:f648a655621ea61b74cdca6b26bb2dfbe8b2826d",
+        "1": "structural-event:219ee01a9912ba7a3a6ad25a86450e29c116b00d",
+        "2": "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509"
+      },
+      "operation": "current",
+      "question": "Qual é o estado admitido atual de Nex13b82015b0a5? Responda somente o identificador do valor.",
+      "result": {
+        "answer": "Val145dd174e005",
+        "citations": [
+          {
+            "observation_id": "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509",
+            "quote": "Registro Nex13b82015b0a5: Val145dd174e005."
+          }
+        ],
+        "metrics": {
+          "duplicate_searches": 0,
+          "elapsed_ms": 6050.1894619999985,
+          "finalization_calls": 0,
+          "input_bytes": 21448,
+          "input_tokens": 5508,
+          "model_calls": 4,
+          "model_ms": 6049.35154599999,
+          "navigation_ms": 0.5432929999997782,
+          "no_progress_rounds": 0,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "temporal",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 184,
+          "tool_calls": 3,
+          "usage_complete": true
+        },
+        "status": "citation_checked"
+      },
+      "revisions": [
+        "address-revision:135022b517ad71175c68c058e6240f6bf5dd7293",
+        "address-revision:cf2d5653299aa9bc96acb8d775be2d6a2e081cec",
+        "address-revision:d6e181530616a9c09d00a65bebb6154252c31f3d"
+      ],
+      "score": {
+        "correct": true,
+        "expected": [
+          "Val145dd174e005"
+        ],
+        "passed": true,
+        "r7_operation_verified": true,
+        "required_evidence": true
+      },
+      "seed": "13542409348486019446",
+      "state_address": "3628126012552119891",
+      "temporal_calls": [
+        {
+          "args": {
+            "address": "3628126012552119891",
+            "operation": "current"
+          },
+          "data": {
+            "context": {
+              "added_addresses": [],
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "operation": "current",
+              "payload_addresses": [
+                "7668765265615707684"
+              ],
+              "previous_payload_addresses": [],
+              "provenance_ids": [
+                "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509"
+              ],
+              "removed_addresses": [],
+              "retained_addresses": [],
+              "revision_id": "address-revision:d6e181530616a9c09d00a65bebb6154252c31f3d",
+              "semantic_projection": false,
+              "state_address": "3628126012552119891",
+              "status": "resolved",
+              "trajectory_ids": [
+                "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+              ],
+              "uncertainty": "resolved",
+              "version": 2
+            },
+            "evidence_kind": "admitted_state_not_truth",
+            "result": {
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "provenance_ids": [
+                "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509"
+              ],
+              "semantic_projection": false,
+              "state_address": "3628126012552119891",
+              "status": "resolved",
+              "supporting_trajectory_ids": [
+                "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+              ],
+              "temporal": {
+                "address": "3628126012552119891",
+                "ambiguous": false,
+                "anchor_revision_id": null,
+                "change": null,
+                "hierarchy_id": "mcn-temporal",
+                "operation": "current",
+                "reason": "current-revision",
+                "resolved": true,
+                "revision": {
+                  "address": "3628126012552119891",
+                  "hierarchy_id": "mcn-temporal",
+                  "payload_addresses": [
+                    "7668765265615707684"
+                  ],
+                  "predecessor_revision_id": "address-revision:cf2d5653299aa9bc96acb8d775be2d6a2e081cec",
+                  "provenance_ids": [
+                    "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509"
+                  ],
+                  "revision_id": "address-revision:d6e181530616a9c09d00a65bebb6154252c31f3d",
+                  "sequence": 300,
+                  "trajectory_ids": [
+                    "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+                  ]
+                },
+                "revisions": [
+                  {
+                    "address": "3628126012552119891",
+                    "hierarchy_id": "mcn-temporal",
+                    "payload_addresses": [
+                      "7668765265615707684"
+                    ],
+                    "predecessor_revision_id": "address-revision:cf2d5653299aa9bc96acb8d775be2d6a2e081cec",
+                    "provenance_ids": [
+                      "structural-event:5b86f3d53a97ebb2736b15bd9b99862438d0e509"
+                    ],
+                    "revision_id": "address-revision:d6e181530616a9c09d00a65bebb6154252c31f3d",
+                    "sequence": 300,
+                    "trajectory_ids": [
+                      "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+                    ]
+                  }
+                ],
+                "semantic_projection": false
+              }
+            }
+          },
+          "status": "ok"
+        }
+      ],
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.14359499999727632,
+          "operation": "locate_text",
+          "output_bytes": 727,
+          "request_sha256": "09fb98806e6153cc7fa3c11762a7d1023cd3044636d3f06a4b2e136582798c45",
+          "response_sha256": "f0974bbc9627f4f162efb185123042d16c6fbb777204b5db7a35ca8c15305f81",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.2384770000034564,
+          "operation": "temporal",
+          "output_bytes": 2102,
+          "request_sha256": "4903da6a7ff1e422da473063d8449543b20ed7f5bc9898cda8750edbd5e03be3",
+          "response_sha256": "425fd59fff19fd4353bd958c011b1975884d9f8f37e2cdce44d1768ad9376fd9",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.10286399999870355,
+          "operation": "witnesses",
+          "output_bytes": 550,
+          "request_sha256": "892e6cf5a471abc6c1fcd0561f39ce81b4fe53ad23a9ac675684dded33a71bc9",
+          "response_sha256": "acd7ec721f892d721c2b8b8f6a0329726fc2d6eb4219c800c3fb16ed9cde6012",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "arguments": {
+            "fragment": "Nex13b82015b0a5"
+          },
+          "candidate_count": 3,
+          "candidate_ids": [
+            "trajectory:94a11bfb10263b25550d7fa1257c0524c397bf2f",
+            "trajectory:8919f8b64a158f40356e4178d4302fcd33881f30",
+            "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+          ],
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "address": "3628126012552119891",
+            "operation": "current"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": null,
+          "operation": "temporal",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "trajectory_id": "trajectory:75baea7ad199afe2c114e38d39fdfb29e901064b"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        }
+      ]
+    },
+    {
+      "backend": "bdr",
+      "fixture": {
+        "foreign": "Vala56a05d64f4f",
+        "name": "Nexc8627c38f0fa",
+        "raw_order": [
+          2,
+          0,
+          1
+        ],
+        "values": [
+          "Valc27d6eb08906",
+          "Valcce8e82ae34d",
+          "Val9df768f2e21d"
+        ]
+      },
+      "foreign_leak": false,
+      "logical_memory_unchanged": true,
+      "observation_ids": {
+        "0": "structural-event:592351648491e26c23dbba01c5e18cba1e324c91",
+        "1": "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2",
+        "2": "structural-event:611582e07e0960a865cde8578e0f5fe7df4723ea"
+      },
+      "operation": "previous",
+      "question": "Qual era o estado admitido imediatamente anterior ao atual de Nexc8627c38f0fa? Responda somente o identificador do valor.",
+      "result": {
+        "answer": "Valcce8e82ae34d",
+        "citations": [
+          {
+            "observation_id": "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2",
+            "quote": "Registro Nexc8627c38f0fa: Valcce8e82ae34d."
+          }
+        ],
+        "metrics": {
+          "duplicate_searches": 0,
+          "elapsed_ms": 7357.543368999998,
+          "finalization_calls": 0,
+          "input_bytes": 21690,
+          "input_tokens": 5653,
+          "model_calls": 4,
+          "model_ms": 7356.766464999992,
+          "navigation_ms": 0.5347410000027253,
+          "no_progress_rounds": 0,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "temporal",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 191,
+          "tool_calls": 3,
+          "usage_complete": true
+        },
+        "status": "citation_checked"
+      },
+      "revisions": [
+        "address-revision:dc828ce87d16003c69f45771bd2e45ebe2c5a371",
+        "address-revision:44cb1e066f0a2a5b0d56453d8e9803137b22c66a",
+        "address-revision:2b7db44cd563b6f22a4a9eb0552ed181dd76e6a8"
+      ],
+      "score": {
+        "correct": true,
+        "expected": [
+          "Valcce8e82ae34d"
+        ],
+        "passed": true,
+        "r7_operation_verified": true,
+        "required_evidence": true
+      },
+      "seed": "753850836145572369",
+      "state_address": "10460604633122431189",
+      "temporal_calls": [
+        {
+          "args": {
+            "address": "10460604633122431189",
+            "operation": "previous"
+          },
+          "data": {
+            "context": {
+              "added_addresses": [],
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "operation": "previous",
+              "payload_addresses": [
+                "2942697023469628654"
+              ],
+              "previous_payload_addresses": [],
+              "provenance_ids": [
+                "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2"
+              ],
+              "removed_addresses": [],
+              "retained_addresses": [],
+              "revision_id": "address-revision:44cb1e066f0a2a5b0d56453d8e9803137b22c66a",
+              "semantic_projection": false,
+              "state_address": "10460604633122431189",
+              "status": "resolved",
+              "trajectory_ids": [
+                "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+              ],
+              "uncertainty": "resolved",
+              "version": 2
+            },
+            "evidence_kind": "admitted_state_not_truth",
+            "result": {
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "provenance_ids": [
+                "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2"
+              ],
+              "semantic_projection": false,
+              "state_address": "10460604633122431189",
+              "status": "resolved",
+              "supporting_trajectory_ids": [
+                "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+              ],
+              "temporal": {
+                "address": "10460604633122431189",
+                "ambiguous": false,
+                "anchor_revision_id": "address-revision:2b7db44cd563b6f22a4a9eb0552ed181dd76e6a8",
+                "change": null,
+                "hierarchy_id": "mcn-temporal",
+                "operation": "previous",
+                "reason": "previous-revision",
+                "resolved": true,
+                "revision": {
+                  "address": "10460604633122431189",
+                  "hierarchy_id": "mcn-temporal",
+                  "payload_addresses": [
+                    "2942697023469628654"
+                  ],
+                  "predecessor_revision_id": "address-revision:dc828ce87d16003c69f45771bd2e45ebe2c5a371",
+                  "provenance_ids": [
+                    "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2"
+                  ],
+                  "revision_id": "address-revision:44cb1e066f0a2a5b0d56453d8e9803137b22c66a",
+                  "sequence": 200,
+                  "trajectory_ids": [
+                    "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+                  ]
+                },
+                "revisions": [
+                  {
+                    "address": "10460604633122431189",
+                    "hierarchy_id": "mcn-temporal",
+                    "payload_addresses": [
+                      "2942697023469628654"
+                    ],
+                    "predecessor_revision_id": "address-revision:dc828ce87d16003c69f45771bd2e45ebe2c5a371",
+                    "provenance_ids": [
+                      "structural-event:966ed020bb909659a4f8a54a413adb4a72ec3df2"
+                    ],
+                    "revision_id": "address-revision:44cb1e066f0a2a5b0d56453d8e9803137b22c66a",
+                    "sequence": 200,
+                    "trajectory_ids": [
+                      "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+                    ]
+                  }
+                ],
+                "semantic_projection": false
+              }
+            }
+          },
+          "status": "ok"
+        }
+      ],
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.11984900000072685,
+          "operation": "locate_text",
+          "output_bytes": 728,
+          "request_sha256": "a6127fc5194d2c345e7be483161dee405b6964ce35e2c389a43459996b43222e",
+          "response_sha256": "5a57756160fe606e9e99ed9d895b242efe81eceb1674e9ebfdbb2031aa16dfdb",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.2325479999996105,
+          "operation": "temporal",
+          "output_bytes": 2165,
+          "request_sha256": "fe202e3811fb7d8650f16a00429bb6f429efb1ae5dd84b34e28a47c7f31fc232",
+          "response_sha256": "c9c296b05777f03246f7fac6cc19861cf383e9501e2402b3709b8ff96c202bed",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.12963399999676994,
+          "operation": "witnesses",
+          "output_bytes": 551,
+          "request_sha256": "70781253587a8865b71c2bb0a734040015dcbf7d6566e94d41799af78eaf93d5",
+          "response_sha256": "0af7894fe45461bc2892d8b38a0e9f0988ed12659229105d1d154a018aabd6dd",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "arguments": {
+            "fragment": "Nexc8627c38f0fa"
+          },
+          "candidate_count": 3,
+          "candidate_ids": [
+            "trajectory:f12b9506e718cd84ff8e9457c81e58d5185f5fb0",
+            "trajectory:ca7630006a8f2440cfe6a55e4fa9a8f926b27ceb",
+            "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+          ],
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "address": "10460604633122431189",
+            "operation": "previous"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": null,
+          "operation": "temporal",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "trajectory_id": "trajectory:a31a3c50c4f08fd88331c93eb4b49da8b32a99c4"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        }
+      ]
+    },
+    {
+      "backend": "bdr",
+      "fixture": {
+        "foreign": "Val21a6a332dc99",
+        "name": "Nexe4aadc0ab571",
+        "raw_order": [
+          2,
+          0,
+          1
+        ],
+        "values": [
+          "Val29c390435cd5",
+          "Val3abf691a4dba",
+          "Valaa902cb7924b"
+        ]
+      },
+      "foreign_leak": false,
+      "logical_memory_unchanged": true,
+      "observation_ids": {
+        "0": "structural-event:e386b067fef499a97b221bfa368df6454156626b",
+        "1": "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c",
+        "2": "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2"
+      },
+      "operation": "change",
+      "question": "Na última mudança admitida de Nexe4aadc0ab571, qual valor saiu e qual entrou? Responda os dois identificadores, nessa ordem, separados por vírgula.",
+      "result": {
+        "answer": "Val3abf691a4dba, Valaa902cb7924b",
+        "citations": [
+          {
+            "observation_id": "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c",
+            "quote": "Registro Nexe4aadc0ab571: Val3abf691a4dba."
+          },
+          {
+            "observation_id": "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2",
+            "quote": "Registro Nexe4aadc0ab571: Valaa902cb7924b."
+          }
+        ],
+        "metrics": {
+          "duplicate_searches": 0,
+          "elapsed_ms": 7621.554921999994,
+          "finalization_calls": 0,
+          "input_bytes": 25196,
+          "input_tokens": 6848,
+          "model_calls": 4,
+          "model_ms": 7620.685824999995,
+          "navigation_ms": 0.5802309999864974,
+          "no_progress_rounds": 0,
+          "operations": [
+            {
+              "name": "locate_text",
+              "status": "ok"
+            },
+            {
+              "name": "temporal",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            },
+            {
+              "name": "witnesses",
+              "status": "ok"
+            }
+          ],
+          "output_tokens": 284,
+          "tool_calls": 4,
+          "usage_complete": true
+        },
+        "status": "citation_checked"
+      },
+      "revisions": [
+        "address-revision:52c9c9a00de65aefd4a0140127f1e58675018ddc",
+        "address-revision:e999555ed26ad8cbf7b5c98c64a888be62451ef5",
+        "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17"
+      ],
+      "score": {
+        "correct": true,
+        "expected": [
+          "Val3abf691a4dba",
+          "Valaa902cb7924b"
+        ],
+        "passed": true,
+        "r7_operation_verified": true,
+        "required_evidence": true
+      },
+      "seed": "5049513883433533846",
+      "state_address": "7974646616223375472",
+      "temporal_calls": [
+        {
+          "args": {
+            "address": "7974646616223375472",
+            "operation": "change"
+          },
+          "data": {
+            "context": {
+              "added_addresses": [
+                "1937285439272254846"
+              ],
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "operation": "change",
+              "payload_addresses": [
+                "1937285439272254846"
+              ],
+              "previous_payload_addresses": [
+                "6840566677334893292"
+              ],
+              "provenance_ids": [
+                "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2",
+                "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c"
+              ],
+              "removed_addresses": [
+                "6840566677334893292"
+              ],
+              "retained_addresses": [],
+              "revision_id": "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17",
+              "semantic_projection": false,
+              "state_address": "7974646616223375472",
+              "status": "resolved",
+              "trajectory_ids": [
+                "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9",
+                "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+              ],
+              "uncertainty": "resolved",
+              "version": 2
+            },
+            "evidence_kind": "admitted_state_not_truth",
+            "result": {
+              "external_calls": 0,
+              "hierarchy_id": "mcn-temporal",
+              "llm_calls": 0,
+              "provenance_ids": [
+                "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2",
+                "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c"
+              ],
+              "semantic_projection": false,
+              "state_address": "7974646616223375472",
+              "status": "resolved",
+              "supporting_trajectory_ids": [
+                "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9",
+                "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+              ],
+              "temporal": {
+                "address": "7974646616223375472",
+                "ambiguous": false,
+                "anchor_revision_id": "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17",
+                "change": {
+                  "added_addresses": [
+                    "1937285439272254846"
+                  ],
+                  "address": "7974646616223375472",
+                  "from_revision_id": "address-revision:e999555ed26ad8cbf7b5c98c64a888be62451ef5",
+                  "from_sequence": 200,
+                  "hierarchy_id": "mcn-temporal",
+                  "provenance_ids_after": [
+                    "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2"
+                  ],
+                  "provenance_ids_before": [
+                    "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c"
+                  ],
+                  "removed_addresses": [
+                    "6840566677334893292"
+                  ],
+                  "retained_addresses": [],
+                  "to_revision_id": "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17",
+                  "to_sequence": 300,
+                  "trajectory_ids_after": [
+                    "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+                  ],
+                  "trajectory_ids_before": [
+                    "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9"
+                  ]
+                },
+                "hierarchy_id": "mcn-temporal",
+                "operation": "change",
+                "reason": "observed-state-change",
+                "resolved": true,
+                "revision": {
+                  "address": "7974646616223375472",
+                  "hierarchy_id": "mcn-temporal",
+                  "payload_addresses": [
+                    "1937285439272254846"
+                  ],
+                  "predecessor_revision_id": "address-revision:e999555ed26ad8cbf7b5c98c64a888be62451ef5",
+                  "provenance_ids": [
+                    "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2"
+                  ],
+                  "revision_id": "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17",
+                  "sequence": 300,
+                  "trajectory_ids": [
+                    "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+                  ]
+                },
+                "revisions": [
+                  {
+                    "address": "7974646616223375472",
+                    "hierarchy_id": "mcn-temporal",
+                    "payload_addresses": [
+                      "6840566677334893292"
+                    ],
+                    "predecessor_revision_id": "address-revision:52c9c9a00de65aefd4a0140127f1e58675018ddc",
+                    "provenance_ids": [
+                      "structural-event:deebce0e1bf9780527826e70e245d0951db9a78c"
+                    ],
+                    "revision_id": "address-revision:e999555ed26ad8cbf7b5c98c64a888be62451ef5",
+                    "sequence": 200,
+                    "trajectory_ids": [
+                      "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9"
+                    ]
+                  },
+                  {
+                    "address": "7974646616223375472",
+                    "hierarchy_id": "mcn-temporal",
+                    "payload_addresses": [
+                      "1937285439272254846"
+                    ],
+                    "predecessor_revision_id": "address-revision:e999555ed26ad8cbf7b5c98c64a888be62451ef5",
+                    "provenance_ids": [
+                      "structural-event:aaa5e7376866ea979a1ff139a345c10a7686ecb2"
+                    ],
+                    "revision_id": "address-revision:a18ede8373055b997a9f1b10da4081cff9f69e17",
+                    "sequence": 300,
+                    "trajectory_ids": [
+                      "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+                    ]
+                  }
+                ],
+                "semantic_projection": false
+              }
+            }
+          },
+          "status": "ok"
+        }
+      ],
+      "tool_audit": [
+        {
+          "elapsed_ms": 0.1192989999978522,
+          "operation": "locate_text",
+          "output_bytes": 727,
+          "request_sha256": "9456dc9cff838be23451b86cde5f4e2442eeafea460cedb37eb30720d8be270f",
+          "response_sha256": "610c96274150ea42581b36a54ca5719e28e5dad1480f00fc4accd3fb4d19ec3e",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.28237399999397894,
+          "operation": "temporal",
+          "output_bytes": 3579,
+          "request_sha256": "2d56ad95874a4a0ec364922e722f68e57ace50dcb4faec5db6b14d5cfee575e6",
+          "response_sha256": "37f5743a7376a81df05b7203eb56579d7226f56ec81dd4a11f8314863d8c6650",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.0899949999961791,
+          "operation": "witnesses",
+          "output_bytes": 550,
+          "request_sha256": "d3678bde131d039badef37d518602738a4694374b8f3a0f8c35ad85ff31ffbf6",
+          "response_sha256": "f5738b72d0057dd902c885d5d7d269b6c39e8ccbfe1210093bb2725ba9b65d0c",
+          "status": "ok"
+        },
+        {
+          "elapsed_ms": 0.035562999997296174,
+          "operation": "witnesses",
+          "output_bytes": 550,
+          "request_sha256": "6be36e3eb0852a45f4b075545fc827d905c23dc3d08ca32d5c2d0d543a101652",
+          "response_sha256": "0ead9e0f6d0c3886aeacfc017d13937865957fc997734f97d618f01c8b7b4ef7",
+          "status": "ok"
+        }
+      ],
+      "tool_trace": [
+        {
+          "arguments": {
+            "fragment": "Nexe4aadc0ab571"
+          },
+          "candidate_count": 3,
+          "candidate_ids": [
+            "trajectory:e8eb005e330e44def43c94ead7d1785cf523c89b",
+            "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8",
+            "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9"
+          ],
+          "data_status": "candidates",
+          "operation": "locate_text",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "address": "7974646616223375472",
+            "operation": "change"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": null,
+          "operation": "temporal",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "trajectory_id": "trajectory:3dedf7ae4e14f1a787071d8245795d7f771201e9"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        },
+        {
+          "arguments": {
+            "trajectory_id": "trajectory:d02883ba9542dbb96fd836f6cb140944acf0a6b8"
+          },
+          "candidate_count": 0,
+          "candidate_ids": [],
+          "data_status": "observed",
+          "operation": "witnesses",
+          "response_status": "ok"
+        }
+      ]
+    }
+  ],
+  "max_provider_calls": 21,
+  "model": "gpt-6.1-terra",
+  "protocol": "mcn-r7-live-v1",
+  "status": "completed"
+}
