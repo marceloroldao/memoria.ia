@@ -1,0 +1,447 @@
+{
+  "protocol": "mcn-anchored-temporal-view-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "plain_ingest_ms": 31.455502000000024,
+      "chain_ingest_ms": 31.7619690000015,
+      "plain_file_bytes": 62212,
+      "chain_file_bytes": 68418,
+      "seal_ms": 8.620281000006003,
+      "checkpoint_serialized_bytes": 27508,
+      "restores": [
+        {
+          "batch": 0,
+          "suffix": 0,
+          "n": 100,
+          "fast_ms": 1.4601759999948172,
+          "rebuild_ms": 3.059602000007544,
+          "strict_ms": 3.716062999998826,
+          "full_chain_audit_ms": 2.7674399999995103,
+          "stats": {
+            "raw_reads": 0,
+            "replayed": 0,
+            "decode_ms": 1.4444520000012062,
+            "suffix_ms": 0.013530999993349724,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 100,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 1,
+          "suffix": 1,
+          "n": 101,
+          "fast_ms": 1.7406489999984842,
+          "rebuild_ms": 3.1420570000051384,
+          "strict_ms": null,
+          "full_chain_audit_ms": 2.8314570000134154,
+          "stats": {
+            "raw_reads": 2,
+            "replayed": 1,
+            "decode_ms": 1.5417890000009038,
+            "suffix_ms": 0.19369299999993927,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 10,
+          "suffix": 11,
+          "n": 111,
+          "fast_ms": 2.2711099999952467,
+          "rebuild_ms": 3.275006999999164,
+          "strict_ms": null,
+          "full_chain_audit_ms": 3.071871000003057,
+          "stats": {
+            "raw_reads": 22,
+            "replayed": 11,
+            "decode_ms": 1.4834800000045334,
+            "suffix_ms": 0.7792269999953305,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 100,
+          "suffix": 111,
+          "n": 211,
+          "fast_ms": 7.8672749999952885,
+          "rebuild_ms": 6.008096000002183,
+          "strict_ms": null,
+          "full_chain_audit_ms": 5.591717000001495,
+          "stats": {
+            "raw_reads": 222,
+            "replayed": 111,
+            "decode_ms": 1.6389760000095066,
+            "suffix_ms": 6.186684999988756,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        }
+      ]
+    },
+    {
+      "n": 1000,
+      "plain_ingest_ms": 303.44080599999756,
+      "chain_ingest_ms": 348.8841969999896,
+      "plain_file_bytes": 624483,
+      "chain_file_bytes": 686489,
+      "seal_ms": 72.8297160000011,
+      "checkpoint_serialized_bytes": 277374,
+      "restores": [
+        {
+          "batch": 0,
+          "suffix": 0,
+          "n": 1000,
+          "fast_ms": 13.705743999992137,
+          "rebuild_ms": 29.414963999997212,
+          "strict_ms": 34.79769499999463,
+          "full_chain_audit_ms": 26.54838300000506,
+          "stats": {
+            "raw_reads": 0,
+            "replayed": 0,
+            "decode_ms": 13.67673999999397,
+            "suffix_ms": 0.025638000010985706,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 100,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 1,
+          "suffix": 1,
+          "n": 1001,
+          "fast_ms": 19.172651999994628,
+          "rebuild_ms": 30.06676900000116,
+          "strict_ms": null,
+          "full_chain_audit_ms": 26.466570000010847,
+          "stats": {
+            "raw_reads": 2,
+            "replayed": 1,
+            "decode_ms": 18.708852000003162,
+            "suffix_ms": 0.45210199999701217,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 10,
+          "suffix": 11,
+          "n": 1011,
+          "fast_ms": 16.362076000007164,
+          "rebuild_ms": 40.34844000000248,
+          "strict_ms": null,
+          "full_chain_audit_ms": 27.297856000004117,
+          "stats": {
+            "raw_reads": 22,
+            "replayed": 11,
+            "decode_ms": 15.112299000008989,
+            "suffix_ms": 1.2293359999944187,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 100,
+          "suffix": 111,
+          "n": 1111,
+          "fast_ms": 22.619458999997732,
+          "rebuild_ms": 36.573038000000224,
+          "strict_ms": null,
+          "full_chain_audit_ms": 29.739574000004154,
+          "stats": {
+            "raw_reads": 222,
+            "replayed": 111,
+            "decode_ms": 15.077636000000894,
+            "suffix_ms": 7.4811810000028345,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        }
+      ]
+    },
+    {
+      "n": 10000,
+      "plain_ingest_ms": 2775.5853399999924,
+      "chain_ingest_ms": 2671.8503139999966,
+      "plain_file_bytes": 6265289,
+      "chain_file_bytes": 6885295,
+      "seal_ms": 859.1752819999954,
+      "checkpoint_serialized_bytes": 2820818,
+      "restores": [
+        {
+          "batch": 0,
+          "suffix": 0,
+          "n": 10000,
+          "fast_ms": 176.87308399999324,
+          "rebuild_ms": 363.58731500000374,
+          "strict_ms": 424.28931099999545,
+          "full_chain_audit_ms": 275.30808600000967,
+          "stats": {
+            "raw_reads": 0,
+            "replayed": 0,
+            "decode_ms": 176.59793800000045,
+            "suffix_ms": 0.2501279999904682,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 100,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 1,
+          "suffix": 1,
+          "n": 10001,
+          "fast_ms": 192.13318799999968,
+          "rebuild_ms": 400.21788500000355,
+          "strict_ms": null,
+          "full_chain_audit_ms": 282.4132899999938,
+          "stats": {
+            "raw_reads": 2,
+            "replayed": 1,
+            "decode_ms": 188.27462899999148,
+            "suffix_ms": 3.7369860000069366,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 10,
+          "suffix": 11,
+          "n": 10011,
+          "fast_ms": 273.51299500000437,
+          "rebuild_ms": 407.8492749999896,
+          "strict_ms": null,
+          "full_chain_audit_ms": 278.96880600000884,
+          "stats": {
+            "raw_reads": 22,
+            "replayed": 11,
+            "decode_ms": 265.9196820000034,
+            "suffix_ms": 7.228510999993887,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        },
+        {
+          "batch": 100,
+          "suffix": 111,
+          "n": 10111,
+          "fast_ms": 239.22782699999345,
+          "rebuild_ms": 416.43499599999245,
+          "strict_ms": null,
+          "full_chain_audit_ms": 302.99544500000763,
+          "stats": {
+            "raw_reads": 222,
+            "replayed": 111,
+            "decode_ms": 226.30122799999697,
+            "suffix_ms": 12.656059999997638,
+            "assurance": "trusted_immutable_prefix_not_full_audit"
+          },
+          "checks": [
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence"
+            }
+          ],
+          "parity": true
+        }
+      ]
+    }
+  ]
+}
