@@ -1,0 +1,28 @@
+name: MCN source reliability
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/source_reliability.py', '.github/workflows/mcn-source-reliability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.source_reliability | tee source-reliability-summary.txt
+          grep -Fx 'sha256 f04a39bf138305d17f6986ad62a6123cf0209b4bb2069ff01d98003edf82b568' source-reliability-summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-reliability-summary
+          path: source-reliability-summary.txt
+          if-no-files-found: error
