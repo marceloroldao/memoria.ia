@@ -1,0 +1,666 @@
+{
+  "protocol": "mcn-evidence-path-offline-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "case": "scale_indirect",
+      "expected": "Valac60bedc9e71",
+      "modes": {
+        "complete": {
+          "result": {
+            "status": "citation_checked",
+            "answer": "Valac60bedc9e71",
+            "citations": [
+              {
+                "observation_id": "structural-event:586e7d01b56920cb4d52b205da7afb59c3267f2b",
+                "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+              },
+              {
+                "observation_id": "structural-event:33658d57244b9c744b86b437cc27d00b30cc2953",
+                "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+              },
+              {
+                "observation_id": "structural-event:81959b864164dff75e074021c53facaecf19e2d8",
+                "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+              }
+            ],
+            "metrics": {
+              "model_calls": 7,
+              "tool_calls": 6,
+              "input_bytes": 31933,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.18682300000705254,
+              "navigation_ms": 0.4141209999914963,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 1,
+              "evidence_path": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "nex3dc73aa5b2ff"
+                  ],
+                  [
+                    "nex33f6a690e1ee"
+                  ]
+                ]
+              },
+              "elapsed_ms": 0.9388120000011213
+            }
+          },
+          "score": {
+            "correct": true,
+            "required_evidence": true,
+            "passed": true
+          },
+          "script_calls": 7,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "d7ac64c5ca2ca72554a6a57cd2a77c51924ca4de59925f7043931280d29cff49",
+              "response_sha256": "68f8908f938a270f014de2d84c784a8d4bfef47c60131444fca53f046e18ba3e",
+              "output_bytes": 336,
+              "elapsed_ms": 0.09621499999923344
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "2f1fb6a4ef8d176446caa3ea0b39671c885e3369dea6ed66b45abc659d515750",
+              "response_sha256": "655e8cb78e5977c3ae188873b648f77e7bfe7c459300314019329ef22d93be42",
+              "output_bytes": 612,
+              "elapsed_ms": 0.04941299999927651
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "cd4aa697c857a8950fe6300380fd6ad38d66c87c72c94bec4ece2e6b574adeb4",
+              "response_sha256": "ca281a7ee1dda863d43ff397dfe5f2aee6ba65c59abb808c5a85a09b9488f9e0",
+              "output_bytes": 359,
+              "elapsed_ms": 0.07420900000454367
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "22c2709a42a905c23be936fc3f7314678501b4e9bc1366c309571ff01fc9596b",
+              "response_sha256": "897d187a1b58a5bb5676b84bb5a2a22e04b034ed0210f62d36ffcd51e6de96a9",
+              "output_bytes": 703,
+              "elapsed_ms": 0.04817199999251898
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "96fd968d916cacd80fdd676a1ec7b5c6be4647a99fc7b02ced92a5289b56a8fd",
+              "response_sha256": "5cde1b74438b6b09627fe317a6977734d3feb11f05d69cb8758fef35d55bd36f",
+              "output_bytes": 359,
+              "elapsed_ms": 0.0676780000077315
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "0073a9dbb06fdaa0ad1a3edd0682856e1b222321f53db9cc6f86f7ad48010abc",
+              "response_sha256": "83a853c916117021fbb25d87f994963713c9dad4cb184b2758e614b6c1b51557",
+              "output_bytes": 669,
+              "elapsed_ms": 0.053526000002079854
+            }
+          ]
+        },
+        "premature": {
+          "result": {
+            "status": "unresolved",
+            "answer": "",
+            "citations": [],
+            "metrics": {
+              "model_calls": 5,
+              "tool_calls": 4,
+              "input_bytes": 22493,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.12591399999450914,
+              "navigation_ms": 0.24322200000881367,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 0,
+              "evidence_path": {
+                "passed": false,
+                "reason": "missing_or_extra_stage"
+              },
+              "elapsed_ms": 0.5584120000037274
+            }
+          },
+          "score": {
+            "correct": false,
+            "required_evidence": false,
+            "passed": false
+          },
+          "script_calls": 5,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "d7ac64c5ca2ca72554a6a57cd2a77c51924ca4de59925f7043931280d29cff49",
+              "response_sha256": "68f8908f938a270f014de2d84c784a8d4bfef47c60131444fca53f046e18ba3e",
+              "output_bytes": 336,
+              "elapsed_ms": 0.07842000000835014
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "2f1fb6a4ef8d176446caa3ea0b39671c885e3369dea6ed66b45abc659d515750",
+              "response_sha256": "655e8cb78e5977c3ae188873b648f77e7bfe7c459300314019329ef22d93be42",
+              "output_bytes": 612,
+              "elapsed_ms": 0.041179999996643346
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "cd4aa697c857a8950fe6300380fd6ad38d66c87c72c94bec4ece2e6b574adeb4",
+              "response_sha256": "ca281a7ee1dda863d43ff397dfe5f2aee6ba65c59abb808c5a85a09b9488f9e0",
+              "output_bytes": 359,
+              "elapsed_ms": 0.06646200000659519
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "22c2709a42a905c23be936fc3f7314678501b4e9bc1366c309571ff01fc9596b",
+              "response_sha256": "897d187a1b58a5bb5676b84bb5a2a22e04b034ed0210f62d36ffcd51e6de96a9",
+              "output_bytes": 703,
+              "elapsed_ms": 0.042104000002041175
+            }
+          ]
+        }
+      },
+      "logical_memory_unchanged": true,
+      "elapsed_ms": 63.96856699998921
+    },
+    {
+      "n": 1000,
+      "case": "scale_indirect",
+      "expected": "Valac60bedc9e71",
+      "modes": {
+        "complete": {
+          "result": {
+            "status": "citation_checked",
+            "answer": "Valac60bedc9e71",
+            "citations": [
+              {
+                "observation_id": "structural-event:dd741b044292bb035474b05c73e7f8124613f3a2",
+                "quote": "Minha antena tem identificação Nex3dc73aa5b2ff."
+              },
+              {
+                "observation_id": "structural-event:424a9500287c2277a09d72f131d421ca091e1fa4",
+                "quote": "A antena Nex3dc73aa5b2ff está conectada ao controlador Nex33f6a690e1ee."
+              },
+              {
+                "observation_id": "structural-event:4e1ccbb1a242aea56ea8fa62badd78bb6240c70b",
+                "quote": "O código do controlador Nex33f6a690e1ee é Valac60bedc9e71."
+              }
+            ],
+            "metrics": {
+              "model_calls": 7,
+              "tool_calls": 6,
+              "input_bytes": 31951,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.1766179999549422,
+              "navigation_ms": 0.3832450000231802,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 1,
+              "evidence_path": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "nex3dc73aa5b2ff"
+                  ],
+                  [
+                    "nex33f6a690e1ee"
+                  ]
+                ]
+              },
+              "elapsed_ms": 0.8730570000068383
+            }
+          },
+          "score": {
+            "correct": true,
+            "required_evidence": true,
+            "passed": true
+          },
+          "script_calls": 7,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "d7ac64c5ca2ca72554a6a57cd2a77c51924ca4de59925f7043931280d29cff49",
+              "response_sha256": "cd358c4307be81b337d5cf030eb4696f4bec7e6ced7818ac6723e9abd96c252e",
+              "output_bytes": 337,
+              "elapsed_ms": 0.10303100000896848
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "adf40b9c7743c3e03b60cba68ca7605f72caf2385aabb0e9f7b44dbc392a5572",
+              "response_sha256": "7ebda77fda644e0f8b567d9d532b1c2cd398f92d8b671be76c21fd105fd0f5d8",
+              "output_bytes": 613,
+              "elapsed_ms": 0.046840999999631094
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "cd4aa697c857a8950fe6300380fd6ad38d66c87c72c94bec4ece2e6b574adeb4",
+              "response_sha256": "07755f55adc6243f940f0eb7c57f14dd449d0e4b86e48f5ff44ce0a9866b7287",
+              "output_bytes": 360,
+              "elapsed_ms": 0.06946700000298733
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "38cd4d3c1a81686465596dbbace3e9ef23e7a78abd49444f31f2e7aae09a53ae",
+              "response_sha256": "36b3fee62175e8c6ad64be085fb1b5b216d23431f706ec7cbc05a307db6c7442",
+              "output_bytes": 704,
+              "elapsed_ms": 0.042245999992474026
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "96fd968d916cacd80fdd676a1ec7b5c6be4647a99fc7b02ced92a5289b56a8fd",
+              "response_sha256": "74684883a32033e0c58bdf510c443799b811ecfa1f1d6297143690d851880473",
+              "output_bytes": 360,
+              "elapsed_ms": 0.06102800000462594
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "19beabe7ab48d94dd460e25542b0ee9fa66d8fd5c0cf3fa4e5cb42935f039af6",
+              "response_sha256": "b53b834bd2547d71a8c34bf9537a0677333139c321a396142b247c5f1d138090",
+              "output_bytes": 670,
+              "elapsed_ms": 0.038005999982715366
+            }
+          ]
+        },
+        "premature": {
+          "result": {
+            "status": "unresolved",
+            "answer": "",
+            "citations": [],
+            "metrics": {
+              "model_calls": 5,
+              "tool_calls": 4,
+              "input_bytes": 22505,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.11597299996424226,
+              "navigation_ms": 0.2564699999823006,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 0,
+              "evidence_path": {
+                "passed": false,
+                "reason": "missing_or_extra_stage"
+              },
+              "elapsed_ms": 0.5717219999894496
+            }
+          },
+          "score": {
+            "correct": false,
+            "required_evidence": false,
+            "passed": false
+          },
+          "script_calls": 5,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "d7ac64c5ca2ca72554a6a57cd2a77c51924ca4de59925f7043931280d29cff49",
+              "response_sha256": "cd358c4307be81b337d5cf030eb4696f4bec7e6ced7818ac6723e9abd96c252e",
+              "output_bytes": 337,
+              "elapsed_ms": 0.09085399997843524
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "adf40b9c7743c3e03b60cba68ca7605f72caf2385aabb0e9f7b44dbc392a5572",
+              "response_sha256": "7ebda77fda644e0f8b567d9d532b1c2cd398f92d8b671be76c21fd105fd0f5d8",
+              "output_bytes": 613,
+              "elapsed_ms": 0.042771000011043725
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "cd4aa697c857a8950fe6300380fd6ad38d66c87c72c94bec4ece2e6b574adeb4",
+              "response_sha256": "07755f55adc6243f940f0eb7c57f14dd449d0e4b86e48f5ff44ce0a9866b7287",
+              "output_bytes": 360,
+              "elapsed_ms": 0.06694300000731346
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "38cd4d3c1a81686465596dbbace3e9ef23e7a78abd49444f31f2e7aae09a53ae",
+              "response_sha256": "36b3fee62175e8c6ad64be085fb1b5b216d23431f706ec7cbc05a307db6c7442",
+              "output_bytes": 704,
+              "elapsed_ms": 0.04039699999225377
+            }
+          ]
+        }
+      },
+      "logical_memory_unchanged": true,
+      "elapsed_ms": 589.5314259999935
+    },
+    {
+      "n": 10000,
+      "case": "alternative",
+      "expected": "Ide8b994829658",
+      "modes": {
+        "complete": {
+          "result": {
+            "status": "citation_checked",
+            "answer": "Ide8b994829658",
+            "citations": [
+              {
+                "observation_id": "structural-event:16b647bfdba1536fb762e26743bdf7e531518375",
+                "quote": "Meu microscópio possui etiqueta Id5a8ba055ffb0."
+              },
+              {
+                "observation_id": "structural-event:4a58d29357daf13273c55c42ebdb86e3d130d51c",
+                "quote": "O microscópio Id5a8ba055ffb0 está instalado no laboratório Id8d7e76e67fcb."
+              },
+              {
+                "observation_id": "structural-event:96d9901f5fb210c8d7a75bb2bd385991f8383140",
+                "quote": "A senha do laboratório Id8d7e76e67fcb é Ide8b994829658."
+              }
+            ],
+            "metrics": {
+              "model_calls": 7,
+              "tool_calls": 6,
+              "input_bytes": 31893,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.1881459999708568,
+              "navigation_ms": 0.4084729999931369,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 1,
+              "evidence_path": {
+                "passed": true,
+                "reason": "structural_path_checked_not_semantic",
+                "bridges": [
+                  [
+                    "id5a8ba055ffb0"
+                  ],
+                  [
+                    "id8d7e76e67fcb"
+                  ]
+                ]
+              },
+              "elapsed_ms": 0.9443369999928564
+            }
+          },
+          "score": {
+            "correct": true,
+            "required_evidence": true,
+            "passed": true
+          },
+          "script_calls": 7,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "071d501802110e6796e365dfbc5150d7aa3bc1eb41fba059cbe4eace23a21ccd",
+              "response_sha256": "96804d538270e702da4c8098125877ac2fe800e60444a7d2d241f327658de4f6",
+              "output_bytes": 339,
+              "elapsed_ms": 0.11717100002783809
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "48c7d521980cbc0b5e657638d886498a6f859271004caeb625309e96fa326f49",
+              "response_sha256": "e6d1198482b0e978a57f81ecbc69891a1011e15db54fc25fbce45583834e7a09",
+              "output_bytes": 613,
+              "elapsed_ms": 0.046339999983047164
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "9f9f652df2e7ad765e32c3eb685e1c02d92d263a9aa1dc89eba4d2bf7929d899",
+              "response_sha256": "70b5746c473687d641e2e5f042889469beb5aa4f1a6b9a9ed459c465ab31694f",
+              "output_bytes": 362,
+              "elapsed_ms": 0.07211100000859005
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "80f6215c8da1605ee3247e47d64be4dec953ede044e1fd00febe42f0855a39c1",
+              "response_sha256": "a07c32b8c175457cd7c9078539c2e068f7e9dc8e7b046d414824e820c3a9f0a7",
+              "output_bytes": 709,
+              "elapsed_ms": 0.04314500000646149
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "d8d3e03eb0827ceac02f1e9ce420707c77ec7950682860f61d7409c392637ac3",
+              "response_sha256": "894892c4ca91e4c3cae42df5637819ef39a03190dc96f46c5c0ef375ab11d707",
+              "output_bytes": 362,
+              "elapsed_ms": 0.06457199998521901
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "8a506b37f5c1da29b9e053f7ccb007af1bf7c3ed7e1465b4a56868180be337dd",
+              "response_sha256": "beddb03d9e473aa7a69b752533311dbde6f9a76634b33b1e7e5ee2ff211301c1",
+              "output_bytes": 669,
+              "elapsed_ms": 0.041516000010233256
+            }
+          ]
+        },
+        "premature": {
+          "result": {
+            "status": "unresolved",
+            "answer": "",
+            "citations": [],
+            "metrics": {
+              "model_calls": 5,
+              "tool_calls": 4,
+              "input_bytes": 22462,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "usage_complete": true,
+              "model_ms": 0.1577689999692211,
+              "navigation_ms": 0.35622100000409773,
+              "operations": [
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                },
+                {
+                  "name": "refine_text",
+                  "status": "ok"
+                },
+                {
+                  "name": "witnesses",
+                  "status": "ok"
+                }
+              ],
+              "duplicate_searches": 0,
+              "no_progress_rounds": 0,
+              "finalization_calls": 0,
+              "evidence_path": {
+                "passed": false,
+                "reason": "missing_or_extra_stage"
+              },
+              "elapsed_ms": 0.7762149999734902
+            }
+          },
+          "score": {
+            "correct": false,
+            "required_evidence": false,
+            "passed": false
+          },
+          "script_calls": 5,
+          "tool_audit": [
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "071d501802110e6796e365dfbc5150d7aa3bc1eb41fba059cbe4eace23a21ccd",
+              "response_sha256": "96804d538270e702da4c8098125877ac2fe800e60444a7d2d241f327658de4f6",
+              "output_bytes": 339,
+              "elapsed_ms": 0.16371499998513173
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "48c7d521980cbc0b5e657638d886498a6f859271004caeb625309e96fa326f49",
+              "response_sha256": "e6d1198482b0e978a57f81ecbc69891a1011e15db54fc25fbce45583834e7a09",
+              "output_bytes": 613,
+              "elapsed_ms": 0.05246599999964019
+            },
+            {
+              "operation": "refine_text",
+              "status": "ok",
+              "request_sha256": "9f9f652df2e7ad765e32c3eb685e1c02d92d263a9aa1dc89eba4d2bf7929d899",
+              "response_sha256": "70b5746c473687d641e2e5f042889469beb5aa4f1a6b9a9ed459c465ab31694f",
+              "output_bytes": 362,
+              "elapsed_ms": 0.07538899998849047
+            },
+            {
+              "operation": "witnesses",
+              "status": "ok",
+              "request_sha256": "80f6215c8da1605ee3247e47d64be4dec953ede044e1fd00febe42f0855a39c1",
+              "response_sha256": "a07c32b8c175457cd7c9078539c2e068f7e9dc8e7b046d414824e820c3a9f0a7",
+              "output_bytes": 709,
+              "elapsed_ms": 0.04614700000615812
+            }
+          ]
+        }
+      },
+      "logical_memory_unchanged": true,
+      "elapsed_ms": 5639.289145999982
+    }
+  ]
+}
