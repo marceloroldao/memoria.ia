@@ -1,0 +1,233 @@
+{
+  "protocol": "mcn-procedure-replay-v1",
+  "training_run": 48721337168,
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 100,
+      "variant": "normal",
+      "result": {
+        "status": "citation_checked",
+        "reason": "exact_template_path_not_semantic",
+        "answer": "Valcfbaab8f0187",
+        "citations": [
+          {
+            "observation_id": "structural-event:719c1c48e79e7687941a8feaaf085e4f22b1ef53",
+            "quote": "Minha antena tem identificação Nex65e2c7e8c66a."
+          },
+          {
+            "observation_id": "structural-event:8de15ca7a53b8afd682214f33fbf1004393393a8",
+            "quote": "A antena Nex65e2c7e8c66a está conectada ao controlador Nex4fde2ac9d3cd."
+          },
+          {
+            "observation_id": "structural-event:684e089d6b8a97beefe00b61ab04850c56a23eca",
+            "quote": "O código do controlador Nex4fde2ac9d3cd é Valcfbaab8f0187."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nex65e2c7e8c66a"
+            ],
+            [
+              "nex4fde2ac9d3cd"
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.62299200001803,
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 1000,
+      "variant": "normal",
+      "result": {
+        "status": "citation_checked",
+        "reason": "exact_template_path_not_semantic",
+        "answer": "Val833805863540",
+        "citations": [
+          {
+            "observation_id": "structural-event:e3ef549f7eadf8e2ebc6b19cbc45832462f84615",
+            "quote": "Minha antena tem identificação Nex48637d816511."
+          },
+          {
+            "observation_id": "structural-event:2bb5702ee4b2063bf7a3fc570004457e52ff1a3c",
+            "quote": "A antena Nex48637d816511 está conectada ao controlador Nex8cbbac76c5ef."
+          },
+          {
+            "observation_id": "structural-event:8a0785d1b8f3ac7d45f4ddffabcb6b3700e72300",
+            "quote": "O código do controlador Nex8cbbac76c5ef é Val833805863540."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nex48637d816511"
+            ],
+            [
+              "nex8cbbac76c5ef"
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5717870000125913,
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 10000,
+      "variant": "normal",
+      "result": {
+        "status": "citation_checked",
+        "reason": "exact_template_path_not_semantic",
+        "answer": "Val93407a6afa8f",
+        "citations": [
+          {
+            "observation_id": "structural-event:5b9581378da824ca2425dbe9a9a40e08fdc8c805",
+            "quote": "Minha antena tem identificação Nex866c7416f432."
+          },
+          {
+            "observation_id": "structural-event:776fc9bd9439a86e4947dbdecb0fd54b5f5b32e2",
+            "quote": "A antena Nex866c7416f432 está conectada ao controlador Nex81feb9e0176a."
+          },
+          {
+            "observation_id": "structural-event:f4f090f68cdad2d1d428beba4c12d8c202a21f4b",
+            "quote": "O código do controlador Nex81feb9e0176a é Val93407a6afa8f."
+          }
+        ],
+        "operations": 6,
+        "witness_reads": 3,
+        "verification": {
+          "passed": true,
+          "reason": "structural_path_checked_not_semantic",
+          "bridges": [
+            [
+              "nex866c7416f432"
+            ],
+            [
+              "nex81feb9e0176a"
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 0.5869960000097763,
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 100,
+      "variant": "missing",
+      "result": {
+        "status": "unresolved",
+        "reason": "missing_template",
+        "answer": "",
+        "citations": [],
+        "operations": 5,
+        "witness_reads": 2
+      },
+      "passed": true,
+      "elapsed_ms": 0.3344040000001769,
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 101,
+      "variant": "conflict",
+      "result": {
+        "status": "conflict",
+        "reason": "competing_paths",
+        "answer": "",
+        "citations": [],
+        "operations": 7,
+        "witness_reads": 4
+      },
+      "passed": true,
+      "elapsed_ms": 0.4766600000039034,
+      "logical_memory_unchanged": true
+    },
+    {
+      "n": 100,
+      "variant": "paraphrase",
+      "result": {
+        "status": "unresolved",
+        "reason": "missing_template",
+        "answer": "",
+        "citations": [],
+        "operations": 5,
+        "witness_reads": 2
+      },
+      "passed": true,
+      "elapsed_ms": 0.33973499998296575,
+      "logical_memory_unchanged": true
+    }
+  ],
+  "program": {
+    "format": "mcn-procedure-v1",
+    "output": "$2",
+    "question_tokens": [
+      "qual",
+      "é",
+      "o",
+      "código",
+      "do",
+      "controlador",
+      "ao",
+      "qual",
+      "minha",
+      "antena",
+      "está",
+      "conectada",
+      "responda",
+      "somente",
+      "o",
+      "código"
+    ],
+    "stages": [
+      "minha antena",
+      "antena conectada",
+      "controlador código"
+    ],
+    "templates": [
+      [
+        "minha",
+        "antena",
+        "tem",
+        "identificação",
+        "$0"
+      ],
+      [
+        "a",
+        "antena",
+        "$0",
+        "está",
+        "conectada",
+        "ao",
+        "controlador",
+        "$1"
+      ],
+      [
+        "o",
+        "código",
+        "do",
+        "controlador",
+        "$1",
+        "é",
+        "$2"
+      ]
+    ]
+  },
+  "receipt": {
+    "backend": "bdr",
+    "state_id": "mcn-procedures-v1:6690552ad0928d0f2137905d15fcd25a5728cf849cf5fda73a05a2f177f62e4c",
+    "sha256": "6690552ad0928d0f2137905d15fcd25a5728cf849cf5fda73a05a2f177f62e4c"
+  },
+  "program_bytes": 435
+}
