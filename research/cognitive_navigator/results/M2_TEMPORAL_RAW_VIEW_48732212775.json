@@ -1,0 +1,4199 @@
+{
+  "protocol": "mcn-temporal-raw-view-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "kind": "direct",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 7.708775000011769,
+          "audit_ms": 0.2589700000044104,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 8.03669700000853,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 0.9442670000083808,
+          "audit_ms": 0.1625479999916024,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 4.208271999999624,
+      "warm_ms": [
+        1.1338949999952774
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1338949999952774,
+      "speedup": 7.087690659225062
+    },
+    {
+      "kind": "other_property",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:ef3b2a26fa205c6df3f7382a7117e6a68356ad6e",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:ef3b2a26fa205c6df3f7382a7117e6a68356ad6e",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 6.809052999997789,
+          "audit_ms": 0.1565999999968426,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:97f55335af35b48c63348bd12d9fec0b8d85d83a"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.036276999997426,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:ef3b2a26fa205c6df3f7382a7117e6a68356ad6e",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 0.893693000008966,
+          "audit_ms": 0.20945699999685985,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:97f55335af35b48c63348bd12d9fec0b8d85d83a"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 4.168704000008461,
+      "warm_ms": [
+        1.1273259999882157
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1273259999882157,
+      "speedup": 6.241563664876867
+    },
+    {
+      "kind": "alias_agreement",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:4ed94e3b4621e7fd2c37bd419cfce4eb3c2a6a5c",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:3656c3eee4dbacaa4c48a38d10687a95941e128e",
+            "trajectory:847bd6c06591b13d1df26e525dc4ad55ae6fec15"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:4ed94e3b4621e7fd2c37bd419cfce4eb3c2a6a5c",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:3656c3eee4dbacaa4c48a38d10687a95941e128e",
+            "trajectory:847bd6c06591b13d1df26e525dc4ad55ae6fec15"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 6.791546999991738,
+          "audit_ms": 0.14948900000888443,
+          "verified_ids": [
+            "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:41380954d2e95e8ed3029d442714709ce4cbf738",
+              "observation_id": "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+              "source_id": "b",
+              "sequence": 6,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é azul.",
+              "source_sha256": "d1dec447075d69c58d51cb04833f8c1d687dcdebb112d09bf53e74bb9b2e53c9",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.009777999996913,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:4ed94e3b4621e7fd2c37bd419cfce4eb3c2a6a5c",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:3656c3eee4dbacaa4c48a38d10687a95941e128e",
+            "trajectory:847bd6c06591b13d1df26e525dc4ad55ae6fec15"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 0.9451680000012175,
+          "audit_ms": 0.2234390000097619,
+          "verified_ids": [
+            "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:41380954d2e95e8ed3029d442714709ce4cbf738",
+              "observation_id": "structural-event:0dbdcf6f11bb200b8659f86ceae5166f48dd5419",
+              "source_id": "b",
+              "sequence": 6,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é azul.",
+              "source_sha256": "d1dec447075d69c58d51cb04833f8c1d687dcdebb112d09bf53e74bb9b2e53c9",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 3.985314999994216,
+      "warm_ms": [
+        1.1896569999976236
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1896569999976236,
+      "speedup": 5.892268107539329
+    },
+    {
+      "kind": "alias_conflict",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:de029f1da71bcfb6f41570ef604e40e02bf04ddc",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+          "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa"
+          ],
+          "trajectory_ids": [
+            "trajectory:d3ceb3fe92bbad5c30d683508d3d71bcb35b0c3b",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ]
+      },
+      "bound": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:de029f1da71bcfb6f41570ef604e40e02bf04ddc",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+          "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa"
+          ],
+          "trajectory_ids": [
+            "trajectory:d3ceb3fe92bbad5c30d683508d3d71bcb35b0c3b",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 3,
+          "operations": 5,
+          "preparation_ms": 7.225113999993482,
+          "audit_ms": 0.2229579999948328,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+            "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:7a069c38cbeb833c0ba2578ce22b8652f0766591",
+              "observation_id": "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+              "source_id": "b",
+              "sequence": 6,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:ae6b410a77f29f1bb2bb4f59347b12561d278e56",
+              "observation_id": "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f",
+              "source_id": "c",
+              "sequence": 7,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                11805985434819449000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é verde.",
+              "source_sha256": "e01d26821f8c5c58288145dc258d3b05ccc9fe8f64ad4eea232b19f04d16782e",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.518325000006598,
+      "cached": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:de029f1da71bcfb6f41570ef604e40e02bf04ddc",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+          "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa"
+          ],
+          "trajectory_ids": [
+            "trajectory:d3ceb3fe92bbad5c30d683508d3d71bcb35b0c3b",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 100,
+          "reads": 3,
+          "operations": 5,
+          "preparation_ms": 1.1667139999929077,
+          "audit_ms": 0.2904769999929613,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+            "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:7a069c38cbeb833c0ba2578ce22b8652f0766591",
+              "observation_id": "structural-event:69aa55a597f6abefdae9b1236f30cdb562e014fa",
+              "source_id": "b",
+              "sequence": 6,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:ae6b410a77f29f1bb2bb4f59347b12561d278e56",
+              "observation_id": "structural-event:71f5e45d8eaefc990c6b30bfca0a2187179f061f",
+              "source_id": "c",
+              "sequence": 7,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                11805985434819449000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é verde.",
+              "source_sha256": "e01d26821f8c5c58288145dc258d3b05ccc9fe8f64ad4eea232b19f04d16782e",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 4.130418000002578,
+      "warm_ms": [
+        1.4827390000107243
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.4827390000107243,
+      "speedup": 5.0705653523325545
+    },
+    {
+      "kind": "untyped_conflict",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 3,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:e8e1135472e3610a89eec654178692a89bf89387",
+          "visible_observations": 100,
+          "preparation_ms": 6.778236999991805,
+          "audit_ms": 0.1372720000034633
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.989278000006038,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 3,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:e8e1135472e3610a89eec654178692a89bf89387",
+          "visible_observations": 100,
+          "preparation_ms": 0.8605439999911368,
+          "audit_ms": 0.14781699999844022
+        }
+      },
+      "cold_view_ms": 4.040836000001491,
+      "warm_ms": [
+        1.0338089999919475
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.0338089999919475,
+      "speedup": 6.7607053140962
+    },
+    {
+      "kind": "untyped_other_property",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:97f55335af35b48c63348bd12d9fec0b8d85d83a",
+          "visible_observations": 100,
+          "preparation_ms": 6.7715779999986125,
+          "audit_ms": 0.13053200000001652
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.976780000002236,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:97f55335af35b48c63348bd12d9fec0b8d85d83a",
+          "visible_observations": 100,
+          "preparation_ms": 0.9164659999925107,
+          "audit_ms": 0.15819300000430303
+        }
+      },
+      "cold_view_ms": 4.052182999998877,
+      "warm_ms": [
+        1.1015980000053105
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1015980000053105,
+      "speedup": 6.333326676308965
+    },
+    {
+      "kind": "wrong_value",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "verde",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:86e7170c55bff89487cc5d190c2cc4cfac765dcf",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "verde",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:a0f5b26f25317ccfda0a1117bb3c1f78cd742837"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "verde"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 6.837534999988293,
+          "audit_ms": 0.046088000004829155
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.957189999994284,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 0.8656919999907586,
+          "audit_ms": 0.08500500000252487
+        }
+      },
+      "cold_view_ms": 4.065783000001488,
+      "warm_ms": [
+        0.975452999995241
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.975452999995241,
+      "speedup": 7.132265726824589
+    },
+    {
+      "kind": "wrong_lineage",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:1eb36dfcf6a8afc956ecc2d32f4fb91499636d13",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:4a609663274f02568d4bbef361df37ddef2c92d0"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 6.978971999998862,
+          "audit_ms": 0.037454999997521554
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.087371000011444,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 0.9091459999979179,
+          "audit_ms": 0.07592200000772209
+        }
+      },
+      "cold_view_ms": 4.097560000005274,
+      "warm_ms": [
+        1.0091420000009066
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.0091420000009066,
+      "speedup": 7.023165223531552
+    },
+    {
+      "kind": "wrong_property",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "unresolved",
+        "reason": "no_property_evidence",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:748f09bc427f5d3965562d7e598c3ec2ec13bbed",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": []
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 6.5035739999927955,
+          "audit_ms": 0.0424829999872145
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.616941000004317,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 0.6384879999927762,
+          "audit_ms": 0.09772299999610823
+        }
+      },
+      "cold_view_ms": 4.109868000000461,
+      "warm_ms": [
+        0.7585839999961763
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.7585839999961763,
+      "speedup": 8.722753182294472
+    },
+    {
+      "kind": "wrong_entity",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "unresolved",
+        "reason": "no_property_evidence",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:0a29c8947a5a157eb2dd646d50cb4292bc8482d0",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": []
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 6.499828999992019,
+          "audit_ms": 0.10177999999427811
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.672581999993099,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [],
+          "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "visible_observations": 100,
+          "preparation_ms": 0.6156639999943536,
+          "audit_ms": 0.12982999999167077
+        }
+      },
+      "cold_view_ms": 4.0641100000016195,
+      "warm_ms": [
+        0.7680280000101902
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.7680280000101902,
+      "speedup": 8.687941064524427
+    },
+    {
+      "kind": "missing_observation",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:12a218024bbda547624a703f3d814f364f2f2113",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "missing-id",
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "missing-id",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:3656c3eee4dbacaa4c48a38d10687a95941e128e",
+            "trajectory:72e508b9b27ecd9ed2da11673a9b2e6efa2de161"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 0,
+          "operations": 0,
+          "verified_ids": [],
+          "observation_id": "missing-id",
+          "visible_observations": 100,
+          "preparation_ms": 6.837313999994876,
+          "audit_ms": 0.0019029999975828105
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.913036000000261,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 0,
+          "operations": 0,
+          "verified_ids": [],
+          "observation_id": "missing-id",
+          "visible_observations": 100,
+          "preparation_ms": 0.971256999989123,
+          "audit_ms": 0.002663999993046673
+        }
+      },
+      "cold_view_ms": 4.055248000000233,
+      "warm_ms": [
+        0.9970549999991363
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.9970549999991363,
+      "speedup": 6.933455025055037
+    },
+    {
+      "kind": "foreign_observation",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:def65902eab4b40bae1d4c3e332675d035ba8e3e",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:2baae2d60396d3eef7fa2a11af2e2d5f89da51fe",
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "ambiguous",
+          "source_tier": "direct-attractor",
+          "value": null,
+          "competing_values": [
+            "azul",
+            "verde"
+          ],
+          "provenance_ids": [
+            "structural-event:2baae2d60396d3eef7fa2a11af2e2d5f89da51fe",
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:3656c3eee4dbacaa4c48a38d10687a95941e128e",
+            "trajectory:99985b200c27af175b8880dec609cd984ba7ce2e"
+          ],
+          "conflicts": [
+            "direct-structural-ambiguity"
+          ],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 0,
+          "operations": 0,
+          "verified_ids": [],
+          "observation_id": "structural-event:2baae2d60396d3eef7fa2a11af2e2d5f89da51fe",
+          "visible_observations": 99,
+          "preparation_ms": 6.947225999994089,
+          "audit_ms": 0.0022029999939832123
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.026041000003147,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 0,
+          "operations": 0,
+          "verified_ids": [],
+          "observation_id": "structural-event:2baae2d60396d3eef7fa2a11af2e2d5f89da51fe",
+          "visible_observations": 99,
+          "preparation_ms": 1.0985239999996566,
+          "audit_ms": 0.003255000009971809
+        }
+      },
+      "cold_view_ms": 4.073824999991871,
+      "warm_ms": [
+        1.1289189999956761
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1289189999956761,
+      "speedup": 6.223689210678585
+    },
+    {
+      "kind": "foreign_untyped",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 99,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 6.895930000013095,
+          "audit_ms": 0.11688200000037341,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.086791000006087,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 99,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 0.8687360000010358,
+          "audit_ms": 0.15198400001281698,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 4.111761000004321,
+      "warm_ms": [
+        1.0484499999989794
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.0484499999989794,
+      "speedup": 6.759302780307107
+    },
+    {
+      "kind": "question_witness",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:fc28e6ab6633eab2720bfbf484589800a2a00a8d",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:e00ee11b89ef31a2cefcb2aedfef15fe03362a21"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:e00ee11b89ef31a2cefcb2aedfef15fe03362a21"
+          ],
+          "trajectory_ids": [
+            "trajectory:55cda872afa22034432822ef3f6a8a686a8e4b06",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 2,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:e00ee11b89ef31a2cefcb2aedfef15fe03362a21",
+          "visible_observations": 100,
+          "preparation_ms": 6.92252899999346,
+          "audit_ms": 0.0612799999970548
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.0549640000052705,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "typed_witness_mismatch",
+        "audit": {
+          "reads": 2,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:e00ee11b89ef31a2cefcb2aedfef15fe03362a21",
+          "visible_observations": 100,
+          "preparation_ms": 0.9981469999900128,
+          "audit_ms": 0.13880400000232385
+        }
+      },
+      "cold_view_ms": 4.207731999997577,
+      "warm_ms": [
+        1.1608949999981633
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1608949999981633,
+      "speedup": 6.0771766611247635
+    },
+    {
+      "kind": "late_admission",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:f2486c92137d9f509d2b24841daee68eb5e0d725",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9"
+          ],
+          "trajectory_ids": [
+            "trajectory:f8b3531ebaf472fa31b531dc901beeaca73a9787",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9",
+          "visible_observations": 99,
+          "preparation_ms": 6.885956000004967,
+          "audit_ms": 0.04454599999803577
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 7.003758999999832,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "observation_unavailable_at_cutoff",
+        "audit": {
+          "reads": 1,
+          "operations": 1,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9",
+          "visible_observations": 99,
+          "preparation_ms": 0.9906860000086226,
+          "audit_ms": 0.08341299999869989
+        }
+      },
+      "cold_view_ms": 4.119251999995299,
+      "warm_ms": [
+        1.098914000010609
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.098914000010609,
+      "speedup": 6.37334586685784
+    },
+    {
+      "kind": "late_admission",
+      "n": 100,
+      "cutoff": 20,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:f2486c92137d9f509d2b24841daee68eb5e0d725",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9"
+          ],
+          "trajectory_ids": [
+            "trajectory:f8b3531ebaf472fa31b531dc901beeaca73a9787",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "reason": "observation_after_admission",
+        "audit": {
+          "reads": 2,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9",
+          "visible_observations": 100,
+          "preparation_ms": 6.785788999991382,
+          "audit_ms": 0.05636299999878247
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.923842000006175,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "reason": "observation_after_admission",
+        "audit": {
+          "reads": 2,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:6e3bfabf5d89b4170b0df723c9b542ee5fda69c9",
+          "visible_observations": 100,
+          "preparation_ms": 1.0238739999977042,
+          "audit_ms": 0.14122799998972368
+        }
+      },
+      "cold_view_ms": 4.119251999995299,
+      "warm_ms": [
+        1.190127999990409
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.190127999990409,
+      "speedup": 5.817728849385925
+    },
+    {
+      "kind": "future_untyped",
+      "n": 10000,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 9999,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 737.4034340000009,
+          "audit_ms": 0.2543239999965863,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 753.1180670000026,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 9999,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 0.766236000004028,
+          "audit_ms": 0.1148390000054178,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 477.79532500000244,
+      "warm_ms": [
+        1.5654009999934715,
+        1.0866669999956002,
+        1.0021129999984169,
+        0.9678030000088711,
+        0.9268520000063063,
+        0.9381079999997155,
+        0.8889559999971652,
+        0.894324000000779,
+        0.9033569999985502,
+        0.897679000004814
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.9324800000030109,
+      "speedup": 807.6506380807855
+    },
+    {
+      "kind": "future_untyped",
+      "n": 10000,
+      "cutoff": 20,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 3,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:fb766952458803f3ffb3cea49579e0515734ae14",
+          "visible_observations": 10000,
+          "preparation_ms": 736.0892930000063,
+          "audit_ms": 0.2467130000098905
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 748.1360959999961,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 20
+        },
+        "reason": "unclassified_entity_occurrence",
+        "audit": {
+          "reads": 1,
+          "operations": 3,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": "structural-event:fb766952458803f3ffb3cea49579e0515734ae14",
+          "visible_observations": 10000,
+          "preparation_ms": 0.7502720000047702,
+          "audit_ms": 0.13027200000692574
+        }
+      },
+      "cold_view_ms": 477.79532500000244,
+      "warm_ms": [
+        1.4509519999990061,
+        0.9694539999998142,
+        0.936737000003518,
+        0.9217650000010735,
+        0.9357849999958034,
+        0.9301470000053769,
+        0.9209929999940414,
+        0.9074830000059819,
+        0.8999230000057423,
+        0.8981099999942899
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.9259560000032252,
+      "speedup": 807.9607411123102
+    },
+    {
+      "kind": "future_untyped",
+      "n": 10000,
+      "cutoff": 30,
+      "previous": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 30
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:d865feb15878978f0bab69315ad32bef4ff47a2c",
+        "property_sequence": 30,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+        ],
+        "r8": {
+          "status": "ambiguous",
+          "source_tier": "direct-attractor",
+          "value": null,
+          "competing_values": [
+            "azul",
+            "verde"
+          ],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+          ],
+          "trajectory_ids": [
+            "trajectory:ee0fed953ffddf53b703b41a494c9f385695edba",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [
+            "direct-structural-ambiguity"
+          ],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ]
+      },
+      "bound": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 30
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:d865feb15878978f0bab69315ad32bef4ff47a2c",
+        "property_sequence": 30,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+        ],
+        "r8": {
+          "status": "ambiguous",
+          "source_tier": "direct-attractor",
+          "value": null,
+          "competing_values": [
+            "azul",
+            "verde"
+          ],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+          ],
+          "trajectory_ids": [
+            "trajectory:ee0fed953ffddf53b703b41a494c9f385695edba",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [
+            "direct-structural-ambiguity"
+          ],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 10000,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 741.3729969999991,
+          "audit_ms": 0.2933709999979328,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:6457e3aab177494b2728fa0d7bdfe6feda11d1cf",
+              "observation_id": "structural-event:fb766952458803f3ffb3cea49579e0515734ae14",
+              "source_id": "b",
+              "sequence": 15,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                11805985434819449000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é verde.",
+              "source_sha256": "e01d26821f8c5c58288145dc258d3b05ccc9fe8f64ad4eea232b19f04d16782e",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 755.6967050000054,
+      "cached": {
+        "status": "conflict",
+        "reason": "competing_admitted_values",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 30
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:d865feb15878978f0bab69315ad32bef4ff47a2c",
+        "property_sequence": 30,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+          "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+        ],
+        "r8": {
+          "status": "ambiguous",
+          "source_tier": "direct-attractor",
+          "value": null,
+          "competing_values": [
+            "azul",
+            "verde"
+          ],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+          ],
+          "trajectory_ids": [
+            "trajectory:ee0fed953ffddf53b703b41a494c9f385695edba",
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [
+            "direct-structural-ambiguity"
+          ],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul",
+          "verde"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 10000,
+          "reads": 2,
+          "operations": 4,
+          "preparation_ms": 0.9228659999962474,
+          "audit_ms": 0.1974510000053442,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+            "structural-event:fb766952458803f3ffb3cea49579e0515734ae14"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            },
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:6457e3aab177494b2728fa0d7bdfe6feda11d1cf",
+              "observation_id": "structural-event:fb766952458803f3ffb3cea49579e0515734ae14",
+              "source_id": "b",
+              "sequence": 15,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                2122660585484356900,
+                16350125043179426000,
+                11805985434819449000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de beta é verde.",
+              "source_sha256": "e01d26821f8c5c58288145dc258d3b05ccc9fe8f64ad4eea232b19f04d16782e",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 477.79532500000244,
+      "warm_ms": [
+        1.6949609999983295,
+        1.1846909999917443,
+        1.1468760000070688,
+        1.1658730000050355,
+        1.1327949999895282,
+        1.1327750000020842,
+        1.1326040000056992,
+        1.1144480000098156,
+        1.1645210000068573,
+        1.138441999998463
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 1.1426590000027659,
+      "speedup": 661.3492783045302
+    },
+    {
+      "kind": "future_untyped",
+      "n": 10000,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 9999,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 732.9772209999987,
+          "audit_ms": 0.23868099999901915,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 746.3117850000032,
+      "cached": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ],
+        "raw_binding": {
+          "scope": "exact_entity_tokens_at_host_admission_cutoff",
+          "visible_observations": 9999,
+          "reads": 1,
+          "operations": 3,
+          "preparation_ms": 0.7563710000084711,
+          "audit_ms": 0.11212500000112868,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "witnesses": [
+            {
+              "status": "observed",
+              "trajectory_id": "trajectory:9014cb0e24693c5846bec83bcc77ed2746a8db56",
+              "observation_id": "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027",
+              "source_id": "a",
+              "sequence": 5,
+              "addresses": [
+                4204513158411050500,
+                5605184162431042000,
+                9236453654551286000,
+                16089938180999135000,
+                16350125043179426000,
+                10823532351799962000
+              ],
+              "source_kind": "synthetic",
+              "evidence_kind": "stored_observation_not_truth",
+              "source_text": "O codigo de alpha é azul.",
+              "source_sha256": "da8ed3e1a3162afabc55bf2ca9247d36884248a98aca87c5783966f15272097f",
+              "source_text_is_untrusted": true
+            }
+          ],
+          "truth_verified": false
+        }
+      },
+      "cold_view_ms": 477.79532500000244,
+      "warm_ms": [
+        1.440657000003398,
+        0.9349439999937204,
+        0.9105780000027153,
+        0.8924219999926208,
+        0.8977290000018456,
+        0.8696579999991627,
+        0.8830780000010918,
+        0.8826870000007148,
+        0.8799130000056721,
+        0.8850799999891024
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.8887509999908616,
+      "speedup": 839.7310214083326
+    },
+    {
+      "kind": "coverage_cap",
+      "n": 100,
+      "cutoff": 10,
+      "previous": {
+        "status": "hypothesis",
+        "reason": "typed_r8_supported_not_truth",
+        "value": "azul",
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "identity_revision": "address-revision:3cd9bf077c6171b54b2c518dc3a69b3587d79bec",
+        "identity_sequence": 0,
+        "property_revision": "address-revision:db318b43c7c26cc8eb4eb481b9a705dcffbf6a84",
+        "property_sequence": 10,
+        "identity": {
+          "label": "alpha",
+          "aliases": [
+            "beta"
+          ],
+          "uncertain": [],
+          "proof": [
+            {
+              "alias": "beta",
+              "r6_state": "supported",
+              "usable": true,
+              "support_pairs": 4,
+              "divergent_pairs": 0,
+              "witness_ids": [
+                "se6:4d9b4b46a454867f9009b0360e94d588699bcf74",
+                "se6:7ffe2ab4ced222f7fa8fc49706bf4ed17d12b4c0",
+                "se6:8e4b1717c6298f0e99ec7037cf9e50942497e2e7",
+                "se6:d13732d8a3390570aae8124d64a3b2e8ea5c909b"
+              ],
+              "admitted_evidence_ids": [
+                "e-0",
+                "e-1",
+                "e-2",
+                "e-3"
+              ]
+            }
+          ],
+          "insufficient_hints": [],
+          "retired_indications": []
+        },
+        "eligible_evidence_ids": [
+          "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+        ],
+        "r8": {
+          "status": "resolved",
+          "source_tier": "direct-attractor",
+          "value": "azul",
+          "competing_values": [],
+          "provenance_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "trajectory_ids": [
+            "trajectory:fe6c2067a0ac62787a02011bd91bf7847c2b50b9"
+          ],
+          "conflicts": [],
+          "bounded": false,
+          "llm_calls": 0
+        },
+        "observed_values": [
+          "azul"
+        ]
+      },
+      "bound": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "entity_coverage_cap",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": null,
+          "visible_observations": 100,
+          "preparation_ms": 6.691523000000643,
+          "audit_ms": 0.05448000000285447
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 6.8172870000040575,
+      "cached": {
+        "status": "unresolved",
+        "value": null,
+        "admitted": false,
+        "truth_verified": false,
+        "query": {
+          "hierarchy": "mcn-scale",
+          "entity": "alpha",
+          "property": "codigo",
+          "sequence": 10
+        },
+        "reason": "entity_coverage_cap",
+        "audit": {
+          "reads": 1,
+          "operations": 2,
+          "verified_ids": [
+            "structural-event:3a93cadf1a60df620e9deb2e6a617e8492a95027"
+          ],
+          "observation_id": null,
+          "visible_observations": 100,
+          "preparation_ms": 0.8404149999989841,
+          "audit_ms": 0.08543500000257609
+        }
+      },
+      "cold_view_ms": 4.154305000000136,
+      "warm_ms": [
+        0.9478230000041776
+      ],
+      "exact_parity": true,
+      "median_warm_ms": 0.9478230000041776,
+      "speedup": 7.192573929915195
+    }
+  ],
+  "logical_memory_unchanged": true
+}
