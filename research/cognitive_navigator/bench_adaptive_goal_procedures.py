@@ -24,7 +24,7 @@ from .scale_m2 import SCOPE
 
 SOURCE=Path(__file__).parent/"results/M3_GOAL_MATCHED_48766951198.json"
 
-def experiment(root,arms,seed,property_name,spoken,n):
+def experiment(root,arms,seed,property_name,spoken,n,*,tool_classes=None):
     a=f"bomba{seed}";b=f"etiqueta{seed}";x=f"modulo{seed}";z=f"quadro{seed}";y=f"valvula{seed}"
     v=f"medida{seed}a";w=f"medida{seed}b";t=f"medida{seed}c"
     s1=seed+9;s2=seed+21;s3=seed+43;s4=seed+72;now=seed+96
@@ -45,7 +45,7 @@ def experiment(root,arms,seed,property_name,spoken,n):
         initial=[ra,rx,rz,rz2,ry];late=initial+[rb]
         for s,rows in ((s1,initial),(s2,initial),(s3,late),(s4,late),(now,late)):p.publish(SCOPE,s,rows)
         resolver=CachedBoundPropertyInference(i,p,raw,IncrementalRawView(raw))
-        def tools():return VocabularyGoalTools(SCOPE,now,i,p,resolver)
+        def tools(name=None):return (tool_classes or {}).get(name,VocabularyGoalTools)(SCOPE,now,i,p,resolver)
         tasks=[
           case("new_history","expanded",f"No estado {s2} da memória, investigue o {spoken} associado a {a}.",[prop(a,property_name,s2,"hypothesis",v)]),
           case("new_comparison","expanded",f"Investigue o {spoken} de {a} primeiro na sequência {s3} e depois na {s2}. Entregue os dois resultados nessa ordem.",[prop(a,property_name,s3,"conflict"),prop(a,property_name,s2,"hypothesis",v)]),
@@ -68,7 +68,7 @@ def experiment(root,arms,seed,property_name,spoken,n):
                 assert score(packets,c["goals"]),c["name"]
             entry={"case":c,"arms":{}}
             for name,fn in arms.items():
-                start=monotonic();out=fn(c["question"],tools());ms=(monotonic()-start)*1000
+                start=monotonic();out=fn(c["question"],tools(name));ms=(monotonic()-start)*1000
                 entry["arms"][name]={**out,**evaluate(out,c["goals"]),"elapsed_ms":ms}
             results.append(entry)
         assert before==(raw.count,raw.commitment,raw.last_sequence,i.journal.index_path.read_bytes(),p.journal.index_path.read_bytes())

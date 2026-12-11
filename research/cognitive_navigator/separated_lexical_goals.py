@@ -4,19 +4,21 @@ A lexical receipt is not a fact or a claim of complete alias vocabulary.
 It allows ONLY an explicitly unresolved property packet, never a value.
 Single trusted session; original guarded router remains the baseline.
 """
+from copy import deepcopy
 from .goal_protocol_v2 import VocabularyGoalTools
 from .goal_procedures import fold,select_name
 from .adaptive_goal_procedures import AdaptiveRouter
 from .property_r8 import token
 from .property_witnesses import matches_assertion
 from .identity_retention import RetainedIdentityRegistry,HistoryLimit
-from .temporal_raw_view import StaleRawView
+from .temporal_raw_view import StaleRawView,stamp
 from .navigator import NavigationLimit
 
 class SeparatedGoalTools(VocabularyGoalTools):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         self._partial={}
+        self._blocked=set()
 
     def _coordinates(self,args):
         entity=token(args["entity"]);s=args["sequence"]
@@ -30,13 +32,17 @@ class SeparatedGoalTools(VocabularyGoalTools):
         return i,view,p,rows
 
     def direct_label(self,args,requested):
+        if not isinstance(args,dict) or set(args)!={"entity","sequence"}:raise ValueError("invalid direct label args")
         e,s=self._coordinates(args);token(requested)
-        if set(args)!={"entity","sequence"}:raise ValueError("invalid direct label args")
+        key=(e,s)
+        self._partial.pop(key,None)
+        self._blocked.add(key)
         def fail(reason):
             self.trace.append({"name":"direct_label_at","args":{**args,"requested":requested},"result":{"status":"unresolved","reason":reason}})
             raise ValueError(reason)
         try:
             self.resolver.view.assert_fresh()
+            raw_stamp=stamp(self.resolver.raw)
             i,view,p,rows=self._states(s);identity=view.resolve(e)
             if not identity["uncertain"]:return fail("direct_lexical_unconfirmed")
             direct=[r for r in rows if r["entity"]==e and fold(r["property"])==fold(requested)]
@@ -70,38 +76,70 @@ class SeparatedGoalTools(VocabularyGoalTools):
                 if not matches_assertion(row,w) or w["sequence"]>p.sequence:return fail("direct_lexical_unconfirmed")
                 verified.add(oid)
             self.resolver.view.assert_fresh()
+            ci,cv,cp,_=self._states(s)
+            if (ci.revision_id,cp.revision_id)!=(i.revision_id,p.revision_id) or stamp(self.resolver.raw)!=raw_stamp or not cv.resolve(e)["uncertain"]:
+                return fail("direct_lexical_unconfirmed")
             label=direct[0]["property"]
             receipt={"status":"direct_typed_label_only","scope":self.hierarchy,"entity":e,"sequence":s,
                 "requested":requested,"property":label,"identity_revision":i.revision_id,"property_revision":p.revision_id,
-                "identity_uncertain":True,"alias_coverage_complete":False,"truth_verified":False,
+                "identity_uncertain":True,"alias_coverage_complete":False,"truth_verified":False,"raw_stamp":list(raw_stamp),
                 "evidence":sorted(evidence,key=lambda x:x["observation_id"])}
-            self._partial[(e,s)]=receipt
-            self.trace.append({"name":"direct_label_at","args":{**args,"requested":requested},"result":receipt})
+            self._partial[key]=deepcopy(receipt)
+            self._blocked.discard(key)
+            self.trace.append({"name":"direct_label_at","args":{**args,"requested":requested},"result":deepcopy(receipt)})
             return label
         except (StaleRawView,HistoryLimit,NavigationLimit,KeyError):
             return fail("direct_lexical_unconfirmed")
 
+    def _check_receipt(self,receipt):
+        e,s=receipt["entity"],receipt["sequence"]
+        self.resolver.view.assert_fresh()
+        if (e,s) in self._blocked or self._partial.get((e,s))!=receipt or receipt["scope"]!=self.hierarchy or list(stamp(self.resolver.raw))!=receipt["raw_stamp"]:
+            raise ValueError("partial_lexical_inference_blocked")
+        i,view,p,_=self._states(s)
+        if (i.revision_id,p.revision_id)!=(receipt["identity_revision"],receipt["property_revision"]) or not view.resolve(e)["uncertain"]:
+            raise ValueError("partial_lexical_inference_blocked")
+
     def call(self,name,args):
         if name!="property_at":return super().call(name,args)
-        e,s=self._coordinates(args);receipt=self._partial.get((e,s))
+        e,s=self._coordinates(args);key=(e,s)
+        if key in self._blocked:raise ValueError("partial_lexical_inference_blocked")
+        receipt=self._partial.get(key)
         if receipt is None:return super().call(name,args)
         if args["property"]!=receipt["property"]:raise ValueError("partial_lexical_inference_blocked")
+        old_handles=set(self.packets)
         try:
-            self.resolver.view.assert_fresh()
-            i,view,p,_=self._states(s)
-            if (i.revision_id,p.revision_id)!=(receipt["identity_revision"],receipt["property_revision"]) or not view.resolve(e)["uncertain"]:
-                raise ValueError("partial_lexical_inference_blocked")
+            self._check_receipt(receipt)
             out=super().call(name,args)
-            self.resolver.view.assert_fresh()
-            # No successful value or conflict may escape this partial path.
+            self._check_receipt(receipt)
             d=out["data"]
             if d.get("status")!="unresolved" or d.get("reason")!="identity_uncertain" or d.get("value") is not None or d.get("witnesses"):
-                self.packets.pop(out["handle"],None)
                 raise ValueError("partial_lexical_inference_blocked")
-            self.packets[out["handle"]]["lexical_binding"]=receipt
-            return {**out,"lexical_binding":receipt}
-        except (StaleRawView,HistoryLimit,NavigationLimit,KeyError):
+            self.packets[out["handle"]]["lexical_binding"]=deepcopy(receipt)
+            return {**out,"lexical_binding":deepcopy(receipt)}
+        except (StaleRawView,HistoryLimit,NavigationLimit,KeyError,ValueError):
+            for h in set(self.packets)-old_handles:self.packets.pop(h)
+            self._blocked.add(key)
+            self._partial.pop(key,None)
             raise ValueError("partial_lexical_inference_blocked")
+
+    def finish(self,handles):
+        packets=super().finish(handles)
+        try:
+            for packet in packets:
+                receipt=packet.get("lexical_binding")
+                if receipt is not None:
+                    self._check_receipt(receipt)
+                    d=packet["data"];a=packet["args"]
+                    if (a["entity"],a["sequence"],a["property"])!=(receipt["entity"],receipt["sequence"],receipt["property"]) or d.get("status")!="unresolved" or d.get("reason")!="identity_uncertain" or d.get("value") is not None or d.get("witnesses"):
+                        raise ValueError("partial_lexical_inference_blocked")
+        except (StaleRawView,HistoryLimit,NavigationLimit,KeyError,ValueError):
+            # Discard entire session on invalid final selection; no reused handles.
+            self.packets.clear()
+            self._blocked.update(self._partial)
+            self._partial.clear()
+            raise ValueError("partial_lexical_inference_blocked")
+        return deepcopy(packets)
 
 class SeparatedRouter(AdaptiveRouter):
     def _discover(self,tools,args,requested):
