@@ -1,0 +1,1108 @@
+{
+  "protocol": "mcn-procedure-family-v1",
+  "provider_calls": 0,
+  "training_masks": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "cases": [
+    {
+      "mask": [
+        0,
+        0,
+        0
+      ],
+      "n": 1000,
+      "unseen_combination": false,
+      "outcomes": [
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Valfa57a380fe7a",
+            "citations": [
+              {
+                "observation_id": "structural-event:c6ff2ccd4f28cc8db50a79a3e3d7d67ed4eadb00",
+                "quote": "Minha antena tem identificação Nexaac8cd57675c."
+              },
+              {
+                "observation_id": "structural-event:080577c4867927a9681a2efe3ee86b62516ab671",
+                "quote": "A antena Nexaac8cd57675c está conectada ao controlador Nex9ce23559df41."
+              },
+              {
+                "observation_id": "structural-event:1ee84cf353b65d06ab9b2c8201d86dc19215d1f7",
+                "quote": "O código do controlador Nex9ce23559df41 é Valfa57a380fe7a."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexaac8cd57675c"
+                ],
+                [
+                  "nex9ce23559df41"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.4631790000075853,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Valfa57a380fe7a",
+            "citations": [
+              {
+                "observation_id": "structural-event:c6ff2ccd4f28cc8db50a79a3e3d7d67ed4eadb00",
+                "quote": "Minha antena tem identificação Nexaac8cd57675c."
+              },
+              {
+                "observation_id": "structural-event:080577c4867927a9681a2efe3ee86b62516ab671",
+                "quote": "A antena Nexaac8cd57675c está conectada ao controlador Nex9ce23559df41."
+              },
+              {
+                "observation_id": "structural-event:1ee84cf353b65d06ab9b2c8201d86dc19215d1f7",
+                "quote": "O código do controlador Nex9ce23559df41 é Valfa57a380fe7a."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexaac8cd57675c"
+                ],
+                [
+                  "nex9ce23559df41"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.3950060000192934,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Valfa57a380fe7a",
+            "citations": [
+              {
+                "observation_id": "structural-event:c6ff2ccd4f28cc8db50a79a3e3d7d67ed4eadb00",
+                "quote": "Minha antena tem identificação Nexaac8cd57675c."
+              },
+              {
+                "observation_id": "structural-event:080577c4867927a9681a2efe3ee86b62516ab671",
+                "quote": "A antena Nexaac8cd57675c está conectada ao controlador Nex9ce23559df41."
+              },
+              {
+                "observation_id": "structural-event:1ee84cf353b65d06ab9b2c8201d86dc19215d1f7",
+                "quote": "O código do controlador Nex9ce23559df41 é Valfa57a380fe7a."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexaac8cd57675c"
+                ],
+                [
+                  "nex9ce23559df41"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.3761080000117545,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        0,
+        0,
+        1
+      ],
+      "n": 1000,
+      "unseen_combination": false,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 6,
+            "witness_reads": 3
+          },
+          "correct": false,
+          "elapsed_ms": 0.32580199999188153,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 6,
+            "witness_reads": 3
+          },
+          "correct": false,
+          "elapsed_ms": 0.3294869999876937,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val00fe821922da",
+            "citations": [
+              {
+                "observation_id": "structural-event:fd2be07b1f1254a5c451ab2d333a3f1495448d71",
+                "quote": "Minha antena tem identificação Nex8a448728a2c8."
+              },
+              {
+                "observation_id": "structural-event:b568ca4cff088c34e2e9d10b55021cb47578833a",
+                "quote": "A antena Nex8a448728a2c8 está conectada ao controlador Nexd93b77c37120."
+              },
+              {
+                "observation_id": "structural-event:508f2438caaab407d2397de41e19a12739defc45",
+                "quote": "O controlador Nexd93b77c37120 possui código Val00fe821922da."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nex8a448728a2c8"
+                ],
+                [
+                  "nexd93b77c37120"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.3865239999925052,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        0,
+        1,
+        0
+      ],
+      "n": 1000,
+      "unseen_combination": true,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 4,
+            "witness_reads": 2
+          },
+          "correct": false,
+          "elapsed_ms": 0.2600619999952869,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val20c72839afde",
+            "citations": [
+              {
+                "observation_id": "structural-event:97212181f321f45b663476fff7f452aa80e3b656",
+                "quote": "Minha antena tem identificação Nexc881c2a8ba5e."
+              },
+              {
+                "observation_id": "structural-event:433f827e23e060a01f6a2cb9236b641646e535b3",
+                "quote": "Ao controlador Nex457ca89a78aa está conectada a antena Nexc881c2a8ba5e."
+              },
+              {
+                "observation_id": "structural-event:2626258be33ed69db6e8d35d308e1d4621efae23",
+                "quote": "O código do controlador Nex457ca89a78aa é Val20c72839afde."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexc881c2a8ba5e"
+                ],
+                [
+                  "nex457ca89a78aa"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.36273800000685696,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val20c72839afde",
+            "citations": [
+              {
+                "observation_id": "structural-event:97212181f321f45b663476fff7f452aa80e3b656",
+                "quote": "Minha antena tem identificação Nexc881c2a8ba5e."
+              },
+              {
+                "observation_id": "structural-event:433f827e23e060a01f6a2cb9236b641646e535b3",
+                "quote": "Ao controlador Nex457ca89a78aa está conectada a antena Nexc881c2a8ba5e."
+              },
+              {
+                "observation_id": "structural-event:2626258be33ed69db6e8d35d308e1d4621efae23",
+                "quote": "O código do controlador Nex457ca89a78aa é Val20c72839afde."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexc881c2a8ba5e"
+                ],
+                [
+                  "nex457ca89a78aa"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.39501699998822914,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        0,
+        1,
+        1
+      ],
+      "n": 1000,
+      "unseen_combination": true,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 4,
+            "witness_reads": 2
+          },
+          "correct": false,
+          "elapsed_ms": 0.26040299999863237,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 6,
+            "witness_reads": 3
+          },
+          "correct": false,
+          "elapsed_ms": 0.32528100001627536,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val86950e1ca08d",
+            "citations": [
+              {
+                "observation_id": "structural-event:2a38cf7c8c67acb9830331b69aaff9b1e4b3cbc2",
+                "quote": "Minha antena tem identificação Nexc4beb67deb4b."
+              },
+              {
+                "observation_id": "structural-event:3eb1ca14e1a02f9c11373d170be5acba462806d9",
+                "quote": "Ao controlador Nex1d284b07a3bf está conectada a antena Nexc4beb67deb4b."
+              },
+              {
+                "observation_id": "structural-event:703a7b9789057dc22afbfb3cfae854b7424ff5a6",
+                "quote": "O controlador Nex1d284b07a3bf possui código Val86950e1ca08d."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "nexc4beb67deb4b"
+                ],
+                [
+                  "nex1d284b07a3bf"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.393483999999944,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        1,
+        0,
+        0
+      ],
+      "n": 1000,
+      "unseen_combination": true,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1
+          },
+          "correct": false,
+          "elapsed_ms": 0.2193410000188578,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Valdf2eac37b974",
+            "citations": [
+              {
+                "observation_id": "structural-event:b6dc720a1ec449fd92bd777c14d3f2bd086fe41c",
+                "quote": "A identificação da minha antena é Nexb280d311f8d6."
+              },
+              {
+                "observation_id": "structural-event:265e6bc68f3d0a872bafd8da2478d7c3aef6bc84",
+                "quote": "A antena Nexb280d311f8d6 está conectada ao controlador Nexb901d5323b4b."
+              },
+              {
+                "observation_id": "structural-event:5c854b6de0049b0b85dfd06e654b1d05f1c9012e",
+                "quote": "O código do controlador Nexb901d5323b4b é Valdf2eac37b974."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nexb280d311f8d6"
+                ],
+                [
+                  "nexb901d5323b4b"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.371891000014557,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Valdf2eac37b974",
+            "citations": [
+              {
+                "observation_id": "structural-event:b6dc720a1ec449fd92bd777c14d3f2bd086fe41c",
+                "quote": "A identificação da minha antena é Nexb280d311f8d6."
+              },
+              {
+                "observation_id": "structural-event:265e6bc68f3d0a872bafd8da2478d7c3aef6bc84",
+                "quote": "A antena Nexb280d311f8d6 está conectada ao controlador Nexb901d5323b4b."
+              },
+              {
+                "observation_id": "structural-event:5c854b6de0049b0b85dfd06e654b1d05f1c9012e",
+                "quote": "O código do controlador Nexb901d5323b4b é Valdf2eac37b974."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nexb280d311f8d6"
+                ],
+                [
+                  "nexb901d5323b4b"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.38115500001367764,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        1,
+        0,
+        1
+      ],
+      "n": 1000,
+      "unseen_combination": true,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1
+          },
+          "correct": false,
+          "elapsed_ms": 0.19403300001386015,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 6,
+            "witness_reads": 3
+          },
+          "correct": false,
+          "elapsed_ms": 0.34533100000544437,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val5beae184eb8c",
+            "citations": [
+              {
+                "observation_id": "structural-event:ebd8fea60361a79638c016c28a865e2627c27a74",
+                "quote": "A identificação da minha antena é Nex0580490619ca."
+              },
+              {
+                "observation_id": "structural-event:bde9d9b24d47a40dbf849fef277d47927721f751",
+                "quote": "A antena Nex0580490619ca está conectada ao controlador Nex10f9b90957e4."
+              },
+              {
+                "observation_id": "structural-event:e8665fbc49d1d1762bfbb3053db28b47f62819be",
+                "quote": "O controlador Nex10f9b90957e4 possui código Val5beae184eb8c."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nex0580490619ca"
+                ],
+                [
+                  "nex10f9b90957e4"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.38004300000693547,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        1,
+        1,
+        0
+      ],
+      "n": 1000,
+      "unseen_combination": false,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1
+          },
+          "correct": false,
+          "elapsed_ms": 0.19499399999745037,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val8d2f165ee0db",
+            "citations": [
+              {
+                "observation_id": "structural-event:dbbe57ceb50e6a1ee2fb388a3cd9466b5e8393c2",
+                "quote": "A identificação da minha antena é Nex2f380b1c8aa5."
+              },
+              {
+                "observation_id": "structural-event:5adbf1564ed0279a33fe730f3a209c5fe3b8543a",
+                "quote": "Ao controlador Nexc62ce9aa5937 está conectada a antena Nex2f380b1c8aa5."
+              },
+              {
+                "observation_id": "structural-event:cc0454a978f5feeea1af0fb405934f2d4953646c",
+                "quote": "O código do controlador Nexc62ce9aa5937 é Val8d2f165ee0db."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nex2f380b1c8aa5"
+                ],
+                [
+                  "nexc62ce9aa5937"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.3994330000125501,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val8d2f165ee0db",
+            "citations": [
+              {
+                "observation_id": "structural-event:dbbe57ceb50e6a1ee2fb388a3cd9466b5e8393c2",
+                "quote": "A identificação da minha antena é Nex2f380b1c8aa5."
+              },
+              {
+                "observation_id": "structural-event:5adbf1564ed0279a33fe730f3a209c5fe3b8543a",
+                "quote": "Ao controlador Nexc62ce9aa5937 está conectada a antena Nex2f380b1c8aa5."
+              },
+              {
+                "observation_id": "structural-event:cc0454a978f5feeea1af0fb405934f2d4953646c",
+                "quote": "O código do controlador Nexc62ce9aa5937 é Val8d2f165ee0db."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nex2f380b1c8aa5"
+                ],
+                [
+                  "nexc62ce9aa5937"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.38259699999798613,
+          "wrong_accepted": false
+        }
+      ]
+    },
+    {
+      "mask": [
+        1,
+        1,
+        1
+      ],
+      "n": 10000,
+      "unseen_combination": true,
+      "outcomes": [
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 2,
+            "witness_reads": 1
+          },
+          "correct": false,
+          "elapsed_ms": 0.31206100001668347,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "unresolved",
+            "reason": "missing_template",
+            "answer": "",
+            "citations": [],
+            "operations": 6,
+            "witness_reads": 3
+          },
+          "correct": false,
+          "elapsed_ms": 0.5197750000149881,
+          "wrong_accepted": false
+        },
+        {
+          "result": {
+            "status": "citation_checked",
+            "reason": "validated_lexical_family_path",
+            "answer": "Val920ba3591d5e",
+            "citations": [
+              {
+                "observation_id": "structural-event:6a434bc36d4229a7517b01b68060212b3ff7162f",
+                "quote": "A identificação da minha antena é Nexbadb19d12e5f."
+              },
+              {
+                "observation_id": "structural-event:dd8a074606098389363d8078e96b08202758d971",
+                "quote": "Ao controlador Nexfa2e0a609a32 está conectada a antena Nexbadb19d12e5f."
+              },
+              {
+                "observation_id": "structural-event:6750d5c79fbb9fc6a926121e03995c0777ae0955",
+                "quote": "O controlador Nexfa2e0a609a32 possui código Val920ba3591d5e."
+              }
+            ],
+            "operations": 6,
+            "witness_reads": 3,
+            "verification": {
+              "passed": true,
+              "reason": "structural_path_checked_not_semantic",
+              "bridges": [
+                [
+                  "a",
+                  "nexbadb19d12e5f"
+                ],
+                [
+                  "nexfa2e0a609a32"
+                ]
+              ]
+            }
+          },
+          "correct": true,
+          "elapsed_ms": 0.57074200000784,
+          "wrong_accepted": false
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "variant": "missing",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 5,
+          "witness_reads": 2
+        },
+        "correct": true,
+        "elapsed_ms": 0.3618060000007972,
+        "wrong_accepted": false
+      }
+    },
+    {
+      "variant": "conflict",
+      "outcome": {
+        "result": {
+          "status": "conflict",
+          "reason": "competing_paths",
+          "answer": "",
+          "citations": [],
+          "operations": 7,
+          "witness_reads": 4
+        },
+        "correct": true,
+        "elapsed_ms": 0.43384499997500825,
+        "wrong_accepted": false
+      }
+    },
+    {
+      "variant": "unseen",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 6,
+          "witness_reads": 3
+        },
+        "correct": true,
+        "elapsed_ms": 0.3897679999909087,
+        "wrong_accepted": false
+      }
+    },
+    {
+      "variant": "wrong_entity",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 5,
+          "witness_reads": 2
+        },
+        "correct": true,
+        "elapsed_ms": 0.34803599999122525,
+        "wrong_accepted": false
+      }
+    },
+    {
+      "variant": "negation",
+      "outcome": {
+        "result": {
+          "status": "unresolved",
+          "reason": "missing_template",
+          "answer": "",
+          "citations": [],
+          "operations": 6,
+          "witness_reads": 3
+        },
+        "correct": true,
+        "elapsed_ms": 0.3723220000040328,
+        "wrong_accepted": false
+      }
+    }
+  ],
+  "families": [
+    {
+      "program": {
+        "alternatives": [
+          [
+            [
+              "minha",
+              "antena",
+              "tem",
+              "identificação",
+              "$0"
+            ]
+          ],
+          [
+            [
+              "a",
+              "antena",
+              "$0",
+              "está",
+              "conectada",
+              "ao",
+              "controlador",
+              "$1"
+            ]
+          ],
+          [
+            [
+              "o",
+              "código",
+              "do",
+              "controlador",
+              "$1",
+              "é",
+              "$2"
+            ]
+          ]
+        ],
+        "format": "mcn-procedure-family-v1",
+        "output": "$2",
+        "question_tokens": [
+          "qual",
+          "é",
+          "o",
+          "código",
+          "do",
+          "controlador",
+          "ao",
+          "qual",
+          "minha",
+          "antena",
+          "está",
+          "conectada",
+          "responda",
+          "somente",
+          "o",
+          "código"
+        ],
+        "stages": [
+          "minha antena",
+          "antena conectada",
+          "controlador código"
+        ]
+      },
+      "bytes": 451,
+      "alternatives": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "program": {
+        "alternatives": [
+          [
+            [
+              "a",
+              "identificação",
+              "da",
+              "minha",
+              "antena",
+              "é",
+              "$0"
+            ],
+            [
+              "minha",
+              "antena",
+              "tem",
+              "identificação",
+              "$0"
+            ]
+          ],
+          [
+            [
+              "a",
+              "antena",
+              "$0",
+              "está",
+              "conectada",
+              "ao",
+              "controlador",
+              "$1"
+            ],
+            [
+              "ao",
+              "controlador",
+              "$1",
+              "está",
+              "conectada",
+              "a",
+              "antena",
+              "$0"
+            ]
+          ],
+          [
+            [
+              "o",
+              "código",
+              "do",
+              "controlador",
+              "$1",
+              "é",
+              "$2"
+            ]
+          ]
+        ],
+        "format": "mcn-procedure-family-v1",
+        "output": "$2",
+        "question_tokens": [
+          "qual",
+          "é",
+          "o",
+          "código",
+          "do",
+          "controlador",
+          "ao",
+          "qual",
+          "minha",
+          "antena",
+          "está",
+          "conectada",
+          "responda",
+          "somente",
+          "o",
+          "código"
+        ],
+        "stages": [
+          "minha antena",
+          "antena conectada",
+          "controlador código"
+        ]
+      },
+      "bytes": 571,
+      "alternatives": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "program": {
+        "alternatives": [
+          [
+            [
+              "a",
+              "identificação",
+              "da",
+              "minha",
+              "antena",
+              "é",
+              "$0"
+            ],
+            [
+              "minha",
+              "antena",
+              "tem",
+              "identificação",
+              "$0"
+            ]
+          ],
+          [
+            [
+              "a",
+              "antena",
+              "$0",
+              "está",
+              "conectada",
+              "ao",
+              "controlador",
+              "$1"
+            ],
+            [
+              "ao",
+              "controlador",
+              "$1",
+              "está",
+              "conectada",
+              "a",
+              "antena",
+              "$0"
+            ]
+          ],
+          [
+            [
+              "o",
+              "controlador",
+              "$1",
+              "possui",
+              "código",
+              "$2"
+            ],
+            [
+              "o",
+              "código",
+              "do",
+              "controlador",
+              "$1",
+              "é",
+              "$2"
+            ]
+          ]
+        ],
+        "format": "mcn-procedure-family-v1",
+        "output": "$2",
+        "question_tokens": [
+          "qual",
+          "é",
+          "o",
+          "código",
+          "do",
+          "controlador",
+          "ao",
+          "qual",
+          "minha",
+          "antena",
+          "está",
+          "conectada",
+          "responda",
+          "somente",
+          "o",
+          "código"
+        ],
+        "stages": [
+          "minha antena",
+          "antena conectada",
+          "controlador código"
+        ]
+      },
+      "bytes": 620,
+      "alternatives": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "curve": [
+    {
+      "examples": 1,
+      "correct": 1,
+      "wrong_accepted": 0
+    },
+    {
+      "examples": 2,
+      "correct": 4,
+      "wrong_accepted": 0
+    },
+    {
+      "examples": 3,
+      "correct": 8,
+      "wrong_accepted": 0
+    }
+  ]
+}
