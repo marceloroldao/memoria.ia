@@ -66,40 +66,46 @@ def _canonical(text: str) -> str:
 
 
 def _registration_reason(question, sessions, turns, tokenize, normalize):
-    """Build a proof check for complete questions in this diagnostic grammar."""
+    """Return the proof check and whether multiple event mentions fit the request."""
     asked = _WHY_REGISTRATION.fullmatch(question.strip())
     if not asked:
-        return None
+        return None, False
     subject = _canonical(asked["speaker"])
     topic = _canonical(asked["topic"])
     activity = asked["object"].casefold()
-    bounded_topic = bool(normalize(topic)) and not _TOPIC_BOUNDARY.search(topic)
+    candidates = []
+    if normalize(topic) and not _TOPIC_BOUNDARY.search(topic):
+        # Count events before looking for a motive. A partially supported
+        # event can still be the referent intended by the question.
+        for si, phrases in enumerate(sessions):
+            for pi, event in enumerate(phrases):
+                turn = turns[si][event["turno"]]
+                if _canonical(turn["speaker"]) != subject or any(mark in turn["text"] for mark in _QUOTES):
+                    continue
+                stated = _INLINE_PURPOSE.fullmatch(event["texto"]) or _REGISTRATION.fullmatch(event["texto"])
+                if stated and (stated["object"].casefold(), _canonical(stated["topic"])) == (activity, topic):
+                    candidates.append((si, pi, stated, turn["speaker"]))
 
     def has_motive(text):
         return len(normalize(text)) >= 2 and not _MOTIVE_CONTRAST.search(text)
 
     def reason_phrase(triple):
-        si, pi = triple["session"], triple["phrase"]
-        phrases = sessions[si]
-        event = phrases[pi]
-        turn = turns[si][event["turno"]]
-        if (not bounded_topic or _canonical(turn["speaker"]) != subject
-                or triple["s"] != tokenize(turn["speaker"])
-                or triple["polarity"] != "affirmative" or any(mark in turn["text"] for mark in _QUOTES)):
+        if len(candidates) != 1:
             return None
-        for pattern in (_INLINE_PURPOSE, _REGISTRATION):
-            stated = pattern.fullmatch(event["texto"])
-            if not stated or (stated["object"].casefold(), _canonical(stated["topic"])) != (activity, topic):
-                continue
-            if pattern is _INLINE_PURPOSE:
-                return pi if has_motive(stated["motive"]) else None
-            if pi + 1 < len(phrases) and phrases[pi + 1]["turno"] == event["turno"]:
-                link = _LINKED_PURPOSE.fullmatch(phrases[pi + 1]["texto"])
-                if link and has_motive(link["motive"]):
-                    return pi + 1
+        si, pi, stated, speaker = candidates[0]
+        if ((triple["session"], triple["phrase"]) != (si, pi)
+                or triple["s"] != tokenize(speaker) or triple["polarity"] != "affirmative"):
+            return None
+        if stated.re is _INLINE_PURPOSE:
+            return pi if has_motive(stated["motive"]) else None
+        phrases = sessions[si]
+        if pi + 1 < len(phrases) and phrases[pi + 1]["turno"] == phrases[pi]["turno"]:
+            link = _LINKED_PURPOSE.fullmatch(phrases[pi + 1]["texto"])
+            if link and has_motive(link["motive"]):
+                return pi + 1
         return None
 
-    return reason_phrase
+    return reason_phrase, len(candidates) > 1
 
 
 def _include_reason_witness(result, sessions, reason_phrase):
@@ -217,7 +223,8 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
     data_hashes = {}
     original_coreference = worker.resolve_pronouns_in_triples
     original_match = assembly.match_triple
-    constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0)
+    constraint_counts = Counter(topic=0, reason=0, both=0, registration_reason=0,
+                                ambiguous_registration=0)
     linked_witnesses = 0
 
     @lru_cache(maxsize=32768)
@@ -256,7 +263,9 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                                           common.tokenize, normalize)
                 for key in keys
             }
-            constraint_counts["registration_reason"] += sum(check is not None for check in registration_checks.values())
+            for check, ambiguous in registration_checks.values():
+                constraint_counts["registration_reason"] += check is not None
+                constraint_counts["ambiguous_registration"] += ambiguous
             for topic, reason in constraints.values():
                 constraint_counts["topic"] += bool(topic)
                 constraint_counts["reason"] += reason
@@ -281,7 +290,7 @@ def evaluate(lab: Path, dataset: Path, *, question_constraints: bool = False) ->
                     guard = nullcontext()
                     reason_phrase = None
                     if arm == _LINKED_REASON_ARM:
-                        reason_phrase = registration_checks[key]
+                        reason_phrase, _ = registration_checks[key]
                         if reason_phrase is None:
                             outputs[arm][key] = outputs["keep_topic_and_reason"][key]
                             continue

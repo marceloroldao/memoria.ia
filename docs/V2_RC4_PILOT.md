@@ -304,6 +304,37 @@ answerable abstentions and 0/82 labelled unanswerable emissions. The
 The synthetic controls establish the selected cases' semantic findings.
 Pilot entailment and answer correctness remain unadjudicated.
 
+### Competing event references
+
+At `de96223` the frozen worker returned a cause in two new agent-authored
+controls even though the question could refer to either of two matching
+registration mentions. One history gave both mentions different motives.
+In the other history only one mention supplied a motive. A matching
+motive establishes support for the associated event. Event identity still
+requires its own evidence.
+
+The diagnostic now checks all sessions for first-person event mentions
+matching the named speaker, activity type, and complete topic before
+testing any motive. It abstains when multiple mentions fit. Both controls
+now return empty context. Matching requires all three fields. Tests
+cover partial matches with a different activity type, topic, or recorded
+speaker, as well as matching mentions across sessions. Selection of a unique event continues to cite the original
+utterances and requires the existing predicate and role check.
+
+A repeated account of one event can cause a conservative abstention.
+One control records this limitation. Resolving identity between
+retellings requires evidence beyond this diagnostic grammar. The new counts describe controlled semantic errors.
+A labelled pilot turn remains a measure of evidence retrieval.
+
+Two fresh LoCoMo replays agreed byte for byte. Among the 357 questions,
+2 matched the registration question form and 0 triggered the ambiguity
+check. All arm metrics and evidence digests agreed with the preceding
+commit. The linked-reason arm recovered 6/275 labelled turns versus
+1/275 for the frozen baseline, with 260/275 abstentions on labelled
+answerable questions and 0/82 emissions on labelled unanswerable
+questions. All 407 frozen Phase A rows and contexts also reproduced
+byte for byte.
+
 The four-arm experiment requires a fixed verifier, the same 60
 stratified questions in all arms, requests captured before premises, and an
 identified human annotator. Keep automated annotations identified as such.

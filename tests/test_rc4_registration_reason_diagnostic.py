@@ -28,7 +28,8 @@ def reason_check(diagnostic, question, phrases, speakers):
     turns = [[{"speaker": speaker, "text": " ".join(
         phrase["texto"] for phrase in phrases if phrase["turno"] == i
     )} for i, speaker in enumerate(speakers)]]
-    return diagnostic._registration_reason(question, [phrases], turns, tokenize, tokenize)
+    check, _ = diagnostic._registration_reason(question, [phrases], turns, tokenize, tokenize)
+    return check
 
 
 @pytest.mark.parametrize(
@@ -112,6 +113,29 @@ def test_original_role_gate_and_two_raw_witnesses(diagnostic):
     ]
 
 
+@pytest.mark.parametrize("speaker, expected", [("Iris", None), ("Irene", 1)])
+def test_event_identity_across_sessions(diagnostic, speaker, expected):
+    complete = "I enrolled for a course about solar cells. " + REASON
+    turns = [[{"speaker": "Iris", "text": complete}],
+             [{"speaker": speaker, "text": EVENT}]]
+    sessions = [
+        [{"texto": EVENT, "turno": 0}, {"texto": REASON, "turno": 0}],
+        [{"texto": EVENT, "turno": 0}],
+    ]
+    check, ambiguous = diagnostic._registration_reason(QUESTION, sessions, turns, tokenize, tokenize)
+    assert ambiguous == (speaker == "Iris")
+    assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) == expected
+
+
+def test_repeated_mentions_needing_coreference_abstain(diagnostic):
+    # These are two retellings of one event in the fixture. The text alone
+    # does not establish that identity, so the diagnostic also abstains here.
+    phrases = [{"texto": text, "turno": turn}
+               for turn in range(2) for text in (EVENT, REASON)]
+    check = reason_check(diagnostic, QUESTION, phrases, ["Iris", "Iris"])
+    assert check({"session": 0, "phrase": 0, "s": ["iris"], "polarity": "affirmative"}) is None
+
+
 @pytest.mark.parametrize(
     ("turns_text", "linked", "expected"),
     [
@@ -121,6 +145,21 @@ def test_original_role_gate_and_two_raw_witnesses(diagnostic):
         (["I signed up for a course about solar cells. I hoped to study panel efficiency."], True, []),
         (["I signed up for a course about solar cells. "
           "I did so to study panel efficiency but that was a cover story."], True, []),
+        pytest.param(
+            ["I signed up for a course about solar cells. " + REASON,
+             "I signed up for a course regarding solar cells. That was because I needed lab credit."],
+            True, [], id="two-same-topic-events-with-different-motives",
+        ),
+        pytest.param(
+            ["I enrolled for a course about solar cells.",
+             "I signed up for a course regarding solar cells. " + REASON],
+            True, [], id="second-plausible-event-without-a-motive",
+        ),
+        pytest.param(
+            ["I signed up for a workshop about solar cells. That was because I wanted lab credit.",
+             "I signed up for a course concerning solar cells. " + REASON],
+            True, [2, 3], id="same-topic-different-event-object",
+        ),
         (["I signed up for a course about wind turbines. I did so to test generators.",
           "I signed up for a course regarding solar cells. "
           "By doing so, I hoped to study panel efficiency."], True, [2, 3]),
@@ -145,7 +184,7 @@ def test_frozen_worker_with_synthetic_turns(diagnostic, monkeypatch, turns_text,
     sessions = [worker.sessions_from_turns(turns[0])]
     question = "Why did Iris sign up for the course concerning solar cells?"
     request = {"relation": {"S": ["Iris"], "P": "sign up", "O": ["course"]}}
-    check = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
+    check, _ = diagnostic._registration_reason(question, sessions, turns, common.tokenize, normalize)
 
     original_resolver = worker.resolve_pronouns_in_triples
 
