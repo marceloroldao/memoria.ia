@@ -1,0 +1,166 @@
+{
+  "protocol": "mcn-bdr-session-v1",
+  "seed": 20261211,
+  "provider_calls": 0,
+  "cases": [
+    {
+      "n": 30,
+      "per_record": {
+        "elapsed_ms": 304.409143,
+        "reopen_ms": 15.077618,
+        "python_index_fsync_ms": 7.484822,
+        "python_index_fsync_count": 30,
+        "payload_bytes": 20350,
+        "envelope_digest": "4df4fbb8808e438a7cd198dce75586adccb6f3efc08faae14db5d61c25ddd759",
+        "index_digest": "c14c2b0b1606225b468c3209756266cfdc30b693bae15c084f7ec92f27d3fbe1",
+        "logical_file_bytes": 5389988,
+        "allocated_file_bytes": 5394432,
+        "counts": {
+          "open": 30,
+          "lookup": 30,
+          "add_durable": 30,
+          "close": 30
+        },
+        "times_ms": {
+          "open": 193.072068,
+          "lookup": 0.149236,
+          "add_durable": 66.767098,
+          "close": 29.384331
+        },
+        "trajectory_digest": "90017a016b271cc8ccb9ca85f62407a13db413ecccc98467887d94c3e667b949"
+      },
+      "reused": {
+        "elapsed_ms": 47.188175,
+        "reopen_ms": 14.399355,
+        "python_index_fsync_ms": 6.965006,
+        "python_index_fsync_count": 30,
+        "payload_bytes": 20350,
+        "envelope_digest": "4df4fbb8808e438a7cd198dce75586adccb6f3efc08faae14db5d61c25ddd759",
+        "index_digest": "c14c2b0b1606225b468c3209756266cfdc30b693bae15c084f7ec92f27d3fbe1",
+        "logical_file_bytes": 5389988,
+        "allocated_file_bytes": 5394432,
+        "counts": {
+          "open": 1,
+          "lookup": 30,
+          "add_durable": 30,
+          "close": 1
+        },
+        "times_ms": {
+          "open": 0.110046,
+          "lookup": 0.087272,
+          "add_durable": 34.365878,
+          "close": 2.45907
+        },
+        "trajectory_digest": "90017a016b271cc8ccb9ca85f62407a13db413ecccc98467887d94c3e667b949"
+      },
+      "exact_parity": true,
+      "speedup": 6.450962407425164
+    },
+    {
+      "n": 100,
+      "reused": {
+        "elapsed_ms": 195.49087,
+        "reopen_ms": 64.37833,
+        "python_index_fsync_ms": 23.014758,
+        "python_index_fsync_count": 100,
+        "payload_bytes": 68637,
+        "envelope_digest": "eee0635378af0726b230c968fda50e9f5324c5ceb5c73fda73478ec1f30ab33b",
+        "index_digest": "5ea7cfc01aca458fd26608d1d2bd793a15607c877c8e803f3bb5417b13b809b7",
+        "logical_file_bytes": 17987412,
+        "allocated_file_bytes": 17993728,
+        "counts": {
+          "open": 1,
+          "lookup": 100,
+          "add_durable": 100,
+          "close": 1
+        },
+        "times_ms": {
+          "open": 0.085769,
+          "lookup": 0.311388,
+          "add_durable": 151.155139,
+          "close": 10.384007
+        },
+        "trajectory_digest": "dd7e3599a70de1247cf3666c4635836f6726a6f5463ddce09600f3ef346724d0"
+      },
+      "per_record": {
+        "elapsed_ms": 2913.339615,
+        "reopen_ms": 59.179095,
+        "python_index_fsync_ms": 118.806557,
+        "python_index_fsync_count": 100,
+        "payload_bytes": 68637,
+        "envelope_digest": "eee0635378af0726b230c968fda50e9f5324c5ceb5c73fda73478ec1f30ab33b",
+        "index_digest": "5ea7cfc01aca458fd26608d1d2bd793a15607c877c8e803f3bb5417b13b809b7",
+        "logical_file_bytes": 17987412,
+        "allocated_file_bytes": 17997824,
+        "counts": {
+          "open": 100,
+          "lookup": 100,
+          "add_durable": 100,
+          "close": 100
+        },
+        "times_ms": {
+          "open": 2086.321209,
+          "lookup": 0.750254,
+          "add_durable": 245.900731,
+          "close": 429.358691
+        },
+        "trajectory_digest": "dd7e3599a70de1247cf3666c4635836f6726a6f5463ddce09600f3ef346724d0"
+      },
+      "exact_parity": true,
+      "speedup": 14.902688882606128
+    },
+    {
+      "n": 200,
+      "per_record": {
+        "elapsed_ms": 12067.476445,
+        "reopen_ms": 132.796342,
+        "python_index_fsync_ms": 191.215895,
+        "python_index_fsync_count": 200,
+        "payload_bytes": 137793,
+        "envelope_digest": "53a6e1ab6e6906c29db4ba5edb23ffbabd2556817d1e7fac54ffb01a3af0b9b3",
+        "index_digest": "ea9f0c04883b7997270d644da2a561b12419bbfb0ac35c8758be0ffa455fe260",
+        "logical_file_bytes": 35999278,
+        "allocated_file_bytes": 36007936,
+        "counts": {
+          "open": 200,
+          "lookup": 200,
+          "add_durable": 200,
+          "close": 200
+        },
+        "times_ms": {
+          "open": 9558.637389,
+          "lookup": 1.752595,
+          "add_durable": 457.666224,
+          "close": 1787.959371
+        },
+        "trajectory_digest": "d12b2002e7f5be86161c41f3173a6ca9103af7efa7fd447c5f0dfb914e5282de"
+      },
+      "reused": {
+        "elapsed_ms": 367.142505,
+        "reopen_ms": 130.733083,
+        "python_index_fsync_ms": 64.204964,
+        "python_index_fsync_count": 200,
+        "payload_bytes": 137793,
+        "envelope_digest": "53a6e1ab6e6906c29db4ba5edb23ffbabd2556817d1e7fac54ffb01a3af0b9b3",
+        "index_digest": "ea9f0c04883b7997270d644da2a561b12419bbfb0ac35c8758be0ffa455fe260",
+        "logical_file_bytes": 35999278,
+        "allocated_file_bytes": 36003840,
+        "counts": {
+          "open": 1,
+          "lookup": 200,
+          "add_durable": 200,
+          "close": 1
+        },
+        "times_ms": {
+          "open": 0.109115,
+          "lookup": 0.596508,
+          "add_durable": 259.369402,
+          "close": 23.039421
+        },
+        "trajectory_digest": "d12b2002e7f5be86161c41f3173a6ca9103af7efa7fd447c5f0dfb914e5282de"
+      },
+      "exact_parity": true,
+      "speedup": 32.86864441097606
+    }
+  ]
+}
