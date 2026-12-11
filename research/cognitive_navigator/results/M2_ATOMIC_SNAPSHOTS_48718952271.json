@@ -1,0 +1,77 @@
+{
+  "protocol": "mcn-atomic-snapshots-v1",
+  "provider_calls": 0,
+  "seed": 20261211,
+  "cases": [
+    {
+      "n": 1000,
+      "raw": {
+        "ingest_ms": 349.979545,
+        "reopen_read_ms": 44.490654,
+        "payload_bytes": 691150,
+        "logical_file_bytes": 711859,
+        "allocated_file_bytes": 716800
+      },
+      "trajectory": {
+        "build_ms": 56.616288,
+        "reopen_ms": 15.040618,
+        "payload_bytes": 397075,
+        "sha256": "0f245d9ae97b30822fecaab7c6b6ef392938307045ffabb7477699c0a543cd80",
+        "logical_file_bytes": 86335,
+        "allocated_file_bytes": 90112
+      },
+      "postings": {
+        "build_ms": 14.645573,
+        "reopen_ms": 9.742851,
+        "payload_bytes": 84954,
+        "logical_file_bytes": 34101,
+        "allocated_file_bytes": 40960
+      },
+      "parity": true,
+      "total_allocated_bytes": 847872,
+      "legacy_derived": {
+        "trajectory": {
+          "build_ms": 1738.336831,
+          "reopen_ms": 491.627896,
+          "logical_file_bytes": 113132464,
+          "allocated_file_bytes": 113139712
+        },
+        "postings": {
+          "build_ms": 269.174206,
+          "reopen_ms": 104.536189,
+          "payload_bytes": 84954,
+          "logical_file_bytes": 23246440,
+          "allocated_file_bytes": 23252992
+        },
+        "total_allocated_bytes": 137109504
+      }
+    },
+    {
+      "n": 10000,
+      "raw": {
+        "ingest_ms": 3066.98163,
+        "reopen_read_ms": 360.886701,
+        "payload_bytes": 6934301,
+        "logical_file_bytes": 7135095,
+        "allocated_file_bytes": 7135232
+      },
+      "trajectory": {
+        "build_ms": 583.13461,
+        "reopen_ms": 193.512824,
+        "payload_bytes": 3980961,
+        "sha256": "27b3e6f2fb85557bd887aa57634b7de05c2d4248359d67ad1659549107d39d81",
+        "logical_file_bytes": 848808,
+        "allocated_file_bytes": 856064
+      },
+      "postings": {
+        "build_ms": 220.767222,
+        "reopen_ms": 132.411973,
+        "payload_bytes": 920041,
+        "logical_file_bytes": 397681,
+        "allocated_file_bytes": 405504
+      },
+      "parity": true,
+      "total_allocated_bytes": 8396800
+    }
+  ]
+}
