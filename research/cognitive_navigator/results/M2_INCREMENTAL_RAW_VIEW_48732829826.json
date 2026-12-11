@@ -1,0 +1,375 @@
+{
+  "protocol": "mcn-incremental-raw-view-v1",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "initial_n": 100,
+      "batches": [
+        {
+          "batch": 1,
+          "n": 101,
+          "incremental_ms": 0.40996200002041405,
+          "rebuild_ms": 14.127810999980284,
+          "speedup": 34.46126957931903,
+          "delta": {
+            "added": 1,
+            "raw_reads": 1,
+            "affected_scopes": 1
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.2716250000105447
+            },
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "warm_ms": 1.6431469999815818
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.5829250000081174
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.6147839999973712
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 10,
+          "n": 111,
+          "incremental_ms": 1.3046969999948033,
+          "rebuild_ms": 11.176460999990923,
+          "speedup": 8.566326894317562,
+          "delta": {
+            "added": 10,
+            "raw_reads": 10,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.24744999998915773
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.2441140000021278
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.284349000002294
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.2480519999940043
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 100,
+          "n": 211,
+          "incremental_ms": 6.869177999988096,
+          "rebuild_ms": 13.113804999989043,
+          "speedup": 1.9090792231634945,
+          "delta": {
+            "added": 100,
+            "raw_reads": 100,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.18690699999979188
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.011320999992904
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9699850000117749
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9624600000108785
+            }
+          ],
+          "exact_index_parity": true
+        }
+      ],
+      "initial_build_ms": 9.053982000011729
+    },
+    {
+      "initial_n": 1000,
+      "batches": [
+        {
+          "batch": 1,
+          "n": 1001,
+          "incremental_ms": 0.6794139999897197,
+          "rebuild_ms": 71.35386500002028,
+          "speedup": 105.0226592344284,
+          "delta": {
+            "added": 1,
+            "raw_reads": 1,
+            "affected_scopes": 1
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.2027769999983775
+            },
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "warm_ms": 1.0040379999907145
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9586529999978666
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9544760000039787
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 10,
+          "n": 1011,
+          "incremental_ms": 1.5443519999962518,
+          "rebuild_ms": 61.869139000009454,
+          "speedup": 40.061552677213236,
+          "delta": {
+            "added": 10,
+            "raw_reads": 10,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.18945200000075602
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.027740999973048
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9829480000007607
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9460800000056224
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 100,
+          "n": 1111,
+          "incremental_ms": 10.988806000000295,
+          "rebuild_ms": 69.14518199999975,
+          "speedup": 6.292328939103839,
+          "delta": {
+            "added": 100,
+            "raw_reads": 100,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.19653599997582205
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9906729999897834
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9856839999997646
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.0094780000144965
+            }
+          ],
+          "exact_index_parity": true
+        }
+      ],
+      "initial_build_ms": 60.200986000012335
+    },
+    {
+      "initial_n": 10000,
+      "batches": [
+        {
+          "batch": 1,
+          "n": 10001,
+          "incremental_ms": 5.5659460000185845,
+          "rebuild_ms": 624.0131130000179,
+          "speedup": 112.1126782397699,
+          "delta": {
+            "added": 1,
+            "raw_reads": 1,
+            "affected_scopes": 1
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.36195300000940733
+            },
+            {
+              "cutoff": 10,
+              "status": "hypothesis",
+              "reason": "typed_r8_supported_not_truth",
+              "warm_ms": 1.0395939999909842
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9118469999975787
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.8979810000084854
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 10,
+          "n": 10011,
+          "incremental_ms": 9.30692599999361,
+          "rebuild_ms": 617.3519890000136,
+          "speedup": 66.332534394325,
+          "delta": {
+            "added": 10,
+            "raw_reads": 10,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.3730239999981677
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.0724459999948976
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9252110000090852
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9014870000214614
+            }
+          ],
+          "exact_index_parity": true
+        },
+        {
+          "batch": 100,
+          "n": 10111,
+          "incremental_ms": 16.597071000006736,
+          "rebuild_ms": 634.2958650000128,
+          "speedup": 38.21733756514962,
+          "delta": {
+            "added": 100,
+            "raw_reads": 100,
+            "affected_scopes": 2
+          },
+          "checks": [
+            {
+              "cutoff": 4,
+              "status": "unresolved",
+              "reason": "revision_unavailable",
+              "warm_ms": 0.38790199999994
+            },
+            {
+              "cutoff": 10,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 1.0848379999970348
+            },
+            {
+              "cutoff": 20,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.9354300000268267
+            },
+            {
+              "cutoff": 100,
+              "status": "unresolved",
+              "reason": "unclassified_entity_occurrence",
+              "warm_ms": 0.922976999987668
+            }
+          ],
+          "exact_index_parity": true
+        }
+      ],
+      "initial_build_ms": 618.4555019999891
+    }
+  ]
+}
