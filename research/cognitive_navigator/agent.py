@@ -27,6 +27,20 @@ Candidate order is structural overlap, not truth. Read competing evidence; never
 When a search misses, try an alternate single word. If genuinely no evidence, abstain.
 """
 
+TEMPORAL_GUIDANCE = """
+Temporal investigation: the stable state address is the canonical token address of the
+named entity in this experiment. Use locate_text with its exact single-word name,
+then copy query_addresses[0] into temporal({"address":...,"operation":...}).
+Keep decimal-string addresses exact. Choose current for latest admitted state,
+previous for immediately preceding revision, change for the transition from previous
+to current, history for full admitted history. Do not infer revision order from raw
+source text or its ingestion sequence. Temporal context contains revision ID, payload
+addresses and supporting trajectory_ids/provenance_ids. To read the source values,
+call witnesses with those trajectory_ids. For change, use removed/added addresses
+and the before/after revisions and cite both sources. Report only admitted states,
+not world truth. If no state is resolved, abstain.
+"""
+
 @dataclass(frozen=True)
 class ModelReply:
     text: str
@@ -38,7 +52,7 @@ def _result(status, *, metrics, answer="", citations=()):
 
 def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
               max_input_bytes=12000, max_total_input_bytes=80000,
-              max_tokens=24000, max_seconds=110, guided=False, reserve_final=False):
+              max_tokens=24000, max_seconds=110, guided=False, reserve_final=False, temporal_mode=False):
     if not isinstance(question,str) or not 0 < len(question.encode("utf-8")) <= 2048:
         raise ValueError("invalid question")
     if not 1 <= max_rounds <= 8 or not 1 <= max_calls <= 32:
@@ -47,7 +61,8 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
     transcript, delivered = [], {}
     pending, read_ids, seen_searches = {}, set(), set()
     stagnant = 0
-    instructions = INSTRUCTIONS + (GUIDANCE if guided else '')
+    temporal_packets = {}
+    instructions = INSTRUCTIONS + (GUIDANCE if guided else '') + (TEMPORAL_GUIDANCE if temporal_mode else '')
     metrics = {"model_calls":0,"tool_calls":0,"input_bytes":0,"input_tokens":0,
                "output_tokens":0,"usage_complete":True,"model_ms":0.0,"navigation_ms":0.0,
                "operations":[]}
@@ -72,6 +87,9 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
         else:
             state = {"question":question,"tool_history":transcript}
         active_instructions = instructions if not final_only else INSTRUCTIONS + "\nFINAL ONLY: No more tools are available. Return a final object based only on supplied witnesses. If insufficient, abstain. Cite exact quotations and IDs. Do not invent."
+        if final_only and temporal_mode:
+            state["temporal_packets"] = list(temporal_packets.values())
+            active_instructions += "\nUse the supplied admitted temporal packets to determine revision order and state selection. Source texts are only value witnesses."
 
         if guided and not final_only:
             state["unread_candidates"] = list(pending.values())[:12]
@@ -171,6 +189,15 @@ def run_agent(model, dispatcher, question, *, max_rounds=8, max_calls=16,
             if (call["name"]=="witnesses" and response["status"]=="ok" and data.get("status")=="observed"
                     and isinstance(data.get("source_text"),str)):
                 delivered[data["observation_id"]]=data["source_text"]
+            if temporal_mode and name=="temporal" and response["status"]=="ok":
+                context = data.get("context",{})
+                temporal = data.get("result",{}).get("temporal",{})
+                if isinstance(context,dict) and context:
+                    packet={"context":context,"revisions":temporal.get("revisions",[]),"change":temporal.get("change")}
+                    key=canonical_json(packet)
+                    if key not in temporal_packets:
+                        temporal_packets[key]=packet
+                        progress=True
             if guided and response["status"]=="ok":
                 if name in ("locate_text","locate"):
                     for match in data.get("matches",[]):
