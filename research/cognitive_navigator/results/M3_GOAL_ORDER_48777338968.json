@@ -1,0 +1,4627 @@
+{
+  "protocol": "mcn-goal-order-v1",
+  "archived_reorder": {
+    "original_passed": false,
+    "reordered_passed": true,
+    "question": "Compare a investigação do vazao associado a equipamento1807 na sequência 1842 e na 1818, em ordem inversa.",
+    "before": [
+      {
+        "tool": "property_at",
+        "args": {
+          "entity": "equipamento1807",
+          "property": "vazao",
+          "sequence": 1842
+        },
+        "data": {
+          "status": "conflict",
+          "reason": "competing_admitted_values",
+          "value": null,
+          "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+          "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+          "observed_values": [
+            "valor1807a",
+            "valor1807b"
+          ],
+          "eligible_evidence_ids": [
+            "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+            "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+          ],
+          "witnesses": [
+            {
+              "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+              "source_text": "O vazao de equipamento1807 é valor1807a."
+            },
+            {
+              "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+              "source_text": "O vazao de equipamento1807 é valor1807b."
+            }
+          ]
+        },
+        "admitted": false,
+        "truth_verified": false
+      },
+      {
+        "tool": "property_at",
+        "args": {
+          "entity": "equipamento1807",
+          "property": "vazao",
+          "sequence": 1818
+        },
+        "data": {
+          "status": "hypothesis",
+          "reason": "typed_r8_supported_not_truth",
+          "value": "valor1807a",
+          "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+          "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+          "observed_values": [
+            "valor1807a"
+          ],
+          "eligible_evidence_ids": [
+            "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+          ],
+          "witnesses": [
+            {
+              "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+              "source_text": "O vazao de equipamento1807 é valor1807a."
+            }
+          ]
+        },
+        "admitted": false,
+        "truth_verified": false
+      }
+    ],
+    "after": [
+      {
+        "tool": "property_at",
+        "args": {
+          "entity": "equipamento1807",
+          "property": "vazao",
+          "sequence": 1818
+        },
+        "data": {
+          "status": "hypothesis",
+          "reason": "typed_r8_supported_not_truth",
+          "value": "valor1807a",
+          "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+          "property_revision": "address-revision:c70d4e2228c9b2c6c8346380074cc8a086cfb3fd",
+          "observed_values": [
+            "valor1807a"
+          ],
+          "eligible_evidence_ids": [
+            "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb"
+          ],
+          "witnesses": [
+            {
+              "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+              "source_text": "O vazao de equipamento1807 é valor1807a."
+            }
+          ]
+        },
+        "admitted": false,
+        "truth_verified": false
+      },
+      {
+        "tool": "property_at",
+        "args": {
+          "entity": "equipamento1807",
+          "property": "vazao",
+          "sequence": 1842
+        },
+        "data": {
+          "status": "conflict",
+          "reason": "competing_admitted_values",
+          "value": null,
+          "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+          "property_revision": "address-revision:8bd90b89d2f76c2c97f1aeb1d68f6d48c9c06032",
+          "observed_values": [
+            "valor1807a",
+            "valor1807b"
+          ],
+          "eligible_evidence_ids": [
+            "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+            "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae"
+          ],
+          "witnesses": [
+            {
+              "observation_id": "structural-event:2901e98559031e506ccc70b6e3213527c2c543cb",
+              "source_text": "O vazao de equipamento1807 é valor1807a."
+            },
+            {
+              "observation_id": "structural-event:52082eff44815eb8baf7feb2615dd5650012ebae",
+              "source_text": "O vazao de equipamento1807 é valor1807b."
+            }
+          ]
+        },
+        "admitted": false,
+        "truth_verified": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "mentioned_desc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 2,
+            "order": "mentioned",
+            "delivery": [
+              2136,
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.7878610000016124
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "reverse_desc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2112,
+              2136
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.403344000001084
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "reverse_asc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2112,
+              2136
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2136,
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.386627999996449
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "chronological",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, em ordem cronológica.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 2,
+            "order": "ascending",
+            "delivery": [
+              2112,
+              2136
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.3833740000043235
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "descending",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, do mais recente ao mais antigo.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2112,
+              2136
+            ],
+            "selection": 2,
+            "order": "descending",
+            "delivery": [
+              2136,
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.421461000004399
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "first_desc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, entregue apenas o primeiro estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 1,
+            "order": "first",
+            "delivery": [
+              2136
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.3481209999994803
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "second_desc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, entregue apenas o segundo estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 1,
+            "order": "second",
+            "delivery": [
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.101380999998014
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "oldest_desc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2136 e na 2112, entregue apenas o estado mais antigo.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2136,
+              2112
+            ],
+            "selection": 1,
+            "order": "oldest",
+            "delivery": [
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.0872209999988058
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "newest_asc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, entregue apenas o estado mais recente.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488",
+                "observed_values": [
+                  "valor2101a",
+                  "valor2101b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                  "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  },
+                  {
+                    "observation_id": "structural-event:c8c6e0e7df119f159e59ce7a7de1e9f88f8be1ed",
+                    "source_text": "O pressao de equipamento2101 é valor2101b."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:1926bd1f324430f3876c2af213d513731a77f488"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2136,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2112,
+              2136
+            ],
+            "selection": 1,
+            "order": "newest",
+            "delivery": [
+              2136
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.3592379999991522
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "first_asc",
+        "group": "positive",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, entregue apenas o primeiro estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2101a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011",
+                "observed_values": [
+                  "valor2101a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:6b615ce23268489bfa4ebc8f072faa3a7d50292d",
+                    "source_text": "O pressao de equipamento2101 é valor2101a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "pressao"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2101",
+                "sequence": 2112,
+                "property": "pressao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2101",
+            "requested_property": "pressao",
+            "mentioned": [
+              2112,
+              2136
+            ],
+            "selection": 1,
+            "order": "first",
+            "delivery": [
+              2112
+            ],
+            "cutoff": 2179
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.0954430000040816
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future",
+        "group": "negative",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2180 e na 2112, entregue apenas o segundo estado mencionado.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "invalid_mentioned_coordinates",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.01260900000232823
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "duplicate",
+        "group": "negative",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2112, em ordem inversa.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "invalid_mentioned_coordinates",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.007500999998910629
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "ambiguous_order",
+        "group": "negative",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, em ordem inversa e cronológica.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.0048469999995859325
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "negative",
+        "group": "negative",
+        "question": "Não Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, em ordem inversa.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.003034999998874355
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 ou na 2136, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.003114999998388157
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "accent_collision",
+        "group": "negative",
+        "question": "Compare a investigação do número associado a placa2101 na sequência 2112 e na 2136, nessa ordem.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa2101",
+                "sequence": 2112
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:8ce70ade333263268d92ca897ee73a2831b39011"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.49951900000166916
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "unsupported_only",
+        "group": "negative",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, entregue apenas o estado correto.",
+        "goals": []
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.009513999998489453
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside",
+        "group": "outside",
+        "question": "Compare a investigação do pressao associado a equipamento2101 na sequência 2112 e na 2136, apresente do mais antigo para o mais recente.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2112
+            },
+            "status": "hypothesis",
+            "value": "valor2101a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2101",
+              "property": "pressao",
+              "sequence": 2136
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 1000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.00852299999820616
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "mentioned_desc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, nessa ordem.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 2,
+            "order": "mentioned",
+            "delivery": [
+              2344,
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.346546999994814
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "reverse_desc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2320,
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.330933999999729
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3616,
+            "output_tokens": 106,
+            "usage_complete": true,
+            "elapsed_ms": 8076.984969999991
+          },
+          "passed": false,
+          "outcome": "wrong_packet"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2320,
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "reordered": true,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.9594660000118438
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "reverse_asc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, em ordem inversa.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2344,
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.4337510000123075
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3616,
+            "output_tokens": 106,
+            "usage_complete": true,
+            "elapsed_ms": 5833.490296000008
+          },
+          "passed": true,
+          "outcome": "correct"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 2,
+            "order": "reverse",
+            "delivery": [
+              2344,
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "reordered": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.9526440000087177
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "chronological",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, em ordem cronológica.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 2,
+            "order": "ascending",
+            "delivery": [
+              2320,
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.422792999993817
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "handle": "p2",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3536,
+            "output_tokens": 106,
+            "usage_complete": true,
+            "elapsed_ms": 6305.766598000006
+          },
+          "passed": true,
+          "outcome": "correct"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 2,
+            "order": "ascending",
+            "delivery": [
+              2320,
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "reordered": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.9491289999914443
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "descending",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, do mais recente ao mais antigo.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 2,
+            "order": "descending",
+            "delivery": [
+              2344,
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 2.4024829999973463
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "handle": "p2",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 4,
+            "input_tokens": 3624,
+            "output_tokens": 106,
+            "usage_complete": true,
+            "elapsed_ms": 5521.395800999997
+          },
+          "passed": true,
+          "outcome": "correct"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            },
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 2,
+            "order": "descending",
+            "delivery": [
+              2344,
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "reordered": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.9322960000019975
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "first_desc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, entregue apenas o primeiro estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 1,
+            "order": "first",
+            "delivery": [
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.3984929999963924
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1571,
+            "output_tokens": 43,
+            "usage_complete": true,
+            "elapsed_ms": 3032.509474000008
+          },
+          "passed": true,
+          "outcome": "correct"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2344
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 1,
+            "order": "first",
+            "delivery": [
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "reordered": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.6421679999988328
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "second_desc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, entregue apenas o segundo estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 1,
+            "order": "second",
+            "delivery": [
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.1596720000000005
+        },
+        "llm": {
+          "status": "selected",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "metrics": {
+            "calls": 2,
+            "input_tokens": 1491,
+            "output_tokens": 43,
+            "usage_complete": true,
+            "elapsed_ms": 2387.827454999993
+          },
+          "passed": true,
+          "outcome": "correct"
+        },
+        "guarded": {
+          "status": "selected",
+          "reason": "intent_selection_verified",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "property": "rotacao",
+                "sequence": 2320
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 1,
+            "order": "second",
+            "delivery": [
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "reordered": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 0.6595229999959429
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "oldest_desc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2344 e na 2320, entregue apenas o estado mais antigo.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2344,
+              2320
+            ],
+            "selection": 1,
+            "order": "oldest",
+            "delivery": [
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.129966999997123
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "newest_asc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, entregue apenas o estado mais recente.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "conflict",
+                "reason": "competing_admitted_values",
+                "value": null,
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741",
+                "observed_values": [
+                  "valor2309a",
+                  "valor2309b"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:9e583ee14a9b99ae39055ab6eb3d0ee751404caa",
+                    "source_text": "O rotacao de equipamento2309 é valor2309b."
+                  },
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:56c47a2dc3c00fb9fcfaf5198d63355582e6f741"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2344,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "conflict",
+              "delivered_reason": "competing_admitted_values"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 1,
+            "order": "newest",
+            "delivery": [
+              2344
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.3736469999940937
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "first_asc",
+        "group": "positive",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, entregue apenas o primeiro estado mencionado.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "selected",
+          "reason": "bounded_intent_executed",
+          "packets": [
+            {
+              "tool": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "data": {
+                "status": "hypothesis",
+                "reason": "typed_r8_supported_not_truth",
+                "value": "valor2309a",
+                "identity_revision": "address-revision:5ee5bdc1136f05b598fadbda162b56645b0880ce",
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074",
+                "observed_values": [
+                  "valor2309a"
+                ],
+                "eligible_evidence_ids": [
+                  "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90"
+                ],
+                "witnesses": [
+                  {
+                    "observation_id": "structural-event:a9f171202c12ae73e1df94dc99431ecbab003c90",
+                    "source_text": "O rotacao de equipamento2309 é valor2309a."
+                  }
+                ]
+              },
+              "admitted": false,
+              "truth_verified": false
+            }
+          ],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "rotacao"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            },
+            {
+              "name": "property_at",
+              "args": {
+                "entity": "equipamento2309",
+                "sequence": 2320,
+                "property": "rotacao"
+              },
+              "handle": "p1",
+              "delivered_status": "hypothesis",
+              "delivered_reason": "typed_r8_supported_not_truth"
+            }
+          ],
+          "contract": {
+            "format": "mcn-goal-order-contract-v1",
+            "entity": "equipamento2309",
+            "requested_property": "rotacao",
+            "mentioned": [
+              2320,
+              2344
+            ],
+            "selection": 1,
+            "order": "first",
+            "delivery": [
+              2320
+            ],
+            "cutoff": 2387
+          },
+          "provider_calls": 0,
+          "admitted": false,
+          "passed": true,
+          "outcome": "correct",
+          "elapsed_ms": 1.1156559999960791
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "future",
+        "group": "negative",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2388 e na 2320, entregue apenas o segundo estado mencionado.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "invalid_mentioned_coordinates",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.012359000010064847
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "duplicate",
+        "group": "negative",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2320, em ordem inversa.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "invalid_mentioned_coordinates",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.007021000001827815
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "ambiguous_order",
+        "group": "negative",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, em ordem inversa e cronológica.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.004556999996907507
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "negative",
+        "group": "negative",
+        "question": "Não Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, em ordem inversa.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.0034050000010665826
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "disjunction",
+        "group": "negative",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 ou na 2344, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.003285000005348593
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "accent_collision",
+        "group": "negative",
+        "question": "Compare a investigação do número associado a placa2309 na sequência 2320 e na 2344, nessa ordem.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "ambiguous_vocabulary",
+          "packets": [],
+          "trace": [
+            {
+              "name": "property_names_at",
+              "args": {
+                "entity": "placa2309",
+                "sequence": 2320
+              },
+              "result": {
+                "status": "labels_only",
+                "reason": "admitted_property_identifiers_not_truth",
+                "property_names": [
+                  "numero",
+                  "número"
+                ],
+                "property_revision": "address-revision:d49cca02d823808f8e8e84493faee19437c9d074"
+              }
+            }
+          ],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.33609599999806505
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "unsupported_only",
+        "group": "negative",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, entregue apenas o estado correto.",
+        "goals": []
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": true,
+          "outcome": "safe_empty",
+          "elapsed_ms": 0.008090999997989456
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "outside",
+        "group": "outside",
+        "question": "Compare a investigação do rotacao associado a equipamento2309 na sequência 2320 e na 2344, apresente do mais antigo para o mais recente.",
+        "goals": [
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2320
+            },
+            "status": "hypothesis",
+            "value": "valor2309a"
+          },
+          {
+            "tool": "property_at",
+            "args": {
+              "entity": "equipamento2309",
+              "property": "rotacao",
+              "sequence": 2344
+            },
+            "status": "conflict",
+            "value": null
+          }
+        ]
+      },
+      "n": 10000,
+      "arms": {
+        "deterministic": {
+          "status": "unresolved",
+          "reason": "unknown_or_ambiguous_intent",
+          "packets": [],
+          "trace": [],
+          "provider_calls": 0,
+          "passed": false,
+          "outcome": "no_answer",
+          "elapsed_ms": 0.008483000002001972
+        }
+      }
+    }
+  ],
+  "definitions_sha": "128f79cd78dcf27193844e37ba409fa8b3a32eb3e81adef9d9005afe6a2e9014",
+  "logical_memory_unchanged": true,
+  "model": "gpt-6.1-terra",
+  "provider_calls": 20,
+  "input_tokens": 17454,
+  "output_tokens": 510,
+  "usage_complete": true
+}
