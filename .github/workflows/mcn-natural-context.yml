@@ -1,0 +1,60 @@
+name: MCN Portuguese long-context RAG
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/natural_context.py', 'research/cognitive_navigator/natural_context_bdr.py', '.github/workflows/mcn-natural-context.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.natural_context | tee natural-context.json
+          python -c 'import json; r=json.load(open("natural-context.json")); assert [v["word_count"] for v in r]==[94000,940000]; assert all(v["questions"]==960 and v["stats"]["temporal"]==v["stats"]["mcn"] and v["provider_calls"]==0 for v in r); assert all(sum(s["correct"] for g in v["stats"]["mcn"].values() for s in g.values())==736 for v in r)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natural-context
+          path: natural-context.json
+          if-no-files-found: error
+  native-bdr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git "$RUNNER_TEMP/bdr"
+          test "$(git -C "$RUNNER_TEMP/bdr" rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev
+          cmake -S "$RUNNER_TEMP/bdr" -B "$RUNNER_TEMP/bdr-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+          cmake --build "$RUNNER_TEMP/bdr-build" --target bdr_v1_candidate -j2
+          MEMORIA_BUILD_BDR=1 BDR_INCLUDE_DIR="$RUNNER_TEMP/bdr/experimental/api_v86/include" BDR_LIBRARY_FILE="$RUNNER_TEMP/bdr-build/experimental/api_v86/libbdr.a" python -m pip install -e '.[test]'
+          python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.natural_context_bdr | tee natural-context-bdr.json
+          python -c 'import json; r=json.load(open("natural-context-bdr.json")); assert all(v["audit"] and v["equivalent"] and v["stats"]=={"correct":736,"wrong":6,"abstain":218} for v in r)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natural-context-bdr
+          path: natural-context-bdr.json
+          if-no-files-found: error
