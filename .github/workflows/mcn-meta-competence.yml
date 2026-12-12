@@ -1,0 +1,28 @@
+name: MCN meta competence
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/meta_competence.py', 'research/cognitive_navigator/refined_competence.py', 'research/cognitive_navigator/evolving_competence.py', '.github/workflows/mcn-meta-competence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.meta_competence | tee meta-summary.json
+          python -c 'import json; r=json.load(open("meta-summary.json")); assert r["test_predictions"]==21600 and r["calibration_predictions"]==11520 and r["beta"]==4 and r["provider_calls"]==0; assert r["matched80"]=={"controller":{"abstain":4320,"correct":17225,"wrong":55},"fresh":{"abstain":4320,"correct":17211,"wrong":69},"recall":{"abstain":4320,"correct":17211,"wrong":69},"repair":{"abstain":4320,"correct":17218,"wrong":62},"uniform":{"abstain":4320,"correct":17229,"wrong":51}}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta-summary
+          path: meta-summary.json
+          if-no-files-found: error
