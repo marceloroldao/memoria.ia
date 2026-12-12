@@ -1,0 +1,28 @@
+name: MCN budgeted role transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/budgeted_role_transfer.py', '.github/workflows/mcn-budgeted-role-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.budgeted_role_transfer | tee budgeted-summary.json
+          python -c 'import json; r=json.load(open("budgeted-summary.json")); assert r["grammar"]==4524 and r["episodes"]==240 and r["provider_calls"]==0; expected={"related":{"wide":(1556,0,1804,2316629,1),"uniform32":(1706,0,1654,560532,2),"memory32":(1821,0,1539,546873,0)},"unrelated":{"wide":(1572,0,1788,2552235,0),"uniform32":(1616,0,1744,571064,0),"memory32":(1583,0,1777,573109,0)}}; assert all(tuple(r["stats"][m][a][k] for k in ("correct","wrong","abstain","votes","identified"))==v for m,g in expected.items() for a,v in g.items())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: budgeted-summary
+          path: budgeted-summary.json
+          if-no-files-found: error
