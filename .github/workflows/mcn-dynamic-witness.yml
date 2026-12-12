@@ -1,0 +1,28 @@
+name: MCN dynamic witness reliability
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/dynamic_witness.py', '.github/workflows/mcn-dynamic-witness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.dynamic_witness | tee dynamic-summary.json
+          python -c 'import hashlib,json; r=json.load(open("dynamic-summary.json")); [s.pop("logloss") for m in r["stats"].values() for p in m.values() for s in p.values()]; assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="02103cc46c28c7680914f6271b6a287c6ca66c98d0589a5f1b1cc0a482c523d6"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-summary
+          path: dynamic-summary.json
+          if-no-files-found: error
