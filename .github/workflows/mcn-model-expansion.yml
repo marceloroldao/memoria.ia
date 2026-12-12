@@ -1,0 +1,28 @@
+name: MCN model expansion
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/model_expansion.py', '.github/workflows/mcn-model-expansion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.model_expansion | tee expansion-summary.json
+          python -c 'import hashlib,json; r=json.load(open("expansion-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="c2bf1670270ee04af46a78403e07955ef9aadc017e5d744a4e3f789ba8ca1557"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expansion-summary
+          path: expansion-summary.json
+          if-no-files-found: error
