@@ -1,0 +1,32 @@
+name: MCN active uncertainty
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-active-uncertainty.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.active_uncertainty | tee uncertainty-summary.json
+          python -c 'import json; r=json.load(open("uncertainty-summary.json")); assert r["episodes"]==768 and r["provider_calls"]==0; o=r["overall"]; assert all(sum(s["matched80"].values())==18432 for s in o.values()); assert all(s["checks"]==6144 for a,s in o.items() if a!="adaptive"); assert o["adaptive"]["checks"]<3072; assert abs(o["adaptive"]["matched80"]["wrong"]-496)<=30; assert abs(o["joint"]["matched80"]["wrong"]-476)<=30'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uncertainty-summary
+          path: uncertainty-summary.json
+          if-no-files-found: error
