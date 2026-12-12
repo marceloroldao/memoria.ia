@@ -1,0 +1,28 @@
+name: MCN active role transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/active_role_transfer.py', '.github/workflows/mcn-active-role-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.active_role_transfer | tee active-transfer-summary.json
+          python -c 'import json; r=json.load(open("active-transfer-summary.json")); assert r["episodes"]=={"related":280,"unrelated":1960}; expected={"random_safe":(25351,0,10489),"random_unsafe":(26408,919,8513),"active_safe":(34994,0,846),"transfer_active_safe":(34223,0,1617),"transfer_active_unsafe":(34344,119,1377)}; assert all(tuple(sum(r["totals"][m][a][k] for m in r["episodes"]) for k in ("correct","wrong","abstain"))==v for a,v in expected.items()); assert r["provider_calls"]==0'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: active-transfer-summary
+          path: active-transfer-summary.json
+          if-no-files-found: error
