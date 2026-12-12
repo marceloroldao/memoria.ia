@@ -1,0 +1,28 @@
+name: MCN uncertain reasoning
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/uncertain_reasoning.py', '.github/workflows/mcn-uncertain-reasoning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.uncertain_reasoning | tee uncertainty-summary.json
+          python -c 'import hashlib,json; r=json.load(open("uncertainty-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="976604f2cffccf7e49fcd0959151127e8f6ae3ef0900a31cc4950dc2355c5c31"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uncertainty-summary
+          path: uncertainty-summary.json
+          if-no-files-found: error
