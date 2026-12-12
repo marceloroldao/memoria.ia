@@ -1,0 +1,31 @@
+name: MCN competence revalidation
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/active_revalidation.py', 'research/cognitive_navigator/blind_revalidation.py', '.github/workflows/mcn-competence-revalidation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.active_revalidation | tee revalidation-summary.json
+          python -m research.cognitive_navigator.blind_revalidation | tee local-change-summary.json
+          python -c 'import hashlib,json; expected={"revalidation-summary.json":"42add134129b52dfba458bad3a14ff6d6e70589e4d1281e8611ec64e2f2e4833","local-change-summary.json":"93b88bac965038cd01ccd4f6d4fc1967235b8bf78d611d5f6d3b1a61622daf1e"}; assert all(hashlib.sha256(json.dumps(json.load(open(p)),sort_keys=True,separators=(",",":")).encode()).hexdigest()==v for p,v in expected.items())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revalidation-results
+          path: |
+            revalidation-summary.json
+            local-change-summary.json
+          if-no-files-found: error
