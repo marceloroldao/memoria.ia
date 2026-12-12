@@ -1,0 +1,28 @@
+name: MCN witness learning
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/witness_learning.py', '.github/workflows/mcn-witness-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.witness_learning | tee witness-summary.json
+          python -c 'import hashlib,json; r=json.load(open("witness-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="d93ed942848db79865ac6ecc674a3356a844d921da5fc1991897d0be976bd337"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: witness-summary
+          path: witness-summary.json
+          if-no-files-found: error
