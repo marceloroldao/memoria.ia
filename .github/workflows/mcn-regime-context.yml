@@ -1,0 +1,32 @@
+name: MCN regime context
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-context.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_context | tee regime-context.json
+          python -c 'import json; r=json.load(open("regime-context.json")); o=r["results"]["all"]["48"]; assert r["episodes"]==128 and r["blocks"]==6144 and r["provider_calls"]==0; assert len(o)==6 and all(s["n"]==147456 and s["total"]==s["direct"]+s["calibration"] for s in o.values()); assert all(s["calibration"]<=128*96 for s in o.values()); assert o["adaptive"]["calibration"]==o["expanded"]["calibration"]==0; assert all(o[a]["calibration"]==k*o[a]["requests"] for a,k in (("original",16),("strict",16),("context",16),("strict_context",16)))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-context
+          path: regime-context.json
+          if-no-files-found: error
