@@ -1,0 +1,28 @@
+name: MCN long-context RAG comparison
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/long_context_rag.py', 'research/cognitive_navigator/exception_learning.py', '.github/workflows/mcn-long-context-rag.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.long_context_rag | tee long-context-results.json
+          python -c 'import hashlib,json; r=json.load(open("long-context-results.json")); p=[{k:t[k] for k in ("events","queries","stats","provider_calls")} for t in r]; assert hashlib.sha256(json.dumps(p,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="f38ff32c4f94af12b333dd5a63a7fa6349ed24df1e934ff89b472d96eb2606eb"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-context-results
+          path: long-context-results.json
+          if-no-files-found: error
