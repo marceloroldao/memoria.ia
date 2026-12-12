@@ -1,0 +1,28 @@
+name: MCN refined competence
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/refined_competence.py', 'research/cognitive_navigator/evolving_competence.py', '.github/workflows/mcn-refined-competence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.refined_competence | tee refined-summary.json
+          python -c 'import hashlib,json; r=json.load(open("refined-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="e991beb443a6042be35a45e0c0e28e1f5cd974a0ac8a6897d5120426b4be95be"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-summary
+          path: refined-summary.json
+          if-no-files-found: error
