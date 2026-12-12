@@ -1,0 +1,28 @@
+name: MCN local exception learning
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/exception_learning.py', '.github/workflows/mcn-exception-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.exception_learning | tee exception-summary.json
+          python -c 'import hashlib,json; r=json.load(open("exception-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="2ec28e300d3eae00241a780ed55fce1e9286c82847bdb840292ce0fd5e1af623"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exception-summary
+          path: exception-summary.json
+          if-no-files-found: error
