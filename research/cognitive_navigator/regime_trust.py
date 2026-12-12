@@ -43,6 +43,10 @@ def infer_trace(f, h, archive, *, policy='passive', probes=(), replay=None):
     positions = []
     trace = []
     assert len(set(probes)) == len(probes) <= 8
+    if replay is not None:
+        assert not probes and len(replay)<=8
+        assert len({i for i,_ in replay})==len(replay)
+        assert all(i in pool and y in (0,1) for i,y in replay)
     for k in range(8 if replay is None else len(replay)):
         q = w @ p
         c = p[:, pool]
@@ -60,7 +64,9 @@ def infer_trace(f, h, archive, *, policy='passive', probes=(), replay=None):
         elif util[j]<.0008:
             break
         i=pool.pop(j)
-        y=truth[i]
+        y=int(truth[i]) if replay is None else int(replay[k][1])
+        assert y in (0,1)
+        trace.append((int(i),y))
         if collect:
             pos=int(np.flatnonzero(obs==i)[0])
             positions.append(pos)
@@ -118,7 +124,7 @@ def run(seeds=4):
                     probes=(0,1) if request else ()
                     q,n,u,residuals,trace=infer_trace(f,h,archive,probes=probes)
                     e,en,_,_,_=infer_trace(f,h,[])
-                    p,pn,_,_,replayed=infer_trace(f,h,[],replay=trace)
+                    p,pn,_,_,replayed=infer_trace((b,None,hist,obs,hold,v),h,[],replay=trace)
                     assert pn==n and replayed==trace
                     # Replay acquires no labels; it consumes only witnessed (index,value).
                     guard,agree,gconf=probabilities(q,p)
