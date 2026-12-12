@@ -1,0 +1,38 @@
+name: MCN regime cross family
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_cross_family.py', 'research/cognitive_navigator/audit_trust_replay.py', 'research/cognitive_navigator/regime_trust.py', 'research/cognitive_navigator/regime_opportunistic.py', 'research/cognitive_navigator/regime_gradual_reuse.py', 'research/cognitive_navigator/regime_witness_reuse.py', 'research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_recurrence.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-cross-family.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.audit_trust_replay | tee trust-replay-audit.json
+          python -c 'import json; r=json.load(open("trust-replay-audit.json")); assert r["cases"]==256 and r["checks"]>0 and r["provider_calls"]==0'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_cross_family | tee regime-cross-family.json
+          python -c 'import json; r=json.load(open("regime-cross-family.json")); o=r["results"]["all"]; assert r["episodes"]==192 and r["blocks"]==9216 and r["provider_calls"]==r["extra_replay_labels"]==0 and r["common_history_labels"]==36864; assert len(o)==5 and all(s["n"]==221184 and s["inference_ns"]>0 for s in o.values()); assert len({o[a]["direct"] for a in ("learned","replay","guard","blend")})==1; assert len({s["matched65_answered"] for s in o.values()})==1; assert all(s["answered_95"]==s["answered"] and s["wrong_95"]==s["wrong"] for s in o.values()); assert o["guard"]["answered"]<=o["learned"]["answered"] and o["guard"]["wrong"]<=o["learned"]["wrong"] and o["guard"]["forced"]==o["learned"]["forced"]; assert len(r["by_family_sequence"])==3 and all(len(v)==4 for v in r["by_family_sequence"].values())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-cross-family
+          path: |
+            regime-cross-family.json
+            trust-replay-audit.json
+          if-no-files-found: error
