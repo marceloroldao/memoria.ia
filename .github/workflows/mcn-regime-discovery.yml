@@ -1,0 +1,32 @@
+name: MCN regime discovery
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_discovery | tee regime-discovery.json
+          python -c 'import hashlib,json; r=json.load(open("regime-discovery.json")); assert r["episodes"]==128 and r["blocks"]==896 and r["provider_calls"]==0; assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="19018798c93465eb4797a04e26a4ae71a03844356e55ea8c5c4e84ef1c3a1650"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-discovery
+          path: regime-discovery.json
+          if-no-files-found: error
