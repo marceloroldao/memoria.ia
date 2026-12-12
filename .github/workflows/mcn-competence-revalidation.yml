@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
       - run: |
           set -o pipefail
           python -m research.cognitive_navigator.active_revalidation | tee revalidation-summary.json
