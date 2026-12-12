@@ -1,0 +1,32 @@
+name: MCN regime opportunistic
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_opportunistic.py', 'research/cognitive_navigator/regime_gradual_reuse.py', 'research/cognitive_navigator/regime_witness_reuse.py', 'research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_recurrence.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-opportunistic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_opportunistic | tee regime-opportunistic.json
+          python -c 'import json; r=json.load(open("regime-opportunistic.json")); o=r["results"]["all"]["48"]; assert r["episodes"]==128 and r["blocks"]==6144 and r["provider_calls"]==0; assert len(o)==6 and all(s["n"]==147456 and s["total"]==s["direct"] and s["calibration"]==0 for s in o.values()); assert o["opportunistic"]["reused_labels"]==o["sham"]["reused_labels"]; assert all(s["reused_labels"]<=128*96 and s["reused_labels"]<=s["direct"] for s in o.values()); assert all(o[a]["reused_labels"]==8*o[a]["admission_attempts"]+o[a]["expired_labels"]+o[a]["pending_labels"]+o[a]["partial_labels"] for a in ("forced","opportunistic","passive")); assert o["forced"]["partial_labels"]==0; assert all(o[a]["requests"]<=o[a]["scheduled"] for a in ("forced","opportunistic","passive"))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-opportunistic
+          path: regime-opportunistic.json
+          if-no-files-found: error
