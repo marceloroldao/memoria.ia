@@ -1,0 +1,20 @@
+# Long-context Portuguese retrieval pilot
+
+Local execution in Python 3.13.5 with numpy 2.3.5, scikit-learn 1.8.0, scipy 1.17.0, BLAS/OMP threads=1. Implementation 46e96b4ae41b0151e1118b433321806745424500 (package import adapted for repo). Prior controlled long-context CI 48922289168 and structural gate 48922289048 passed. Native BDR gate implementation 2c57fda5ea0836d51d354c329da0e06b4e388691 is configured for CI, not measured locally.
+
+The same 60 entities, five residual regimes, 960 current facts, 960 questions (480 observed, 480 unseen) are used for 3000 and 30000 Portuguese documents. Three fixed natural-language templates; one explicit query template. Each document has unambiguous entity/cycle/configuration identifiers. Historical distractors have contradictory labels; historical base truth tables supplied identically to all arms. BM25 word scoring (k1=1.2,b=.75), dense corpus-fitted 64-dimensional TF-IDF unigram/bigram truncated SVD (cosine exhaustive search), and scoped entity/cycle metadata retrieval use top16 records; MCN prototype materializes bitsets from parsed documents. All use identical deterministic M6.4 posterior reader, exact observed values, 95% nominal threshold and rejection of wrong entity/cycle evidence. Temporal and MCN per-query equality asserted. No LLM, neural embeddings, natural-language semantic parser, ANN, or actual token billing. Words are whitespace counts, not model tokens. Corpus raw UTF-8 sizes exclude document framing.
+
+| documents | arm | observed C/W/A | unseen C/W/A | retained relevant records avg | retrieved words avg | median ms | p95 ms | serialized index bytes | build seconds |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|
+|3000|BM25|480/0/0|101/5/374|5.40625|511.11|.531868|.574523|1010555|.039476|
+|3000|dense LSA|460/0/20|120/3/357|6.18958|509.58|.650521|.697798|1079575|.103028|
+|3000|temporal|480/0/0|256/6/218|16|501.33|.079089|.105758|25165|.006284|
+|3000|MCN|480/0/0|256/6/218|16|0|.0076215|.013410|32052|.006668|
+|30000|BM25|480/0/0|11/0/469|1.128125|511.61|3.0682665|3.586144|10079156|.369657|
+|30000|dense LSA|480/0/0|231/5/244|12.71875|501.55|3.463689|3.947356|7992133|.952813|
+|30000|temporal|480/0/0|256/6/218|16|501.33|.0830695|.115193|149676|.063091|
+|30000|MCN|480/0/0|256/6/218|16|0|.010100|.015233|135488|.071357|
+
+94000 / 940000 whitespace words, 620000 / 6200000 raw UTF-8 bytes. At 30000, MCN 736/6/218, coverage 742/960=77.29%, selective accuracy 736/742=99.19%. Unseen MCN: stable 70/0/26, structured 66/2/28, random8 24/4/68, global 96/0/0, outside 0/0/96. Dense retrieval improves with corpus-fitted SVD and more documents, not universal degradation. Equal-accuracy temporal index is ~8.22x slower in this Python implementation, re-parsing up to 16 documents; this is not an inherent RAG limitation. Index-only MCN 9.48% smaller than temporal at 30000, but larger at 3000. Raw+index at 30000 approximately 16.279 MB BM25, 14.192 MB LSA, 6.350 MB temporal, 6.335 MB MCN (excludes common base table serialization, document framing and runtime overhead). 0 retrieved document words for MCN is not zero input tokens for an LLM: no LLM used. Timings one run, rotating arm order, RAM, full ranking, not production ANN, no I/O. Corpus-fitted SVD numerical differences may change rankings on other systems; canonical local deterministic subset including LSA SHA256 2c4c8e7e30236f08ff22e94ed4ce3848200355896658470fdad0e852372c6090. CI asserts count integrity and temporal/MCN equality, not floating ranking portability. No conclusions about neural embeddings or full natural-language RAG. No API key found in current container or authorized liveinfinita shell, no installed local LLM runtime identified there. No provider calls. No core changes.
+
+Next full comparison: same small LLM and fixed context/output token budget, neural embeddings and hybrid temporal metadata, varied paraphrases/aliases/implicit time, heldout entities, actual tokenizer, paired seeds, blinded answer grading, BDR native restart and raw audit, token/cost measurements. Do not call the present pilot a production Memoria.ia or end-to-end LLM benchmark.
