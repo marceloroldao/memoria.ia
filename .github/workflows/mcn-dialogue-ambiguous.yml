@@ -1,0 +1,30 @@
+name: MCN ambiguous dialogue holdout
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/dialogue_ambiguous_gate.py', 'research/cognitive_navigator/dialogue_ambiguous_fixture.py', 'research/cognitive_navigator/dialogue_anchor_gate.py', '.github/workflows/mcn-dialogue-ambiguous.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Frozen dialogue holdout and evidence conservation audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.dialogue_ambiguous_gate | tee mcn-dialogue-ambiguous.json
+          python -c 'import json; r=json.load(open("mcn-dialogue-ambiguous.json")); cats=("indirect","temporal","collection","conflict"); conds=("unique","common","implicit"); assert r["provider_calls"]==0 and r["fixture_audit"]["fixture_audit"] and len(r["results"])==4; assert all(x["queries"]==12 and x["logical_memory_unchanged"] and len(x["stats"])==6 and len(x["cases"])==12 for x in r["results"]); assert {x["records"] for x in r["results"]}=={1000,5000}; assert all(sum(v[g]["queries"] for g in cats)==sum(v[g]["queries"] for g in conds)==12 and sum(v[g]["retrieved_gold"] for g in cats)==sum(v[g]["retrieved_gold"] for g in conds) and all(s["documents"]<=12*s["queries"] and s["retrieved_gold"]<=s["required_gold"] for s in v.values()) for x in r["results"] for v in x["stats"].values()); assert all(x["stats"]["bm25"][g]["retrieved_gold"]==x["stats"][a][g]["retrieved_gold"]-x["stats"][a][g]["new_gold"]+x["stats"][a][g]["lost_bm25_gold"] for x in r["results"] for a in x["stats"] for g in x["stats"][a])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-dialogue-ambiguous
+          path: mcn-dialogue-ambiguous.json
+          if-no-files-found: error
