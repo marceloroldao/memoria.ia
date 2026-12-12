@@ -1,0 +1,38 @@
+name: MCN regime fast replay
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_fast_replay.py', 'research/cognitive_navigator/replay_exact.py', 'research/cognitive_navigator/regime_lazy_trust.py', 'research/cognitive_navigator/regime_cross_family.py', 'research/cognitive_navigator/audit_trust_replay.py', 'research/cognitive_navigator/regime_trust.py', 'research/cognitive_navigator/regime_opportunistic.py', 'research/cognitive_navigator/regime_gradual_reuse.py', 'research/cognitive_navigator/regime_witness_reuse.py', 'research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_recurrence.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-fast-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.audit_trust_replay | tee trust-replay-audit.json
+          python -c 'import json; r=json.load(open("trust-replay-audit.json")); assert r["cases"]==256 and r["checks"]>0 and r["provider_calls"]==0'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_fast_replay | tee regime-fast-replay.json
+          python -c 'import json; r=json.load(open("regime-fast-replay.json")); o=r["results"]["all"]; d=r["diagnostics"]["all"]; assert r["episodes"]==192 and r["blocks"]==9216 and r["provider_calls"]==r["extra_replay_labels"]==0; assert len(o)==5 and all(s["n"]==221184 and s["inference_ns"]>0 for s in o.values()); assert len({o[a]["direct"] for a in ("learned","full","lazy","fast_lazy")})==1; assert all(o["full"][k]==o[a][k] for a in ("lazy","fast_lazy") for k in ("answered","wrong","forced","direct")); assert all(o[a][k]==0 for a in ("lazy","fast_lazy") for k in ("extra_answers","extra_wrong","missed_answers")); assert o["full"]["replays"]==r["blocks"] and o["lazy"]["replays"]==o["fast_lazy"]["replays"]==r["blocks"]-d["no_archive"]-d["no_candidate"]; assert d["posterior_parity"]==r["blocks"]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-fast-replay
+          path: |
+            regime-fast-replay.json
+            trust-replay-audit.json
+          if-no-files-found: error
