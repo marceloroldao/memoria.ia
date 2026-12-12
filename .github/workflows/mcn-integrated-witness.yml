@@ -1,0 +1,28 @@
+name: MCN integrated witness reasoning
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/integrated_witness.py', '.github/workflows/mcn-integrated-witness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.integrated_witness | tee integrated-summary.json
+          python -c 'import hashlib,json; r=json.load(open("integrated-summary.json")); [s.pop("logloss") for m in r["stats"].values() for p in m.values() for s in p.values()]; assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="461219b1b2bfedc9be535f9346ea621111d738a0b0b820963d760025ed0c5cee"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-summary
+          path: integrated-summary.json
+          if-no-files-found: error
