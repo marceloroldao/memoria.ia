@@ -1,0 +1,28 @@
+name: MCN adaptive role budget
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/adaptive_role_budget.py', '.github/workflows/mcn-adaptive-role-budget.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.adaptive_role_budget | tee adaptive-budget-summary.jsonl
+          python -c 'import json; r=json.loads(open("adaptive-budget-summary.jsonl").readline()); assert r["episodes"]==480 and r["grammar"]==4524 and r["provider_calls"]==0; expected={"related":{"wide":(3201,0,3519,5089982,0,1),"uniform32":(3102,0,3618,1138811,0,2),"fixed16":(3421,0,3299,1109256,5714,5),"adaptive":(3376,0,3344,1110975,6025,5)},"unrelated":{"wide":(3328,0,3392,4901872,0,7),"uniform32":(3269,0,3451,1126056,0,4),"fixed16":(3199,0,3521,1128602,2298,4),"adaptive":(3221,0,3499,1127769,2388,4)}}; assert all(tuple(r["stats"][m][a][k] for k in ("correct","wrong","abstain","votes","reserved","identified"))==v for m,g in expected.items() for a,v in g.items())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-budget-summary
+          path: adaptive-budget-summary.jsonl
+          if-no-files-found: error
