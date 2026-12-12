@@ -2,7 +2,7 @@ name: MCN regime trust
 on:
   push:
     branches: ['research/cognitive-navigator-v1']
-    paths: ['research/cognitive_navigator/regime_trust.py', 'research/cognitive_navigator/regime_opportunistic.py', 'research/cognitive_navigator/regime_gradual_reuse.py', 'research/cognitive_navigator/regime_witness_reuse.py', 'research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_recurrence.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-trust.yml']
+    paths: ['research/cognitive_navigator/audit_trust_replay.py', 'research/cognitive_navigator/regime_trust.py', 'research/cognitive_navigator/regime_opportunistic.py', 'research/cognitive_navigator/regime_gradual_reuse.py', 'research/cognitive_navigator/regime_witness_reuse.py', 'research/cognitive_navigator/regime_context.py', 'research/cognitive_navigator/regime_recurrence.py', 'research/cognitive_navigator/regime_amortization.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-trust.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,10 +23,16 @@ jobs:
       - run: python -m pip install numpy==2.3.5
       - run: |
           set -o pipefail
+          python -m research.cognitive_navigator.audit_trust_replay | tee trust-replay-audit.json
+          python -c 'import json; r=json.load(open("trust-replay-audit.json")); assert r["cases"]==256 and r["checks"]>0 and r["provider_calls"]==0'
+      - run: |
+          set -o pipefail
           python -m research.cognitive_navigator.regime_trust | tee regime-trust.json
           python -c 'import json; r=json.load(open("regime-trust.json")); o=r["results"]["all"]; assert r["episodes"]==128 and r["blocks"]==6144 and r["provider_calls"]==r["extra_replay_labels"]==0; assert len(o)==5 and all(s["n"]==147456 for s in o.values()); assert len({o[a]["direct"] for a in ("learned","replay","guard","blend")})==1; assert o["guard"]["answered"]<=o["learned"]["answered"] and o["guard"]["wrong"]<=o["learned"]["wrong"]; assert o["guard"]["forced"]==o["learned"]["forced"]; assert all(s["matched65_answered"]<=128*748 for s in o.values())'
       - uses: actions/upload-artifact@v4
         with:
           name: regime-trust
-          path: regime-trust.json
+          path: |
+            regime-trust.json
+            trust-replay-audit.json
           if-no-files-found: error
