@@ -1,0 +1,45 @@
+name: MCN native BDR independent session transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_session_transfer.py', 'research/cognitive_navigator/native_checkpoint.py', 'research/cognitive_navigator/audit_native_checkpoint.py', 'research/cognitive_navigator/regime_fast_replay.py', 'research/cognitive_navigator/replay_exact.py', 'research/cognitive_navigator/regime_trust.py', 'research/cognitive_navigator/regime_cross_family.py', '.github/workflows/mcn-session-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned genuine BDR RC4
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ zlib1g-dev
+          git clone -q --filter=blob:none --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git /tmp/resolve-bdr-rc4
+          test "$(git -C /tmp/resolve-bdr-rc4 rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+          python -m pip install numpy==2.3.5 -e /tmp/resolve-bdr-rc4
+          cmake -S /tmp/resolve-bdr-rc4/experimental/api_v86 -B /tmp/resolve-bdr-rc4/build-mcn -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/resolve-bdr-rc4/build-mcn --parallel 2 --target bdr_atomic_c_api_shared
+          BDR_LIB="$(find /tmp/resolve-bdr-rc4/build-mcn -name 'libbdr_atomic_c_api.so' -print -quit)"
+          test -f "$BDR_LIB"
+          echo "BDR_ATOMIC_LIBRARY=$BDR_LIB" >> "$GITHUB_ENV"
+      - name: Independent session archive transfer
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_session_transfer | tee mcn-session-transfer.json
+          python -c 'import json; r=json.load(open("mcn-session-transfer.json")); a=r["results"]["all"]; assert r["source_sessions"]==48 and r["source_checkpoints"]==2352 and r["target_sessions"]==96 and r["blocks"]==4608; assert r["source_history_labels"]==9216 and r["target_history_labels"]==18432 and r["provider_calls"]==r["target_admissions"]==0; assert len(a)==4 and all(s["n"]==110592 for s in a.values()); assert r["group_sizes"]["matched_nonempty"]==2*r["source_nonempty"]; assert r["group_sizes"]["both_nonempty"]<=r["group_sizes"]["matched_nonempty"]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-session-transfer
+          path: mcn-session-transfer.json
+          if-no-files-found: error
