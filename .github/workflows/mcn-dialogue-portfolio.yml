@@ -8,8 +8,18 @@ permissions:
   contents: read
 jobs:
   evidence:
+    name: Evidence ${{ matrix.records }} / ${{ matrix.seed }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        records: [1000, 5000]
+        seed: [100001, 100002, 100003, 101101, 101102, 101103, 102201, 102202]
+    env:
+      RECORDS: ${{ matrix.records }}
+      SEED: ${{ matrix.seed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,13 +28,56 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[test]'
-      - name: Matched-output portfolio and candidate availability audit
+      - name: Run and validate one corpus
         run: |
-          set -o pipefail
-          python -m research.cognitive_navigator.dialogue_portfolio_gate > mcn-dialogue-portfolio.json
+          python -u - <<'PY'
+          import json, os
+          from pathlib import Path
+          from research.cognitive_navigator.dialogue_portfolio_gate import run, audit, OUTPUTS
+          n,s=int(os.environ["RECORDS"]),int(os.environ["SEED"])
+          corpus="authored" if s in (102201,102202) else "synthetic"
+          assert audit()["fixture_audit"]
+          print(f"Starting corpus={corpus} records={n} seed={s}",flush=True)
+          x=run(n,s,corpus)
+          assert (x["records"],x["seed"],x["corpus"])==(n,s,corpus)
+          assert x["logical_memory_unchanged"] and x["queries"]==len(x["cases"])==(12 if corpus=="authored" else 24)
+          for c in x["cases"]:
+              assert set(c["arms"])==set(OUTPUTS)
+              assert c["required_gold"]==3 and c["best_single_gold"]<=c["union_gold"]<=c["all_union_gold"]<=c["visible_pool_gold"]<=3
+              for a in c["arms"].values():
+                  assert a["documents"]<=12 and a["retrieved_gold"]<=3
+                  assert a["retrieved_gold"]==c["arms"]["bm25"]["retrieved_gold"]+a["new_gold"]-a["lost_bm25_gold"]
+              assert all(c["arms"][a]["retrieved_gold"]<=c["union_gold"] for a in ("fusion","fusion_reserve"))
+          Path("result.json").write_text(json.dumps({"protocol":"mcn-dialogue-portfolio-v1","provider_calls":0,"result":x},sort_keys=True))
+          print(json.dumps({"records":n,"seed":s,"corpus":corpus,"queries":x["queries"],"complete":{a:sum(c["arms"][a]["complete"] for c in x["cases"]) for a in OUTPUTS},"union_complete":sum(c["union_gold"]==3 for c in x["cases"])},sort_keys=True),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ matrix.records }}-${{ matrix.seed }}
+          path: result.json
+          if-no-files-found: error
+  aggregate:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: portfolio-*
+          path: shards
+      - name: Validate full coverage and aggregate all shards
+        run: |
           python - <<'PY'
           import json
-          r=json.load(open("mcn-dialogue-portfolio.json"))
+          from pathlib import Path
+          paths=sorted(Path("shards").glob("*/result.json"))
+          assert len(paths)==16, paths
+          parts=[json.loads(p.read_text()) for p in paths]
+          assert all(p["protocol"]=="mcn-dialogue-portfolio-v1" and p["provider_calls"]==0 for p in parts)
+          r={"protocol":"mcn-dialogue-portfolio-v1","provider_calls":0,"results":[p["result"] for p in parts]}
+          expected={(n,s,"synthetic") for n in (1000,5000) for s in (100001,100002,100003,101101,101102,101103)} | {(n,s,"authored") for n in (1000,5000) for s in (102201,102202)}
+          assert {(x["records"],x["seed"],x["corpus"]) for x in r["results"]}==expected
+          Path("mcn-dialogue-portfolio.json").write_text(json.dumps(r,sort_keys=True))
           assert r["provider_calls"]==0 and len(r["results"])==16
           assert sum(x["queries"] for x in r["results"])==336
           assert all(x["logical_memory_unchanged"] and len(x["cases"])==x["queries"] for x in r["results"])
