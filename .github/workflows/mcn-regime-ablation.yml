@@ -1,0 +1,32 @@
+name: MCN regime ablation
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/regime_ablation.py', 'research/cognitive_navigator/regime_budget.py', 'research/cognitive_navigator/regime_discovery.py', 'research/cognitive_navigator/active_uncertainty.py', 'research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-regime-ablation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.regime_ablation | tee regime-ablation.json
+          python -c 'import json; r=json.load(open("regime-ablation.json")); o=r["overall"]; assert r["episodes"]==192 and r["blocks"]==1728 and r["provider_calls"]==0; assert o["learn"]["calibration"]==o["sham"]["calibration"]; assert o["learn"]["calibration"]<=192*96; assert o["adaptive"]["calibration"]==0; assert len(r["paired_intervals"])==4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-ablation
+          path: regime-ablation.json
+          if-no-files-found: error
