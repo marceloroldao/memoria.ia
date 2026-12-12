@@ -1,0 +1,30 @@
+name: MCN dialogue evidence retrieval
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/dialogue_evidence_gate.py', '.github/workflows/mcn-dialogue-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Dialogue evidence retrieval and raw witness audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.dialogue_evidence_gate | tee mcn-dialogue-evidence.json
+          python -c 'import json; r=json.load(open("mcn-dialogue-evidence.json")); assert r["provider_calls"]==0 and len(r["results"])==6; assert all(x["queries"]==24 and x["logical_memory_unchanged"] and len(x["stats"])==4 for x in r["results"]); assert {x["records"] for x in r["results"]}=={1000,5000}; assert all(sum(s["queries"] for s in v.values())==24 and all(s["documents"]<=12*s["queries"] and s["retrieved_gold"]<=s["required_gold"] for s in v.values()) for x in r["results"] for v in x["stats"].values())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-dialogue-evidence
+          path: mcn-dialogue-evidence.json
+          if-no-files-found: error
