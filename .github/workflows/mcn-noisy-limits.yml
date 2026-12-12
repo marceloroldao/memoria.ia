@@ -1,0 +1,28 @@
+name: MCN noisy cognitive limits
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/noisy_limits.py', '.github/workflows/mcn-noisy-limits.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.noisy_limits | tee noisy-limits.json
+          python -c 'import hashlib,json; r=json.load(open("noisy-limits.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="62ccdc97eae4a79e382dc22e29ed032244a0a0ab92d9160708197f63669dd789"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noisy-limits
+          path: noisy-limits.json
+          if-no-files-found: error
