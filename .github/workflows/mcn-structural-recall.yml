@@ -1,0 +1,28 @@
+name: MCN structural competence recall
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/structural_recall.py', '.github/workflows/mcn-structural-recall.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.structural_recall | tee recall-summary.json
+          python -c 'import hashlib,json; r=json.load(open("recall-summary.json")); assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="d022f4a3f3d8423f466281ca3c8c3df9165652db29cb446fc816e8dd2927e4b6"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recall-summary
+          path: recall-summary.json
+          if-no-files-found: error
