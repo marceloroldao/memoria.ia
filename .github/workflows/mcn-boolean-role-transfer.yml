@@ -1,0 +1,28 @@
+name: MCN Boolean role transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/boolean_role_transfer.py', '.github/workflows/mcn-boolean-role-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.boolean_role_transfer | tee transfer-summary.json
+          python -c 'import json; r=json.load(open("transfer-summary.json")); assert r["totals"]=={"related":{"scratch":{"abstain":516,"correct":4284,"wrong":0},"transfer":{"abstain":48,"correct":4752,"wrong":0}},"unrelated":{"scratch":{"abstain":1402,"correct":3398,"wrong":0},"transfer":{"abstain":1306,"correct":3414,"wrong":80}}}; assert r["fallback"]=={"related":0,"unrelated":195}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-summary
+          path: transfer-summary.json
+          if-no-files-found: error
