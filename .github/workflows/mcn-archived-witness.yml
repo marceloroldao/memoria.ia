@@ -1,0 +1,28 @@
+name: MCN archived witness regimes
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/archived_witness.py', '.github/workflows/mcn-archived-witness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.archived_witness | tee archive-summary.json
+          python -c 'import hashlib,json; r=json.load(open("archive-summary.json")); groups=[*r["stats"].values(),*(g for m in r["phases"].values() for g in m.values()),*(g for m in r["early64"].values() for g in m.values())]; [s.pop("logloss") for g in groups for s in g.values()]; assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="9da70c4c24901bd766036d64c3ffc4d8d532b29849b30d9754301c1f6fceb601"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-summary
+          path: archive-summary.json
+          if-no-files-found: error
