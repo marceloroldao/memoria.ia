@@ -20,7 +20,9 @@ def pattern(rng, regime):
 def regime_at(r, j, n, cut):
     return ("A" if j < cut else "B") if r == "S" else r
 
-def infer(f, h, archive, baseline=False):
+def infer(f, h, archive, baseline=False, *, adaptive=None):
+    if adaptive is None:
+        adaptive = not baseline
     b, truth, _, obs, hold, v = f
     channels, prior, labels = bank(h, archive, not baseline)
     p, w = models(b)
@@ -52,7 +54,7 @@ def infer(f, h, archive, baseline=False):
         source = (cv**2).sum(axis=0)/denom/2
         util = structural+.10*source
         j = int(np.argmax(util))
-        if not baseline and util[j] < .0008:
+        if adaptive and util[j] < .0008:
             break
         i = pool.pop(j)
         y = truth[i]
