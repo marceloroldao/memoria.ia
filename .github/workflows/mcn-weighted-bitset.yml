@@ -1,0 +1,28 @@
+name: MCN weighted bitset
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/weighted_bitset.py', 'research/cognitive_navigator/adaptive_role_budget.py', '.github/workflows/mcn-weighted-bitset.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.weighted_bitset | tee weighted-summary.jsonl
+          python -c 'import json; r=json.loads(open("weighted-summary.jsonl").readline()); assert r["episodes"]==480 and r["grammar"]==4524 and r["provider_calls"]==0; expected={"related":{"wide":(3203,0,3517,1),"sample":(3304,0,3416,5),"weighted_equal":(6129,0,591,138),"weighted_mild":(5883,0,837,111)},"unrelated":{"wide":(3181,0,3539,1),"sample":(3112,0,3608,1),"weighted_equal":(2909,0,3811,8),"weighted_mild":(2987,0,3733,3)}}; assert all(tuple(r["stats"][m][a][k] for k in ("correct","wrong","abstain","identified"))==v for m,g in expected.items() for a,v in g.items())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weighted-summary
+          path: weighted-summary.jsonl
+          if-no-files-found: error
