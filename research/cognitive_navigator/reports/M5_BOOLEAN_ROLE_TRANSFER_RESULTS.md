@@ -1,0 +1,12 @@
+# M5.0 Boolean role transfer pilot and M4.4 result
+
+M4.4 run 48903555677 passed all three scales; structural gate 48903555424 passed. Job IDs 150400509119 / 150400508731 / 150400508925. Sparse checkpoint format preserves exact state/chain and all audits. Disk bytes dense -> sparse: 318789 -> 159193 (10k), 3372320 -> 1573959 (100k), 33972922 -> 15778897 (1m). At 1m writer peak RSS 59211776 -> 39493632, reader peak RSS including audit 92585984 -> 54493184, recovery .153319499 -> .089956186 seconds; throughput 24565.99 -> 27114.36 events/s. Compared with M4.2 original 200793108 bytes, cumulative disk reduction 92.1417%. Single trial per scale on Linux; no Android or arbitrary text storage claim. No migration or native mid-transaction crash proof.
+
+M5.0 implementation 6b2f1a5ba7faacf15ad59b20632dbbb8b88488ec. Locally executed Python standard library benchmark: 200 episodes each related and unrelated, 4 source XOR observations, 4 target training and 4 challenge observations, 24 disjoint target evaluation vectors per episode. Source truth table learned from observations, ten possible role bindings in five-variable target; scratch grammar 112 unique essential functions of at most two variables. Both arms use the same target observations. Transfer uses surviving source-compatible hypotheses when nonempty, otherwise falls back to full grammar; both abstain on disagreement. Target related XOR, unrelated AND, sensor pairs random and identical seed family across conditions.
+
+| Condition | Scratch correct/wrong/abstain | Transfer correct/wrong/abstain |
+|---|---|---|
+| Related | 4284/0/516 | 4752/0/48 |
+| Unrelated | 3398/0/1402 | 3414/80/1306 |
+
+Fallback 0/200 related, 195/200 unrelated. Related coverage 89.25% -> 99%; 90.70% fewer abstentions. Negative transfer 80 errors across five unrelated episodes; unsafe to promote transfer policy as production. Challenge observations are additional fitting evidence, not independent held-out evaluation. No LLM calls. Limits: one XOR source relation, one unrelated AND relation, known binary grammar and noiseless labels, no arbitrary task transfer, BDR integration or confidence intervals. Source acquisition cost not matched to scratch (four extra historical labels). Existing lexical skill_transfer.py preserved; this is separate Boolean-role experiment. Next: active discriminating queries between transfer and broad hypotheses, same total query budget across arms, conservative abstention and more varied relation families. Core untouched. CI configured separately.
