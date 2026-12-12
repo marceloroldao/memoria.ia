@@ -1,0 +1,46 @@
+name: MCN dialogue portfolio fusion
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/dialogue_portfolio_gate.py', 'research/cognitive_navigator/dialogue_anchor_gate.py', 'research/cognitive_navigator/dialogue_ambiguous_fixture.py', 'research/cognitive_navigator/dialogue_evidence_gate.py', '.github/workflows/mcn-dialogue-portfolio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Matched-output portfolio and candidate availability audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.dialogue_portfolio_gate > mcn-dialogue-portfolio.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-dialogue-portfolio.json"))
+          assert r["provider_calls"]==0 and len(r["results"])==16
+          assert sum(x["queries"] for x in r["results"])==336
+          assert all(x["logical_memory_unchanged"] and len(x["cases"])==x["queries"] for x in r["results"])
+          summary={}
+          for group in ("synthetic","authored"):
+              cases=[c for x in r["results"] if x["corpus"]==group for c in x["cases"]]
+              assert len(cases)==(288 if group=="synthetic" else 48)
+              assert all(len(c["arms"])==8 and c["required_gold"]==3 and c["best_single_gold"]<=c["union_gold"]<=c["all_union_gold"]<=c["visible_pool_gold"]<=3 for c in cases)
+              assert all(a["documents"]<=12 and a["retrieved_gold"]<=3 and a["retrieved_gold"]==c["arms"]["bm25"]["retrieved_gold"]+a["new_gold"]-a["lost_bm25_gold"] for c in cases for a in c["arms"].values())
+              assert all(c["arms"][a]["retrieved_gold"]<=c["union_gold"] for c in cases for a in ("fusion","fusion_reserve"))
+              stats={a:{k:sum(c["arms"][a][k] for c in cases) for k in cases[0]["arms"][a]} for a in cases[0]["arms"]}
+              summary[group]={"queries":len(cases),"stats":stats,"ceilings":{k:{"complete":sum(c[k]==3 for c in cases),"gold":sum(c[k] for c in cases)} for k in ("best_single_gold","union_gold","all_union_gold","visible_pool_gold")},"union_size":sum(c["union_size"] for c in cases)}
+          print(json.dumps({"protocol":r["protocol"],"provider_calls":0,"summary":summary},sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-dialogue-portfolio
+          path: mcn-dialogue-portfolio.json
+          if-no-files-found: error
