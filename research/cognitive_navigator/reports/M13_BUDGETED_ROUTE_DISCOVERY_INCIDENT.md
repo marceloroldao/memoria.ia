@@ -1,0 +1,5 @@
+# M13.3 — CI configuration incident
+
+Initial workflow [49149200117](https://github.com/marceloroldao/memoria.ia/actions/runs/49149200117), job 151191937193, failed during construction of RefinedNavigator: ValueError("invalid limits"). The existing Navigator contract limits max_calls to 256; experimental audit requested 512. Isolated structural gate 49149200101 passed. This is a test harness configuration failure, not evidence that the exploration algorithm passed or failed its full benchmark.
+
+Correction cdc7f3f332e7127f3899a3bb1a690b27bdd76851 changes only the witness audit limit to 256 and explicitly asserts the number of unique proof premises fits the existing cap. At width24 and depth4 there can be at most 96 distinct proof-premise witnesses in these fixtures. No change to scenario set, operation budgets, search, certification, reference, stable core or BDR. Rerun [49149521365](https://github.com/marceloroldao/memoria.ia/actions/runs/49149521365) initiated. Do not claim experimental results until aggregate gate passes.
