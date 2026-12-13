@@ -1,0 +1,39 @@
+name: MCN latest slot recovery
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/latest_slot_recovery_gate.py', '.github/workflows/mcn-latest-slot-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Compact recovery basis and conflict parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.latest_slot_recovery_gate | tee mcn-latest-slot-recovery.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-latest-slot-recovery.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and s["cases"]==32 and s["updates"]==384
+          assert s["checks"]==s["exact_projection"]==s["exact_conflicts"]==s["exact_packets"]==s["exact_proofs"]==416
+          assert s["negative_controls"]==8 and s["conflicted_snapshots"]>0
+          assert s["basis_rows"]<s["full_visible_rows"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-latest-slot-recovery
+          path: mcn-latest-slot-recovery.json
+          if-no-files-found: warn
