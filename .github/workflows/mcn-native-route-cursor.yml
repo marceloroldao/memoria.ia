@@ -1,0 +1,45 @@
+name: MCN native route cursor continuity
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/native_route_cursor_gate.py', '.github/workflows/mcn-native-route-cursor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned genuine BDR RC4
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ zlib1g-dev
+          git clone -q --filter=blob:none --depth 1 --branch v1.2.0-rc4 https://github.com/marceloroldao/resolutive-DB.git /tmp/resolve-bdr-rc4
+          test "$(git -C /tmp/resolve-bdr-rc4 rev-parse HEAD)" = 317882a00f041fc1568ff986af8016b09453f21a
+          python -m pip install numpy==2.3.5 -e /tmp/resolve-bdr-rc4
+          cmake -S /tmp/resolve-bdr-rc4/experimental/api_v86 -B /tmp/resolve-bdr-rc4/build-mcn -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/resolve-bdr-rc4/build-mcn --parallel 2 --target bdr_atomic_c_api_shared
+          BDR_LIB="$(find /tmp/resolve-bdr-rc4/build-mcn -name 'libbdr_atomic_c_api.so' -print -quit)"
+          test -f "$BDR_LIB"
+          echo "BDR_ATOMIC_LIBRARY=$BDR_LIB" >> "$GITHUB_ENV"
+      - name: Native route cursor process continuity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.native_route_cursor_gate | tee mcn-native-route-cursor.json
+          python -c 'import json; r=json.load(open("mcn-native-route-cursor.json")); assert r["cases"]==24 and r["checkpoints"]==r["process_starts"]==r["duplicate_checks"]==120 and r["resumes"]==r["invalid_checks"]==96; assert r["inspections"]<r["restart_inspections"] and r["provider_calls"]==0'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcn-native-route-cursor
+          path: mcn-native-route-cursor.json
+          if-no-files-found: error
