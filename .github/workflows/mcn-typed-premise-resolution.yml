@@ -1,0 +1,41 @@
+name: MCN typed premise resolution
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/typed_premise_resolution_gate.py', '.github/workflows/mcn-typed-premise-resolution.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Typed premise and raw witness audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.typed_premise_resolution_gate | tee mcn-typed-premise-resolution.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-typed-premise-resolution.json"))
+          assert r["provider_calls"]==0 and r["logical_memory_unchanged"]
+          s=r["summary"]["all"]
+          assert s["cases"]==144 and s["expected_supported"]==48
+          for a in ("typed_core","reference"):
+              assert s["arms"][a]["correct"]==144 and s["arms"][a]["invalid_proofs"]==0
+              assert s["arms"][a]["false_positive"]==s["arms"][a]["miss"]==0
+          assert r["summary"]["wrong_relation"]["arms"]["unfiltered_core"]["false_positive"]==16
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-typed-premise-resolution
+          path: mcn-typed-premise-resolution.json
+          if-no-files-found: warn
