@@ -4,7 +4,6 @@ from copy import deepcopy
 from random import Random
 import json
 from memoria_resolutiva.evidence_core import EvidenceCore
-from .native_checkpoint import canonical
 from .append_dependency_reuse_gate import observe,CAP,CUTOFF
 from .budgeted_route_discovery_gate import Explorer,fixture,LIMIT
 from .variable_route_discovery_gate import reference,TRANSIT,TERMINAL
@@ -14,6 +13,9 @@ SEEDS=range(141301,141305)
 WIDTHS=(4,24)
 REGIMES=("stable","historical","conflict","mixed")
 STEPS=12
+
+def canonical(value):
+    return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False).encode("utf-8")
 
 class Basis:
     """Retain every witness at the latest visible epoch of each slot.
@@ -33,7 +35,7 @@ class Basis:
     def rows(self):
         return [r for _,r in sorted((pair for _,items in self.slots.values() for pair in items),key=lambda x:x[0])]
     def encode(self):
-        return dict(next_seq=self.next_seq,slots=[[s,p,epoch,items] for (s,p),(epoch,items) in sorted(self.slots.items())])
+        return dict(next_seq=self.next_seq,slots=[[s,p,epoch,[[i,r] for i,r in items]] for (s,p),(epoch,items) in sorted(self.slots.items())])
     @classmethod
     def decode(cls,data):
         x=cls();x.next_seq=data["next_seq"]
