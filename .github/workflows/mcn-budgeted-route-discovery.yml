@@ -1,0 +1,43 @@
+name: MCN budgeted route discovery
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/budgeted_route_discovery_gate.py', '.github/workflows/mcn-budgeted-route-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Budget, resumption and certification audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.budgeted_route_discovery_gate | tee mcn-budgeted-route-discovery.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-budgeted-route-discovery.json"))
+          assert r["provider_calls"]==0 and r["logical_memory_unchanged"]
+          s=r["summary"]["all"]
+          assert s["cases"]==144
+          for b,x in s["checkpoints"].items():
+              assert x["unsafe"]==0 and x["inspected"]<=144*int(b)
+              assert x["certified"]+x["incomplete"]==144
+          assert s["checkpoints"]["1024"]["complete"]==144
+          assert s["checkpoints"]["4"]["naive_unsafe"]>0
+          assert s["checkpoints"]["1024"]["restart_cumulative_inspected"]>s["checkpoints"]["1024"]["inspected"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-budgeted-route-discovery
+          path: mcn-budgeted-route-discovery.json
+          if-no-files-found: warn
