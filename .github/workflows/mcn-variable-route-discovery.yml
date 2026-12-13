@@ -1,0 +1,42 @@
+name: MCN variable route discovery
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/variable_route_discovery_gate.py', '.github/workflows/mcn-variable-route-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Variable route and independent proof audit
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.variable_route_discovery_gate | tee mcn-variable-route-discovery.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-variable-route-discovery.json"))
+          assert r["provider_calls"]==0 and r["logical_memory_unchanged"]
+          s=r["summary"]["all"]
+          assert s["cases"]==240 and s["expected"]=={"unique":144,"ambiguous":16,"unresolved":80}
+          for a in ("typed","reference"):
+              x=s["arms"][a]
+              assert x["status_correct"]==x["endpoints_exact"]==x["proofs_exact"]==240
+              assert x["invalid_proofs"]==x["extra_endpoints"]==x["missed_endpoints"]==0
+          assert r["summary"]["wrong_transit"]["arms"]["untyped_transit"]["invalid_proofs"]==16
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-variable-route-discovery
+          path: mcn-variable-route-discovery.json
+          if-no-files-found: warn
