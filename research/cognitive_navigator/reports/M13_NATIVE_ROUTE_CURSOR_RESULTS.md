@@ -1,0 +1,7 @@
+# M13.4P — Native route cursor persistence results
+
+Initial CI 49149797396 failed before executing the experiment due to missing Memoria.ia package installation. Workflow-only correction 8bff08ecdceb0489f10d61f66c3b79fe174a465c. Verified [CI 49150862622](https://github.com/marceloroldao/memoria.ia/actions/runs/49150862622), native job 151197186023 and structural gate 49150862632 passed.
+
+24 cases, 120 checkpoints in separate worker processes, 96 resumptions, 120 idempotent duplicate checks, 96 invalid-state rejection checks, 68 final proofs, zero provider calls. Native durable sequence and exact serialized cursor parity with continuous in-memory traversal at each checkpoint. Final proof parity with independent reference. 1468 cumulative inspected edges vs 2930 under prescribed restart schedule (49.90% reduction); 42286 summed serialized payload bytes (352.38 per checkpoint), excluding BDR storage overhead. Worker subprocess wall time 13.909s summed, includes interpreter startup, graph reconstruction and persistence; no net latency benefit established. Only normal process exit tested. Graph rebuilt from identical oracle premises, not restored from BDR. No production core changes or BDR modifications.
+
+Next M13.5P: test SIGKILL before commit and after durable ACK at each route checkpoint, plus deliberate truncation of a copied final WAL transaction. Verify rollback/retry and exact cursor parity, with identical premises and existing pinned BDR. No claim of actual midwrite power failure, concurrent writers, hostile tampering or world mutation.
