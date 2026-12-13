@@ -1,0 +1,39 @@
+name: MCN append dependency reuse
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/append_dependency_reuse_gate.py', '.github/workflows/mcn-append-dependency-reuse.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Append stream dependency and exact cursor parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.append_dependency_reuse_gate | tee mcn-append-dependency-reuse.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-append-dependency-reuse.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and s["cases"]==36
+          assert s["updates"]==s["exact_packets"]==s["exact_final_proofs"]==432
+          assert s["reused"]==240 and s["restarted"]==192 and s["negative_checks"]==72
+          assert s["partial_packets"]>0 and s["completed_packets"]>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-append-dependency-reuse
+          path: mcn-append-dependency-reuse.json
+          if-no-files-found: warn
