@@ -1,0 +1,46 @@
+name: MCN admissible route pruning
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/admissible_route_pruning_gate.py', '.github/workflows/mcn-admissible-route-pruning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Admissible pruning and complete proof parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.admissible_route_pruning_gate | tee mcn-admissible-route-pruning.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-admissible-route-pruning.json"))
+          assert r["provider_calls"]==0 and r["logical_memory_unchanged"]
+          s=r["summary"]["all"]
+          assert s["cases"]==144
+          for arm,x in s["arms"].items():
+              for b,p in x["checkpoints"].items():
+                  assert p["unsafe"]==0 and p["inspected"]<=144*int(b)
+                  assert p["certified"]+p["incomplete"]==144
+              assert x["checkpoints"]["4096"]["complete"]==144
+              assert x["checkpoints"]["4096"]["proofs"]==s["proofs"]
+              assert x["counted_work"]==x["adjacency_scan"]+x["reverse_scan"]+x["reverse_steps"]+x["forward"]
+          assert s["arms"]["pruned"]["forward"]<=s["arms"]["plain"]["forward"]
+          assert any(p["early_ambiguity"]>0 for p in s["arms"]["plain"]["checkpoints"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-admissible-route-pruning
+          path: mcn-admissible-route-pruning.json
+          if-no-files-found: warn
