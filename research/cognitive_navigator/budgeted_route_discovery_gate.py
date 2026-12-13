@@ -118,8 +118,9 @@ def evaluate(seed,kind,width):
     byid={r["id"]:i for i,r in enumerate(rows)}
     # Witness validation once per distinct premise in the final proof set;
     # checkpoint proofs were verified subsets of that same set.
-    nav=RefinedNavigator(index,hierarchy_id=SCOPE,observations=obs,max_calls=512,max_rows=64,max_seconds=120)
     proof_ids={eid for _,p in packet["proofs"] for eid in p}
+    assert len(proof_ids)<=256  # max 24 branches * 4 edges = 96 distinct witnesses
+    nav=RefinedNavigator(index,hierarchy_id=SCOPE,observations=obs,max_calls=256,max_rows=64,max_seconds=120)
     for eid in sorted(proof_ids):
         i=byid[eid];w=nav.witnesses(tids[i])
         assert w["status"]=="observed" and w["source_text"]==texts[i] and w["observation_id"]==oids[i]
