@@ -1,0 +1,38 @@
+name: MCN generic domain propagation
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/generic_domain_propagation_gate.py', '.github/workflows/mcn-generic-domain-propagation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Generic domain propagation and witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.generic_domain_propagation_gate | tee mcn-generic-domain-propagation.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-generic-domain-propagation.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and s["cases"]==s["exact_final"]==480
+          assert s["checkpoints"]==s["exact_checkpoints"]==2400 and s["unsafe"]==0
+          assert s["propagation_removed"]>0 and s["pruned_checkpoints"]>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-generic-domain-propagation
+          path: mcn-generic-domain-propagation.json
+          if-no-files-found: warn
