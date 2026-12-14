@@ -1,0 +1,40 @@
+name: MCN bounded evidence scheduling
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/bounded_evidence_scheduling_gate.py', '.github/workflows/mcn-bounded-evidence-scheduling.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Bounded evidence scheduling and cache parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.bounded_evidence_scheduling_gate | tee mcn-bounded-evidence-scheduling.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-bounded-evidence-scheduling.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and set(s)=={"sequential","round_robin","smallest_first","evidence_guided","bounded_guided","bounded_cached"}
+          assert all(m["cases"]==m["exact_final"]==208 and m["checkpoints"]==1040 and m["unsafe"]==0 and m["exact_certificates"]==m["baseline_queries"]==m["incremental_queries"] for m in s.values())
+          assert s["bounded_cached"]["cache_hits"]>0 and s["bounded_cached"]["lead_exclusions"]>0
+          assert s["bounded_cached"]["candidate_visits"]<s["bounded_guided"]["candidate_visits"]
+          assert s["bounded_cached"]["first_certificate_edges"]==s["bounded_guided"]["first_certificate_edges"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-bounded-evidence-scheduling
+          path: mcn-bounded-evidence-scheduling.json
+          if-no-files-found: warn
