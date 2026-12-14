@@ -1,0 +1,22 @@
+{
+  "protocol": "mcn-incremental-durable-cursor-v1",
+  "provider_calls": 0,
+  "source_sha256": "d3eec6fab715d987ad157c47ba278eacd219c6f2584ba8b3510ec0cad425e456",
+  "summary": {
+    "cases": 34,
+    "checkpoint_bytes": 176803,
+    "checkpoints": 170,
+    "corrupt_cache_rejected": 34,
+    "false_completion_rejected": 170,
+    "full_inspections": 4960,
+    "full_verify_ns": 357179897,
+    "max_checkpoint_bytes": 1429,
+    "old_cache_rejected": 170,
+    "replay_rejected": 170,
+    "resume_durable_ns": 615122183,
+    "resume_inspections": 1138,
+    "snapshot_rejected": 34,
+    "updated_sessions": 34
+  },
+  "unsafe": 0
+}
