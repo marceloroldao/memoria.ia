@@ -1,0 +1,41 @@
+name: MCN conservative abstention
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/conservative_abstention_gate.py', '.github/workflows/mcn-conservative-abstention.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce conservative abstention negative result
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.conservative_abstention_gate | tee mcn-conservative-abstention.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-conservative-abstention.json"))
+          assert r["provider_calls"]==0
+          for key,n,counts in (("development",120,(173581,178497,179209)),("heldout",150,(270108,272802,277508))):
+              a=r[key]["all"]
+              assert a["exact_final"]==a["cases"]==n
+              assert a["exact_checkpoints"]==a["checkpoints"]==5*n and a["unsafe"]==0
+              assert (a["static_work"],a["reuse_work"],a["adaptive_work"])==counts
+              assert a["selected"]==0 and a["abstained"]==a["losses"]==5*n
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-conservative-abstention
+          path: mcn-conservative-abstention.json
+          if-no-files-found: warn
