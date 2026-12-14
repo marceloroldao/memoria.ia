@@ -1,0 +1,728 @@
+{
+  "audit": {
+    "pool_restart_misses": 6,
+    "snapshot_rejected": 6,
+    "updated_sessions": 6
+  },
+  "budget": 262144,
+  "checkpoints": 180,
+  "gate": {
+    "better_than_partition": false,
+    "correctness": true,
+    "durable_bytes": true,
+    "eviction": true,
+    "hits": true,
+    "joins": true,
+    "latency": false,
+    "memory": true,
+    "snapshot_and_restart": true,
+    "stratum_latency": false
+  },
+  "pass_gate": false,
+  "peaks": {
+    "control": 0,
+    "global": 242506,
+    "individual": 391460,
+    "partition": 54232
+  },
+  "per_session_hits": {
+    "142703:burst": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      }
+    },
+    "142703:interleaved": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      }
+    },
+    "142703:mixed": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      }
+    },
+    "142719:burst": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 0
+      }
+    },
+    "142719:interleaved": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 0
+      }
+    },
+    "142719:mixed": {
+      "control": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 0,
+        "session-3": 0,
+        "session-4": 0,
+        "session-5": 0
+      },
+      "global": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "individual": {
+        "session-0": 3,
+        "session-1": 3,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 3
+      },
+      "partition": {
+        "session-0": 0,
+        "session-1": 0,
+        "session-2": 3,
+        "session-3": 3,
+        "session-4": 3,
+        "session-5": 0
+      }
+    }
+  },
+  "protocol": "mcn-global-working-memory-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "rounds": {
+    "control": [
+      {
+        "commit_ns": 30552274,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 935329577,
+        "inspections": 1320,
+        "join_ns": 298242835,
+        "joins": 180,
+        "restore_ns": 48956779,
+        "serialize_ns": 44929183,
+        "total_ns": 1173526488,
+        "total_pool_ns": 1182229855,
+        "traversal_ns": 7689895
+      },
+      {
+        "commit_ns": 28641786,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 859560445,
+        "inspections": 1320,
+        "join_ns": 286256287,
+        "joins": 180,
+        "restore_ns": 46422695,
+        "serialize_ns": 43575611,
+        "total_ns": 1081541728,
+        "total_pool_ns": 1089175656,
+        "traversal_ns": 7135998
+      },
+      {
+        "commit_ns": 28557980,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 883841309,
+        "inspections": 1320,
+        "join_ns": 297720957,
+        "joins": 180,
+        "restore_ns": 47283967,
+        "serialize_ns": 44425627,
+        "total_ns": 1109008937,
+        "total_pool_ns": 1116604725,
+        "traversal_ns": 7374324
+      }
+    ],
+    "global": [
+      {
+        "cache_prepare_ns": 223891901,
+        "commit_ns": 29685075,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 777559802,
+        "evictions": 70,
+        "hits": 60,
+        "inspections": 1320,
+        "join_ns": 199225598,
+        "joins": 120,
+        "restore_ns": 48540903,
+        "serialize_ns": 44486614,
+        "size_measured": 120,
+        "size_reused": 60,
+        "total_ns": 1238230341,
+        "total_pool_ns": 1252006701,
+        "traversal_ns": 7605836
+      },
+      {
+        "cache_prepare_ns": 217884758,
+        "commit_ns": 27970690,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 787258202,
+        "evictions": 70,
+        "hits": 60,
+        "inspections": 1320,
+        "join_ns": 207338370,
+        "joins": 120,
+        "restore_ns": 47106868,
+        "serialize_ns": 43044577,
+        "size_measured": 120,
+        "size_reused": 60,
+        "total_ns": 1225357547,
+        "total_pool_ns": 1238119165,
+        "traversal_ns": 9703760
+      },
+      {
+        "cache_prepare_ns": 226870012,
+        "commit_ns": 28995803,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 807092150,
+        "evictions": 70,
+        "hits": 60,
+        "inspections": 1320,
+        "join_ns": 203108700,
+        "joins": 120,
+        "restore_ns": 49059477,
+        "serialize_ns": 43937003,
+        "size_measured": 120,
+        "size_reused": 60,
+        "total_ns": 1259699836,
+        "total_pool_ns": 1273462978,
+        "traversal_ns": 7403272
+      }
+    ],
+    "individual": [
+      {
+        "cache_prepare_ns": 88284228,
+        "commit_ns": 29163302,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 689106472,
+        "hits": 108,
+        "inspections": 1320,
+        "join_ns": 75137366,
+        "joins": 72,
+        "restore_ns": 50703414,
+        "serialize_ns": 44459462,
+        "size_measured": 72,
+        "size_reused": 108,
+        "total_ns": 1013432448,
+        "total_pool_ns": 1023346463,
+        "traversal_ns": 7914192
+      },
+      {
+        "cache_prepare_ns": 84632334,
+        "commit_ns": 27461885,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 639322079,
+        "hits": 108,
+        "inspections": 1320,
+        "join_ns": 73081073,
+        "joins": 72,
+        "restore_ns": 47924796,
+        "serialize_ns": 42963253,
+        "size_measured": 72,
+        "size_reused": 108,
+        "total_ns": 945485411,
+        "total_pool_ns": 954590591,
+        "traversal_ns": 7200549
+      },
+      {
+        "cache_prepare_ns": 86865217,
+        "commit_ns": 29004019,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 666822470,
+        "hits": 108,
+        "inspections": 1320,
+        "join_ns": 69603965,
+        "joins": 72,
+        "restore_ns": 49569276,
+        "serialize_ns": 44050338,
+        "size_measured": 72,
+        "size_reused": 108,
+        "total_ns": 983998401,
+        "total_pool_ns": 993368106,
+        "traversal_ns": 7902338
+      }
+    ],
+    "partition": [
+      {
+        "cache_prepare_ns": 35626031,
+        "capacity_rejections": 60,
+        "commit_ns": 29304646,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 861728194,
+        "hits": 63,
+        "inspections": 1320,
+        "join_ns": 258761668,
+        "joins": 117,
+        "preadmission_rejections": 48,
+        "restore_ns": 49639264,
+        "serialize_ns": 45492201,
+        "size_measured": 69,
+        "size_reused": 63,
+        "total_ns": 1135603734,
+        "total_pool_ns": 1144772121,
+        "traversal_ns": 7435596
+      },
+      {
+        "cache_prepare_ns": 34899653,
+        "capacity_rejections": 60,
+        "commit_ns": 28649771,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 819041706,
+        "hits": 63,
+        "inspections": 1320,
+        "join_ns": 252789967,
+        "joins": 117,
+        "preadmission_rejections": 48,
+        "restore_ns": 47169841,
+        "serialize_ns": 43210316,
+        "size_measured": 69,
+        "size_reused": 63,
+        "total_ns": 1077096606,
+        "total_pool_ns": 1085954897,
+        "traversal_ns": 7337211
+      },
+      {
+        "cache_prepare_ns": 35970286,
+        "capacity_rejections": 60,
+        "commit_ns": 29161152,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 845141576,
+        "hits": 63,
+        "inspections": 1320,
+        "join_ns": 263862087,
+        "joins": 117,
+        "preadmission_rejections": 48,
+        "restore_ns": 48793484,
+        "serialize_ns": 45161241,
+        "size_measured": 69,
+        "size_reused": 63,
+        "total_ns": 1109446738,
+        "total_pool_ns": 1118692512,
+        "traversal_ns": 7488447
+      }
+    ]
+  },
+  "sessions": 36,
+  "source_sha256": "efa42a3c54e0402ff388ca3b0d7e481acff534fb04cbee8faf46fdbc6cf4711f",
+  "summary": {
+    "all": {
+      "control": {
+        "commit_ns": 28641786,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 883841309,
+        "inspections": 1320,
+        "join_ns": 297720957,
+        "joins": 180,
+        "restore_ns": 47283967,
+        "serialize_ns": 44425627,
+        "total_ns": 1109008937,
+        "total_pool_ns": 1116604725,
+        "traversal_ns": 7374324
+      },
+      "global": {
+        "cache_prepare_ns": 223891901,
+        "commit_ns": 28995803,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 787258202,
+        "evictions": 70,
+        "hits": 60,
+        "inspections": 1320,
+        "join_ns": 203108700,
+        "joins": 120,
+        "restore_ns": 48540903,
+        "serialize_ns": 43937003,
+        "size_measured": 120,
+        "size_reused": 60,
+        "total_ns": 1238230341,
+        "total_pool_ns": 1252006701,
+        "traversal_ns": 7605836
+      },
+      "individual": {
+        "cache_prepare_ns": 86865217,
+        "commit_ns": 29004019,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 666822470,
+        "hits": 108,
+        "inspections": 1320,
+        "join_ns": 73081073,
+        "joins": 72,
+        "restore_ns": 49569276,
+        "serialize_ns": 44050338,
+        "size_measured": 72,
+        "size_reused": 108,
+        "total_ns": 983998401,
+        "total_pool_ns": 993368106,
+        "traversal_ns": 7902338
+      },
+      "partition": {
+        "cache_prepare_ns": 35626031,
+        "capacity_rejections": 60,
+        "commit_ns": 29161152,
+        "cursor_bytes": 197796,
+        "envelope_and_resolution_ns": 845141576,
+        "hits": 63,
+        "inspections": 1320,
+        "join_ns": 258761668,
+        "joins": 117,
+        "preadmission_rejections": 48,
+        "restore_ns": 48793484,
+        "serialize_ns": 45161241,
+        "size_measured": 69,
+        "size_reused": 63,
+        "total_ns": 1109446738,
+        "total_pool_ns": 1118692512,
+        "traversal_ns": 7435596
+      }
+    },
+    "burst": {
+      "control": {
+        "commit_ns": 9804780,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 279791089,
+        "inspections": 440,
+        "join_ns": 96861720,
+        "joins": 60,
+        "restore_ns": 15476355,
+        "serialize_ns": 14335732,
+        "total_ns": 352750724,
+        "total_pool_ns": 355359265,
+        "traversal_ns": 2479563
+      },
+      "global": {
+        "cache_prepare_ns": 28468281,
+        "commit_ns": 9124212,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 206144085,
+        "evictions": 2,
+        "hits": 36,
+        "inspections": 440,
+        "join_ns": 23367401,
+        "joins": 24,
+        "restore_ns": 16417491,
+        "serialize_ns": 14109425,
+        "size_measured": 24,
+        "size_reused": 36,
+        "total_ns": 306642772,
+        "total_pool_ns": 309710495,
+        "traversal_ns": 2410045
+      },
+      "individual": {
+        "cache_prepare_ns": 30438204,
+        "commit_ns": 9285372,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 210442762,
+        "hits": 36,
+        "inspections": 440,
+        "join_ns": 25923520,
+        "joins": 24,
+        "restore_ns": 15896552,
+        "serialize_ns": 14081743,
+        "size_measured": 24,
+        "size_reused": 36,
+        "total_ns": 313671672,
+        "total_pool_ns": 316514445,
+        "traversal_ns": 2362962
+      },
+      "partition": {
+        "cache_prepare_ns": 11817959,
+        "capacity_rejections": 20,
+        "commit_ns": 9821339,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 276957559,
+        "hits": 21,
+        "inspections": 440,
+        "join_ns": 86700906,
+        "joins": 39,
+        "preadmission_rejections": 16,
+        "restore_ns": 15882146,
+        "serialize_ns": 14208122,
+        "size_measured": 23,
+        "size_reused": 21,
+        "total_ns": 363157823,
+        "total_pool_ns": 366055879,
+        "traversal_ns": 2486180
+      }
+    },
+    "interleaved": {
+      "control": {
+        "commit_ns": 9777323,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 282191330,
+        "inspections": 440,
+        "join_ns": 94090014,
+        "joins": 60,
+        "restore_ns": 15659439,
+        "serialize_ns": 14590934,
+        "total_ns": 359278788,
+        "total_pool_ns": 362040831,
+        "traversal_ns": 2494760
+      },
+      "global": {
+        "cache_prepare_ns": 100052672,
+        "commit_ns": 9872021,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 289004789,
+        "evictions": 46,
+        "inspections": 440,
+        "join_ns": 91677295,
+        "joins": 60,
+        "restore_ns": 15517554,
+        "serialize_ns": 14662292,
+        "size_measured": 60,
+        "total_ns": 463104042,
+        "total_pool_ns": 468148938,
+        "traversal_ns": 2616087
+      },
+      "individual": {
+        "cache_prepare_ns": 27496099,
+        "commit_ns": 9707048,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 221863253,
+        "hits": 36,
+        "inspections": 440,
+        "join_ns": 24181550,
+        "joins": 24,
+        "restore_ns": 16882965,
+        "serialize_ns": 14419633,
+        "size_measured": 24,
+        "size_reused": 36,
+        "total_ns": 324016591,
+        "total_pool_ns": 327294846,
+        "traversal_ns": 2544607
+      },
+      "partition": {
+        "cache_prepare_ns": 11788597,
+        "capacity_rejections": 20,
+        "commit_ns": 9520771,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 281898997,
+        "hits": 21,
+        "inspections": 440,
+        "join_ns": 83420995,
+        "joins": 39,
+        "preadmission_rejections": 16,
+        "restore_ns": 15625992,
+        "serialize_ns": 14835620,
+        "size_measured": 23,
+        "size_reused": 21,
+        "total_ns": 369882113,
+        "total_pool_ns": 372905713,
+        "traversal_ns": 2430562
+      }
+    },
+    "mixed": {
+      "control": {
+        "commit_ns": 9617694,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 306716034,
+        "inspections": 440,
+        "join_ns": 99270132,
+        "joins": 60,
+        "restore_ns": 16006154,
+        "serialize_ns": 15032054,
+        "total_ns": 384721906,
+        "total_pool_ns": 387228654,
+        "traversal_ns": 2471721
+      },
+      "global": {
+        "cache_prepare_ns": 91366623,
+        "commit_ns": 9999570,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 292109328,
+        "evictions": 22,
+        "hits": 24,
+        "inspections": 440,
+        "join_ns": 83658969,
+        "joins": 36,
+        "restore_ns": 15897976,
+        "serialize_ns": 14631633,
+        "size_measured": 36,
+        "size_reused": 24,
+        "total_ns": 455610733,
+        "total_pool_ns": 460259732,
+        "traversal_ns": 2417257
+      },
+      "individual": {
+        "cache_prepare_ns": 28696586,
+        "commit_ns": 9677905,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 226500795,
+        "hits": 36,
+        "inspections": 440,
+        "join_ns": 23587578,
+        "joins": 24,
+        "restore_ns": 16392900,
+        "serialize_ns": 14461877,
+        "size_measured": 24,
+        "size_reused": 36,
+        "total_ns": 333488622,
+        "total_pool_ns": 336789438,
+        "traversal_ns": 2487904
+      },
+      "partition": {
+        "cache_prepare_ns": 11918361,
+        "capacity_rejections": 20,
+        "commit_ns": 9962536,
+        "cursor_bytes": 65932,
+        "envelope_and_resolution_ns": 279057473,
+        "hits": 21,
+        "inspections": 440,
+        "join_ns": 87460265,
+        "joins": 39,
+        "preadmission_rejections": 16,
+        "restore_ns": 16325396,
+        "serialize_ns": 15736380,
+        "size_measured": 23,
+        "size_reused": 21,
+        "total_ns": 373062876,
+        "total_pool_ns": 376242363,
+        "traversal_ns": 2420469
+      }
+    }
+  },
+  "unsafe": 0,
+  "workloads": 6
+}
