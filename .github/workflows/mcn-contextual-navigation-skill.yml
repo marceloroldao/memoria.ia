@@ -1,0 +1,51 @@
+name: MCN contextual navigation skill
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/contextual_navigation_skill_gate.py', 'research/cognitive_navigator/m15_2_frozen_contextual_skill.json', '.github/workflows/mcn-contextual-navigation-skill.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce conditional skill
+        run: |
+          python -m research.cognitive_navigator.contextual_navigation_skill_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m15_2_frozen_contextual_skill.json
+      - name: Held-out context and exact evidence parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.contextual_navigation_skill_gate test research/cognitive_navigator/m15_2_frozen_contextual_skill.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(cases=60,checkpoints=300,shift_cases=12)
+          a=r["summary"]["all"]
+          for k,n,w in zip(("typed","m15_1","context"),(1225,927,609),(2759,3499,3338)):
+              assert a[k]["first"]==n and a[k]["first_work"]==w
+              assert a[k]["inspections"]==3672 and a[k]["positive"]==48
+          assert a["context"]["guided_nodes"]==126 and a["context"]["fallback_nodes"]==1687
+          for k in ("exact","abstention","fallback","guidance","first_inspections","full_inspections"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-contextual-navigation-skill
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn

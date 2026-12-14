@@ -1,0 +1,14 @@
+{
+  "audit": {
+    "cases": 72,
+    "inspections": 4370,
+    "positive": 48
+  },
+  "phase": "train",
+  "protocol": "mcn-contextual-navigation-v1",
+  "provider_calls": 0,
+  "rules": 82,
+  "skill_sha256": "d5f3502776dc9537d083c8a2c1a3e6e27511162634d0329971fec5fc6e5861c2",
+  "source_sha256": "e12181f3875453b17fb89e97eecfd9806ede50c81e4f53a945bbed099c3a459e",
+  "unsafe": 0
+}
