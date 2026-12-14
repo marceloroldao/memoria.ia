@@ -1,0 +1,39 @@
+name: MCN reused AC3 supports
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/reused_ac3_support_gate.py', '.github/workflows/mcn-reused-ac3-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Witness parity and charged support reuse
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.reused_ac3_support_gate | tee mcn-reused-ac3-support.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-reused-ac3-support.json"))
+          a=r["summary"]["all"]
+          assert r["provider_calls"]==0 and a["exact_final"]==a["cases"]==216
+          assert a["exact_checkpoints"]==a["checkpoints"]==1080 and a["unsafe"]==0
+          assert (a["static_work"],a["lazy_work"],a["reuse_work"],a["common_prop_work"])==(289482,300070,271626,122152)
+          assert (a["wins"],a["losses"],a["ties"])==(240,840,0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-reused-ac3-support
+          path: mcn-reused-ac3-support.json
+          if-no-files-found: warn
