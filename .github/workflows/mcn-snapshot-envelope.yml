@@ -1,0 +1,40 @@
+name: MCN snapshot envelope
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/snapshot_envelope_gate.py', '.github/workflows/mcn-snapshot-envelope.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify snapshot binding and reject invalid packets
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.snapshot_envelope_gate | tee mcn-snapshot-envelope.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-snapshot-envelope.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          a=r["summary"]
+          assert (a["cases"],a["checkpoints"],a["temporal_updates"],a["changed_results"])==(44,88,44,32)
+          assert a["rejected"]==sum(r["rejections"].values())==1776
+          assert a["partial"]==43 and a["bytes"]==204048
+          assert r["rejections"]["context"]==484 and r["rejections"]["sequence"]==176
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-snapshot-envelope
+          path: mcn-snapshot-envelope.json
+          if-no-files-found: warn

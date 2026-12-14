@@ -1,0 +1,30 @@
+{
+  "protocol": "mcn-snapshot-envelope-v1",
+  "provider_calls": 0,
+  "rejections": {
+    "auth": 88,
+    "budget": 132,
+    "context": 484,
+    "duplicate_field": 88,
+    "inspection": 88,
+    "reference": 64,
+    "sequence": 176,
+    "size": 88,
+    "table_limit": 176,
+    "version": 88,
+    "witness_or_state": 304
+  },
+  "source_sha256": "0b6fe04889b145bc04b256f61569ff17b85358cd31bc30caed6cf95d51cee086",
+  "summary": {
+    "bytes": 204048,
+    "cases": 44,
+    "changed_results": 32,
+    "checkpoints": 88,
+    "mutations": 1012,
+    "partial": 43,
+    "rejected": 1776,
+    "temporal_updates": 44,
+    "verify_ns": 85543050
+  },
+  "unsafe": 0
+}
