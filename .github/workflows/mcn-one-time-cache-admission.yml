@@ -1,0 +1,51 @@
+name: MCN one time cache admission
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/one_time_cache_admission_gate.py', '.github/workflows/mcn-one-time-cache-admission.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify one-time cache accounting and exact parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.one_time_cache_admission_gate | tee mcn-one-time-cache-admission.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-one-time-cache-admission.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"])==(22,110,3)
+          a=r["audit"]
+          assert a["false_completion_rejected"]==a["mutation_isolated"]==110
+          for k in ("capacity_fallback","external_head_checked","restart_misses","snapshot_rejected","updated_sessions"):
+              assert a[k]==22
+          s=r["summary"]["all"]
+          assert s["control"]["joins"]==110
+          for k in ("ram","optimized"):
+              assert s[k]["hits"]+s[k]["joins"]==110
+              assert s[k]["inspections"]==s["control"]["inspections"]==838
+              assert s[k]["cursor_bytes"]==s["control"]["cursor_bytes"]==123330
+          assert s["optimized"]["size_reused"]==s["optimized"]["hits"]
+          assert 0<r["optimized_peak_retained_bytes"]<=r["limit_bytes"]==262144
+          for k in ("correctness","restart_and_invalidation","hits","joins","memory","cursor_bytes","one_time_accounting"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-one-time-cache-admission
+          path: mcn-one-time-cache-admission.json
+          if-no-files-found: warn
