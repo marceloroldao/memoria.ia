@@ -1,0 +1,82 @@
+{
+  "cases": 44,
+  "checkpoints": 88,
+  "gate": {
+    "correctness": true,
+    "invalid_packets": true,
+    "peak": true,
+    "stratum_wall": true,
+    "wall": true,
+    "wire_bytes": true,
+    "wire_roundtrip": true
+  },
+  "pass_gate": true,
+  "protocol": "mcn-wire-consumer-parity-v1",
+  "provider_calls": 0,
+  "rejected": 280,
+  "source_sha256": "11edf9a993d5213e1cd4a58a4c8d22841c2932e0312856a75bdaf9274feaeb81",
+  "summary": {
+    "all": {
+      "baseline_flat": {
+        "bytes": 285262,
+        "cpu_ns": 58418361,
+        "peak_bytes": 2303962,
+        "wall_ns": 64217096
+      },
+      "shared_flat": {
+        "bytes": 285262,
+        "cpu_ns": 54240400,
+        "peak_bytes": 1819818,
+        "wall_ns": 57440752
+      },
+      "shared_table": {
+        "bytes": 168986,
+        "cpu_ns": 56168356,
+        "peak_bytes": 665284,
+        "wall_ns": 57504272
+      }
+    },
+    "random": {
+      "baseline_flat": {
+        "bytes": 70062,
+        "cpu_ns": 17291442,
+        "peak_bytes": 335642,
+        "wall_ns": 19250215
+      },
+      "shared_flat": {
+        "bytes": 70062,
+        "cpu_ns": 16542431,
+        "peak_bytes": 258058,
+        "wall_ns": 18867385
+      },
+      "shared_table": {
+        "bytes": 44257,
+        "cpu_ns": 17920163,
+        "peak_bytes": 134321,
+        "wall_ns": 19207320
+      }
+    },
+    "wide": {
+      "baseline_flat": {
+        "bytes": 215200,
+        "cpu_ns": 41126919,
+        "peak_bytes": 2303962,
+        "wall_ns": 43429200
+      },
+      "shared_flat": {
+        "bytes": 215200,
+        "cpu_ns": 37790079,
+        "peak_bytes": 1819818,
+        "wall_ns": 38573367
+      },
+      "shared_table": {
+        "bytes": 124729,
+        "cpu_ns": 38470153,
+        "peak_bytes": 665284,
+        "wall_ns": 38747034
+      }
+    }
+  },
+  "unsafe": 0,
+  "raw_sha256": "d9bb04252952bf421feb3d1d4b01b02d6d906bc62d99c4d4f626c3717702437a"
+}

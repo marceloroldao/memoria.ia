@@ -1,0 +1,42 @@
+name: MCN wire consumer parity
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/wire_consumer_parity_gate.py', '.github/workflows/mcn-wire-consumer-parity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify research consumer parity and compact wire
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.wire_consumer_parity_gate > mcn-wire-consumer-parity.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-wire-consumer-parity.json"))
+          assert (r["cases"],r["checkpoints"],r["rejected"])==(44,88,280)
+          assert len(r["rows"])==88 and r["unsafe"]==r["provider_calls"]==0
+          a=r["summary"]["all"]
+          assert tuple(a[k]["bytes"] for k in ("baseline_flat","shared_flat","shared_table"))==(285262,285262,168986)
+          for k in ("correctness","wire_roundtrip","invalid_packets","wire_bytes"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          print(json.dumps({"gate":r["gate"],"summary":r["summary"]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-wire-consumer-parity
+          path: mcn-wire-consumer-parity.json
+          if-no-files-found: warn
