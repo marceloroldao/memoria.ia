@@ -1,0 +1,39 @@
+name: MCN lazy indexed selection
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/lazy_indexed_selection_gate.py', '.github/workflows/mcn-lazy-indexed-selection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Exact witness parity and charged work
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.lazy_indexed_selection_gate | tee mcn-lazy-indexed-selection.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-lazy-indexed-selection.json"))
+          a=r["summary"]["all"]
+          assert r["provider_calls"]==0 and a["exact_final"]==a["cases"]==216
+          assert a["exact_checkpoints"]==a["checkpoints"]==1080 and a["unsafe"]==0
+          assert a["static_work"]==289482 and a["lazy_work"]==300070
+          assert a["wins"]==180 and a["losses"]==876 and a["ties"]==24
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-lazy-indexed-selection
+          path: mcn-lazy-indexed-selection.json
+          if-no-files-found: warn
