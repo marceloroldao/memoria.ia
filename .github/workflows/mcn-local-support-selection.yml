@@ -1,0 +1,41 @@
+name: MCN local support selection
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/local_support_selection_gate.py', '.github/workflows/mcn-local-support-selection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce local support selection
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.local_support_selection_gate | tee mcn-local-support-selection.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-local-support-selection.json"))
+          assert r["provider_calls"]==0
+          for key,n,counts,selected in (("development",108,(287294,272076,277352),244),("heldout",162,(424223,398927,406931),352)):
+              a=r[key]["all"]
+              assert a["cases"]==a["exact_final"]==n
+              assert a["checkpoints"]==a["exact_checkpoints"]==5*n and a["unsafe"]==0
+              assert (a["static_work"],a["reuse_work"],a["local_work"])==counts
+              assert a["selected"]==selected and a["selected"]+a["abstained"]==5*n
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-local-support-selection
+          path: mcn-local-support-selection.json
+          if-no-files-found: warn
