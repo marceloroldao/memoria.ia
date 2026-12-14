@@ -1,0 +1,37 @@
+name: MCN incremental conjunctive certificate
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/incremental_conjunctive_certificate_gate.py', '.github/workflows/mcn-incremental-conjunctive-certificate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Incremental certificate and full recompute parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.incremental_conjunctive_certificate_gate | tee mcn-incremental-conjunctive-certificate.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-incremental-conjunctive-certificate.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and set(s)=={"sequential","round_robin","smallest_first"}
+          assert all(m["cases"]==m["exact_final"]==144 and m["checkpoints"]==720 and m["unsafe"]==0 and m["exact_certificates"]==m["baseline_queries"]==m["incremental_queries"] and m["repeat_endpoints"]>0 and m["proof_events"]+m["intersection_visits"]<m["baseline_path_visits"] for m in s.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-incremental-conjunctive-certificate
+          path: mcn-incremental-conjunctive-certificate.json
+          if-no-files-found: warn
