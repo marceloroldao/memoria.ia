@@ -1,0 +1,42 @@
+name: MCN resource crossover
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/resource_crossover_gate.py', '.github/workflows/mcn-resource-crossover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Validate exact evidence and deterministic operation counts
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.resource_crossover_gate > mcn-resource-crossover.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-resource-crossover.json"))
+          assert r["provider_calls"]==0 and r["unsafe"]==0
+          assert (r["cases"],r["exact_checkpoints"],r["repeats"])==(88,176,3)
+          assert len(r["rows"])==176
+          a=r["summary"]["all"]
+          assert tuple(a[k]["work"] for k in ("static","reuse","unified"))==(76467,73435,72807)
+          assert r["gate"]["correctness"] and r["gate"]["work"]
+          assert r["promote"]==all(r["gate"].values())
+          print(json.dumps({"gate":r["gate"],"summary":r["summary"]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-resource-crossover
+          path: mcn-resource-crossover.json
+          if-no-files-found: warn
