@@ -1,0 +1,5 @@
+# M13.20P — Integrated crash recovery results
+
+Verified [CI 49182492188](https://github.com/marceloroldao/memoria.ia/actions/runs/49182492188), native job151298456651 and isolated gate49182492098 passed. Head e3c899506c6c381a9a66a937c4ad7bb784e3843e. Eight cases,32 transitions,40 durable checkpoints,32 precommit/32 postcommit SIGKILLs,64 reopens,32 exact recomputations and idempotent retries,9 copied-WAL truncations and exact retries. 82 exact recovery checks,27168 fixture key/value comparisons,128 absent-new-key checks. Summed worker wall10.697s; zero model calls. No physical power loss, kill during actual native write or concurrency claim. Fixed goal/cutoff, trusted append stream, pinned genuine BDR. No stable core modifications.
+
+Freeze M13 infrastructure at this experimental milestone. M14 returns to cognitive competence: conjunctive goals with multiple typed path obligations and shared unknown endpoint, factorized witnesses, safe incomplete states. No natural-language extraction or AGI claim.
