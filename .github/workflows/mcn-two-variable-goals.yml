@@ -1,0 +1,38 @@
+name: MCN two variable goals
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/two_variable_goals_gate.py', '.github/workflows/mcn-two-variable-goals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Two variable goal and witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.two_variable_goals_gate | tee mcn-two-variable-goals.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-two-variable-goals.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and s["cases"]==s["exact_final"]==192
+          assert s["checkpoints"]==s["exact_checkpoint"]==960
+          assert s["unsafe"]==0 and s["extra_unfiltered_pairs"]>0 and s["final_bridge_probes"]<s["final_cartesian_pairs"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-two-variable-goals
+          path: mcn-two-variable-goals.json
+          if-no-files-found: warn
