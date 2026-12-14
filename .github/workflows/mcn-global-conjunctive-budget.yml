@@ -1,0 +1,37 @@
+name: MCN global conjunctive budget
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/global_conjunctive_budget_gate.py', '.github/workflows/mcn-global-conjunctive-budget.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Global conjunctive budget and certificate parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.global_conjunctive_budget_gate | tee mcn-global-conjunctive-budget.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-global-conjunctive-budget.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and set(s)=={"sequential","round_robin","smallest_first"}
+          assert all(m["cases"]==m["exact_final"]==112 and m["checkpoints"]==560 and m["unsafe"]==0 and m["early_certificate"]>0 and m["first_certificate_edges"]<=m["full_edges"] for m in s.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-global-conjunctive-budget
+          path: mcn-global-conjunctive-budget.json
+          if-no-files-found: warn
