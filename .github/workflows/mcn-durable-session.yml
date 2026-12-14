@@ -1,0 +1,40 @@
+name: MCN durable session
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/durable_session_gate.py', '.github/workflows/mcn-durable-session.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Crash recovery and replay isolation
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.durable_session_gate | tee mcn-durable-session.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-durable-session.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          a=r["summary"]
+          assert (a["cases"],a["valid_checkpoints"],a["process_crashes"])==(22,88,66)
+          assert (a["rollback_recovered"],a["committed_recovered"],a["replay_rejected"])==(44,22,44)
+          for k in ("context_rejected","corruption_rejected","cross_session_rejected","parallel_sessions","race_rejected","same_sequence_races","stale_packet_rejected","temporal_sessions"):
+              assert a[k]==22
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-durable-session
+          path: mcn-durable-session.json
+          if-no-files-found: warn

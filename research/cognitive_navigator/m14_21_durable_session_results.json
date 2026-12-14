@@ -1,0 +1,23 @@
+{
+  "elapsed_ns": 24208230333,
+  "protocol": "mcn-durable-session-v1",
+  "provider_calls": 0,
+  "source_sha256": "919294ba6d3f22ad23d360ca2f34c0a216ffd645fb2429b9dc3bb007fcc09833",
+  "summary": {
+    "cases": 22,
+    "committed_recovered": 22,
+    "context_rejected": 22,
+    "corruption_rejected": 22,
+    "cross_session_rejected": 22,
+    "parallel_sessions": 22,
+    "process_crashes": 66,
+    "race_rejected": 22,
+    "replay_rejected": 44,
+    "rollback_recovered": 44,
+    "same_sequence_races": 22,
+    "stale_packet_rejected": 22,
+    "temporal_sessions": 22,
+    "valid_checkpoints": 88
+  },
+  "unsafe": 0
+}
