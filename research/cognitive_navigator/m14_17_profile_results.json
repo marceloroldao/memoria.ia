@@ -1,0 +1,497 @@
+{
+  "reuse": {
+    "functions": [
+      {
+        "calls": 31410,
+        "cum_s": 1.4147728400000001,
+        "file": "reused_ac3_support_gate.py",
+        "line": 103,
+        "name": "visit",
+        "self_s": 0.735238163
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.26857865400000003,
+        "file": "reused_ac3_support_gate.py",
+        "line": 107,
+        "name": "<genexpr>",
+        "self_s": 0.26857865400000003
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.11121562900000001,
+        "file": "reused_ac3_support_gate.py",
+        "line": 106,
+        "name": "<genexpr>",
+        "self_s": 0.11121562900000001
+      },
+      {
+        "calls": 74361,
+        "cum_s": 0.086428477,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'get' of 'dict' objects>",
+        "self_s": 0.086428477
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.069129826,
+        "file": "conservative_abstention_gate.py",
+        "line": 25,
+        "name": "prune_metadata",
+        "self_s": 0.045260791
+      },
+      {
+        "calls": 35361,
+        "cum_s": 0.034293245,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'append' of 'list' objects>",
+        "self_s": 0.034293245
+      },
+      {
+        "calls": 31821,
+        "cum_s": 0.03040195,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.len>",
+        "self_s": 0.03040195
+      },
+      {
+        "calls": 9135,
+        "cum_s": 0.018288451,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sorted>",
+        "self_s": 0.017154298000000002
+      },
+      {
+        "calls": 10017,
+        "cum_s": 0.008768761,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'add' of 'set' objects>",
+        "self_s": 0.008768761
+      },
+      {
+        "calls": 1095,
+        "cum_s": 0.012786811,
+        "file": "reused_ac3_support_gate.py",
+        "line": 92,
+        "name": "candidates",
+        "self_s": 0.007480102000000001
+      },
+      {
+        "calls": 4119,
+        "cum_s": 0.017678074000000002,
+        "file": "reused_ac3_support_gate.py",
+        "line": 102,
+        "name": "<lambda>",
+        "self_s": 0.007166455
+      },
+      {
+        "calls": 528,
+        "cum_s": 0.008423154,
+        "file": "conjunctive_goals_gate.py",
+        "line": 48,
+        "name": "groups",
+        "self_s": 0.005685416
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.4256088070000001,
+        "file": "reused_ac3_support_gate.py",
+        "line": 58,
+        "name": "reuse_search",
+        "self_s": 0.0039916660000000005
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.0018191280000000002,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'disable' of '_lsprof.Profiler' objects>",
+        "self_s": 0.0018191280000000002
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.002392773,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sum>",
+        "self_s": 0.001421364
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.4982785900000002,
+        "file": "resource_crossover_gate.py",
+        "line": 32,
+        "name": "run",
+        "self_s": 0.001120698
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.0011341530000000002,
+        "file": "reused_ac3_support_gate.py",
+        "line": 63,
+        "name": "<lambda>",
+        "self_s": 0.000706178
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.000613871,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'remove' of 'set' objects>",
+        "self_s": 0.000613871
+      },
+      {
+        "calls": 660,
+        "cum_s": 0.0005433030000000001,
+        "file": "resource_crossover_gate.py",
+        "line": 39,
+        "name": "<genexpr>",
+        "self_s": 0.0005433030000000001
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.0005419390000000001,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'popleft' of 'collections.deque' objects>",
+        "self_s": 0.0005419390000000001
+      }
+    ],
+    "total_s": 1.369283621
+  },
+  "static": {
+    "functions": [
+      {
+        "calls": 31410,
+        "cum_s": 1.893614149,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 72,
+        "name": "visit",
+        "self_s": 1.0327398220000001
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.321228548,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 76,
+        "name": "<genexpr>",
+        "self_s": 0.321228548
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.14344264,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 75,
+        "name": "<genexpr>",
+        "self_s": 0.14344264
+      },
+      {
+        "calls": 85254,
+        "cum_s": 0.12250211200000001,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'get' of 'dict' objects>",
+        "self_s": 0.12250211200000001
+      },
+      {
+        "calls": 35118,
+        "cum_s": 0.045586549000000004,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'append' of 'list' objects>",
+        "self_s": 0.045586549000000004
+      },
+      {
+        "calls": 27756,
+        "cum_s": 0.037320507,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.len>",
+        "self_s": 0.037320507
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.063360365,
+        "file": "generic_domain_propagation_gate.py",
+        "line": 37,
+        "name": "prune",
+        "self_s": 0.033379622000000005
+      },
+      {
+        "calls": 9135,
+        "cum_s": 0.026044911,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sorted>",
+        "self_s": 0.024625868000000002
+      },
+      {
+        "calls": 10017,
+        "cum_s": 0.011023593,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'add' of 'set' objects>",
+        "self_s": 0.011023593
+      },
+      {
+        "calls": 528,
+        "cum_s": 0.010495548,
+        "file": "conjunctive_goals_gate.py",
+        "line": 48,
+        "name": "groups",
+        "self_s": 0.006961162000000001
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.002448155,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'disable' of '_lsprof.Profiler' objects>",
+        "self_s": 0.002448155
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.903413178,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 50,
+        "name": "search",
+        "self_s": 0.0022637350000000002
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.0028747620000000003,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sum>",
+        "self_s": 0.001704706
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.971282103,
+        "file": "resource_crossover_gate.py",
+        "line": 32,
+        "name": "run",
+        "self_s": 0.001620015
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.001419043,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 55,
+        "name": "<lambda>",
+        "self_s": 0.0009173190000000001
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.000792072,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'remove' of 'set' objects>",
+        "self_s": 0.000792072
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.00072762,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'popleft' of 'collections.deque' objects>",
+        "self_s": 0.00072762
+      },
+      {
+        "calls": 660,
+        "cum_s": 0.000665509,
+        "file": "resource_crossover_gate.py",
+        "line": 39,
+        "name": "<genexpr>",
+        "self_s": 0.000665509
+      },
+      {
+        "calls": 462,
+        "cum_s": 0.000504547,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 108,
+        "name": "<genexpr>",
+        "self_s": 0.000504547
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.001468253,
+        "file": "lazy_indexed_selection_gate.py",
+        "line": 107,
+        "name": "work",
+        "self_s": 0.000279719
+      }
+    ],
+    "total_s": 1.790962082
+  },
+  "unified": {
+    "functions": [
+      {
+        "calls": 31410,
+        "cum_s": 1.4361413390000002,
+        "file": "unified_search_gate.py",
+        "line": 59,
+        "name": "visit",
+        "self_s": 0.736063291
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.293269457,
+        "file": "unified_search_gate.py",
+        "line": 63,
+        "name": "<genexpr>",
+        "self_s": 0.293269457
+      },
+      {
+        "calls": 130980,
+        "cum_s": 0.11394921400000001,
+        "file": "unified_search_gate.py",
+        "line": 62,
+        "name": "<genexpr>",
+        "self_s": 0.11394921400000001
+      },
+      {
+        "calls": 74349,
+        "cum_s": 0.083132017,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'get' of 'dict' objects>",
+        "self_s": 0.083132017
+      },
+      {
+        "calls": 35361,
+        "cum_s": 0.035129626000000004,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'append' of 'list' objects>",
+        "self_s": 0.035129626000000004
+      },
+      {
+        "calls": 31767,
+        "cum_s": 0.033694629000000004,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.len>",
+        "self_s": 0.033694629000000004
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.051093068000000005,
+        "file": "conservative_abstention_gate.py",
+        "line": 25,
+        "name": "prune_metadata",
+        "self_s": 0.026506605000000003
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.465085446,
+        "file": "unified_search_gate.py",
+        "line": 24,
+        "name": "unified",
+        "self_s": 0.022133054000000003
+      },
+      {
+        "calls": 9135,
+        "cum_s": 0.018788385,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sorted>",
+        "self_s": 0.017600899
+      },
+      {
+        "calls": 10017,
+        "cum_s": 0.009107411000000001,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'add' of 'set' objects>",
+        "self_s": 0.009107411000000001
+      },
+      {
+        "calls": 1101,
+        "cum_s": 0.012900944000000001,
+        "file": "unified_search_gate.py",
+        "line": 49,
+        "name": "candidates",
+        "self_s": 0.007520168000000001
+      },
+      {
+        "calls": 4113,
+        "cum_s": 0.018226651,
+        "file": "unified_search_gate.py",
+        "line": 58,
+        "name": "<lambda>",
+        "self_s": 0.007404048000000001
+      },
+      {
+        "calls": 528,
+        "cum_s": 0.008723722,
+        "file": "conjunctive_goals_gate.py",
+        "line": 48,
+        "name": "groups",
+        "self_s": 0.005859756000000001
+      },
+      {
+        "calls": 66,
+        "cum_s": 0.00180739,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'disable' of '_lsprof.Profiler' objects>",
+        "self_s": 0.00180739
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.002410492,
+        "file": "~",
+        "line": 0,
+        "name": "<built-in method builtins.sum>",
+        "self_s": 0.001429633
+      },
+      {
+        "calls": 66,
+        "cum_s": 1.5196842380000002,
+        "file": "resource_crossover_gate.py",
+        "line": 32,
+        "name": "run",
+        "self_s": 0.001090073
+      },
+      {
+        "calls": 264,
+        "cum_s": 0.001187486,
+        "file": "unified_search_gate.py",
+        "line": 29,
+        "name": "<lambda>",
+        "self_s": 0.000753141
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.000597449,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'remove' of 'set' objects>",
+        "self_s": 0.000597449
+      },
+      {
+        "calls": 555,
+        "cum_s": 0.0005806930000000001,
+        "file": "~",
+        "line": 0,
+        "name": "<method 'popleft' of 'collections.deque' objects>",
+        "self_s": 0.0005806930000000001
+      },
+      {
+        "calls": 660,
+        "cum_s": 0.000548373,
+        "file": "resource_crossover_gate.py",
+        "line": 39,
+        "name": "<genexpr>",
+        "self_s": 0.000548373
+      }
+    ],
+    "total_s": 1.399028929
+  }
+}

@@ -1,0 +1,42 @@
+name: MCN shared witness factors
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/shared_witness_factors_gate.py', 'research/cognitive_navigator/profile_search_gate.py', '.github/workflows/mcn-shared-witness-factors.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce exact proof and operation counts
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.shared_witness_factors_gate > mcn-shared-witness-factors.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-shared-witness-factors.json"))
+          assert r["provider_calls"]==0 and r["unsafe"]==0
+          assert (r["cases"],r["exact_checkpoints"],r["repeats"])==(88,176,3)
+          assert len(r["rows"])==176
+          a=r["summary"]["all"]
+          assert tuple(a[k]["work"] for k in ("static","reuse","unified","shared"))==(77813,74742,74118,95706)
+          assert r["gate"]["correctness"] and not r["gate"]["work"]
+          assert r["promote"]==all(r["gate"].values())
+          print(json.dumps({"gate":r["gate"],"summary":r["summary"]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-shared-witness-factors
+          path: mcn-shared-witness-factors.json
+          if-no-files-found: warn
