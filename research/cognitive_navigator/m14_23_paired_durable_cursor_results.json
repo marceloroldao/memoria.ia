@@ -1,0 +1,168 @@
+{
+  "cases": 22,
+  "checkpoints": 110,
+  "committed_recovered": 22,
+  "gate": {
+    "bytes": true,
+    "correctness": true,
+    "crash_recovery": true,
+    "inspections": true,
+    "latency": false,
+    "stratum_latency": true
+  },
+  "pass_gate": false,
+  "process_exits": 44,
+  "protocol": "mcn-paired-durable-cursor-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "replay_rejected": 22,
+  "rollback_recovered": 22,
+  "rounds": {
+    "full": [
+      {
+        "bytes": 124394,
+        "commit_ns": 16178793,
+        "envelope_ns": 154148758,
+        "inspections": 3664,
+        "join_ns": 82336195,
+        "restore_ns": 33463257,
+        "serialize_ns": 28706127,
+        "total_ns": 389471429,
+        "traversal_ns": 10804620
+      },
+      {
+        "bytes": 124394,
+        "commit_ns": 17775885,
+        "envelope_ns": 154564076,
+        "inspections": 3664,
+        "join_ns": 96105956,
+        "restore_ns": 28824531,
+        "serialize_ns": 29796850,
+        "total_ns": 404704244,
+        "traversal_ns": 9483895
+      },
+      {
+        "bytes": 124394,
+        "commit_ns": 15983193,
+        "envelope_ns": 149341088,
+        "inspections": 3664,
+        "join_ns": 87940618,
+        "restore_ns": 28862756,
+        "serialize_ns": 30074984,
+        "total_ns": 384533292,
+        "traversal_ns": 9409266
+      }
+    ],
+    "incremental": [
+      {
+        "bytes": 124394,
+        "commit_ns": 16157478,
+        "envelope_ns": 137481367,
+        "inspections": 850,
+        "join_ns": 95235208,
+        "restore_ns": 28817727,
+        "serialize_ns": 29385899,
+        "total_ns": 378245516,
+        "traversal_ns": 4150818
+      },
+      {
+        "bytes": 124394,
+        "commit_ns": 17538604,
+        "envelope_ns": 151111539,
+        "inspections": 850,
+        "join_ns": 85772658,
+        "restore_ns": 29206055,
+        "serialize_ns": 28768283,
+        "total_ns": 382212758,
+        "traversal_ns": 4201428
+      },
+      {
+        "bytes": 124394,
+        "commit_ns": 15777668,
+        "envelope_ns": 145218629,
+        "inspections": 850,
+        "join_ns": 79225981,
+        "restore_ns": 28164738,
+        "serialize_ns": 28420619,
+        "total_ns": 367235147,
+        "traversal_ns": 4469090
+      }
+    ]
+  },
+  "source_sha256": "14bdc23a37d088db30b30301cd85abd1d232371aaa5700cd512a380aa7c45bab",
+  "summary": {
+    "all": {
+      "full": {
+        "bytes": 124394,
+        "commit_ns": 16178793,
+        "envelope_ns": 154148758,
+        "inspections": 3664,
+        "join_ns": 87940618,
+        "restore_ns": 28862756,
+        "serialize_ns": 29796850,
+        "total_ns": 389471429,
+        "traversal_ns": 9483895
+      },
+      "incremental": {
+        "bytes": 124394,
+        "commit_ns": 16157478,
+        "envelope_ns": 145218629,
+        "inspections": 850,
+        "join_ns": 85772658,
+        "restore_ns": 28817727,
+        "serialize_ns": 28768283,
+        "total_ns": 378245516,
+        "traversal_ns": 4201428
+      }
+    },
+    "random": {
+      "full": {
+        "bytes": 46622,
+        "commit_ns": 7264503,
+        "envelope_ns": 47732652,
+        "inspections": 1216,
+        "join_ns": 27186996,
+        "restore_ns": 13155993,
+        "serialize_ns": 12573593,
+        "total_ns": 144104184,
+        "traversal_ns": 3747031
+      },
+      "incremental": {
+        "bytes": 46622,
+        "commit_ns": 7210352,
+        "envelope_ns": 44448263,
+        "inspections": 274,
+        "join_ns": 26573885,
+        "restore_ns": 12432556,
+        "serialize_ns": 12215884,
+        "total_ns": 131938365,
+        "traversal_ns": 1683562
+      }
+    },
+    "wide": {
+      "full": {
+        "bytes": 77772,
+        "commit_ns": 9505198,
+        "envelope_ns": 106831424,
+        "inspections": 2448,
+        "join_ns": 57545093,
+        "restore_ns": 16259193,
+        "serialize_ns": 16687961,
+        "total_ns": 260600060,
+        "traversal_ns": 5736864
+      },
+      "incremental": {
+        "bytes": 77772,
+        "commit_ns": 9338426,
+        "envelope_ns": 100770366,
+        "inspections": 576,
+        "join_ns": 60497803,
+        "restore_ns": 16773499,
+        "serialize_ns": 16552399,
+        "total_ns": 250274393,
+        "traversal_ns": 2561284
+      }
+    }
+  },
+  "unsafe": 0
+}

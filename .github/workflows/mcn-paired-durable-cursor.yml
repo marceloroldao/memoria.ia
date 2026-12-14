@@ -1,0 +1,43 @@
+name: MCN paired durable cursor
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/paired_durable_cursor_gate.py', '.github/workflows/mcn-paired-durable-cursor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Matched durable comparison and crash recovery
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.paired_durable_cursor_gate | tee mcn-paired-durable-cursor.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-paired-durable-cursor.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"],r["process_exits"])==(22,110,3,44)
+          assert r["rollback_recovered"]==r["committed_recovered"]==r["replay_rejected"]==22
+          a=r["summary"]["all"]
+          assert (a["full"]["inspections"],a["incremental"]["inspections"])==(3664,850)
+          assert a["full"]["bytes"]==a["incremental"]["bytes"]==124394
+          for k in ("correctness","crash_recovery","inspections","bytes"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-paired-durable-cursor
+          path: mcn-paired-durable-cursor.json
+          if-no-files-found: warn
