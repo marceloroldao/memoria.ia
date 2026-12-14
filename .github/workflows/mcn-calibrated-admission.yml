@@ -1,0 +1,47 @@
+name: MCN calibrated admission
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/calibrated_admission_gate.py', 'research/cognitive_navigator/m14_31_frozen_policy.json', '.github/workflows/mcn-calibrated-admission.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Replay frozen policy on held-out workloads
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.calibrated_admission_gate test research/cognitive_navigator/m14_31_frozen_policy.json | tee mcn-calibrated-admission.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-calibrated-admission.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["phase"]=="test" and r["policy"]["threshold_quarters"]==2
+          assert (len(r["workloads"]),r["sessions"],r["checkpoints"],r["repeats"])==(6,36,156,3)
+          assert all(r["audit"][k]==6 for k in ("pool_restart_misses","snapshot_rejected","updated_sessions","oversize_fallback"))
+          a=r["summary"]["all"]
+          for k,h in zip(("control","global","both","selected"),(0,46,70,66)):
+              assert a[k].get("hits",0)==h and a[k]["joins"]==156-h
+              assert a[k]["inspections"]==1440 and a[k]["cursor_bytes"]==178106
+          assert r["eligible_sessions"]==24
+          assert r["eligible_zero_hits"]["selected"]==2
+          for k in ("correctness","restart","memory","durable_bytes","bypass","fewer_materializations","eligible_fairness","pressure_eviction"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-calibrated-admission
+          path: mcn-calibrated-admission.json
+          if-no-files-found: warn

@@ -1,0 +1,1 @@
+{"calibration_seeds": [142903, 142919, 143003, 143019], "criterion": "min median aggregate pool ns; tie lower threshold", "selected": "t2", "source_sha256": "e482199b5e556e13ddcf4694f07e97268e12b9bbdde1f1f9803e27923da46651", "threshold_quarters": 2, "v": 1}
