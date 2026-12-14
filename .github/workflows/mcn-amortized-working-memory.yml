@@ -1,0 +1,47 @@
+name: MCN amortized working memory
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/amortized_working_memory_gate.py', '.github/workflows/mcn-amortized-working-memory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify amortization admission and exact parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.amortized_working_memory_gate | tee mcn-amortized-working-memory.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-amortized-working-memory.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["workloads"],r["sessions"],r["checkpoints"],r["repeats"])==(6,36,156,3)
+          assert all(r["audit"][k]==6 for k in ("pool_restart_misses","snapshot_rejected","updated_sessions","oversize_fallback"))
+          a=r["summary"]["all"]
+          for k,h in zip(("control","global","both","amortized"),(0,84,84,26)):
+              assert a[k].get("hits",0)==h and a[k]["joins"]==156-h
+              assert a[k]["inspections"]==1146 and a[k]["cursor_bytes"]==156416
+          assert a["amortized"]["amortization_bypasses"]==119 and a["amortized"]["size_measured"]==11
+          assert r["metadata_peak"]<=r["metadata_reserve"]==4096
+          assert all(r["peaks"][k]+r["metadata_peak"]<=r["budget"] for k in ("both","amortized"))
+          for k in ("correctness","snapshot_and_restart","memory","durable_bytes","bypass","fewer_materializations","joins"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-amortized-working-memory
+          path: mcn-amortized-working-memory.json
+          if-no-files-found: warn
