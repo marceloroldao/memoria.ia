@@ -1,0 +1,38 @@
+name: MCN evidence guided scheduling
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/evidence_guided_scheduling_gate.py', '.github/workflows/mcn-evidence-guided-scheduling.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Evidence guided scheduling and certificate parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.evidence_guided_scheduling_gate | tee mcn-evidence-guided-scheduling.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-evidence-guided-scheduling.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and set(s)=={"sequential","round_robin","smallest_first","evidence_guided"}
+          assert all(m["cases"]==m["exact_final"]==176 and m["checkpoints"]==880 and m["unsafe"]==0 and m["exact_certificates"]==m["baseline_queries"]==m["incremental_queries"] for m in s.values())
+          assert s["evidence_guided"]["guided_decisions"]>0 and s["evidence_guided"]["candidate_visits"]>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-evidence-guided-scheduling
+          path: mcn-evidence-guided-scheduling.json
+          if-no-files-found: warn
