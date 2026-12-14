@@ -1,0 +1,155 @@
+{
+  "phase": "train",
+  "protocol": "mcn-symbolic-navigation-skill-v1",
+  "provider_calls": 0,
+  "rules": 41,
+  "skill_sha256": "5800e119025ddc617ba3c81c17c6e70b24a27b152a1637e21b150b9f03371181",
+  "source_sha256": "2fb24bccff287693dd17ca1d1fd9f25ac3e9efb4612cbd7349ca90dea44f69f4",
+  "training": [
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150101,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150102,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150103,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150104,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150105,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150106,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150107,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150108,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150109,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150110,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150111,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150112,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150113,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150114,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150115,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150116,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150117,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150118,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150119,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150120,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150121,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150122,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "aligned",
+      "seed": 150123,
+      "verified_paths": 1
+    },
+    {
+      "inspected": 86,
+      "kind": "alternate",
+      "seed": 150124,
+      "verified_paths": 1
+    }
+  ],
+  "unsafe": 0
+}

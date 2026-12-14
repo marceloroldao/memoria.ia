@@ -1,0 +1,52 @@
+name: MCN symbolic navigation skill
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/symbolic_navigation_skill_gate.py', 'research/cognitive_navigator/m15_1_frozen_navigation_skill.json', '.github/workflows/mcn-symbolic-navigation-skill.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce learned procedure
+        run: |
+          python -m research.cognitive_navigator.symbolic_navigation_skill_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m15_1_frozen_navigation_skill.json
+      - name: Held-out witness and transfer parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.symbolic_navigation_skill_gate test research/cognitive_navigator/m15_1_frozen_navigation_skill.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(cases=60,checkpoints=300,renamed=60,unresolved=18,updates=42)
+          a=r["summary"]["all"]
+          for k,n in zip(("fixed","typed_first","learned"),(1813,1730,706)):
+              assert a[k]["first_witness"]==n
+              assert a[k]["inspections"]==5166 and a[k]["checkpoints"]==300
+          assert a["learned"]["ambiguity_witness"]==186
+          for k in ("exact","renamed","updates","abstention","first_witness_vs_fixed","first_witness_vs_typed","ambiguity_no_regression","full_inspections"):
+              assert r["gate"][k]
+          assert not r["gate"]["shifted_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-symbolic-navigation-skill
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn
