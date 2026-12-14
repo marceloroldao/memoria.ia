@@ -68,7 +68,7 @@ def independent(parts,edges,records):
     out=set();comb=0
     for key in product(*(d.keys() for d in ds)):
         comb+=1
-        factors=[d[v][x] for v,x in enumerate(key)]
+        factors=[ds[v][x] for v,x in enumerate(key)]
         for i,j,p in edges:
             ws={w for s,t,o,w in records if (s,t,o)==(key[i],p,key[j])}
             if not ws:break
