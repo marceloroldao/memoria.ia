@@ -1,0 +1,50 @@
+name: MCN exact proof state cache
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/exact_proof_state_cache_gate.py', '.github/workflows/mcn-exact-proof-state-cache.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Exact proof state cache parity and timing
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.exact_proof_state_cache_gate | tee mcn-exact-proof-state-cache.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-exact-proof-state-cache.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"])==(22,110,3)
+          a=r["audit"]
+          assert (a["hits"],a["misses"],a["changed_proof_states"])==(66,44,22)
+          for k in ("corruption_rejected","false_completion_rejected","wrong_proof_key_rejected"):
+              assert a[k]==110
+          assert a["old_cache_rejected"]==88
+          assert a["snapshot_rejected"]==a["updated_sessions"]==22
+          s=r["summary"]["all"]
+          assert (s["control"]["joins"],s["cache"]["joins"])==(110,44)
+          assert s["control"]["inspections"]==s["cache"]["inspections"]==842
+          assert s["control"]["cursor_bytes"]==s["cache"]["cursor_bytes"]==123682
+          assert s["cache"]["cache_bytes"]==539651
+          for k in ("correctness","cache_identity","joins","cursor_bytes"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-exact-proof-state-cache
+          path: mcn-exact-proof-state-cache.json
+          if-no-files-found: warn
