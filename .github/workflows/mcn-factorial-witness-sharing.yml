@@ -1,0 +1,44 @@
+name: MCN factorial witness sharing
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/factorial_witness_sharing_gate.py', '.github/workflows/mcn-factorial-witness-sharing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Factorial parity, allocation and compatibility checks
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.factorial_witness_sharing_gate > mcn-factorial-witness-sharing.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-factorial-witness-sharing.json"))
+          assert (r["cases"],r["exact_checkpoints"],r["repeats"])==(88,176,3)
+          assert len(r["rows"])==176 and r["provider_calls"]==r["unsafe"]==0
+          a=r["summary"]["all"]
+          for nav in ("static","unified"):
+              assert a[nav+"_copy"]["counts"]["factor_allocations"]==79987
+              assert a[nav+"_share"]["counts"]["factor_allocations"]==3693
+          for k in ("correctness","serialization","mutation_isolation","allocations"):
+              assert r["gate"][k]
+          assert r["representation_gate"]==all(r["gate"].values())
+          print(json.dumps({"gate":r["gate"],"summary":r["summary"]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-factorial-witness-sharing
+          path: mcn-factorial-witness-sharing.json
+          if-no-files-found: warn
