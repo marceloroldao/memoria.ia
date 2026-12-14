@@ -1,0 +1,49 @@
+name: MCN volatile exact cache
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/volatile_exact_cache_gate.py', '.github/workflows/mcn-volatile-exact-cache.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Bounded volatile result reuse and restart fallback
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.volatile_exact_cache_gate | tee mcn-volatile-exact-cache.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-volatile-exact-cache.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"])==(22,110,3)
+          a=r["audit"]
+          assert a["false_completion_rejected"]==a["mutation_isolated"]==110
+          for k in ("capacity_fallback","external_head_checked","restart_misses","snapshot_rejected","updated_sessions"):
+              assert a[k]==22
+          s=r["summary"]["all"]
+          assert s["control"]["joins"]==110
+          assert s["ram"]["hits"]+s["ram"]["joins"]==110
+          assert s["control"]["inspections"]==s["ram"]["inspections"]==840
+          assert s["control"]["cursor_bytes"]==s["ram"]["cursor_bytes"]==123514
+          assert 0<r["peak_retained_bytes"]<=r["limit_bytes"]==262144
+          for k in ("correctness","restart_and_invalidation","hits","joins","memory","cursor_bytes"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-volatile-exact-cache
+          path: mcn-volatile-exact-cache.json
+          if-no-files-found: warn
