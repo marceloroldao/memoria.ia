@@ -1,0 +1,38 @@
+name: MCN conjunctive goals
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/conjunctive_goals_gate.py', '.github/workflows/mcn-conjunctive-goals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Conjunctive goal and proof parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.conjunctive_goals_gate | tee mcn-conjunctive-goals.json
+          python - <<'PY'
+          import json
+          r=json.load(open("mcn-conjunctive-goals.json"))
+          s=r["summary"]["all"]
+          assert r["provider_calls"]==0 and s["cases"]==s["exact_final"]==192
+          assert s["checkpoints"]==s["exact_packets"]==960
+          assert s["unsafe"]==0 and s["naive_union_extra"]>0 and s["naive_partial_unsafe"]>0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-conjunctive-goals
+          path: mcn-conjunctive-goals.json
+          if-no-files-found: warn
