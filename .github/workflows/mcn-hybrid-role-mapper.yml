@@ -1,0 +1,56 @@
+name: MCN hybrid role mapper
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/hybrid_role_mapper_gate.py', 'research/cognitive_navigator/m16_11_frozen_hybrid_policy.json', 'research/cognitive_navigator/m16_9_frozen_third_generation.json', '.github/workflows/mcn-hybrid-role-mapper.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce frozen policy
+        run: |
+          python -m research.cognitive_navigator.hybrid_role_mapper_gate train reproduced-policy.json > training.json
+          cmp reproduced-policy.json research/cognitive_navigator/m16_11_frozen_hybrid_policy.json
+      - name: Verify exact hybrid role mapping
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.hybrid_role_mapper_gate test research/cognitive_navigator/m16_11_frozen_hybrid_policy.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["unsafe"]==r["provider_calls"]==0
+          assert r["threshold"]==3
+          assert r["audit"]==dict(budget_checks=160,budget_incomplete=129,cases=40,changed_result=22,checkpoints=80,final_bindings=96,final_factors=1502,incomplete=26,positive=36,reordered=40,updates=40)
+          assert r["control"]["audit"]==dict(accepted=8,budget_checks=72,budget_exhausted=62,pairs=24,rejected=16)
+          for k,w,c in (("exhaustive",10126823,599592),("incremental",53095,5437),("hybrid",52843,5447)):
+              assert r["summary"][k]["work"]==w
+              assert r["summary"][k]["bindings"]==159
+              assert r["summary"][k]["factors"]==2549
+              assert r["control"]["summary"][k]["work"]==c
+          z=r["summary"]["hybrid"]
+          assert (z["exhaustive_selected"],z["incremental_selected"],z["dispatch"])==(24,64,88)
+          for k in ("exact","identical_plans","abstention","updates","reordered","collision_control","both_methods","work_vs_exhaustive"):
+              assert r["gate"][k],k
+          assert not r["gate"]["work_vs_incremental"] and not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-hybrid-role-mapper
+          path: |
+            training.json
+            reproduced-policy.json
+            heldout.json
+          if-no-files-found: warn

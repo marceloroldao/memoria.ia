@@ -1,0 +1,21 @@
+{
+  "costs": {
+    "0": 5977,
+    "2": 5977,
+    "3": 5905,
+    "4": 6209,
+    "5": 6310,
+    "6": 195144
+  },
+  "episodes": 22,
+  "library_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "phase": "train",
+  "policy_sha256": "db967f83c9c0721c20d5f122a09f8134200d879ef4a1f77192d4d202d485263e",
+  "protocol": "mcn-frozen-hybrid-role-mapper-v1",
+  "provider_calls": 0,
+  "source_sha256": "3c8d9a082e73d81d9ce55eb3c8b681c59eebd1863985376256de82c56ce8bc3e",
+  "threshold": 3,
+  "unsafe": 0,
+  "strata_work": {},
+  "raw_sha256": "6e719d261a2c8195f65170c2145a056eaebf368e20c6630ab35bb8d1548197e6"
+}
