@@ -1,0 +1,51 @@
+name: MCN conjunctive strategy transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/conjunctive_strategy_transfer_gate.py', 'research/cognitive_navigator/m15_8_frozen_conjunctive_strategy.json', '.github/workflows/mcn-conjunctive-strategy-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce learned conjunction strategy
+        run: |
+          python -m research.cognitive_navigator.conjunctive_strategy_transfer_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m15_8_frozen_conjunctive_strategy.json
+      - name: Held-out conjunction and exact witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.conjunctive_strategy_transfer_gate test research/cognitive_navigator/m15_8_frozen_conjunctive_strategy.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(ambiguous=43,budget_checks=336,cases=112,cheaper_than_compose=44,cheaper_than_direct=27,costlier_than_direct=85,empty_library=112,incomplete=298,learned_compose=44,learned_direct=68,positive=80,unresolved=32,updates=80,used_rule=80)
+          for k,n in zip(("direct","compose","learned"),(122314,103806,106484)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["witness_factors"]==11615
+              assert r["summary"][k]["endpoints"]==217
+          for k in ("exact","abstention","updates","empty_library","both_strategies","work_vs_direct"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_compose"] and not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-conjunctive-strategy-transfer
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn
