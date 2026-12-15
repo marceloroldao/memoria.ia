@@ -1,0 +1,289 @@
+{
+  "audit": {
+    "aware_composed": 16,
+    "aware_disjoint_composed": 0,
+    "aware_nested": 20,
+    "aware_positive_composed": 12,
+    "aware_veto_violations": 0,
+    "bindings": 72,
+    "budget_checks": 112,
+    "budget_incomplete": 110,
+    "cases": 28,
+    "changed": 12,
+    "checkpoints": 56,
+    "empty_library": 28,
+    "factors": 1824,
+    "fixed_composed": 8,
+    "fixed_disjoint_composed": 0,
+    "fixed_nested": 12,
+    "fixed_positive_composed": 8,
+    "fixed_veto_violations": 0,
+    "novel": 28,
+    "proof_parity": 224,
+    "reordered": 28,
+    "updates": 28
+  },
+  "gate": {
+    "disconnected": true,
+    "empty_library": true,
+    "exact": true,
+    "improvement_in_composition": true,
+    "latency_vs_fixed": false,
+    "nested_transfer": true,
+    "novel": true,
+    "reordering": true,
+    "safe_budgets": true,
+    "stratum_no_regression": false,
+    "updates": true,
+    "veto": true,
+    "work_vs_fixed": false,
+    "work_vs_global": false
+  },
+  "library_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "pass_gate": false,
+  "source_sha256": "fab87de44caa404f44052c2f74fdca10f7dbae318cbfec39f9df169dc8278157",
+  "protocol": "mcn-m16.12-exact-composition-transfer-v1",
+  "source_base": "04252074178cf13eace1eeb1191e3ea11deb72d7",
+  "seeds": [
+    1612201,
+    1612202,
+    1612203,
+    1612204
+  ],
+  "repeats": 3,
+  "arms": {
+    "aware": {
+      "work": 114662,
+      "ns": 210768999,
+      "plan_work": 90180,
+      "plan_ns": 173889051,
+      "nested_gen3_hits": 48,
+      "gen3_compositions": 32,
+      "bindings": 144,
+      "factors": 3648,
+      "schema_hits": 102,
+      "selected_schema_hits": 94
+    },
+    "compiler": {
+      "work": 81036,
+      "ns": 101128047,
+      "plan_work": 55578,
+      "plan_ns": 55993139,
+      "nested_gen3_hits": 0,
+      "gen3_compositions": 0,
+      "bindings": 144,
+      "factors": 3648,
+      "schema_hits": 0,
+      "selected_schema_hits": 0
+    },
+    "fixed": {
+      "work": 81722,
+      "ns": 148541611,
+      "plan_work": 56168,
+      "plan_ns": 97798497,
+      "nested_gen3_hits": 32,
+      "gen3_compositions": 16,
+      "bindings": 144,
+      "factors": 3648,
+      "schema_hits": 106,
+      "selected_schema_hits": 0
+    },
+    "global": {
+      "work": 14692,
+      "ns": 18695486,
+      "plan_work": 1216,
+      "plan_ns": 2363387,
+      "nested_gen3_hits": 0,
+      "gen3_compositions": 0,
+      "bindings": 144,
+      "factors": 3648,
+      "schema_hits": 0,
+      "selected_schema_hits": 0
+    }
+  },
+  "strata": {
+    "conflict": {
+      "aware": {
+        "work": 8736,
+        "ns": 16337076,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 8
+      },
+      "compiler": {
+        "work": 9516,
+        "ns": 17920495,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 10214,
+        "ns": 16178191,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "global": {
+        "work": 960,
+        "ns": 1169768,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "cross_veto": {
+      "aware": {
+        "work": 10388,
+        "ns": 9158714,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "compiler": {
+        "work": 9548,
+        "ns": 7413899,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 10364,
+        "ns": 9055621,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "global": {
+        "work": 1724,
+        "ns": 1901770,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "disjoint": {
+      "aware": {
+        "work": 8820,
+        "ns": 15891577,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 0
+      },
+      "compiler": {
+        "work": 9488,
+        "ns": 9785398,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 8780,
+        "ns": 16110932,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 0
+      },
+      "global": {
+        "work": 3542,
+        "ns": 3529276,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "g7_g7": {
+      "aware": {
+        "work": 44174,
+        "ns": 80555835,
+        "nested_gen3_hits": 16,
+        "gen3_compositions": 8
+      },
+      "compiler": {
+        "work": 16156,
+        "ns": 14189007,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 15094,
+        "ns": 24142492,
+        "nested_gen3_hits": 16,
+        "gen3_compositions": 8
+      },
+      "global": {
+        "work": 2108,
+        "ns": 2356731,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "g7_typed": {
+      "aware": {
+        "work": 10564,
+        "ns": 22830997,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 8
+      },
+      "compiler": {
+        "work": 11376,
+        "ns": 19197817,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 11658,
+        "ns": 21231047,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "global": {
+        "work": 1706,
+        "ns": 2326807,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "g9_star": {
+      "aware": {
+        "work": 20884,
+        "ns": 49461996,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 8
+      },
+      "compiler": {
+        "work": 14772,
+        "ns": 20953746,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 15276,
+        "ns": 55327470,
+        "nested_gen3_hits": 8,
+        "gen3_compositions": 8
+      },
+      "global": {
+        "work": 3424,
+        "ns": 5995173,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    },
+    "typed_veto": {
+      "aware": {
+        "work": 11096,
+        "ns": 16532804,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "compiler": {
+        "work": 10180,
+        "ns": 11667685,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "fixed": {
+        "work": 10336,
+        "ns": 18940201,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      },
+      "global": {
+        "work": 1228,
+        "ns": 1452841,
+        "nested_gen3_hits": 0,
+        "gen3_compositions": 0
+      }
+    }
+  },
+  "provider_calls": 0
+}

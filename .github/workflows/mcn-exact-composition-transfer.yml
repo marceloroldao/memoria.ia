@@ -1,0 +1,52 @@
+name: MCN exact composition transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/exact_composition_transfer_gate.py', 'research/cognitive_navigator/m16_9_frozen_third_generation.json', 'research/cognitive_navigator/m16_12_heldout_results.json', 'research/cognitive_navigator/m16_12_heldout_raw.json.gz.b64', '.github/workflows/mcn-exact-composition-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce structural transfer and exact evidence parity
+        run: |
+          python -m research.cognitive_navigator.exact_composition_transfer_gate > reproduced.json
+          python - <<'PY'
+          import base64,gzip,json,hashlib
+          from pathlib import Path
+          p=Path("research/cognitive_navigator")
+          r=json.load(open("reproduced.json"))
+          expected=json.loads((p/"m16_12_heldout_results.json").read_bytes())
+          raw=json.loads(gzip.decompress(base64.b64decode((p/"m16_12_heldout_raw.json.gz.b64").read_bytes())))
+          assert r["source_sha256"]==expected["source_sha256"]==raw["source_sha256"]==hashlib.sha256((p/"exact_composition_transfer_gate.py").read_bytes()).hexdigest()
+          assert r["library_sha256"]==expected["library_sha256"]==raw["library_sha256"]
+          assert r["audit"]==expected["audit"]==raw["audit"]
+          assert r["provider_calls"]==raw["provider_calls"]==0
+          for arm,m in r["summary"].items():
+              assert m["work"]==expected["arms"][arm]["work"]==raw["summary"][arm]["work"]
+              assert (m["bindings"],m["factors"])==(144,3648)
+          for a,b in zip(r["records"],raw["records"],strict=True):
+              assert (a["kind"],a["seed"],a["phase"],a["selected"])==(b["kind"],b["seed"],b["phase"],b["selected"])
+              for arm in a["arms"]:
+                  assert {k:v for k,v in a["arms"][arm].items() if k not in ("ns","plan_ns")}=={k:v for k,v in b["arms"][arm].items() if k not in ("ns","plan_ns")}
+          for k,v in expected["gate"].items():
+              if k!="latency_vs_fixed":assert r["gate"][k]==v,k
+          assert not r["pass_gate"] and r["audit"]["aware_positive_composed"]==12
+          print(r["audit"],r["gate"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-exact-composition-transfer
+          path: reproduced.json
+          if-no-files-found: warn
