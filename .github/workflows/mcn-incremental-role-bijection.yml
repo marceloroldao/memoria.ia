@@ -1,0 +1,47 @@
+name: MCN incremental role bijection
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/incremental_role_bijection_gate.py', 'research/cognitive_navigator/m16_9_frozen_third_generation.json', '.github/workflows/mcn-incremental-role-bijection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify exact incremental role mapping
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.incremental_role_bijection_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=160,budget_incomplete=129,cases=40,changed_result=18,checkpoints=80,final_bindings=91,final_factors=1461,incomplete=25,positive=36,reordered=40,updates=40)
+          assert r["control"]["audit"]==dict(accepted=12,budget_checks=120,budget_exhausted=108,pairs=40,rejected=28)
+          for k,w,a,c in (("exhaustive",10397611,10311276,1190430),("incremental",55929,3216,10062)):
+              assert r["summary"][k]["work"]==w
+              assert r["summary"][k]["mapping_attempts"]==a
+              assert r["summary"][k]["bindings"]==169
+              assert r["summary"][k]["factors"]==2712
+              assert r["control"]["summary"][k]["work"]==c
+          for k,v in r["gate"].items():
+              if k not in ("latency_gain","stratum_no_regression"):assert v,k
+          assert not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-incremental-role-bijection
+          path: heldout.json
+          if-no-files-found: warn
