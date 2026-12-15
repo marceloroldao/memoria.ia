@@ -1,0 +1,655 @@
+{
+  "gate": {
+    "abstention": true,
+    "bounded_admission": true,
+    "collision_rejected": true,
+    "exact": true,
+    "large_candidate_reduction": true,
+    "large_latency": true,
+    "large_work": true,
+    "small_no_regression": true,
+    "stratum_no_regression": true,
+    "updates": true
+  },
+  "library_sha256": "a1b22ca52c5d3f02423b78436b243fd4842577b4feeb1f2227d60d56f3b441bb",
+  "pass_gate": true,
+  "protocol": "mcn-bounded-indexed-schema-recognition-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "source_sha256": "4db13820a694a5a1e4d175c2e2fb22f04bec9aace27c4468e0ce0595e1d8e2e1",
+  "unsafe": 0,
+  "results": {
+    "6": {
+      "audit": {
+        "budget_admission_rejected": 1,
+        "budget_checks": 180,
+        "budget_incomplete": 174,
+        "capacity_rejected": 1,
+        "cases": 60,
+        "checkpoints": 120,
+        "duplicate_rejected": 1,
+        "incomplete": 46,
+        "invalid_rejected": 1,
+        "updates": 60
+      },
+      "build": {
+        "attempts": 0,
+        "buckets": 6,
+        "max_bucket": 1,
+        "ns": 371860,
+        "work": 60
+      },
+      "index_peak_bytes": 7192,
+      "summary": {
+        "indexed": {
+          "bindings": 283,
+          "bucket_lookups": 324,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 132,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 181440267,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 121423629,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 36177,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 132,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 132,
+          "shape_edges": 636,
+          "shape_roles": 600,
+          "signature_edges": 1392,
+          "signature_roles": 1368,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 58867
+        },
+        "sequential": {
+          "bindings": 283,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 240,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 192284529,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 121804374,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 35661,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 1428,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 240,
+          "shape_edges": 1176,
+          "shape_roles": 1116,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 58351
+        }
+      },
+      "strata_work": {
+        "chain_star": {
+          "indexed": 6715,
+          "sequential": 6919
+        },
+        "conflict": {
+          "indexed": 2737,
+          "sequential": 2593
+        },
+        "cross": {
+          "indexed": 5618,
+          "sequential": 5966
+        },
+        "historical": {
+          "indexed": 4043,
+          "sequential": 3899
+        },
+        "nested_pair": {
+          "indexed": 12799,
+          "sequential": 12319
+        },
+        "nested_second": {
+          "indexed": 8561,
+          "sequential": 8225
+        },
+        "triangle_star": {
+          "indexed": 5172,
+          "sequential": 5268
+        },
+        "two_triangles": {
+          "indexed": 4049,
+          "sequential": 3905
+        },
+        "typed_triangle": {
+          "indexed": 4227,
+          "sequential": 4083
+        },
+        "unknown": {
+          "indexed": 4946,
+          "sequential": 5174
+        }
+      }
+    },
+    "64": {
+      "audit": {
+        "budget_admission_rejected": 1,
+        "budget_checks": 180,
+        "budget_incomplete": 174,
+        "capacity_rejected": 1,
+        "cases": 60,
+        "checkpoints": 120,
+        "collision_checks": 2,
+        "duplicate_rejected": 1,
+        "incomplete": 46,
+        "invalid_rejected": 1,
+        "updates": 60
+      },
+      "build": {
+        "attempts": 58,
+        "buckets": 64,
+        "max_bucket": 1,
+        "ns": 46520368,
+        "work": 1036
+      },
+      "index_peak_bytes": 81960,
+      "summary": {
+        "indexed": {
+          "bindings": 283,
+          "bucket_lookups": 324,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 132,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 164087997,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 109704474,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 36177,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 132,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 132,
+          "shape_edges": 636,
+          "shape_roles": 600,
+          "signature_edges": 1392,
+          "signature_roles": 1368,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 58867
+        },
+        "sequential": {
+          "bindings": 283,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 972,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 246997034,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 199802985,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 58113,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 12564,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 972,
+          "shape_edges": 6456,
+          "shape_roles": 5688,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 80803
+        }
+      },
+      "strata_work": {
+        "chain_star": {
+          "indexed": 6715,
+          "sequential": 10951
+        },
+        "conflict": {
+          "indexed": 2737,
+          "sequential": 2593
+        },
+        "cross": {
+          "indexed": 5618,
+          "sequential": 10850
+        },
+        "historical": {
+          "indexed": 4043,
+          "sequential": 3899
+        },
+        "nested_pair": {
+          "indexed": 12799,
+          "sequential": 15223
+        },
+        "nested_second": {
+          "indexed": 8561,
+          "sequential": 11297
+        },
+        "triangle_star": {
+          "indexed": 5172,
+          "sequential": 9396
+        },
+        "two_triangles": {
+          "indexed": 4049,
+          "sequential": 3905
+        },
+        "typed_triangle": {
+          "indexed": 4227,
+          "sequential": 4083
+        },
+        "unknown": {
+          "indexed": 4946,
+          "sequential": 8606
+        }
+      }
+    },
+    "256": {
+      "audit": {
+        "budget_admission_rejected": 1,
+        "budget_checks": 180,
+        "budget_incomplete": 174,
+        "capacity_rejected": 1,
+        "cases": 60,
+        "checkpoints": 120,
+        "collision_checks": 2,
+        "duplicate_rejected": 1,
+        "incomplete": 46,
+        "invalid_rejected": 1,
+        "updates": 60
+      },
+      "build": {
+        "attempts": 253,
+        "buckets": 256,
+        "max_bucket": 1,
+        "ns": 161268189,
+        "work": 4160
+      },
+      "index_peak_bytes": 211240,
+      "summary": {
+        "indexed": {
+          "bindings": 283,
+          "bucket_lookups": 324,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 132,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 158524961,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 102188131,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 36177,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 132,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 132,
+          "shape_edges": 636,
+          "shape_roles": 600,
+          "signature_edges": 1392,
+          "signature_roles": 1368,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 58867
+        },
+        "sequential": {
+          "bindings": 283,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 3600,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 521061125,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 459208299,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 133941,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 49428,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 3600,
+          "shape_edges": 24384,
+          "shape_roles": 21468,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 156631
+        }
+      },
+      "strata_work": {
+        "chain_star": {
+          "indexed": 6715,
+          "sequential": 24847
+        },
+        "conflict": {
+          "indexed": 2737,
+          "sequential": 2593
+        },
+        "cross": {
+          "indexed": 5618,
+          "sequential": 28634
+        },
+        "historical": {
+          "indexed": 4043,
+          "sequential": 3899
+        },
+        "nested_pair": {
+          "indexed": 12799,
+          "sequential": 23875
+        },
+        "nested_second": {
+          "indexed": 8561,
+          "sequential": 19649
+        },
+        "triangle_star": {
+          "indexed": 5172,
+          "sequential": 23652
+        },
+        "two_triangles": {
+          "indexed": 4049,
+          "sequential": 3905
+        },
+        "typed_triangle": {
+          "indexed": 4227,
+          "sequential": 4083
+        },
+        "unknown": {
+          "indexed": 4946,
+          "sequential": 21494
+        }
+      }
+    },
+    "1024": {
+      "audit": {
+        "budget_admission_rejected": 1,
+        "budget_checks": 180,
+        "budget_incomplete": 174,
+        "capacity_rejected": 1,
+        "cases": 60,
+        "checkpoints": 120,
+        "collision_checks": 2,
+        "duplicate_rejected": 1,
+        "incomplete": 46,
+        "invalid_rejected": 1,
+        "updates": 60
+      },
+      "build": {
+        "attempts": 1042,
+        "buckets": 1024,
+        "max_bucket": 1,
+        "ns": 470877239,
+        "work": 17524
+      },
+      "index_peak_bytes": 1347312,
+      "summary": {
+        "indexed": {
+          "bindings": 283,
+          "bucket_lookups": 324,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 132,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 148229554,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 84113232,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 36177,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 132,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 132,
+          "shape_edges": 636,
+          "shape_roles": 600,
+          "signature_edges": 1392,
+          "signature_roles": 1368,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 58867
+        },
+        "sequential": {
+          "bindings": 283,
+          "candidate_checks": 3196,
+          "composition_contexts": 619,
+          "constraint_probes": 2801,
+          "contract_nodes": 660,
+          "contract_slots": 1896,
+          "edge_mapping_checks": 1306,
+          "edge_slot_reads": 636,
+          "exact_match_calls": 14460,
+          "factors": 3794,
+          "input_proofs": 1587,
+          "instantiate_nodes": 468,
+          "instantiate_slots": 1404,
+          "join_binding_reads": 2836,
+          "join_candidates": 1033,
+          "join_emissions": 1033,
+          "leaf_order": 847,
+          "leaf_setup": 1697,
+          "local_emissions": 650,
+          "mapping_attempts": 4544,
+          "ns": 1316458670,
+          "plan_edges": 756,
+          "plan_neighbors": 8760,
+          "plan_ns": 1274262113,
+          "plan_partition": 1452,
+          "plan_vertices": 3864,
+          "plan_work": 442497,
+          "procedure_calls": 1142,
+          "result_emissions": 283,
+          "role_checks": 2928,
+          "schema_fallbacks": 120,
+          "schema_hits": 132,
+          "schema_reads": 196884,
+          "separator_checks": 576,
+          "separator_splits": 72,
+          "shape_checks": 14460,
+          "shape_edges": 98808,
+          "shape_roles": 86424,
+          "size_hint_reads": 300,
+          "states": 2759,
+          "witness_reads": 3794,
+          "work": 465187
+        }
+      },
+      "strata_work": {
+        "chain_star": {
+          "indexed": 6715,
+          "sequential": 79183
+        },
+        "conflict": {
+          "indexed": 2737,
+          "sequential": 2593
+        },
+        "cross": {
+          "indexed": 5618,
+          "sequential": 100838
+        },
+        "historical": {
+          "indexed": 4043,
+          "sequential": 3899
+        },
+        "nested_pair": {
+          "indexed": 12799,
+          "sequential": 62899
+        },
+        "nested_second": {
+          "indexed": 8561,
+          "sequential": 54569
+        },
+        "triangle_star": {
+          "indexed": 5172,
+          "sequential": 79332
+        },
+        "two_triangles": {
+          "indexed": 4049,
+          "sequential": 3905
+        },
+        "typed_triangle": {
+          "indexed": 4227,
+          "sequential": 4083
+        },
+        "unknown": {
+          "indexed": 4946,
+          "sequential": 73886
+        }
+      }
+    }
+  },
+  "raw_sha256": "6c26d36489b6e10da5307f3b22afecbc4bdb422099492fd11fba4bcf1441af6b"
+}
