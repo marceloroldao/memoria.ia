@@ -1,0 +1,47 @@
+name: MCN bounded guidance
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/bounded_guidance_gate.py', '.github/workflows/mcn-bounded-guidance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Compiled bounded navigation and exact evidence parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.bounded_guidance_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"],r["guide_budget"])==(60,300,3,8)
+          assert r["compiled_rules"]==18 and r["compiled_bytes"]==1805
+          a=r["summary"]["all"]
+          for k,n,w in zip(("typed","context","compiled","bounded","unguided"),(1335,573,573,533,1335),(5907,6175,5908,5726,6649)):
+              assert a[k]["first"]==n and a[k]["first_work"]==w
+              assert a[k]["inspections"]==3550 and a[k]["positive"]==48
+          assert a["bounded"]["switch_after_witness"]==37
+          assert a["bounded"]["switch_after_budget"]==23
+          for k in ("exact","abstention","compiled_parity","bounded_switch","full_inspections","first_inspections","improvement_over_context","improvement_over_unguided"):
+              assert r["gate"][k]
+          assert not r["gate"]["charged_first_work"] and not r["gate"]["shift_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-bounded-guidance
+          path: heldout.json
+          if-no-files-found: warn

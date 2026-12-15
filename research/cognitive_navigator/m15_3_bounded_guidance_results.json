@@ -1,0 +1,593 @@
+{
+  "cases": 60,
+  "checkpoints": 300,
+  "compile_ns": 3509204,
+  "compiled_bytes": 1805,
+  "compiled_rules": 18,
+  "compiled_sha256": "774170853d134ed855f50b8b6e8cdb57ae733f510652fa4a6f0ec9b1919d5827",
+  "gate": {
+    "abstention": true,
+    "bounded_switch": true,
+    "charged_first_work": false,
+    "compiled_parity": true,
+    "exact": true,
+    "first_inspections": true,
+    "first_latency": true,
+    "full_inspections": true,
+    "improvement_over_context": true,
+    "improvement_over_unguided": true,
+    "shift_no_regression": false
+  },
+  "guide_budget": 8,
+  "pass_gate": false,
+  "protocol": "mcn-bounded-guidance-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "skill_sha256": "d5f3502776dc9537d083c8a2c1a3e6e27511162634d0329971fec5fc6e5861c2",
+  "source_sha256": "236be543fd14569399cede4a03a6873b38d51dbf0342eaa2094f4129d55fb07a",
+  "unsafe": 0,
+  "all": {
+    "bounded": {
+      "ambiguity": 303,
+      "context_reads": 282,
+      "elapsed_ns": 25253773,
+      "fallback_nodes": 125,
+      "feature_reads": 701,
+      "first": 533,
+      "first_ns": 8930286,
+      "first_work": 5726,
+      "guided_nodes": 125,
+      "guided_phase_inspections": 315,
+      "index_reads": 3502,
+      "inspections": 3550,
+      "positive": 48,
+      "ranking_reads": 3996,
+      "rule_reads": 279,
+      "suffix_reads": 458,
+      "switch_after_budget": 23,
+      "switch_after_witness": 37,
+      "switch_checks": 315,
+      "switches": 60,
+      "total_work": 13083
+    },
+    "compiled": {
+      "ambiguity": 259,
+      "context_reads": 282,
+      "elapsed_ns": 28177636,
+      "fallback_nodes": 1624,
+      "feature_reads": 3346,
+      "first": 573,
+      "first_ns": 8845932,
+      "first_work": 5908,
+      "guided_nodes": 127,
+      "index_reads": 3502,
+      "inspections": 3550,
+      "positive": 48,
+      "ranking_reads": 3538,
+      "rule_reads": 1715,
+      "total_work": 15933
+    },
+    "context": {
+      "ambiguity": 259,
+      "context_reads": 282,
+      "elapsed_ns": 48064652,
+      "fallback_nodes": 1624,
+      "feature_reads": 3538,
+      "first": 573,
+      "first_ns": 15471297,
+      "first_work": 6175,
+      "guided_nodes": 127,
+      "index_reads": 3502,
+      "inspections": 3550,
+      "positive": 48,
+      "ranking_reads": 3538,
+      "rule_reads": 1611,
+      "total_work": 16021
+    },
+    "typed": {
+      "ambiguity": 357,
+      "elapsed_ns": 20956891,
+      "first": 1335,
+      "first_ns": 9991857,
+      "first_work": 5907,
+      "index_reads": 3502,
+      "inspections": 3550,
+      "positive": 48,
+      "ranking_reads": 3538,
+      "rule_reads": 0,
+      "total_work": 10590
+    },
+    "unguided": {
+      "ambiguity": 357,
+      "elapsed_ns": 22946439,
+      "first": 1335,
+      "first_ns": 11552107,
+      "first_work": 6649,
+      "guided_phase_inspections": 422,
+      "index_reads": 3502,
+      "inspections": 3550,
+      "positive": 48,
+      "ranking_reads": 3914,
+      "rule_reads": 0,
+      "suffix_reads": 372,
+      "switch_after_budget": 45,
+      "switch_after_witness": 15,
+      "switch_checks": 422,
+      "switches": 60,
+      "total_work": 11760
+    }
+  },
+  "strata": {
+    "ambiguous": {
+      "bounded": {
+        "ambiguity": 303,
+        "elapsed_ns": 3331009,
+        "first": 23,
+        "first_ns": 966362,
+        "first_work": 780,
+        "inspections": 504,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 259,
+        "elapsed_ns": 3649802,
+        "first": 23,
+        "first_ns": 902977,
+        "first_work": 757,
+        "inspections": 504,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 259,
+        "elapsed_ns": 6390234,
+        "first": 23,
+        "first_ns": 1721130,
+        "first_work": 776,
+        "inspections": 504,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 357,
+        "elapsed_ns": 2647569,
+        "first": 155,
+        "first_ns": 1196893,
+        "first_work": 862,
+        "inspections": 504,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 357,
+        "elapsed_ns": 3122094,
+        "first": 155,
+        "first_ns": 1525707,
+        "first_work": 957,
+        "inspections": 504,
+        "positive": 6
+      }
+    },
+    "conflict": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2183060,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 300,
+        "positive": 0
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 2342480,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 300,
+        "positive": 0
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 4020635,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 300,
+        "positive": 0
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1766146,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 300,
+        "positive": 0
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 1913713,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 300,
+        "positive": 0
+      }
+    },
+    "dag": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3794780,
+        "first": 21,
+        "first_ns": 965825,
+        "first_work": 829,
+        "inspections": 578,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 4072736,
+        "first": 21,
+        "first_ns": 1030067,
+        "first_work": 808,
+        "inspections": 578,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 7184488,
+        "first": 21,
+        "first_ns": 1693064,
+        "first_work": 836,
+        "inspections": 578,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 3114407,
+        "first": 207,
+        "first_ns": 1594684,
+        "first_work": 1007,
+        "inspections": 578,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 3428900,
+        "first": 207,
+        "first_ns": 1830828,
+        "first_work": 1108,
+        "inspections": 578,
+        "positive": 6
+      }
+    },
+    "historical": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2306454,
+        "first": 21,
+        "first_ns": 881816,
+        "first_work": 559,
+        "inspections": 316,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 3277237,
+        "first": 21,
+        "first_ns": 872180,
+        "first_work": 538,
+        "inspections": 316,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 4373863,
+        "first": 21,
+        "first_ns": 1410190,
+        "first_work": 561,
+        "inspections": 316,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 2029790,
+        "first": 127,
+        "first_ns": 1084120,
+        "first_work": 611,
+        "inspections": 316,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 2088926,
+        "first": 127,
+        "first_ns": 1100354,
+        "first_work": 694,
+        "inspections": 316,
+        "positive": 6
+      }
+    },
+    "missing": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 1918166,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 286,
+        "positive": 0
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 2003294,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 286,
+        "positive": 0
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 3810478,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 286,
+        "positive": 0
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1754871,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 286,
+        "positive": 0
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 1772363,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 286,
+        "positive": 0
+      }
+    },
+    "shifted": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3315952,
+        "first": 305,
+        "first_ns": 2470711,
+        "first_work": 1451,
+        "inspections": 502,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 3694263,
+        "first": 361,
+        "first_ns": 2912020,
+        "first_work": 1886,
+        "inspections": 502,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 6555844,
+        "first": 361,
+        "first_ns": 5227962,
+        "first_work": 1872,
+        "inspections": 502,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 3000819,
+        "first": 249,
+        "first_ns": 1891867,
+        "first_work": 1040,
+        "inspections": 502,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 2990250,
+        "first": 249,
+        "first_ns": 1927055,
+        "first_work": 1174,
+        "inspections": 502,
+        "positive": 6
+      }
+    },
+    "short": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 766719,
+        "first": 12,
+        "first_ns": 461451,
+        "first_work": 186,
+        "inspections": 48,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 672899,
+        "first": 12,
+        "first_ns": 441785,
+        "first_work": 174,
+        "inspections": 48,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 969754,
+        "first": 12,
+        "first_ns": 708801,
+        "first_work": 180,
+        "inspections": 48,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 475373,
+        "first": 20,
+        "first_ns": 297885,
+        "first_work": 108,
+        "inspections": 48,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 602996,
+        "first": 20,
+        "first_ns": 357719,
+        "first_work": 128,
+        "inspections": 48,
+        "positive": 6
+      }
+    },
+    "small": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2457917,
+        "first": 25,
+        "first_ns": 858819,
+        "first_work": 567,
+        "inspections": 312,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 2900052,
+        "first": 25,
+        "first_ns": 925148,
+        "first_work": 542,
+        "inspections": 312,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 4570877,
+        "first": 25,
+        "first_ns": 1725948,
+        "first_work": 562,
+        "inspections": 312,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1914638,
+        "first": 159,
+        "first_ns": 1191128,
+        "first_work": 667,
+        "inspections": 312,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 2249191,
+        "first": 159,
+        "first_ns": 1491726,
+        "first_work": 764,
+        "inspections": 312,
+        "positive": 6
+      }
+    },
+    "unknown": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 1598565,
+        "first": 79,
+        "first_ns": 1022855,
+        "first_work": 488,
+        "inspections": 192,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 1460554,
+        "first": 79,
+        "first_ns": 956194,
+        "first_work": 406,
+        "inspections": 192,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 2540934,
+        "first": 79,
+        "first_ns": 1585503,
+        "first_work": 571,
+        "inspections": 192,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1253038,
+        "first": 79,
+        "first_ns": 738892,
+        "first_work": 382,
+        "inspections": 192,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 1476380,
+        "first": 79,
+        "first_ns": 975886,
+        "first_work": 464,
+        "inspections": 192,
+        "positive": 6
+      }
+    },
+    "wide": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3290643,
+        "first": 47,
+        "first_ns": 1128364,
+        "first_work": 866,
+        "inspections": 512,
+        "positive": 6
+      },
+      "compiled": {
+        "ambiguity": 0,
+        "elapsed_ns": 3901533,
+        "first": 31,
+        "first_ns": 978958,
+        "first_work": 797,
+        "inspections": 512,
+        "positive": 6
+      },
+      "context": {
+        "ambiguity": 0,
+        "elapsed_ns": 6386224,
+        "first": 31,
+        "first_ns": 1627455,
+        "first_work": 817,
+        "inspections": 512,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 2813663,
+        "first": 339,
+        "first_ns": 2016116,
+        "first_work": 1230,
+        "inspections": 512,
+        "positive": 6
+      },
+      "unguided": {
+        "ambiguity": 0,
+        "elapsed_ns": 3080429,
+        "first": 339,
+        "first_ns": 2212839,
+        "first_work": 1360,
+        "inspections": 512,
+        "positive": 6
+      }
+    }
+  },
+  "raw_sha256": "dea25d21e09362ba211d61e8acd7dd8548c79ca9dc12a06b0153f4c2024331bc"
+}
