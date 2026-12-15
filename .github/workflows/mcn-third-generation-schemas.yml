@@ -1,0 +1,55 @@
+name: MCN third-generation schemas
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/third_generation_schema_gate.py', 'research/cognitive_navigator/m16_9_frozen_third_generation.json', 'research/cognitive_navigator/m16_7_frozen_composite_schemas.json', '.github/workflows/mcn-third-generation-schemas.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce third-generation acquisition
+        run: |
+          python -m research.cognitive_navigator.third_generation_schema_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m16_9_frozen_third_generation.json
+      - name: Verify held-out third-generation transfer
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.third_generation_schema_gate test research/cognitive_navigator/m16_9_frozen_third_generation.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=180,budget_incomplete=173,cases=60,changed_result=31,checkpoints=120,empty_library=60,final_bindings=127,final_factors=1923,gen3_cases=18,gen3_composition_cases=0,incomplete=43,nested_gen3_cases=0,positive=54,reordered=60,updates=60)
+          assert r["mutations"]==dict(missing_edge=2,unknown_parent=2)
+          assert r["collision"]==dict(bucket_size=3,budget_refusal=True,mapping_attempts=139968,rejected=3,work=142831)
+          for k,n in zip(("global","compiler","second","third"),(17383,75392,73077,16785101)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==221
+              assert r["summary"][k]["factors"]==3390
+          assert r["summary"]["third"]["mapping_attempts"]==16653820
+          for k in ("exact","abstention","updates","reordered","empty_library","collision","gen3_reuse"):
+              assert r["gate"][k]
+          for k in ("nested_reuse","gen3_composition","work_vs_second","work_vs_global","stratum_no_regression"):
+              assert not r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-third-generation-schemas
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn

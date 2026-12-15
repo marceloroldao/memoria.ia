@@ -28,7 +28,9 @@ jobs:
           assert r["unsafe"]==r["provider_calls"]==0
           for size,work,calls in ((6,58351,240),(64,80803,972),(256,156631,3600),(1024,465187,14460)):
               q=r["results"][str(size)]
-              assert q["audit"]==dict(budget_admission_rejected=1,budget_checks=180,budget_incomplete=174,capacity_rejected=1,cases=60,checkpoints=120,collision_checks=2 if size>6 else 0,duplicate_rejected=1,incomplete=46,invalid_rejected=1,updates=60)
+              expected=dict(budget_admission_rejected=1,budget_checks=180,budget_incomplete=174,capacity_rejected=1,cases=60,checkpoints=120,duplicate_rejected=1,incomplete=46,invalid_rejected=1,updates=60)
+              if size>6:expected["collision_checks"]=2
+              assert q["audit"]==expected
               assert q["summary"]["sequential"]["work"]==work
               assert q["summary"]["indexed"]["work"]==58867
               assert q["summary"]["sequential"]["exact_match_calls"]==calls

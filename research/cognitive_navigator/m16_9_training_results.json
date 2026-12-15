@@ -1,0 +1,23 @@
+{
+  "audit": {
+    "admission_match_work": 3812522,
+    "admitted": 2,
+    "episodes": 16,
+    "insufficient_support": 0,
+    "redundant": 14,
+    "verified_compositions": 16
+  },
+  "base_sha256": "a1b22ca52c5d3f02423b78436b243fd4842577b4feeb1f2227d60d56f3b441bb",
+  "phase": "train",
+  "protocol": "mcn-third-generation-schema-v1",
+  "provider_calls": 0,
+  "skill_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "source_sha256": "ff03eb5eeaff42081a623c047e311cd6f8f7e9a61a8af647d7551e5f71307da9",
+  "support": [
+    8,
+    8
+  ],
+  "unsafe": 0,
+  "strata_work": {},
+  "raw_sha256": "66918dee388663145a837a1fae32388a28ae6ceb1f9873295d32b405c91510d0"
+}
