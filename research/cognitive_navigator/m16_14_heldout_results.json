@@ -1,0 +1,324 @@
+{
+  "audit": {
+    "bindings": 97,
+    "bounded_composed": 18,
+    "budget_checks": 210,
+    "budget_incomplete": 151,
+    "cached_composed": 18,
+    "cases": 42,
+    "changed": 24,
+    "checkpoints": 84,
+    "factors": 2506,
+    "incomplete": 42,
+    "proof_parity": 336,
+    "refined_composed": 18,
+    "reordered": 42,
+    "updates": 42
+  },
+  "control": {
+    "audit": {
+      "accepted": 9,
+      "budget_checks": 108,
+      "budget_incomplete": 91,
+      "pairs": 36,
+      "rejected": 27
+    },
+    "summary": {
+      "bounded": {
+        "adjacency_rejects": 581,
+        "bijection_rejects": 269,
+        "edge_mapping_checks": 46,
+        "edge_slot_reads": 228,
+        "instantiate_nodes": 9,
+        "instantiate_slots": 90,
+        "mapping_attempts": 1082,
+        "ns": 18980959,
+        "pair_checks": 2490,
+        "role_checks": 1090,
+        "search_states": 266,
+        "shape_checks": 36,
+        "shape_edges": 236,
+        "shape_roles": 196,
+        "source_pair_reads": 228,
+        "work": 6847
+      },
+      "cached": {
+        "adjacency_rejects": 581,
+        "bijection_rejects": 269,
+        "candidate_bucket_reads": 190,
+        "candidate_bucket_writes": 190,
+        "color_edges": 472,
+        "color_histogram_roles": 392,
+        "color_rejects": 2,
+        "color_roles": 392,
+        "edge_mapping_checks": 46,
+        "edge_slot_reads": 228,
+        "instantiate_nodes": 9,
+        "instantiate_slots": 90,
+        "mapping_attempts": 1082,
+        "ns": 12051202,
+        "pair_checks": 2490,
+        "search_states": 266,
+        "shape_checks": 36,
+        "source_pair_reads": 228,
+        "work": 6963
+      },
+      "refined": {
+        "adjacency_rejects": 546,
+        "bijection_rejects": 251,
+        "candidate_bucket_reads": 124,
+        "candidate_bucket_writes": 124,
+        "color_edges": 472,
+        "color_histogram_roles": 392,
+        "color_rejects": 13,
+        "color_roles": 392,
+        "edge_mapping_checks": 46,
+        "edge_slot_reads": 126,
+        "instantiate_nodes": 9,
+        "instantiate_slots": 90,
+        "mapping_attempts": 973,
+        "ns": 13224789,
+        "pair_checks": 2206,
+        "refinement_neighbors": 944,
+        "refinement_roles": 392,
+        "search_states": 199,
+        "shape_checks": 36,
+        "source_pair_reads": 126,
+        "work": 7461
+      }
+    }
+  },
+  "gate": {
+    "collision_control": true,
+    "exact": true,
+    "identical_plans": true,
+    "latency_vs_baseline": true,
+    "mapping_gain": true,
+    "reorder": true,
+    "safe_budgets": true,
+    "strata": true,
+    "transfer": true,
+    "updates": true,
+    "work_vs_baseline": true,
+    "work_vs_cached": true,
+    "work_vs_global": false
+  },
+  "library_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "pass_gate": false,
+  "protocol": "mcn-m16.14-color-refinement-v1",
+  "provider_calls": 0,
+  "raw_sha256": "ae78770f3f949eee7e09277458681e4200d95fb9dd28b3cadf0ac84fc671f0f8",
+  "repeats": 3,
+  "seeds": [
+    1614201,
+    1614202,
+    1614203,
+    1614204,
+    1614205,
+    1614206
+  ],
+  "source_sha256": "a58d6d2a64c3f97cc4c667724a0c8fe3fc18dcc0ef4d561c9ccdd73b930785eb",
+  "strata": {
+    "conflict": {
+      "bounded": {
+        "ns": 20176046,
+        "plan_work": 8358,
+        "work": 9695
+      },
+      "cached": {
+        "ns": 16213242,
+        "plan_work": 8382,
+        "work": 9719
+      },
+      "global": {
+        "ns": 1238263,
+        "plan_work": 180,
+        "work": 828
+      },
+      "refined": {
+        "ns": 17356345,
+        "plan_work": 8306,
+        "work": 9643
+      }
+    },
+    "cross_veto": {
+      "bounded": {
+        "ns": 6760327,
+        "plan_work": 3924,
+        "work": 5435
+      },
+      "cached": {
+        "ns": 6697227,
+        "plan_work": 3924,
+        "work": 5435
+      },
+      "global": {
+        "ns": 1848872,
+        "plan_work": 180,
+        "work": 1407
+      },
+      "refined": {
+        "ns": 6801926,
+        "plan_work": 3924,
+        "work": 5435
+      }
+    },
+    "disjoint": {
+      "bounded": {
+        "ns": 19607049,
+        "plan_work": 6278,
+        "work": 9313
+      },
+      "cached": {
+        "ns": 18532776,
+        "plan_work": 6302,
+        "work": 9337
+      },
+      "global": {
+        "ns": 2319836,
+        "plan_work": 198,
+        "work": 1822
+      },
+      "refined": {
+        "ns": 15377099,
+        "plan_work": 6240,
+        "work": 9275
+      }
+    },
+    "g7_g7": {
+      "bounded": {
+        "ns": 40346857,
+        "plan_work": 11698,
+        "work": 15547
+      },
+      "cached": {
+        "ns": 22028795,
+        "plan_work": 11578,
+        "work": 15427
+      },
+      "global": {
+        "ns": 2946691,
+        "plan_work": 234,
+        "work": 2502
+      },
+      "refined": {
+        "ns": 21873780,
+        "plan_work": 11526,
+        "work": 15375
+      }
+    },
+    "g7_typed": {
+      "bounded": {
+        "ns": 23283441,
+        "plan_work": 8262,
+        "work": 11171
+      },
+      "cached": {
+        "ns": 19613599,
+        "plan_work": 8286,
+        "work": 11195
+      },
+      "global": {
+        "ns": 2187805,
+        "plan_work": 180,
+        "work": 1484
+      },
+      "refined": {
+        "ns": 19812591,
+        "plan_work": 8314,
+        "work": 11223
+      }
+    },
+    "g9_star": {
+      "bounded": {
+        "ns": 50910564,
+        "plan_work": 21810,
+        "work": 25056
+      },
+      "cached": {
+        "ns": 38926874,
+        "plan_work": 21546,
+        "work": 24792
+      },
+      "global": {
+        "ns": 2312680,
+        "plan_work": 216,
+        "work": 1611
+      },
+      "refined": {
+        "ns": 29712944,
+        "plan_work": 14176,
+        "work": 17422
+      }
+    },
+    "typed_veto": {
+      "bounded": {
+        "ns": 20531042,
+        "plan_work": 9094,
+        "work": 11694
+      },
+      "cached": {
+        "ns": 17791671,
+        "plan_work": 9250,
+        "work": 11850
+      },
+      "global": {
+        "ns": 1915741,
+        "plan_work": 180,
+        "work": 1511
+      },
+      "refined": {
+        "ns": 19266238,
+        "plan_work": 9770,
+        "work": 12370
+      }
+    }
+  },
+  "summary": {
+    "bounded": {
+      "bindings": 97,
+      "factors": 2506,
+      "gen3_compositions": 48,
+      "mapping_attempts": 4136,
+      "nested_gen3_hits": 72,
+      "ns": 181615326,
+      "pair_checks": 13512,
+      "plan_ns": 154477592,
+      "plan_work": 69424,
+      "work": 87911
+    },
+    "cached": {
+      "bindings": 97,
+      "factors": 2506,
+      "gen3_compositions": 48,
+      "mapping_attempts": 4136,
+      "nested_gen3_hits": 72,
+      "ns": 149470205,
+      "pair_checks": 13512,
+      "plan_ns": 111636766,
+      "plan_work": 69268,
+      "work": 87755
+    },
+    "global": {
+      "bindings": 97,
+      "factors": 2506,
+      "ns": 14053998,
+      "plan_ns": 3204488,
+      "plan_work": 1368,
+      "work": 11165
+    },
+    "refined": {
+      "bindings": 97,
+      "factors": 2506,
+      "gen3_compositions": 48,
+      "mapping_attempts": 1244,
+      "nested_gen3_hits": 72,
+      "ns": 130857458,
+      "pair_checks": 6284,
+      "plan_ns": 104269066,
+      "plan_work": 62256,
+      "refinement_neighbors": 4176,
+      "work": 80743
+    }
+  }
+}
