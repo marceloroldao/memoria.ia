@@ -1,0 +1,55 @@
+name: MCN library ablation
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/library_ablation_gate.py', 'research/cognitive_navigator/m16_16_*', '.github/workflows/mcn-library-ablation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce matched library ablation
+        run: |
+          python -m research.cognitive_navigator.library_ablation_gate > reproduced.json
+          python - <<'PY'
+          import json,base64,gzip,hashlib
+          from pathlib import Path
+          p=Path("research/cognitive_navigator")
+          r=json.load(open("reproduced.json"))
+          e=json.loads((p/"m16_16_heldout_results.json").read_text())
+          raw=gzip.decompress(base64.b64decode((p/"m16_16_heldout_raw.json.gz.b64").read_bytes()))
+          assert hashlib.sha256(raw).hexdigest()==e["raw_sha256"]
+          b=json.loads(raw)
+          assert r["source_sha256"]==b["source_sha256"]==e["source_sha256"]==hashlib.sha256((p/"library_ablation_gate.py").read_bytes()).hexdigest()
+          assert r["library_sha256"]==b["library_sha256"]==e["library_sha256"]
+          assert r["audit"]==b["audit"]==e["audit"]
+          assert r["positive_work"]==b["positive_work"]==e["positive_work"]
+          assert r["provider_calls"]==b["provider_calls"]==0
+          for arm,work in (("global",190020),("compiler",262015),("empty",241971),("refined",285876),("screen_global",193082),("screen_refined",225489)):
+              assert r["summary"][arm]["work"]==e["summary"][arm]["work"]==work
+              assert (r["summary"][arm]["bindings"],r["summary"][arm]["factors"])==(4416,117762)
+          for x,y in zip(r["records"],b["records"],strict=True):
+              assert (x["seed"],x["kind"],x["label"],x["phase"],x["parents"])==(y["seed"],y["kind"],y["label"],y["phase"],y["parents"])
+              for arm in x["arms"]:
+                  assert {k:v for k,v in x["arms"][arm].items() if k not in ("ns","plan_ns")}=={k:v for k,v in y["arms"][arm].items() if k not in ("ns","plan_ns")}
+          for k,v in e["gate"].items():
+              if not k.startswith("latency"):assert r["gate"][k]==v,k
+          assert not r["pass_gate"]
+          print(r["audit"],r["gate"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-library-ablation
+          path: reproduced.json
+          if-no-files-found: warn
