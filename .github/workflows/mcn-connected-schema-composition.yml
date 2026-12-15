@@ -1,0 +1,46 @@
+name: MCN connected schema composition
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/connected_schema_composition_gate.py', 'research/cognitive_navigator/m16_5_frozen_hierarchical_schemas.json', '.github/workflows/mcn-connected-schema-composition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify connected acquired schema composition
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.connected_schema_composition_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=180,budget_incomplete=180,cases=60,changed_result=28,checkpoints=300,connected_cases=25,empty_library=60,fallback_cases=41,final_bindings=293,final_factors=3823,incomplete=58,missing_obligation_rejected=60,positive=54,reordered=60,updates=60)
+          for k,n in zip(("global","compiler","acquired"),(62853,161567,176296)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==1310
+              assert r["summary"][k]["factors"]==16993
+          z=r["summary"]["acquired"]
+          assert (z["schema_hits"],z["schema_fallbacks"],z["connected_compositions"])==(395,525,125)
+          for k in ("exact","abstention","updates","reordered","contract_reject","connected_composition","fallback","empty_library"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_compiler"] and not r["gate"]["work_vs_global"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-connected-schema-composition
+          path: heldout.json
+          if-no-files-found: warn

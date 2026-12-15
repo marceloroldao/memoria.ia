@@ -1,0 +1,185 @@
+{
+  "audit": {
+    "budget_checks": 180,
+    "budget_incomplete": 180,
+    "cases": 60,
+    "changed_result": 28,
+    "checkpoints": 300,
+    "connected_cases": 25,
+    "empty_library": 60,
+    "fallback_cases": 41,
+    "final_bindings": 293,
+    "final_factors": 3823,
+    "incomplete": 58,
+    "missing_obligation_rejected": 60,
+    "positive": 54,
+    "reordered": 60,
+    "updates": 60
+  },
+  "gate": {
+    "abstention": true,
+    "connected_composition": true,
+    "contract_reject": true,
+    "empty_library": true,
+    "exact": true,
+    "fallback": true,
+    "latency_vs_compiler": false,
+    "reordered": true,
+    "stratum_no_regression": false,
+    "updates": true,
+    "work_vs_compiler": false,
+    "work_vs_global": false
+  },
+  "library_sha256": "85aa3ff2038b37b11e7365c0be4e80a26a3614921ebab362b005d011de8ac2b1",
+  "pass_gate": false,
+  "protocol": "mcn-connected-schema-composition-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "source_sha256": "ba0663d8928d1dfcd5a49961962e9c631c92ac4eedfe6df70f01def2d8512bef",
+  "summary": {
+    "acquired": {
+      "bindings": 1310,
+      "candidate_checks": 11139,
+      "composition_contexts": 2034,
+      "connected_compositions": 125,
+      "constraint_probes": 9765,
+      "contract_nodes": 1650,
+      "contract_slots": 4470,
+      "edge_mapping_checks": 1285,
+      "edge_slot_reads": 1155,
+      "factors": 16993,
+      "input_proofs": 4500,
+      "instantiate_nodes": 715,
+      "instantiate_slots": 2565,
+      "join_binding_reads": 10985,
+      "join_candidates": 4184,
+      "join_emissions": 4184,
+      "leaf_order": 2950,
+      "leaf_setup": 4760,
+      "local_emissions": 2497,
+      "mapping_attempts": 2155,
+      "ns": 367393615,
+      "plan_edges": 3015,
+      "plan_neighbors": 28910,
+      "plan_ns": 205685890,
+      "plan_partition": 5790,
+      "plan_vertices": 14335,
+      "plan_work": 93175,
+      "procedure_calls": 3834,
+      "result_emissions": 1310,
+      "role_checks": 4010,
+      "schema_fallbacks": 525,
+      "schema_hits": 395,
+      "schema_reads": 4295,
+      "separator_checks": 2455,
+      "separator_splits": 410,
+      "shape_checks": 765,
+      "shape_edges": 2535,
+      "shape_roles": 2650,
+      "size_hint_reads": 4465,
+      "states": 9582,
+      "witness_reads": 15897,
+      "work": 176296
+    },
+    "compiler": {
+      "bindings": 1310,
+      "candidate_checks": 11239,
+      "composition_contexts": 2234,
+      "constraint_probes": 9747,
+      "factors": 16993,
+      "input_proofs": 4500,
+      "join_binding_reads": 11085,
+      "join_candidates": 4228,
+      "join_emissions": 4228,
+      "leaf_order": 3099,
+      "leaf_setup": 4909,
+      "local_emissions": 2539,
+      "ns": 286562978,
+      "plan_edges": 4555,
+      "plan_neighbors": 37520,
+      "plan_ns": 111906987,
+      "plan_partition": 6560,
+      "plan_vertices": 19440,
+      "plan_work": 77045,
+      "procedure_calls": 4085,
+      "result_emissions": 1310,
+      "separator_checks": 3900,
+      "separator_splits": 570,
+      "states": 9922,
+      "witness_reads": 15897,
+      "work": 161567
+    },
+    "global": {
+      "bindings": 1310,
+      "candidate_checks": 13777,
+      "constraint_probes": 16722,
+      "factors": 16993,
+      "input_proofs": 4500,
+      "leaf_order": 300,
+      "leaf_setup": 1890,
+      "local_emissions": 1310,
+      "ns": 95528737,
+      "plan_ns": 12484171,
+      "plan_work": 4500,
+      "procedure_calls": 300,
+      "result_emissions": 1310,
+      "states": 6847,
+      "witness_reads": 15897,
+      "work": 62853
+    }
+  },
+  "unsafe": 0,
+  "strata_work": {
+    "chain_star": {
+      "acquired": 19448,
+      "compiler": 17572,
+      "global": 8656
+    },
+    "conflict": {
+      "acquired": 10866,
+      "compiler": 14065,
+      "global": 2564
+    },
+    "cross_constraint": {
+      "acquired": 14733,
+      "compiler": 12663,
+      "global": 5331
+    },
+    "duplicate": {
+      "acquired": 14048,
+      "compiler": 12352,
+      "global": 7658
+    },
+    "historical": {
+      "acquired": 22881,
+      "compiler": 20023,
+      "global": 5866
+    },
+    "nested": {
+      "acquired": 26378,
+      "compiler": 22850,
+      "global": 6770
+    },
+    "triangle_star": {
+      "acquired": 16022,
+      "compiler": 14329,
+      "global": 6570
+    },
+    "two_triangles": {
+      "acquired": 11020,
+      "compiler": 9972,
+      "global": 3864
+    },
+    "typed_triangle": {
+      "acquired": 22546,
+      "compiler": 20977,
+      "global": 6158
+    },
+    "unknown_block": {
+      "acquired": 18354,
+      "compiler": 16764,
+      "global": 9416
+    }
+  },
+  "raw_sha256": "ab09392f45e379b381b42a7db1d9ddd4c023fbeb474f6212e7a95f3b0a859cec"
+}
