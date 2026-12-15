@@ -1,0 +1,53 @@
+name: MCN cumulative composite schemas
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/cumulative_composite_schema_gate.py', 'research/cognitive_navigator/m16_7_frozen_composite_schemas.json', 'research/cognitive_navigator/m16_5_frozen_hierarchical_schemas.json', '.github/workflows/mcn-cumulative-composite-schemas.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce second-generation admission
+        run: |
+          python -m research.cognitive_navigator.cumulative_composite_schema_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m16_7_frozen_composite_schemas.json
+      - name: Verify cumulative transfer and nested composition
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.cumulative_composite_schema_gate test research/cognitive_navigator/m16_7_frozen_composite_schemas.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=180,budget_incomplete=171,cases=60,changed_result=24,checkpoints=300,empty_library=60,fallback_cases=24,final_bindings=154,final_factors=1983,gen2_cases=36,gen2_composition_cases=12,incomplete=52,invalid_schema_rejected=2,nested_gen2_cases=12,positive=54,reordered=60,updates=60)
+          for k,n in zip(("global","compiler","first","second"),(47567,158387,182506,155977)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==722
+              assert r["summary"][k]["factors"]==9282
+          z=r["summary"]["second"]
+          assert (z["gen2_hits"],z["nested_gen2_hits"],z["gen2_compositions"])==(210,90,60)
+          for k in ("exact","abstention","updates","reordered","empty_library","invalid_schema","gen2_reuse","nested_reuse","gen2_composition","fallback","work_vs_first"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_global"] and not r["gate"]["work_vs_compiler"] and not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-cumulative-composite-schemas
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn
