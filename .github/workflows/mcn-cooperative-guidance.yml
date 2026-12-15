@@ -1,0 +1,47 @@
+name: MCN cooperative guidance
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/cooperative_guidance_gate.py', '.github/workflows/mcn-cooperative-guidance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify shared transitions and bounded regret
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.cooperative_guidance_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert (r["cases"],r["checkpoints"],r["repeats"],r["guide_budget"])==(60,300,3,8)
+          a=r["summary"]["all"]
+          for k,n,w in zip(("typed","bounded","cooperative","unguided_pair"),(1261,453,555,1261),(5744,5558,8306,12038)):
+              assert a[k]["first"]==n and a[k]["first_work"]==w
+              assert a[k]["inspections"]==3576 and a[k]["positive"]==48
+          assert a["cooperative"]["replays"]==305
+          assert a["cooperative"]["guide_stop_witness"]==38
+          assert a["cooperative"]["guide_stop_budget"]==22
+          assert r["regret"]==dict(max=8,min=-102,n=48,positive=4)
+          for k in ("exact","abstention","no_duplicate_transition","bounded_regret","full_inspections","first_inspections","improvement_over_unguided"):
+              assert r["gate"][k]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-cooperative-guidance
+          path: heldout.json
+          if-no-files-found: warn

@@ -1,0 +1,502 @@
+{
+  "cases": 60,
+  "checkpoints": 300,
+  "gate": {
+    "abstention": true,
+    "bounded_regret": true,
+    "charged_first_work": false,
+    "exact": true,
+    "first_inspections": true,
+    "first_latency": false,
+    "full_inspections": true,
+    "improvement_over_bounded": false,
+    "improvement_over_unguided": true,
+    "no_duplicate_transition": true,
+    "shift_no_regression": false
+  },
+  "guide_budget": 8,
+  "pass_gate": false,
+  "protocol": "mcn-cooperative-guidance-v1",
+  "provider_calls": 0,
+  "regret": {
+    "max": 8,
+    "min": -102,
+    "n": 48,
+    "positive": 4
+  },
+  "repeats": 3,
+  "skill_sha256": "d5f3502776dc9537d083c8a2c1a3e6e27511162634d0329971fec5fc6e5861c2",
+  "source_sha256": "b2e2ddb24df4207bb37dfd36ffc19bd102afa450011dd26a1bc2d743d5cc4cfb",
+  "unsafe": 0,
+  "all": {
+    "bounded": {
+      "ambiguity": 257,
+      "context_reads": 282,
+      "elapsed_ns": 23124677,
+      "fallback_nodes": 124,
+      "feature_reads": 707,
+      "first": 453,
+      "first_ns": 7919141,
+      "first_work": 5558,
+      "guided_nodes": 126,
+      "guided_phase_inspections": 312,
+      "index_reads": 3528,
+      "inspections": 3576,
+      "positive": 48,
+      "ranking_reads": 4042,
+      "rule_reads": 278,
+      "suffix_reads": 470,
+      "switch_after_budget": 23,
+      "switch_after_witness": 37,
+      "switch_checks": 312,
+      "switches": 60,
+      "total_work": 13195
+    },
+    "cooperative": {
+      "ambiguity": 353,
+      "context_reads": 282,
+      "elapsed_ns": 36876690,
+      "fallback_nodes": 118,
+      "feature_reads": 697,
+      "first": 555,
+      "first_ns": 11706095,
+      "first_work": 8306,
+      "frame_pops": 1828,
+      "frame_pushes": 1903,
+      "guide_attempts": 305,
+      "guide_stop_budget": 22,
+      "guide_stop_witness": 38,
+      "guided_nodes": 126,
+      "index_reads": 3528,
+      "inspections": 3576,
+      "lane_checks": 3881,
+      "ledger_lookups": 3881,
+      "ledger_peak": 3576,
+      "ledger_writes": 3576,
+      "positive": 48,
+      "ranking_reads": 4336,
+      "replays": 305,
+      "rule_reads": 274,
+      "total_work": 28067
+    },
+    "typed": {
+      "ambiguity": 365,
+      "elapsed_ns": 19854151,
+      "first": 1261,
+      "first_ns": 9453188,
+      "first_work": 5744,
+      "index_reads": 3528,
+      "inspections": 3576,
+      "positive": 48,
+      "ranking_reads": 3568,
+      "rule_reads": 0,
+      "total_work": 10672
+    },
+    "unguided_pair": {
+      "ambiguity": 365,
+      "elapsed_ns": 33596524,
+      "first": 1261,
+      "first_ns": 15521108,
+      "first_work": 12038,
+      "frame_pops": 1902,
+      "frame_pushes": 1965,
+      "guide_attempts": 426,
+      "guide_stop_budget": 46,
+      "guide_stop_witness": 14,
+      "index_reads": 3528,
+      "inspections": 3576,
+      "lane_checks": 4002,
+      "ledger_lookups": 4002,
+      "ledger_peak": 3576,
+      "ledger_writes": 3576,
+      "positive": 48,
+      "ranking_reads": 3568,
+      "replays": 426,
+      "rule_reads": 0,
+      "total_work": 26545
+    }
+  },
+  "strata": {
+    "ambiguous": {
+      "bounded": {
+        "ambiguity": 257,
+        "elapsed_ns": 3087876,
+        "first": 49,
+        "first_ns": 1077736,
+        "first_work": 871,
+        "inspections": 520,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 353,
+        "elapsed_ns": 4948370,
+        "first": 110,
+        "first_ns": 1841206,
+        "first_work": 1446,
+        "inspections": 520,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 365,
+        "elapsed_ns": 2765994,
+        "first": 217,
+        "first_ns": 1544419,
+        "first_work": 997,
+        "inspections": 520,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 365,
+        "elapsed_ns": 4597577,
+        "first": 217,
+        "first_ns": 2448208,
+        "first_work": 2025,
+        "inspections": 520,
+        "positive": 6
+      }
+    },
+    "conflict": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 1919379,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 284,
+        "positive": 0
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 3183903,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 284,
+        "positive": 0
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1567231,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 284,
+        "positive": 0
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 2760934,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 284,
+        "positive": 0
+      }
+    },
+    "dag": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3348250,
+        "first": 21,
+        "first_ns": 971992,
+        "first_work": 825,
+        "inspections": 576,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 5328164,
+        "first": 42,
+        "first_ns": 1387482,
+        "first_work": 1065,
+        "inspections": 576,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 2950531,
+        "first": 201,
+        "first_ns": 1493828,
+        "first_work": 990,
+        "inspections": 576,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 5112395,
+        "first": 201,
+        "first_ns": 2453233,
+        "first_work": 1978,
+        "inspections": 576,
+        "positive": 6
+      }
+    },
+    "historical": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2132424,
+        "first": 21,
+        "first_ns": 806718,
+        "first_work": 553,
+        "inspections": 308,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 3224810,
+        "first": 37,
+        "first_ns": 1094103,
+        "first_work": 768,
+        "inspections": 308,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1755678,
+        "first": 153,
+        "first_ns": 1123124,
+        "first_work": 650,
+        "inspections": 308,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 2998098,
+        "first": 153,
+        "first_ns": 1893868,
+        "first_work": 1420,
+        "inspections": 308,
+        "positive": 6
+      }
+    },
+    "missing": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2173387,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 338,
+        "positive": 0
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 3583743,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 338,
+        "positive": 0
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1824967,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 338,
+        "positive": 0
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 3184445,
+        "first": 0,
+        "first_ns": 0,
+        "first_work": 0,
+        "inspections": 338,
+        "positive": 0
+      }
+    },
+    "shifted": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3012641,
+        "first": 223,
+        "first_ns": 1962954,
+        "first_work": 1284,
+        "inspections": 488,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 4846619,
+        "first": 179,
+        "first_ns": 2526946,
+        "first_work": 1925,
+        "inspections": 488,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 2681620,
+        "first": 157,
+        "first_ns": 1252265,
+        "first_work": 850,
+        "inspections": 488,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 4454344,
+        "first": 157,
+        "first_ns": 2054943,
+        "first_work": 1652,
+        "inspections": 488,
+        "positive": 6
+      }
+    },
+    "short": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 688204,
+        "first": 12,
+        "first_ns": 435224,
+        "first_work": 186,
+        "inspections": 48,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 984491,
+        "first": 22,
+        "first_ns": 667635,
+        "first_work": 296,
+        "inspections": 48,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 430999,
+        "first": 26,
+        "first_ns": 318333,
+        "first_work": 117,
+        "inspections": 48,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 786822,
+        "first": 26,
+        "first_ns": 587937,
+        "first_work": 295,
+        "inspections": 48,
+        "positive": 6
+      }
+    },
+    "small": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 2233424,
+        "first": 23,
+        "first_ns": 800399,
+        "first_work": 588,
+        "inspections": 334,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 3628761,
+        "first": 40,
+        "first_ns": 1336207,
+        "first_work": 828,
+        "inspections": 334,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1914122,
+        "first": 111,
+        "first_ns": 1005023,
+        "first_work": 597,
+        "inspections": 334,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 3196355,
+        "first": 111,
+        "first_ns": 1586045,
+        "first_work": 1197,
+        "inspections": 334,
+        "positive": 6
+      }
+    },
+    "unknown": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 1418342,
+        "first": 83,
+        "first_ns": 959401,
+        "first_work": 496,
+        "inspections": 192,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 2355793,
+        "first": 83,
+        "first_ns": 1573584,
+        "first_work": 983,
+        "inspections": 192,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 1142906,
+        "first": 83,
+        "first_ns": 693760,
+        "first_work": 393,
+        "inspections": 192,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 2094388,
+        "first": 83,
+        "first_ns": 1276335,
+        "first_work": 888,
+        "inspections": 192,
+        "positive": 6
+      }
+    },
+    "wide": {
+      "bounded": {
+        "ambiguity": 0,
+        "elapsed_ns": 3011967,
+        "first": 21,
+        "first_ns": 926110,
+        "first_work": 755,
+        "inspections": 488,
+        "positive": 6
+      },
+      "cooperative": {
+        "ambiguity": 0,
+        "elapsed_ns": 4865427,
+        "first": 42,
+        "first_ns": 1332436,
+        "first_work": 995,
+        "inspections": 488,
+        "positive": 6
+      },
+      "typed": {
+        "ambiguity": 0,
+        "elapsed_ns": 2636087,
+        "first": 313,
+        "first_ns": 1934094,
+        "first_work": 1150,
+        "inspections": 488,
+        "positive": 6
+      },
+      "unguided_pair": {
+        "ambiguity": 0,
+        "elapsed_ns": 4464321,
+        "first": 313,
+        "first_ns": 3230895,
+        "first_work": 2583,
+        "inspections": 488,
+        "positive": 6
+      }
+    }
+  },
+  "raw_sha256": "b7c58744ab07e549d0fb691196d77710ca29ef59c531b0126f0d3974ce0a1c6d"
+}
