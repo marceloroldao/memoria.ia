@@ -1,0 +1,101 @@
+{
+  "audit": {
+    "different_costs": 60,
+    "episodes": 60,
+    "verified_plans": 180
+  },
+  "phase": "train",
+  "protocol": "mcn-multivariable-strategy-v1",
+  "provider_calls": 0,
+  "rules": [
+    {
+      "context": [
+        "narrow",
+        "high"
+      ],
+      "costs": {
+        "ac3": 8101,
+        "frontier": 6528,
+        "static": 5945
+      },
+      "episodes": 20,
+      "feature_work": 563,
+      "strategy": "static"
+    },
+    {
+      "context": [
+        "narrow",
+        "low"
+      ],
+      "costs": {
+        "ac3": 704,
+        "frontier": 571,
+        "static": 470
+      },
+      "episodes": 6,
+      "feature_work": 139,
+      "strategy": "static"
+    },
+    {
+      "context": [
+        "narrow",
+        "mid"
+      ],
+      "costs": {
+        "ac3": 1768,
+        "frontier": 1416,
+        "static": 1232
+      },
+      "episodes": 9,
+      "feature_work": 235,
+      "strategy": "static"
+    },
+    {
+      "context": [
+        "wide",
+        "high"
+      ],
+      "costs": {
+        "ac3": 20886,
+        "frontier": 18097,
+        "static": 18086
+      },
+      "episodes": 13,
+      "feature_work": 560,
+      "strategy": "static"
+    },
+    {
+      "context": [
+        "wide",
+        "low"
+      ],
+      "costs": {
+        "ac3": 1135,
+        "frontier": 944,
+        "static": 875
+      },
+      "episodes": 5,
+      "feature_work": 182,
+      "strategy": "static"
+    },
+    {
+      "context": [
+        "wide",
+        "mid"
+      ],
+      "costs": {
+        "ac3": 5787,
+        "frontier": 5682,
+        "static": 5486
+      },
+      "episodes": 7,
+      "feature_work": 243,
+      "strategy": "static"
+    }
+  ],
+  "skill_sha256": "4bceb9877c8e26405230ea740fbda765f964c30ad95dbc5e450c4788643bbb9d",
+  "source_sha256": "080bdf6910558c6b86d6b50854ee9b5a6801cae1a9a1fd68762c40a3846a633f",
+  "unsafe": 0,
+  "strata_work": {},
+  "raw_sha256": "ad9a76c5ea693109298610368adf79cd47e8686e278227439648e89a7a6c2d40"
+}
