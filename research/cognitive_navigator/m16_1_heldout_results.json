@@ -1,0 +1,162 @@
+{
+  "audit": {
+    "ambiguous": 47,
+    "budget_checks": 180,
+    "budget_incomplete": 179,
+    "cases": 60,
+    "checkpoints": 300,
+    "final_bindings": 637,
+    "final_factors": 9169,
+    "incomplete": 60,
+    "positive": 48,
+    "reordered": 60,
+    "updates": 48
+  },
+  "gate": {
+    "abstention": true,
+    "components_exercised": true,
+    "exact": true,
+    "latency_vs_global": false,
+    "reordered": true,
+    "separator_exercised": true,
+    "stratum_no_regression": false,
+    "updates": true,
+    "work_vs_components": false,
+    "work_vs_global": false
+  },
+  "pass_gate": false,
+  "protocol": "mcn-hierarchical-decomposition-v1",
+  "provider_calls": 0,
+  "repeats": 3,
+  "source_sha256": "021b69497ad4a54e38c83bb14f20c340877c1b8464ceba339c53e14907913eb2",
+  "summary": {
+    "components": {
+      "bindings": 2680,
+      "candidate_checks": 22812,
+      "component_splits": 30,
+      "composition_contexts": 30,
+      "constraint_probes": 35697,
+      "factors": 38398,
+      "input_proofs": 4996,
+      "join_binding_reads": 2388,
+      "join_candidates": 878,
+      "join_emissions": 878,
+      "leaf_order": 329,
+      "leaf_setup": 1679,
+      "local_emissions": 2290,
+      "ns": 145640322,
+      "plan_edges": 1785,
+      "plan_neighbors": 3570,
+      "plan_ns": 18972655,
+      "plan_partition": 210,
+      "plan_vertices": 1815,
+      "plan_work": 12406,
+      "procedure_calls": 359,
+      "result_emissions": 2680,
+      "states": 9327,
+      "witness_reads": 37099,
+      "work": 128852
+    },
+    "global": {
+      "bindings": 2680,
+      "candidate_checks": 25092,
+      "constraint_probes": 37937,
+      "factors": 38398,
+      "input_proofs": 4996,
+      "leaf_order": 300,
+      "leaf_setup": 1680,
+      "local_emissions": 2680,
+      "ns": 140218418,
+      "plan_ns": 9350696,
+      "plan_work": 4996,
+      "procedure_calls": 300,
+      "result_emissions": 2680,
+      "states": 10365,
+      "witness_reads": 37099,
+      "work": 123129
+    },
+    "separator": {
+      "bindings": 2680,
+      "candidate_checks": 21352,
+      "component_splits": 30,
+      "composition_contexts": 2358,
+      "constraint_probes": 30967,
+      "factors": 38398,
+      "input_proofs": 4996,
+      "join_binding_reads": 11329,
+      "join_candidates": 4640,
+      "join_emissions": 4640,
+      "leaf_order": 3184,
+      "leaf_setup": 4307,
+      "local_emissions": 3533,
+      "ns": 266445422,
+      "plan_edges": 3465,
+      "plan_neighbors": 25740,
+      "plan_ns": 70194543,
+      "plan_partition": 3915,
+      "plan_vertices": 14295,
+      "plan_work": 55801,
+      "procedure_calls": 4034,
+      "result_emissions": 2680,
+      "separator_checks": 2820,
+      "separator_splits": 540,
+      "states": 13357,
+      "witness_reads": 37099,
+      "work": 199281
+    }
+  },
+  "unsafe": 0,
+  "strata_work": {
+    "bowtie": {
+      "components": 8618,
+      "global": 7868,
+      "separator": 16781
+    },
+    "chain": {
+      "components": 5796,
+      "global": 5226,
+      "separator": 18235
+    },
+    "conflict": {
+      "components": 5608,
+      "global": 5038,
+      "separator": 9984
+    },
+    "cycle": {
+      "components": 8271,
+      "global": 7611,
+      "separator": 10686
+    },
+    "dense": {
+      "components": 50372,
+      "global": 49082,
+      "separator": 54737
+    },
+    "disconnected": {
+      "components": 16415,
+      "global": 16902,
+      "separator": 20598
+    },
+    "duplicate": {
+      "components": 8225,
+      "global": 7655,
+      "separator": 20844
+    },
+    "frustrated": {
+      "components": 11095,
+      "global": 10435,
+      "separator": 13510
+    },
+    "historical": {
+      "components": 7030,
+      "global": 6460,
+      "separator": 21063
+    },
+    "star": {
+      "components": 7422,
+      "global": 6852,
+      "separator": 12843
+    }
+  },
+  "raw_sha256": "4afbb7cac6689fc71fbffb6e5377015366cdd52d8fcc029d578386df4413d2dc"
+}

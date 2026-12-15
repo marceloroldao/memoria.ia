@@ -1,0 +1,45 @@
+name: MCN hierarchical decomposition
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/hierarchical_decomposition_gate.py', '.github/workflows/mcn-hierarchical-decomposition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Exact decomposition and witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.hierarchical_decomposition_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(ambiguous=47,budget_checks=180,budget_incomplete=179,cases=60,checkpoints=300,final_bindings=637,final_factors=9169,incomplete=60,positive=48,reordered=60,updates=48)
+          for k,n in zip(("global","components","separator"),(123129,128852,199281)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==2680
+              assert r["summary"][k]["factors"]==38398
+          assert r["summary"]["separator"]["separator_splits"]==540
+          for k in ("exact","abstention","updates","reordered","components_exercised","separator_exercised"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_global"] and not r["gate"]["work_vs_components"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-hierarchical-decomposition
+          path: heldout.json
+          if-no-files-found: warn
