@@ -1,0 +1,263 @@
+{
+  "audit": {
+    "aware_positive_composed": 18,
+    "bindings": 107,
+    "bounded_positive_composed": 18,
+    "budget_checks": 210,
+    "budget_incomplete": 150,
+    "cases": 42,
+    "changed": 21,
+    "checkpoints": 84,
+    "empty_library": 42,
+    "factors": 2837,
+    "fixed_positive_composed": 12,
+    "incomplete_checkpoints": 0,
+    "plan_parity": 84,
+    "proof_parity": 336,
+    "reordered": 42,
+    "updates": 42
+  },
+  "gate": {
+    "abstention": true,
+    "empty": true,
+    "exact": true,
+    "identical_plan": true,
+    "latency_vs_aware": true,
+    "positive_transfer": true,
+    "reorder": true,
+    "strata": true,
+    "updates": true,
+    "veto": true,
+    "work_vs_aware": true,
+    "work_vs_fixed": true,
+    "work_vs_global": false
+  },
+  "kinds": [
+    "g7_typed",
+    "g9_star",
+    "g7_g7",
+    "disjoint",
+    "cross_veto",
+    "typed_veto",
+    "conflict"
+  ],
+  "library_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "pass_gate": false,
+  "protocol": "mcn-m16.13-bounded-separator-v1",
+  "provider_calls": 0,
+  "raw_sha256": "6c5e4a41217426002e8142b535dba0be1a5b9c6969151f9a4b60bada758ad96b",
+  "repeats": 3,
+  "seeds": [
+    1613201,
+    1613202,
+    1613203,
+    1613204,
+    1613205,
+    1613206
+  ],
+  "source_sha256": "7dbae17f7bd4ad57f18fa3e399b725cba3cc0cbe3bd1c9faa130db205dcb7df7",
+  "strata": {
+    "conflict": {
+      "aware": {
+        "ns": 22212210,
+        "plan_work": 10456,
+        "work": 12402
+      },
+      "bounded": {
+        "ns": 21581200,
+        "plan_work": 8044,
+        "work": 9990
+      },
+      "fixed": {
+        "ns": 22418390,
+        "plan_work": 11430,
+        "work": 14138
+      },
+      "global": {
+        "ns": 1931273,
+        "plan_work": 240,
+        "work": 1664
+      }
+    },
+    "cross_veto": {
+      "aware": {
+        "ns": 14437837,
+        "plan_work": 12648,
+        "work": 14900
+      },
+      "bounded": {
+        "ns": 7846392,
+        "plan_work": 3984,
+        "work": 6236
+      },
+      "fixed": {
+        "ns": 14398338,
+        "plan_work": 12612,
+        "work": 14864
+      },
+      "global": {
+        "ns": 2736747,
+        "plan_work": 240,
+        "work": 2140
+      }
+    },
+    "disjoint": {
+      "aware": {
+        "ns": 28003131,
+        "plan_work": 6034,
+        "work": 11256
+      },
+      "bounded": {
+        "ns": 26845358,
+        "plan_work": 6022,
+        "work": 11244
+      },
+      "fixed": {
+        "ns": 27064370,
+        "plan_work": 5974,
+        "work": 11196
+      },
+      "global": {
+        "ns": 4932027,
+        "plan_work": 264,
+        "work": 3546
+      }
+    },
+    "g7_g7": {
+      "aware": {
+        "ns": 142508772,
+        "plan_work": 59886,
+        "work": 67742
+      },
+      "bounded": {
+        "ns": 37539210,
+        "plan_work": 11874,
+        "work": 19730
+      },
+      "fixed": {
+        "ns": 40145389,
+        "plan_work": 16266,
+        "work": 24122
+      },
+      "global": {
+        "ns": 9331650,
+        "plan_work": 312,
+        "work": 5370
+      }
+    },
+    "g7_typed": {
+      "aware": {
+        "ns": 28356590,
+        "plan_work": 10590,
+        "work": 16148
+      },
+      "bounded": {
+        "ns": 33046558,
+        "plan_work": 8178,
+        "work": 13736
+      },
+      "fixed": {
+        "ns": 25180217,
+        "plan_work": 11436,
+        "work": 16442
+      },
+      "global": {
+        "ns": 3281749,
+        "plan_work": 240,
+        "work": 2838
+      }
+    },
+    "g9_star": {
+      "aware": {
+        "ns": 64484687,
+        "plan_work": 24472,
+        "work": 30784
+      },
+      "bounded": {
+        "ns": 57920898,
+        "plan_work": 21088,
+        "work": 27400
+      },
+      "fixed": {
+        "ns": 37552656,
+        "plan_work": 15090,
+        "work": 23308
+      },
+      "global": {
+        "ns": 3736478,
+        "plan_work": 288,
+        "work": 3306
+      }
+    },
+    "typed_veto": {
+      "aware": {
+        "ns": 36306967,
+        "plan_work": 12152,
+        "work": 17396
+      },
+      "bounded": {
+        "ns": 24467344,
+        "plan_work": 9236,
+        "work": 14480
+      },
+      "fixed": {
+        "ns": 26168947,
+        "plan_work": 11008,
+        "work": 16252
+      },
+      "global": {
+        "ns": 2869011,
+        "plan_work": 240,
+        "work": 2396
+      }
+    }
+  },
+  "summary": {
+    "aware": {
+      "bindings": 214,
+      "factors": 5674,
+      "gen3_compositions": 48,
+      "nested_gen3_hits": 72,
+      "ns": 326078683,
+      "pair_checks": 35902,
+      "plan_neighbors": 27992,
+      "plan_ns": 277074182,
+      "plan_work": 136238,
+      "work": 170628
+    },
+    "bounded": {
+      "bindings": 214,
+      "factors": 5674,
+      "gen3_compositions": 48,
+      "lowlink_neighbors": 3144,
+      "nested_gen3_hits": 72,
+      "ns": 217156374,
+      "pair_checks": 12478,
+      "plan_neighbors": 8008,
+      "plan_ns": 160543345,
+      "plan_work": 68426,
+      "pruned_separator_options": 228,
+      "work": 102816
+    },
+    "fixed": {
+      "bindings": 214,
+      "factors": 5674,
+      "gen3_compositions": 24,
+      "nested_gen3_hits": 48,
+      "ns": 203455698,
+      "pair_checks": 5960,
+      "plan_neighbors": 31184,
+      "plan_ns": 152375381,
+      "plan_work": 83816,
+      "work": 120322
+    },
+    "global": {
+      "bindings": 214,
+      "factors": 5674,
+      "ns": 28818935,
+      "plan_ns": 3743446,
+      "plan_work": 1824,
+      "work": 21260
+    }
+  }
+}
