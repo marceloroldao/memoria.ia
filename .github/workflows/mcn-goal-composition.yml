@@ -1,0 +1,43 @@
+name: MCN goal composition
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/goal_composition_gate.py', '.github/workflows/mcn-goal-composition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Automatic goal composition and exact witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.goal_composition_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(alternate_plans=6,ambiguous_endpoints=38,budget_checks=180,cases=60,different_plan=0,empty_library=60,fallback_cases=12,incomplete=177,positive=42,unresolved=18,updates=42)
+          for k,n in zip(("direct","greedy","learned"),(37816,18722,19197)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["witnesses"]==1278
+          for k in ("exact","abstention","updates","empty_library","automatic_composition","alternative_plans","uncovered_fallback","work_vs_direct"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_greedy"] and not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-goal-composition
+          path: heldout.json
+          if-no-files-found: warn
