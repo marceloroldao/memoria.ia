@@ -1,0 +1,53 @@
+name: MCN acquired hierarchical schemas
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/acquired_hierarchical_schema_gate.py', 'research/cognitive_navigator/m16_5_frozen_hierarchical_schemas.json', '.github/workflows/mcn-acquired-hierarchical-schemas.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce acquired role schemas
+        run: |
+          python -m research.cognitive_navigator.acquired_hierarchical_schema_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m16_5_frozen_hierarchical_schemas.json
+      - name: Verify held-out schema transfer and witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.acquired_hierarchical_schema_gate test research/cognitive_navigator/m16_5_frozen_hierarchical_schemas.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=180,budget_incomplete=136,cases=60,changed_result=32,checkpoints=300,empty_library=60,final_bindings=306,final_factors=2821,incomplete=53,invalid_schema_rejected=4,positive=54,renamed=60,updates=60)
+          for k,n in zip(("global","compiler","acquired"),(42786,78749,75601)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==1385
+              assert r["summary"][k]["factors"]==12640
+          z=r["summary"]["acquired"]
+          assert (z["schema_hits"],z["schema_fallbacks"],z["schema_compositions"])==(240,90,30)
+          for k in ("exact","abstention","renaming","updates","invalid_schema","schema_reuse","composition","incompatible_fallback"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_compiler"] and not r["gate"]["work_vs_global"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-acquired-hierarchical-schemas
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn

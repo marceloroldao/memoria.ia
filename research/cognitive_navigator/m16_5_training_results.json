@@ -1,0 +1,12 @@
+{
+  "episodes": 24,
+  "phase": "train",
+  "protocol": "mcn-acquired-hierarchical-schemas-v1",
+  "provider_calls": 0,
+  "schemas": 4,
+  "skill_sha256": "85aa3ff2038b37b11e7365c0be4e80a26a3614921ebab362b005d011de8ac2b1",
+  "source_sha256": "f20df5081a7c45f23c2a657527bda7c9619774df6b8d52b76e30bb8a11487f10",
+  "unsafe": 0,
+  "strata_work": {},
+  "raw_sha256": "ae7e236e2a75f76469475a9b3b6e6ada617d58bf4ab2856160b58d8b7d1c3b17"
+}
