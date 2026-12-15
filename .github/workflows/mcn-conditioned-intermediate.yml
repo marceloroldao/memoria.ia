@@ -1,0 +1,47 @@
+name: MCN conditioned intermediate relations
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/conditioned_intermediate_gate.py', '.github/workflows/mcn-conditioned-intermediate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify conditioned intermediate relations
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.conditioned_intermediate_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=360,budget_incomplete=328,cases=60,changed_result=31,checkpoints=300,final_bindings=877,final_factors=11537,fresh_snapshot_checks=120,incomplete=60,positive=54,snapshot_changes=60,topology_checks=120)
+          for k,n in zip(("global","compiled","memo","indexed"),(152943,175988,199940,176422)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==3650
+              assert r["summary"][k]["factors"]==48003
+              assert r["memory"][k]["cases"]==60
+          assert r["summary"]["memo"]["memo_hits"]==457
+          assert r["summary"]["indexed"]["separator_lookups"]==1598
+          for k in ("exact","abstention","fresh_snapshot","topology_invalidation","memo_reuse","indexed_reuse"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_compiled"] and not r["gate"]["work_vs_global"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-conditioned-intermediate
+          path: heldout.json
+          if-no-files-found: warn
