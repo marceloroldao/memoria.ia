@@ -1,0 +1,948 @@
+{
+  "episodes": 72,
+  "phase": "train",
+  "protocol": "mcn-compositional-procedures-v1",
+  "provider_calls": 0,
+  "records": [
+    {
+      "cost": {
+        "forward": 44,
+        "reverse": 58
+      },
+      "primitive": "A",
+      "seed": 155101,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 5
+    },
+    {
+      "cost": {
+        "forward": 73,
+        "reverse": 53
+      },
+      "primitive": "A",
+      "seed": 155101,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 118,
+        "reverse": 56
+      },
+      "primitive": "A",
+      "seed": 155101,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 13
+    },
+    {
+      "cost": {
+        "forward": 28,
+        "reverse": 110
+      },
+      "primitive": "B",
+      "seed": 155101,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 6
+    },
+    {
+      "cost": {
+        "forward": 41,
+        "reverse": 87
+      },
+      "primitive": "B",
+      "seed": 155101,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 58,
+        "reverse": 68
+      },
+      "primitive": "B",
+      "seed": 155101,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 12
+    },
+    {
+      "cost": {
+        "forward": 36,
+        "reverse": 62
+      },
+      "primitive": "C",
+      "seed": 155101,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 5
+    },
+    {
+      "cost": {
+        "forward": 93,
+        "reverse": 97
+      },
+      "primitive": "C",
+      "seed": 155101,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 23
+    },
+    {
+      "cost": {
+        "forward": 122,
+        "reverse": 80
+      },
+      "primitive": "C",
+      "seed": 155101,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 24
+    },
+    {
+      "cost": {
+        "forward": 40,
+        "reverse": 58
+      },
+      "primitive": "A",
+      "seed": 155102,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 4
+    },
+    {
+      "cost": {
+        "forward": 81,
+        "reverse": 59
+      },
+      "primitive": "A",
+      "seed": 155102,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 9
+    },
+    {
+      "cost": {
+        "forward": 114,
+        "reverse": 56
+      },
+      "primitive": "A",
+      "seed": 155102,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 12
+    },
+    {
+      "cost": {
+        "forward": 24,
+        "reverse": 108
+      },
+      "primitive": "B",
+      "seed": 155102,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 4
+    },
+    {
+      "cost": {
+        "forward": 41,
+        "reverse": 91
+      },
+      "primitive": "B",
+      "seed": 155102,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 54,
+        "reverse": 62
+      },
+      "primitive": "B",
+      "seed": 155102,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 38,
+        "reverse": 72
+      },
+      "primitive": "C",
+      "seed": 155102,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 77,
+        "reverse": 91
+      },
+      "primitive": "C",
+      "seed": 155102,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 18
+    },
+    {
+      "cost": {
+        "forward": 114,
+        "reverse": 80
+      },
+      "primitive": "C",
+      "seed": 155102,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 22
+    },
+    {
+      "cost": {
+        "forward": 52,
+        "reverse": 60
+      },
+      "primitive": "A",
+      "seed": 155103,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 93,
+        "reverse": 61
+      },
+      "primitive": "A",
+      "seed": 155103,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 12
+    },
+    {
+      "cost": {
+        "forward": 146,
+        "reverse": 68
+      },
+      "primitive": "A",
+      "seed": 155103,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 20
+    },
+    {
+      "cost": {
+        "forward": 22,
+        "reverse": 94
+      },
+      "primitive": "B",
+      "seed": 155103,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 3
+    },
+    {
+      "cost": {
+        "forward": 45,
+        "reverse": 93
+      },
+      "primitive": "B",
+      "seed": 155103,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 62,
+        "reverse": 72
+      },
+      "primitive": "B",
+      "seed": 155103,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 14
+    },
+    {
+      "cost": {
+        "forward": 46,
+        "reverse": 76
+      },
+      "primitive": "C",
+      "seed": 155103,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 89,
+        "reverse": 81
+      },
+      "primitive": "C",
+      "seed": 155103,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 19
+    },
+    {
+      "cost": {
+        "forward": 116,
+        "reverse": 80
+      },
+      "primitive": "C",
+      "seed": 155103,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 24
+    },
+    {
+      "cost": {
+        "forward": 52,
+        "reverse": 62
+      },
+      "primitive": "A",
+      "seed": 155104,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 101,
+        "reverse": 67
+      },
+      "primitive": "A",
+      "seed": 155104,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 14
+    },
+    {
+      "cost": {
+        "forward": 142,
+        "reverse": 68
+      },
+      "primitive": "A",
+      "seed": 155104,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 19
+    },
+    {
+      "cost": {
+        "forward": 28,
+        "reverse": 104
+      },
+      "primitive": "B",
+      "seed": 155104,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 6
+    },
+    {
+      "cost": {
+        "forward": 49,
+        "reverse": 99
+      },
+      "primitive": "B",
+      "seed": 155104,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 12
+    },
+    {
+      "cost": {
+        "forward": 52,
+        "reverse": 60
+      },
+      "primitive": "B",
+      "seed": 155104,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 9
+    },
+    {
+      "cost": {
+        "forward": 38,
+        "reverse": 78
+      },
+      "primitive": "C",
+      "seed": 155104,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 93,
+        "reverse": 85
+      },
+      "primitive": "C",
+      "seed": 155104,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 20
+    },
+    {
+      "cost": {
+        "forward": 112,
+        "reverse": 74
+      },
+      "primitive": "C",
+      "seed": 155104,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 21
+    },
+    {
+      "cost": {
+        "forward": 44,
+        "reverse": 60
+      },
+      "primitive": "A",
+      "seed": 155105,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 5
+    },
+    {
+      "cost": {
+        "forward": 77,
+        "reverse": 57
+      },
+      "primitive": "A",
+      "seed": 155105,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 134,
+        "reverse": 66
+      },
+      "primitive": "A",
+      "seed": 155105,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 17
+    },
+    {
+      "cost": {
+        "forward": 22,
+        "reverse": 92
+      },
+      "primitive": "B",
+      "seed": 155105,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 3
+    },
+    {
+      "cost": {
+        "forward": 45,
+        "reverse": 87
+      },
+      "primitive": "B",
+      "seed": 155105,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 54,
+        "reverse": 64
+      },
+      "primitive": "B",
+      "seed": 155105,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 42,
+        "reverse": 78
+      },
+      "primitive": "C",
+      "seed": 155105,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 89,
+        "reverse": 95
+      },
+      "primitive": "C",
+      "seed": 155105,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 21
+    },
+    {
+      "cost": {
+        "forward": 120,
+        "reverse": 86
+      },
+      "primitive": "C",
+      "seed": 155105,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 25
+    },
+    {
+      "cost": {
+        "forward": 36,
+        "reverse": 52
+      },
+      "primitive": "A",
+      "seed": 155106,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 3
+    },
+    {
+      "cost": {
+        "forward": 85,
+        "reverse": 57
+      },
+      "primitive": "A",
+      "seed": 155106,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 146,
+        "reverse": 68
+      },
+      "primitive": "A",
+      "seed": 155106,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 20
+    },
+    {
+      "cost": {
+        "forward": 24,
+        "reverse": 100
+      },
+      "primitive": "B",
+      "seed": 155106,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 4
+    },
+    {
+      "cost": {
+        "forward": 41,
+        "reverse": 83
+      },
+      "primitive": "B",
+      "seed": 155106,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 56,
+        "reverse": 62
+      },
+      "primitive": "B",
+      "seed": 155106,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 11
+    },
+    {
+      "cost": {
+        "forward": 60,
+        "reverse": 84
+      },
+      "primitive": "C",
+      "seed": 155106,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 14
+    },
+    {
+      "cost": {
+        "forward": 97,
+        "reverse": 95
+      },
+      "primitive": "C",
+      "seed": 155106,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 24
+    },
+    {
+      "cost": {
+        "forward": 110,
+        "reverse": 72
+      },
+      "primitive": "C",
+      "seed": 155106,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 21
+    },
+    {
+      "cost": {
+        "forward": 52,
+        "reverse": 62
+      },
+      "primitive": "A",
+      "seed": 155107,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 89,
+        "reverse": 61
+      },
+      "primitive": "A",
+      "seed": 155107,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 11
+    },
+    {
+      "cost": {
+        "forward": 146,
+        "reverse": 70
+      },
+      "primitive": "A",
+      "seed": 155107,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 20
+    },
+    {
+      "cost": {
+        "forward": 24,
+        "reverse": 98
+      },
+      "primitive": "B",
+      "seed": 155107,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 4
+    },
+    {
+      "cost": {
+        "forward": 39,
+        "reverse": 85
+      },
+      "primitive": "B",
+      "seed": 155107,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 7
+    },
+    {
+      "cost": {
+        "forward": 56,
+        "reverse": 64
+      },
+      "primitive": "B",
+      "seed": 155107,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 11
+    },
+    {
+      "cost": {
+        "forward": 36,
+        "reverse": 68
+      },
+      "primitive": "C",
+      "seed": 155107,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 6
+    },
+    {
+      "cost": {
+        "forward": 79,
+        "reverse": 75
+      },
+      "primitive": "C",
+      "seed": 155107,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 16
+    },
+    {
+      "cost": {
+        "forward": 118,
+        "reverse": 80
+      },
+      "primitive": "C",
+      "seed": 155107,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 23
+    },
+    {
+      "cost": {
+        "forward": 36,
+        "reverse": 56
+      },
+      "primitive": "A",
+      "seed": 155108,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 3
+    },
+    {
+      "cost": {
+        "forward": 89,
+        "reverse": 63
+      },
+      "primitive": "A",
+      "seed": 155108,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 11
+    },
+    {
+      "cost": {
+        "forward": 126,
+        "reverse": 62
+      },
+      "primitive": "A",
+      "seed": 155108,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 15
+    },
+    {
+      "cost": {
+        "forward": 24,
+        "reverse": 106
+      },
+      "primitive": "B",
+      "seed": 155108,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 4
+    },
+    {
+      "cost": {
+        "forward": 41,
+        "reverse": 93
+      },
+      "primitive": "B",
+      "seed": 155108,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 8
+    },
+    {
+      "cost": {
+        "forward": 52,
+        "reverse": 62
+      },
+      "primitive": "B",
+      "seed": 155108,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 9
+    },
+    {
+      "cost": {
+        "forward": 46,
+        "reverse": 86
+      },
+      "primitive": "C",
+      "seed": 155108,
+      "sizes": [
+        2,
+        8
+      ],
+      "witnesses": 10
+    },
+    {
+      "cost": {
+        "forward": 95,
+        "reverse": 111
+      },
+      "primitive": "C",
+      "seed": 155108,
+      "sizes": [
+        5,
+        5
+      ],
+      "witnesses": 24
+    },
+    {
+      "cost": {
+        "forward": 124,
+        "reverse": 94
+      },
+      "primitive": "C",
+      "seed": 155108,
+      "sizes": [
+        8,
+        2
+      ],
+      "witnesses": 27
+    }
+  ],
+  "rules": 9,
+  "skill_sha256": "eefe060ec5c8ece7464374318f667cf05119c018685027e8862391ae001a389c",
+  "source_sha256": "1d6d30b35bf94a795ef640b18ffa94879b79401765afe87819608244061ce978",
+  "unsafe": 0
+}

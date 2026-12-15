@@ -1,0 +1,50 @@
+name: MCN compositional procedures
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/compositional_procedures_gate.py', 'research/cognitive_navigator/m15_5_frozen_compositional_skill.json', '.github/workflows/mcn-compositional-procedures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce isolated procedures
+        run: |
+          python -m research.cognitive_navigator.compositional_procedures_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m15_5_frozen_compositional_skill.json
+      - name: Held-out compositional parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.compositional_procedures_gate test research/cognitive_navigator/m15_5_frozen_compositional_skill.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(ambiguous_endpoints=41,ambiguous_intermediate_cases=58,budget_checks=180,cases=60,fallback=60,incomplete=172,positive=42,temporal_updates=42,unresolved=18)
+          for k,n in zip(("forward","size_heuristic","learned"),(22761,21473,20940)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["witnesses"]==2305
+          for k in ("exact","novel_combinations","abstention","temporal","fallback","ambiguous_intermediate","work_vs_forward","stratum_no_regression"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_heuristic"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-compositional-procedures
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn
