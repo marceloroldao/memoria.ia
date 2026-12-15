@@ -1,0 +1,117 @@
+{
+  "audit": {
+    "different_costs": 70,
+    "episodes": 72,
+    "greedy_not_best": 59,
+    "verified_plans": 216
+  },
+  "library_sha256": "eefe060ec5c8ece7464374318f667cf05119c018685027e8862391ae001a389c",
+  "phase": "train",
+  "protocol": "mcn-competing-plan-transfer-v1",
+  "provider_calls": 0,
+  "rules": [
+    {
+      "context": "balanced",
+      "costs": {
+        "0": 2878,
+        "1": 2805
+      },
+      "episodes": 14,
+      "length": 3,
+      "single_position": 1
+    },
+    {
+      "context": "left_dense",
+      "costs": {
+        "0": 453,
+        "1": 443
+      },
+      "episodes": 2,
+      "length": 3,
+      "single_position": 1
+    },
+    {
+      "context": "right_dense",
+      "costs": {
+        "0": 1463,
+        "1": 1721
+      },
+      "episodes": 8,
+      "length": 3,
+      "single_position": 0
+    },
+    {
+      "context": "balanced",
+      "costs": {
+        "0": 4790,
+        "1": 5080,
+        "2": 5718
+      },
+      "episodes": 13,
+      "length": 5,
+      "single_position": 0
+    },
+    {
+      "context": "left_dense",
+      "costs": {
+        "0": 628,
+        "1": 627,
+        "2": 770
+      },
+      "episodes": 1,
+      "length": 5,
+      "single_position": 1
+    },
+    {
+      "context": "right_dense",
+      "costs": {
+        "0": 3463,
+        "1": 3600,
+        "2": 4756
+      },
+      "episodes": 10,
+      "length": 5,
+      "single_position": 0
+    },
+    {
+      "context": "balanced",
+      "costs": {
+        "0": 11741,
+        "1": 11658,
+        "2": 12383,
+        "3": 14001
+      },
+      "episodes": 13,
+      "length": 7,
+      "single_position": 1
+    },
+    {
+      "context": "left_dense",
+      "costs": {
+        "0": 861,
+        "1": 856,
+        "2": 887,
+        "3": 954
+      },
+      "episodes": 1,
+      "length": 7,
+      "single_position": 1
+    },
+    {
+      "context": "right_dense",
+      "costs": {
+        "0": 8357,
+        "1": 8480,
+        "2": 8927,
+        "3": 12067
+      },
+      "episodes": 10,
+      "length": 7,
+      "single_position": 0
+    }
+  ],
+  "skill_sha256": "acb911886d9764a3fc80442bdc922daa44cb9f17439339d6bbb6584dadedb73a",
+  "source_sha256": "abbf927715eb72d9481734eaa32f20b672b74ded76ece6641cb4aa654389c616",
+  "unsafe": 0,
+  "raw_sha256": "f3522fbbfb7ad09dc93bed5e57b5ba979eba82bb9456f7c4215b71d9e6381431"
+}

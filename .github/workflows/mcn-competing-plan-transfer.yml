@@ -1,0 +1,50 @@
+name: MCN competing plan transfer
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/competing_plan_transfer_gate.py', 'research/cognitive_navigator/m15_7_frozen_plan_strategy.json', '.github/workflows/mcn-competing-plan-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Reproduce learned plan choice
+        run: |
+          python -m research.cognitive_navigator.competing_plan_transfer_gate train reproduced-skill.json > training.json
+          cmp reproduced-skill.json research/cognitive_navigator/m15_7_frozen_plan_strategy.json
+      - name: Held-out plan transfer and witness parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.competing_plan_transfer_gate test research/cognitive_navigator/m15_7_frozen_plan_strategy.json | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=384,cases=128,different_plan=88,empty_library=128,incomplete=384,learned_cheaper=87,learned_costlier=17,positive=104,unresolved=24,updates=104,used_rule=104)
+          for k,n in zip(("direct","greedy","learned"),(60483,79405,63861)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["witnesses"]==8924
+          for k in ("exact","abstention","updates","empty_library","competing_plans","learned_cheaper_cases","work_vs_greedy","stratum_no_regression"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_direct"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-competing-plan-transfer
+          path: |
+            training.json
+            reproduced-skill.json
+            heldout.json
+          if-no-files-found: warn
