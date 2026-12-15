@@ -1,0 +1,46 @@
+name: MCN compiled decomposition
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/compiled_decomposition_gate.py', '.github/workflows/mcn-compiled-decomposition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify topology reuse and exact evidence parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.compiled_decomposition_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(cases=60,changed_result=30,checkpoints=720,cold_budget_reject=60,failed_recompile_reject=60,final_bindings=628,final_factors=8604,incomplete=120,old_plan_recovery=60,snapshot_changes=60,topology_changes=120)
+          for k,n in zip(("global","components","recursive","compiled"),(234956,250534,390726,308889)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==4885
+              assert r["summary"][k]["factors"]==65617
+          z=r["summary"]["compiled"]
+          assert (z["plan_hits"],z["plan_misses"],z["plan_invalidations"])==(540,180,120)
+          for k in ("exact","abstention","snapshot_reuse","topology_invalidation","atomic_publication","hits","misses","planning_gain","work_vs_recursive"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_global"] and not r["gate"]["stratum_no_regression"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-compiled-decomposition
+          path: heldout.json
+          if-no-files-found: warn
