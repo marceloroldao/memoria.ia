@@ -1,0 +1,47 @@
+name: MCN factorized separator
+on:
+  push:
+    branches: ['research/cognitive-navigator-v1']
+    paths: ['research/cognitive_navigator/factorized_separator_gate.py', '.github/workflows/mcn-factorized-separator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Verify full expansion and factorized separator parity
+        run: |
+          set -o pipefail
+          python -m research.cognitive_navigator.factorized_separator_gate | tee heldout.json
+          python - <<'PY'
+          import json
+          r=json.load(open("heldout.json"))
+          assert r["provider_calls"]==r["unsafe"]==0
+          assert r["audit"]==dict(budget_checks=240,budget_incomplete=183,cases=60,changed_result=28,checkpoints=300,final_bindings=1003,final_factors=13433,fresh_snapshot_checks=60,incomplete=60,positive=48,snapshot_changes=60,topology_checks=60)
+          for k,n in zip(("global","compiled","indexed","factorized"),(175454,187198,183912,258653)):
+              assert r["summary"][k]["work"]==n
+              assert r["summary"][k]["bindings"]==4122
+              assert r["summary"][k]["factors"]==54992
+              assert r["memory"][k]["cases"]==60
+          z=r["summary"]["factorized"]
+          assert (z["expression_nodes"],z["boundary_combinations"],z["index_intersections"])==(2742,623,1159)
+          for k in ("exact","abstention","fresh_snapshot","topology_invalidation","factorization_exercised","semijoin_exercised"):
+              assert r["gate"][k]
+          assert not r["gate"]["work_vs_global"] and not r["gate"]["work_vs_indexed"]
+          assert r["pass_gate"]==all(r["gate"].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcn-factorized-separator
+          path: heldout.json
+          if-no-files-found: warn
