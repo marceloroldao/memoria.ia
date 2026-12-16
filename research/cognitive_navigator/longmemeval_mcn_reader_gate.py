@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import os
 from time import perf_counter_ns
 
 PROTOCOL = "mcn-memory-first-reader-v1"
@@ -140,6 +141,90 @@ def prepare_arms(selected, question, texts, count_tokens, verifier, tids, ids):
     return prepared
 
 
+def menu_route(question, texts, pool, tids, ids, nav, choose, tokenize):
+    """One constrained search proposal, followed by up to two verified reads."""
+    words = list(dict.fromkeys(tokenize(question.split("\n", 1)[-1])))
+    docs = {j:set(tokenize(texts[j].split("\n", 1)[-1])) for j in pool}
+    counts = {w:sum(w in doc for doc in docs.values()) for w in words
+              if 2 <= len(w) <= 64}
+    options = sorted((w for w,n in counts.items() if 0 < n <= len(pool)//2),
+                     key=lambda w:(counts[w], -len(w), w))[:8]
+    stats = dict(input_tokens=0, output_tokens=0, model_calls=0,
+                 tool_calls=0, option_count=len(options), verified_reads=0)
+    if not options:
+        return [], "no_options", stats
+    choice, tokens = choose(question, options)
+    stats.update(input_tokens=tokens, model_calls=1, choice=choice)
+    if type(choice) is not int or not 0 <= choice <= len(options):
+        raise ValueError("invalid menu selection")
+    if choice == len(options):
+        return [], "declined", stats
+    word = options[choice]
+    result = nav.locate_text(word)
+    stats["tool_calls"] += 1
+    if result["status"] != "candidates":
+        return [], "search_" + result["status"], stats
+    reverse = {tid:j for j,tid in tids.items()}
+    delivered = []
+    for hit in result["matches"]:
+        tid = hit["trajectory_id"]
+        if tid not in reverse or reverse[tid] not in docs:
+            raise ValueError("unscoped hit")
+        j = reverse[tid]
+        if word not in docs[j] or j in pool[:ANCHORS] or j in delivered:
+            continue
+        w = nav.witnesses(tid)
+        stats["tool_calls"] += 1
+        if (w.get("status") != "observed" or w.get("source_text") != texts[j]
+                or w.get("observation_id") != ids[j] or w.get("trajectory_id") != tid):
+            raise ValueError("invalid menu witness")
+        delivered.append(j)
+        stats["verified_reads"] += 1
+        if len(delivered) == 2:
+            break
+    return delivered, "witnessed" if delivered else "no_extra_match", stats
+
+
+def menu_choice(model, question, options):
+    labels = "ABCDEFGHI"[:len(options)+1]
+    prompt = json.dumps({"question":question, "options":dict(zip(labels,options+["skip search"]))})
+    inputs = model.inputs("Select the most useful search term for finding supporting conversation turns. "
+                          "Choose skip search if none helps. Reply with one letter only.", prompt, True)
+    codes = [model.tok.encode(x, add_special_tokens=False) for x in labels]
+    if any(len(c)!=1 for c in codes) or len({c[0] for c in codes})!=len(labels):
+        raise ValueError("menu labels must be distinct single tokens")
+    with model.torch.inference_mode():
+        scores = model.model(input_ids=inputs, use_cache=False).logits[0,-1,[c[0] for c in codes]]
+        if not model.torch.isfinite(scores).all():
+            raise ValueError("invalid menu scores")
+        return int(scores.argmax().item()), int(inputs.shape[1])
+
+
+def menu_test():
+    pool = list(range(48))
+    texts = ["noise"]*48
+    texts[23] = "orchid"
+    keys = dict(enumerate(pool))
+    class Probe:
+        def locate_text(self, word):
+            assert word=="orchid"
+            return dict(status="candidates", matches=[{"trajectory_id":23}])
+        def witnesses(self, tid):
+            return dict(status="observed", source_text="orchid", observation_id=23, trajectory_id=tid)
+    def route(choice, ids=keys):
+        return menu_route("orchid", texts, pool, keys, ids, Probe(),
+                          lambda q,o:(choice,10), str.split)
+    assert route(0)[0]==[23] and route(0)[2]["tool_calls"]==2
+    assert route(1)[1]=="declined" and route(1)[2]["tool_calls"]==0
+    for choice, ids in [(-1,keys),(2,keys),(0,{**keys,23:44})]:
+        try:
+            route(choice, ids)
+        except ValueError:
+            continue
+        raise AssertionError("invalid selection or evidence admitted")
+    print("PASS: menu selection, abstention, invalid handles and witness mismatch")
+
+
 def evaluate(entry, encoder, model):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
@@ -186,9 +271,16 @@ def evaluate(entry, encoder, model):
                            max_calls=48, max_rows=64, max_seconds=120)
     gate = Track(nav)
     t = perf_counter_ns()
-    agent = run_agent(model, gate, question, guided=True, reserve_final=True,
-                      max_rounds=4, max_calls=12, max_input_bytes=24000,
-                      max_total_input_bytes=64000, max_tokens=16000, max_seconds=110)
+    if os.getenv("MCN_MENU") == "1":
+        from memoria_resolutiva.textual import tokenize
+        delivered, status, stats = menu_route(question, texts, pool, tids, ids, nav,
+            lambda q,opts: menu_choice(model,q,opts), tokenize)
+        gate.delivered = delivered
+        agent = {"status":status, "metrics":stats}
+    else:
+        agent = run_agent(model, gate, question, guided=True, reserve_final=True,
+                          max_rounds=4, max_calls=12, max_input_bytes=24000,
+                          max_total_input_bytes=64000, max_tokens=16000, max_seconds=110)
     navigation_ns = perf_counter_ns()-t
     selected = {"dense": pool[:K], "mcn": select(pool, gate.delivered)}
     def verifier():
@@ -229,7 +321,9 @@ def summarize(rows):
         out[key] = {"n":len(pairs), "dense":sum(a for a,b in pairs),"mcn":sum(b for a,b in pairs),
                     "gain":sum(b>a for a,b in pairs),"loss":sum(b<a for a,b in pairs),
                     "tie":sum(b==a for a,b in pairs)}
-    return {"evidence_only_not_QA":out, "cases":len(rows),
+    return {"cases_with_reads":sum(bool(r["nav_witnesses"]) for r in rows),
+            "changed_reader_sets":sum(set(r["arms"]["dense"]["indices"])!=set(r["arms"]["mcn"]["indices"]) for r in rows),
+            "evidence_only_not_QA":out, "cases":len(rows),
             "abstention_cases":sum(r["is_abstention"] for r in rows),
             "nav_statuses":{s:sum(r["nav_status"]==s for r in rows) for s in sorted({r["nav_status"] for r in rows})},
             "navigation_input_tokens":sum(r["nav_metrics"]["input_tokens"] for r in rows),
@@ -249,7 +343,7 @@ def run(source, out):
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL,"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
@@ -259,7 +353,7 @@ def run(source, out):
         row=evaluate(case,encoder,model)
         rows.append(row)
         (out/f"case-{i:02d}.json").write_text(json.dumps(row,ensure_ascii=False,sort_keys=True))
-        print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],
+        print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],"reads":len(row["nav_witnesses"]),
                           "hits":{a:v["turn_hit"] for a,v in row["arms"].items()}},sort_keys=True),flush=True)
     for arm in ("dense","mcn"):
         with (out/f"{arm}-hypotheses.jsonl").open("x") as f:
@@ -269,6 +363,7 @@ def run(source, out):
 
 
 def self_test():
+    menu_test()
     # These test the new boundary only; actual MCN/native tests run separately.
     pool=list(range(48))
     assert select(pool,[])==list(range(12))
