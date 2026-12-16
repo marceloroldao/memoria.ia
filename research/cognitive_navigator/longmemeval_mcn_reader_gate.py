@@ -266,6 +266,52 @@ def replication_sample(data):
     return disjoint_cases(data, TYPES, blocked, id_hash)
 
 
+def validation_ids(data, blocked, key):
+    # Select only by ID. Never inspect past retrieval outcomes or answer labels.
+    eligible = [r for r in data if not r["question_id"].endswith("_abs") and key(r) not in blocked]
+    eligible.sort(key=lambda r:hashlib.sha256(("mcn-rare-validation1:"+r["question_id"]).encode()).digest())
+    cases = eligible[:96]
+    ids = {key(r) for r in cases}
+    if len(ids) != 96 or ids & blocked:
+        raise ValueError("invalid validation set")
+    return cases
+
+
+def validation_sample(data):
+    from .longmemeval_fixed_pool_replication_gate import sample as previous
+    from .longmemeval_shortlist_gate import id_hash
+    prior, excluded = previous(data)
+    blocked = set(excluded) | {id_hash(r) for r in prior + sample(data) +
+                                recovery_sample(data) + replication_sample(data)}
+    return validation_ids(data, blocked, id_hash), sorted(blocked)
+
+
+def validation_report(rows):
+    if len(rows) != 96 or len({r["question_id"] for r in rows}) != 96:
+        raise ValueError("missing or duplicate validation cases")
+    swaps = 0
+    for r in rows:
+        a = r["arms"]
+        base, alt = a["dense14"], a["rare_capped"]
+        if (r["is_abstention"] or not r["logical_memory_unchanged"] or
+            alt["reader_tokens"] > base["reader_tokens"] or
+            not set(a["dense"]["indices"]) <= set(alt["indices"]) or
+            len(alt["indices"]) > 14 or
+            not set(alt["indices"]) <= set(base["indices"]) | set(r["rare_witnesses"])):
+            raise ValueError("invalid paired context")
+        swaps += (base["turn_hit"] == alt["turn_hit"] and set(base["hit_ids"]) != set(alt["hit_ids"]))
+    result = recovery_summary(rows)
+    pair = result["rare_capped_vs_dense14"]
+    complete = pair["complete"]
+    if complete["n"] != 96:
+        raise ValueError("missing turn labels")
+    directional = complete["wins"] > complete["losses"] and pair["net"] >= 0
+    return dict(primary="rare_capped_vs_dense14", paired=pair, equal_count_swaps=swaps,
+                context_tokens_saved=result["totals"]["dense14"]["reader_tokens"]-
+                                     result["totals"]["rare_capped"]["reader_tokens"],
+                directional=directional, significant_gain=directional and complete["exact_two_sided"] < 0.05)
+
+
 def extended_arms(pool, delivered):
     # Preserve dense priority even if only one extra position can fit.
     return {"dense14":pool[:14],
@@ -457,12 +503,16 @@ def run(source, out):
     from .longmemeval_dense_gate import Encoder, MODEL, MODEL_REV
     with source.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==SHA256
-    rare_trial = os.getenv("MCN_RECOVERY") == "rare1"
+    validation = os.getenv("MCN_RECOVERY") == "valid1"
+    rare_trial = validation or os.getenv("MCN_RECOVERY") == "rare1"
     replication = rare_trial or os.getenv("MCN_RECOVERY") == "rep1"
     recovery = replication or os.getenv("MCN_RECOVERY") == "1"
     data = json.loads(source.read_bytes())
-    cases = (replication_sample if replication else recovery_sample if recovery else sample)(data)
-    if rare_trial:
+    if validation:
+        cases, blocked = validation_sample(data)
+    else:
+        cases = (replication_sample if replication else recovery_sample if recovery else sample)(data)
+    if rare_trial and not validation:
         cases = recovery_sample(data) + cases
         assert len({r["question_id"] for r in cases}) == len(cases) == 144
     del data
@@ -470,10 +520,13 @@ def run(source, out):
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL + ("-rare1" if rare_trial else "-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-valid1" if validation else "-rare1" if rare_trial else "-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
+    if validation:
+        manifest["excluded_hashes"] = blocked
+        manifest["primary"] = "rare_capped_vs_dense14"
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     rows=[]
     for i,case in enumerate(cases):
@@ -485,7 +538,10 @@ def run(source, out):
     if recovery:
         summary = summarize(rows)
         summary["paired"] = recovery_summary(rows)
-        if rare_trial:
+        if validation:
+            summary["validation"] = validation_report(rows)
+            print(json.dumps(summary["validation"],sort_keys=True))
+        elif rare_trial:
             summary["development_samples"] = {"recovery1":recovery_summary(rows[:48]),
                                               "rep1":recovery_summary(rows[48:])}
         summary["by_type"] = {t:recovery_summary([r for r in rows if r["question_type"]==t])
@@ -524,6 +580,17 @@ def self_test():
     data = [dict(question_id=str(i),question_type=types[i%6]) for i in range(150)]
     blocked = {str(i) for i in range(0,120,6)}
     key = lambda r:r["question_id"]
+    candidates = data+[{"question_id":"test_abs"}]
+    val = validation_ids(candidates,blocked,key)
+    assert val == validation_ids(candidates[::-1],blocked,key)
+    assert not any(key(r) in blocked or key(r).endswith("_abs") for r in val)
+    try:
+        validation_ids(data[:90],blocked,key)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("incomplete validation accepted")
+    print("PASS: reproducible validation exclusions and sample size")
     cases = disjoint_cases(data,types,blocked,key)
     assert cases == disjoint_cases(data[::-1],types,blocked,key)
     assert len(cases)==96 and sum(r["question_type"]=="a" for r in cases)==5
