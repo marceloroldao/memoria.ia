@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      MCN_RECOVERY: 'rep1'
+      MCN_RECOVERY: 'rare1'
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
       TOKENIZERS_PARALLELISM: 'false'
@@ -74,11 +74,11 @@ jobs:
         run: |
           curl --fail --location --retry 2 --max-time 600 --output "$RUNNER_TEMP/longmemeval.json" 'https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json'
           echo 'd6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442  '"$RUNNER_TEMP/longmemeval.json" | sha256sum -c -
-      - name: Paired evidence recovery on 96 questions
+      - name: Paired evidence recovery on 144 development questions
         run: python -u -m research.cognitive_navigator.longmemeval_mcn_reader_gate run "$RUNNER_TEMP/longmemeval.json" benchmark-results/mcn-memory-first
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-recovery-rep1-96
+          name: mcn-rare1-144
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn

@@ -272,11 +272,30 @@ def extended_arms(pool, delivered):
             "append14":list(dict.fromkeys([*pool[:K], *delivered, *pool]))[:14]}
 
 
+def capped_append(pool, rare, question, texts, count_tokens, prepared):
+    """Keep the original packed prefix and try novel witnesses under dense14's actual cost."""
+    dense, _, _ = prepared["dense"]
+    fallback, _, budget = prepared["dense14"]
+    extras = list(dict.fromkeys([*rare, *fallback]))
+    if not set(rare) <= set(pool):
+        raise ValueError("out-of-pool rare evidence")
+    selected = list(dense)
+    for j in extras:
+        if j in selected or len(selected) >= 14:
+            continue
+        if count_tokens(READER_PROMPT, reader_payload(question, texts, selected+[j])) <= budget:
+            selected.append(j)
+    return selected
+
+
 def recovery_summary(rows):
     report = {}
     comparisons = [("dense","mcn"), ("dense","rare"), ("rare","mcn")]
     if "append14" in rows[0]["arms"]:
         comparisons.extend([("dense14","append14"), ("dense","append14")])
+    if "rare14" in rows[0]["arms"]:
+        for variant in ("rare14","rare_capped"):
+            comparisons.extend((base,variant) for base in ("dense","dense14","append14"))
     for base, alt in comparisons:
         pairs = [(r["arms"][base], r["arms"][alt]) for r in rows]
         deltas = [b["turn_hit"]-a["turn_hit"] for a,b in pairs]
@@ -301,7 +320,7 @@ def recovery_summary(rows):
     return report
 
 
-def evaluate(entry, encoder, model, recovery=False, replication=False):
+def evaluate(entry, encoder, model, recovery=False, replication=False, rare_trial=False):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
     from .m1 import Dispatcher
@@ -370,10 +389,18 @@ def evaluate(entry, encoder, model, recovery=False, replication=False):
         selected["rare"] = select(pool, rare)
     if replication:
         selected.update(extended_arms(pool, gate.delivered))
+    if rare_trial:
+        selected["rare14"] = extended_arms(pool, rare)["append14"]
     prepared = prepare_arms(selected, question, texts, model.count_tokens,
                             verifier, tids, ids)
+    if rare_trial:
+        capped = capped_append(pool, rare, question, texts, model.count_tokens, prepared)
+        prepared.update(prepare_arms({"rare_capped":capped}, question, texts,
+                                     model.count_tokens, verifier, tids, ids))
+        assert prepared["rare_capped"][2] <= prepared["dense14"][2]
+        assert prepared["rare_capped"][0] == capped
     if replication:
-        for name in ("dense14","append14"):
+        for name in (("dense14","append14","rare14","rare_capped") if rare_trial else ("dense14","append14")):
             assert set(prepared["dense"][0]) <= set(prepared[name][0])
     arms = {}
     for arm, (indices, payload, tokens) in prepared.items():
@@ -430,21 +457,27 @@ def run(source, out):
     from .longmemeval_dense_gate import Encoder, MODEL, MODEL_REV
     with source.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==SHA256
-    replication = os.getenv("MCN_RECOVERY") == "rep1"
+    rare_trial = os.getenv("MCN_RECOVERY") == "rare1"
+    replication = rare_trial or os.getenv("MCN_RECOVERY") == "rep1"
     recovery = replication or os.getenv("MCN_RECOVERY") == "1"
-    cases = (replication_sample if replication else recovery_sample if recovery else sample)(json.loads(source.read_bytes()))
+    data = json.loads(source.read_bytes())
+    cases = (replication_sample if replication else recovery_sample if recovery else sample)(data)
+    if rare_trial:
+        cases = recovery_sample(data) + cases
+        assert len({r["question_id"] for r in cases}) == len(cases) == 144
+    del data
     out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL + ("-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-rare1" if rare_trial else "-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     rows=[]
     for i,case in enumerate(cases):
-        row=evaluate(case,encoder,model,recovery,replication)
+        row=evaluate(case,encoder,model,recovery,replication,rare_trial)
         rows.append(row)
         (out/f"case-{i:02d}.json").write_text(json.dumps(row,ensure_ascii=False,sort_keys=True))
         print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],"reads":len(row["nav_witnesses"]),
@@ -452,6 +485,9 @@ def run(source, out):
     if recovery:
         summary = summarize(rows)
         summary["paired"] = recovery_summary(rows)
+        if rare_trial:
+            summary["development_samples"] = {"recovery1":recovery_summary(rows[:48]),
+                                              "rep1":recovery_summary(rows[48:])}
         summary["by_type"] = {t:recovery_summary([r for r in rows if r["question_type"]==t])
                               for t in sorted({r["question_type"] for r in rows})}
         (out/"summary.json").write_text(json.dumps(summary,indent=2))
@@ -466,6 +502,24 @@ def run(source, out):
 
 def self_test():
     menu_test()
+    texts = ["x"]*48
+    texts[30] = "long"*100
+    cost = lambda prompt,payload:len(payload)
+    base = list(range(12))
+    budget = cost("",reader_payload("q",texts,list(range(14))))
+    prepared = {"dense":(base,None,0), "dense14":(list(range(14)),None,budget)}
+    def trial(rare):
+        return capped_append(list(range(48)),rare,"q",texts,cost,prepared)
+    assert trial([30,25]) == base+[25,12]
+    assert trial([0,30]) == base+[12,13]
+    assert trial([15,16]) == base+[15,16]
+    try:
+        trial([48])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid evidence accepted")
+    print("PASS: capped append, long witness, duplicate, scope and fallback")
     types = list("abcdef")
     data = [dict(question_id=str(i),question_type=types[i%6]) for i in range(150)]
     blocked = {str(i) for i in range(0,120,6)}
