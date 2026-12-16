@@ -1,0 +1,531 @@
+{
+  "audit": {
+    "bindings": 10740,
+    "budget_checks": 972,
+    "budget_incomplete": 876,
+    "changed_topology": 45,
+    "evictions": 27,
+    "factors": 286326,
+    "hits": 63,
+    "misses": 45,
+    "plan_parity": 108,
+    "positive": 54,
+    "positive_reuse": 27,
+    "proof_parity": 540,
+    "sessions": 9,
+    "snapshots": 108
+  },
+  "by_step": [
+    {
+      "compiler_cached": {
+        "ns": 130140892,
+        "plan_work": 11634,
+        "work": 97118
+      },
+      "empty_cached": {
+        "ns": 110961410,
+        "plan_work": 7524,
+        "work": 93008
+      },
+      "global": {
+        "ns": 98514374,
+        "plan_work": 528,
+        "work": 87227
+      },
+      "refined_cached": {
+        "ns": 124294589,
+        "plan_work": 8775,
+        "work": 100732
+      },
+      "refined_cold": {
+        "ns": 138821500,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 15017617,
+        "plan_work": 831,
+        "work": 13000
+      },
+      "empty_cached": {
+        "ns": 14539883,
+        "plan_work": 831,
+        "work": 13000
+      },
+      "global": {
+        "ns": 5490438,
+        "plan_work": 528,
+        "work": 5312
+      },
+      "refined_cached": {
+        "ns": 23010194,
+        "plan_work": 831,
+        "work": 23049
+      },
+      "refined_cold": {
+        "ns": 39447418,
+        "plan_work": 8613,
+        "work": 30822
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 104053039,
+        "plan_work": 11634,
+        "work": 97205
+      },
+      "empty_cached": {
+        "ns": 110110081,
+        "plan_work": 7524,
+        "work": 93095
+      },
+      "global": {
+        "ns": 114283318,
+        "plan_work": 528,
+        "work": 87951
+      },
+      "refined_cached": {
+        "ns": 122596266,
+        "plan_work": 8775,
+        "work": 100732
+      },
+      "refined_cold": {
+        "ns": 132300450,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 103249774,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "empty_cached": {
+        "ns": 107854429,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "global": {
+        "ns": 98733416,
+        "plan_work": 528,
+        "work": 87227
+      },
+      "refined_cached": {
+        "ns": 110541822,
+        "plan_work": 831,
+        "work": 92788
+      },
+      "refined_cold": {
+        "ns": 123878774,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 15087029,
+        "plan_work": 831,
+        "work": 13054
+      },
+      "empty_cached": {
+        "ns": 15256078,
+        "plan_work": 831,
+        "work": 13054
+      },
+      "global": {
+        "ns": 5383585,
+        "plan_work": 528,
+        "work": 5097
+      },
+      "refined_cached": {
+        "ns": 26988063,
+        "plan_work": 831,
+        "work": 23049
+      },
+      "refined_cold": {
+        "ns": 39298060,
+        "plan_work": 8613,
+        "work": 30822
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 98839884,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "empty_cached": {
+        "ns": 110690532,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "global": {
+        "ns": 90328390,
+        "plan_work": 528,
+        "work": 87227
+      },
+      "refined_cached": {
+        "ns": 116800690,
+        "plan_work": 831,
+        "work": 92788
+      },
+      "refined_cold": {
+        "ns": 119053785,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 29024488,
+        "plan_work": 11731,
+        "work": 23935
+      },
+      "empty_cached": {
+        "ns": 27511503,
+        "plan_work": 7629,
+        "work": 19833
+      },
+      "global": {
+        "ns": 8589526,
+        "plan_work": 537,
+        "work": 8278
+      },
+      "refined_cached": {
+        "ns": 31799015,
+        "plan_work": 9892,
+        "work": 21877
+      },
+      "refined_cold": {
+        "ns": 29543589,
+        "plan_work": 9721,
+        "work": 21688
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 16438698,
+        "plan_work": 831,
+        "work": 13000
+      },
+      "empty_cached": {
+        "ns": 17007388,
+        "plan_work": 831,
+        "work": 13000
+      },
+      "global": {
+        "ns": 5754472,
+        "plan_work": 528,
+        "work": 5312
+      },
+      "refined_cached": {
+        "ns": 25936297,
+        "plan_work": 831,
+        "work": 23049
+      },
+      "refined_cold": {
+        "ns": 41037532,
+        "plan_work": 8613,
+        "work": 30822
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 17541708,
+        "plan_work": 849,
+        "work": 13044
+      },
+      "empty_cached": {
+        "ns": 17526576,
+        "plan_work": 849,
+        "work": 13044
+      },
+      "global": {
+        "ns": 8495182,
+        "plan_work": 537,
+        "work": 8278
+      },
+      "refined_cached": {
+        "ns": 16428709,
+        "plan_work": 849,
+        "work": 12825
+      },
+      "refined_cold": {
+        "ns": 31867665,
+        "plan_work": 9721,
+        "work": 21688
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 127142464,
+        "plan_work": 11634,
+        "work": 97214
+      },
+      "empty_cached": {
+        "ns": 121250088,
+        "plan_work": 7524,
+        "work": 93104
+      },
+      "global": {
+        "ns": 119069937,
+        "plan_work": 528,
+        "work": 87951
+      },
+      "refined_cached": {
+        "ns": 162278087,
+        "plan_work": 8775,
+        "work": 100741
+      },
+      "refined_cold": {
+        "ns": 118088641,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 27957650,
+        "plan_work": 11634,
+        "work": 23812
+      },
+      "empty_cached": {
+        "ns": 29460224,
+        "plan_work": 7524,
+        "work": 19702
+      },
+      "global": {
+        "ns": 5662238,
+        "plan_work": 528,
+        "work": 5312
+      },
+      "refined_cached": {
+        "ns": 45174362,
+        "plan_work": 8775,
+        "work": 31002
+      },
+      "refined_cold": {
+        "ns": 50630287,
+        "plan_work": 8613,
+        "work": 30822
+      }
+    },
+    {
+      "compiler_cached": {
+        "ns": 110997321,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "empty_cached": {
+        "ns": 117992515,
+        "plan_work": 831,
+        "work": 86315
+      },
+      "global": {
+        "ns": 88405439,
+        "plan_work": 528,
+        "work": 87227
+      },
+      "refined_cached": {
+        "ns": 97366961,
+        "plan_work": 831,
+        "work": 92788
+      },
+      "refined_cold": {
+        "ns": 124859831,
+        "plan_work": 8613,
+        "work": 100561
+      }
+    }
+  ],
+  "capacity": 2,
+  "gate": {
+    "budget": true,
+    "equal_cache": true,
+    "eviction": true,
+    "exact": true,
+    "fresh_evidence": true,
+    "latency_vs_cold": true,
+    "plan_parity": true,
+    "positive_reuse": true,
+    "strata": false,
+    "work_vs_cold": true,
+    "work_vs_compiler": false,
+    "work_vs_empty": false,
+    "work_vs_global": false
+  },
+  "kinds": [
+    "g7_typed",
+    "g9_star",
+    "g7_g7"
+  ],
+  "library_sha256": "0d8891474fcdac062ffa19bd8ba6ebece147a26272cdd2a217a1d5d3322ec5a7",
+  "pass_gate": false,
+  "protocol": "mcn-m16.17-plan-reuse-v1",
+  "provider_calls": 0,
+  "raw_sha256": "9c61b7706287e930d9feee6e0b82671e2e1aa0b382d896a06cddcec2add41c23",
+  "repeats": 3,
+  "schedule": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    0
+  ],
+  "seeds": [
+    1617201,
+    1617202,
+    1617203
+  ],
+  "source_sha256": "70f07969f4d976f4c906e99d514b92bca2d0b97fe4ee2307d349ee3b0c61c72a",
+  "strata": {
+    "g7_g7": {
+      "compiler_cached": {
+        "ns": 179560970,
+        "plan_work": 26790,
+        "work": 153193
+      },
+      "empty_cached": {
+        "ns": 159744796,
+        "plan_work": 16593,
+        "work": 142996
+      },
+      "global": {
+        "ns": 163545175,
+        "plan_work": 2346,
+        "work": 155937
+      },
+      "refined_cached": {
+        "ns": 204708035,
+        "plan_work": 17963,
+        "work": 151148
+      },
+      "refined_cold": {
+        "ns": 214164927,
+        "plan_work": 36868,
+        "work": 170008
+      }
+    },
+    "g7_typed": {
+      "compiler_cached": {
+        "ns": 175981812,
+        "plan_work": 15333,
+        "work": 151064
+      },
+      "empty_cached": {
+        "ns": 209661051,
+        "plan_work": 12126,
+        "work": 147857
+      },
+      "global": {
+        "ns": 127444993,
+        "plan_work": 1806,
+        "work": 115416
+      },
+      "refined_cached": {
+        "ns": 202826779,
+        "plan_work": 12958,
+        "work": 159595
+      },
+      "refined_cold": {
+        "ns": 227450217,
+        "plan_work": 26312,
+        "work": 172904
+      }
+    },
+    "g9_star": {
+      "compiler_cached": {
+        "ns": 439947782,
+        "plan_work": 21979,
+        "work": 346070
+      },
+      "empty_cached": {
+        "ns": 430754860,
+        "plan_work": 14841,
+        "work": 338932
+      },
+      "global": {
+        "ns": 357720147,
+        "plan_work": 2202,
+        "work": 291046
+      },
+      "refined_cached": {
+        "ns": 495680241,
+        "plan_work": 19906,
+        "work": 404677
+      },
+      "refined_cold": {
+        "ns": 547212388,
+        "plan_work": 42392,
+        "work": 427118
+      }
+    }
+  },
+  "summary": {
+    "compiler_cached": {
+      "bindings": 10740,
+      "cache_admission": 45,
+      "cache_evictions": 27,
+      "cache_hits": 63,
+      "cache_misses": 45,
+      "cache_touch": 63,
+      "factors": 286326,
+      "ns": 795490564,
+      "plan_ns": 63624999,
+      "plan_work": 64102,
+      "work": 650327
+    },
+    "empty_cached": {
+      "bindings": 10740,
+      "cache_admission": 45,
+      "cache_evictions": 27,
+      "cache_hits": 63,
+      "cache_misses": 45,
+      "cache_touch": 63,
+      "factors": 286326,
+      "ns": 788695414,
+      "plan_ns": 61448497,
+      "plan_work": 43560,
+      "work": 629785
+    },
+    "global": {
+      "bindings": 10740,
+      "factors": 286326,
+      "ns": 643044288,
+      "plan_ns": 10202199,
+      "plan_work": 6354,
+      "work": 562399
+    },
+    "refined_cached": {
+      "bindings": 10740,
+      "cache_admission": 45,
+      "cache_evictions": 27,
+      "cache_hits": 63,
+      "cache_misses": 45,
+      "cache_touch": 63,
+      "factors": 286326,
+      "ns": 860990260,
+      "plan_ns": 79565537,
+      "plan_work": 50827,
+      "work": 715420
+    },
+    "refined_cold": {
+      "bindings": 10740,
+      "factors": 286326,
+      "ns": 988463058,
+      "plan_ns": 183812304,
+      "plan_work": 105572,
+      "work": 770030
+    }
+  }
+}
