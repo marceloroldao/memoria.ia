@@ -123,6 +123,23 @@ class LocalModel:
         return self.generate(instructions, prompt, NAV_MAX_NEW)
 
 
+def prepare_arms(selected, question, texts, count_tokens, verifier, tids, ids):
+    """Certify both contexts before generation, each under an independent clock."""
+    prepared = {}
+    for arm, priority in selected.items():
+        indices, payload, tokens = pack(question, texts, priority, count_tokens)
+        if tokens > READER_INPUT_CAP or not set(indices) <= tids.keys():
+            raise ValueError("invalid context")
+        verified = verifier()
+        for j in indices:
+            w = verified.witnesses(tids[j])
+            if (w["status"] != "observed" or w["observation_id"] != ids[j]
+                    or w["source_text"] != texts[j]):
+                raise ValueError("witness mismatch")
+        prepared[arm] = indices, payload, tokens
+    return prepared
+
+
 def evaluate(entry, encoder, model):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
@@ -174,15 +191,14 @@ def evaluate(entry, encoder, model):
                       max_total_input_bytes=64000, max_tokens=16000, max_seconds=110)
     navigation_ns = perf_counter_ns()-t
     selected = {"dense": pool[:K], "mcn": select(pool, gate.delivered)}
-    verified = RefinedNavigator(index, hierarchy_id=SCOPE, observations=rows,
-                               max_calls=48, max_rows=64, max_seconds=120)
+    def verifier():
+        return RefinedNavigator(index, hierarchy_id=SCOPE, observations=rows,
+                                max_calls=48, max_rows=64, max_seconds=120)
+
+    prepared = prepare_arms(selected, question, texts, model.count_tokens,
+                            verifier, tids, ids)
     arms = {}
-    for arm, priority in selected.items():
-        indices, payload, tokens = pack(question, texts, priority, model.count_tokens)
-        for j in indices:
-            w = verified.witnesses(tids[j])
-            assert w["status"]=="observed" and w["observation_id"]==ids[j] and w["source_text"]==texts[j]
-        assert tokens <= READER_INPUT_CAP and set(indices) <= set(pool)
+    for arm, (indices, payload, tokens) in prepared.items():
         t=perf_counter_ns()
         reply = model.generate(READER_PROMPT, payload, READER_MAX_NEW)
         assert reply.input_tokens == tokens
@@ -271,6 +287,32 @@ def self_test():
     mapping=[(0,0,"one"),(1,0,"two")]
     assert evidence_metrics([1],mapping,{1},{"two"})["turn_complete"]==1
     assert evidence_metrics([],mapping,set(),set())["turn_complete"] is None
+    clock = [0]
+    starts = []
+    class Probe:
+        def __init__(self):
+            starts.append(clock[0])
+            self.deadline = clock[0] + 120
+        def witnesses(self, j):
+            if clock[0] >= self.deadline:
+                raise TimeoutError("shared budget")
+            return dict(status="observed", observation_id=j, source_text=texts[j])
+    def slow_count(prompt, payload):
+        clock[0] += 121
+        return measure(prompt, payload)
+    keys = dict(enumerate(pool))
+    orders = {"dense":pool[:12], "mcn":select(pool,[17])}
+    forward = prepare_arms(orders, "q", texts, slow_count, Probe, keys, keys)
+    reverse = prepare_arms(dict(reversed(list(orders.items()))), "q", texts,
+                           slow_count, Probe, keys, keys)
+    assert forward == reverse and len(set(starts)) == 4
+    try:
+        prepare_arms(orders, "q", texts, measure, Probe, keys, {**keys,17:-1})
+    except ValueError as e:
+        assert str(e) == "witness mismatch"
+    else:
+        raise AssertionError("wrong observation accepted")
+    print("PASS: independent deadlines, arm order parity, corrupt witness rejection")
     print("PASS: fallback, witnessed-IDs only, token cap, chronological order, label-only scoring")
 
 
