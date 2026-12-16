@@ -225,7 +225,42 @@ def menu_test():
     print("PASS: menu selection, abstention, invalid handles and witness mismatch")
 
 
-def evaluate(entry, encoder, model):
+def recovery_sample(data):
+    from .longmemeval_fixed_pool_replication_gate import sample as previous
+    from .longmemeval_shortlist_gate import id_hash
+    from .longmemeval_retrieval_gate import TYPES
+    prior, excluded = previous(data)
+    blocked = set(excluded) | {id_hash(r) for r in prior + sample(data)}
+    chosen = []
+    for typ in TYPES:
+        eligible = [r for r in data if r["question_type"] == typ
+                    and not r["question_id"].endswith("_abs") and id_hash(r) not in blocked]
+        eligible.sort(key=lambda r:hashlib.sha256(("mcn-recovery-v1:"+r["question_id"]).encode()).digest())
+        assert len(eligible) >= 8
+        chosen.extend(eligible[:8])
+    assert len({id_hash(r) for r in chosen}) == len(chosen) == 48
+    return chosen
+
+
+def recovery_summary(rows):
+    report = {}
+    for base, alt in (("dense","mcn"), ("dense","rare"), ("rare","mcn")):
+        pairs = [(r["arms"][base], r["arms"][alt]) for r in rows]
+        deltas = [b["turn_hit"]-a["turn_hit"] for a,b in pairs]
+        recovered = sum(len(set(b["hit_ids"])-set(a["hit_ids"])) for a,b in pairs)
+        lost = sum(len(set(a["hit_ids"])-set(b["hit_ids"])) for a,b in pairs)
+        assert recovered-lost == sum(deltas)
+        report[alt+"_vs_"+base] = dict(recovered=recovered, lost=lost,
+            net=sum(deltas), better=sum(d>0 for d in deltas), worse=sum(d<0 for d in deltas),
+            tied=deltas.count(0), changed=sum(set(a["indices"])!=set(b["indices"]) for a,b in pairs),
+            available_misses=sum(r["pool"]["turn_hit"]-r["arms"][base]["turn_hit"] for r in rows))
+    report["totals"] = {arm:{k:sum(r["arms"][arm][k] or 0 for r in rows)
+        for k in ("turn_hit","turn_total","turn_complete","session_hit","session_total","session_complete","reader_tokens")}
+        for arm in ("dense","rare","mcn")}
+    return report
+
+
+def evaluate(entry, encoder, model, recovery=False):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
     from .m1 import Dispatcher
@@ -271,7 +306,7 @@ def evaluate(entry, encoder, model):
                            max_calls=48, max_rows=64, max_seconds=120)
     gate = Track(nav)
     t = perf_counter_ns()
-    if os.getenv("MCN_MENU") == "1":
+    if recovery or os.getenv("MCN_MENU") == "1":
         from memoria_resolutiva.textual import tokenize
         delivered, status, stats = menu_route(question, texts, pool, tids, ids, nav,
             lambda q,opts: menu_choice(model,q,opts), tokenize)
@@ -287,11 +322,19 @@ def evaluate(entry, encoder, model):
         return RefinedNavigator(index, hierarchy_id=SCOPE, observations=rows,
                                 max_calls=48, max_rows=64, max_seconds=120)
 
+    if recovery:
+        rare, rare_status, rare_stats = menu_route(question, texts, pool, tids, ids,
+            verifier(), lambda q,opts:(0,0), tokenize)
+        rare_stats["model_calls"] = 0
+        selected["rare"] = select(pool, rare)
     prepared = prepare_arms(selected, question, texts, model.count_tokens,
                             verifier, tids, ids)
     arms = {}
     for arm, (indices, payload, tokens) in prepared.items():
         t=perf_counter_ns()
+        if recovery:
+            arms[arm] = {"indices":indices, "reader_tokens":tokens}
+            continue
         reply = model.generate(READER_PROMPT, payload, READER_MAX_NEW)
         assert reply.input_tokens == tokens
         arms[arm] = {"indices": indices, "reader_tokens": tokens, "reader_output_tokens": reply.output_tokens,
@@ -303,7 +346,10 @@ def evaluate(entry, encoder, model):
     gs=set(entry["answer_session_ids"])
     for arm in arms.values():
         arm.update(evidence_metrics(arm["indices"], mapping, gt, gs))
-    return {"question_id":entry["question_id"],"question_type":entry["question_type"],
+        if recovery:
+            arm["hit_ids"] = sorted(gt.intersection(arm["indices"]))
+    return {**({"rare_status":rare_status,"rare_metrics":rare_stats,"rare_witnesses":rare} if recovery else {}),
+            "question_id":entry["question_id"],"question_type":entry["question_type"],
             "is_abstention":entry["question_id"].endswith("_abs"),"pool":evidence_metrics(pool,mapping,gt,gs),
             "arms":arms,"nav_status":agent["status"],"nav_metrics":agent["metrics"],
             "nav_witnesses":gate.delivered,"navigation_ns":navigation_ns,"dense_ns":dense_ns,
@@ -338,23 +384,32 @@ def run(source, out):
     from .longmemeval_dense_gate import Encoder, MODEL, MODEL_REV
     with source.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==SHA256
-    cases = sample(json.loads(source.read_bytes()))
+    recovery = os.getenv("MCN_RECOVERY") == "1"
+    cases = (recovery_sample if recovery else sample)(json.loads(source.read_bytes()))
     out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL + ("-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     rows=[]
     for i,case in enumerate(cases):
-        row=evaluate(case,encoder,model)
+        row=evaluate(case,encoder,model,recovery)
         rows.append(row)
         (out/f"case-{i:02d}.json").write_text(json.dumps(row,ensure_ascii=False,sort_keys=True))
         print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],"reads":len(row["nav_witnesses"]),
                           "hits":{a:v["turn_hit"] for a,v in row["arms"].items()}},sort_keys=True),flush=True)
+    if recovery:
+        summary = summarize(rows)
+        summary["paired"] = recovery_summary(rows)
+        summary["by_type"] = {t:recovery_summary([r for r in rows if r["question_type"]==t])
+                              for t in sorted({r["question_type"] for r in rows})}
+        (out/"summary.json").write_text(json.dumps(summary,indent=2))
+        print(json.dumps(summary["paired"],sort_keys=True))
+        return
     for arm in ("dense","mcn"):
         with (out/f"{arm}-hypotheses.jsonl").open("x") as f:
             for row in rows:
@@ -364,6 +419,15 @@ def run(source, out):
 
 def self_test():
     menu_test()
+    def fixture(ids):
+        return dict(indices=ids,hit_ids=ids,turn_hit=len(ids),turn_total=3,turn_complete=0,
+                    session_hit=1,session_total=1,session_complete=1,reader_tokens=30)
+    rows = [dict(pool=fixture([1,2,3]), arms=dict(dense=fixture([1]),rare=fixture([1,2]),mcn=fixture([3])))]
+    paired = recovery_summary(rows)
+    assert paired["mcn_vs_dense"] == dict(recovered=1,lost=1,net=0,better=0,worse=0,tied=1,
+                                           changed=1,available_misses=2)
+    assert paired["mcn_vs_rare"]["net"] == -1 and paired["rare_vs_dense"]["net"] == 1
+    print("PASS: paired recovery, losses and hidden swaps")
     # These test the new boundary only; actual MCN/native tests run separately.
     pool=list(range(48))
     assert select(pool,[])==list(range(12))
