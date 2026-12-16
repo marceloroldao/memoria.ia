@@ -242,9 +242,42 @@ def recovery_sample(data):
     return chosen
 
 
+def disjoint_cases(data, types, blocked, key):
+    def order(r):
+        return hashlib.sha256(("mcn-recovery-rep1:"+r["question_id"]).encode()).digest()
+    eligible = sorted((r for r in data if r["question_type"] in types and
+                       not r["question_id"].endswith("_abs") and key(r) not in blocked), key=order)
+    chosen = []
+    for typ in types:
+        chosen.extend([r for r in eligible if r["question_type"] == typ][:16])
+    used = {key(r) for r in chosen}
+    chosen.extend([r for r in eligible if key(r) not in used][:96-len(chosen)])
+    keys = {key(r) for r in chosen}
+    assert len(keys) == len(chosen) == 96 and not keys & blocked
+    return chosen
+
+
+def replication_sample(data):
+    from .longmemeval_fixed_pool_replication_gate import sample as previous
+    from .longmemeval_shortlist_gate import id_hash
+    from .longmemeval_retrieval_gate import TYPES
+    prior, excluded = previous(data)
+    blocked = set(excluded) | {id_hash(r) for r in prior + sample(data) + recovery_sample(data)}
+    return disjoint_cases(data, TYPES, blocked, id_hash)
+
+
+def extended_arms(pool, delivered):
+    # Preserve dense priority even if only one extra position can fit.
+    return {"dense14":pool[:14],
+            "append14":list(dict.fromkeys([*pool[:K], *delivered, *pool]))[:14]}
+
+
 def recovery_summary(rows):
     report = {}
-    for base, alt in (("dense","mcn"), ("dense","rare"), ("rare","mcn")):
+    comparisons = [("dense","mcn"), ("dense","rare"), ("rare","mcn")]
+    if "append14" in rows[0]["arms"]:
+        comparisons.extend([("dense14","append14"), ("dense","append14")])
+    for base, alt in comparisons:
         pairs = [(r["arms"][base], r["arms"][alt]) for r in rows]
         deltas = [b["turn_hit"]-a["turn_hit"] for a,b in pairs]
         recovered = sum(len(set(b["hit_ids"])-set(a["hit_ids"])) for a,b in pairs)
@@ -254,13 +287,21 @@ def recovery_summary(rows):
             net=sum(deltas), better=sum(d>0 for d in deltas), worse=sum(d<0 for d in deltas),
             tied=deltas.count(0), changed=sum(set(a["indices"])!=set(b["indices"]) for a,b in pairs),
             available_misses=sum(r["pool"]["turn_hit"]-r["arms"][base]["turn_hit"] for r in rows))
+        eligible = [(a["turn_complete"],b["turn_complete"]) for a,b in pairs
+                    if a["turn_complete"] is not None and b["turn_complete"] is not None]
+        wins = sum(b>a for a,b in eligible)
+        losses = sum(b<a for a,b in eligible)
+        from math import comb
+        n = wins + losses
+        report[alt+"_vs_"+base]["complete"] = dict(n=len(eligible),wins=wins,losses=losses,
+            exact_two_sided=min(1.0,2*sum(comb(n,i) for i in range(min(wins,losses)+1))/2**n))
     report["totals"] = {arm:{k:sum(r["arms"][arm][k] or 0 for r in rows)
         for k in ("turn_hit","turn_total","turn_complete","session_hit","session_total","session_complete","reader_tokens")}
-        for arm in ("dense","rare","mcn")}
+        for arm in rows[0]["arms"]}
     return report
 
 
-def evaluate(entry, encoder, model, recovery=False):
+def evaluate(entry, encoder, model, recovery=False, replication=False):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
     from .m1 import Dispatcher
@@ -327,8 +368,13 @@ def evaluate(entry, encoder, model, recovery=False):
             verifier(), lambda q,opts:(0,0), tokenize)
         rare_stats["model_calls"] = 0
         selected["rare"] = select(pool, rare)
+    if replication:
+        selected.update(extended_arms(pool, gate.delivered))
     prepared = prepare_arms(selected, question, texts, model.count_tokens,
                             verifier, tids, ids)
+    if replication:
+        for name in ("dense14","append14"):
+            assert set(prepared["dense"][0]) <= set(prepared[name][0])
     arms = {}
     for arm, (indices, payload, tokens) in prepared.items():
         t=perf_counter_ns()
@@ -384,20 +430,21 @@ def run(source, out):
     from .longmemeval_dense_gate import Encoder, MODEL, MODEL_REV
     with source.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==SHA256
-    recovery = os.getenv("MCN_RECOVERY") == "1"
-    cases = (recovery_sample if recovery else sample)(json.loads(source.read_bytes()))
+    replication = os.getenv("MCN_RECOVERY") == "rep1"
+    recovery = replication or os.getenv("MCN_RECOVERY") == "1"
+    cases = (replication_sample if replication else recovery_sample if recovery else sample)(json.loads(source.read_bytes()))
     out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL + ("-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     rows=[]
     for i,case in enumerate(cases):
-        row=evaluate(case,encoder,model,recovery)
+        row=evaluate(case,encoder,model,recovery,replication)
         rows.append(row)
         (out/f"case-{i:02d}.json").write_text(json.dumps(row,ensure_ascii=False,sort_keys=True))
         print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],"reads":len(row["nav_witnesses"]),
@@ -419,12 +466,23 @@ def run(source, out):
 
 def self_test():
     menu_test()
+    types = list("abcdef")
+    data = [dict(question_id=str(i),question_type=types[i%6]) for i in range(150)]
+    blocked = {str(i) for i in range(0,120,6)}
+    key = lambda r:r["question_id"]
+    cases = disjoint_cases(data,types,blocked,key)
+    assert cases == disjoint_cases(data[::-1],types,blocked,key)
+    assert len(cases)==96 and sum(r["question_type"]=="a" for r in cases)==5
+    assert extended_arms(list(range(48)),[3,27])["append14"] == list(range(12))+[27,12]
+    assert extended_arms(list(range(48)),[])["append14"] == list(range(14))
+    print("PASS: disjoint replication, scarce stratum and preserved priority")
     def fixture(ids):
         return dict(indices=ids,hit_ids=ids,turn_hit=len(ids),turn_total=3,turn_complete=0,
                     session_hit=1,session_total=1,session_complete=1,reader_tokens=30)
     rows = [dict(pool=fixture([1,2,3]), arms=dict(dense=fixture([1]),rare=fixture([1,2]),mcn=fixture([3])))]
     paired = recovery_summary(rows)
-    assert paired["mcn_vs_dense"] == dict(recovered=1,lost=1,net=0,better=0,worse=0,tied=1,
+    assert paired["mcn_vs_dense"]["complete"] == dict(n=1,wins=0,losses=0,exact_two_sided=1)
+    assert paired["mcn_vs_dense"] == dict(complete=paired["mcn_vs_dense"]["complete"],recovered=1,lost=1,net=0,better=0,worse=0,tied=1,
                                            changed=1,available_misses=2)
     assert paired["mcn_vs_rare"]["net"] == -1 and paired["rare_vs_dense"]["net"] == 1
     print("PASS: paired recovery, losses and hidden swaps")
