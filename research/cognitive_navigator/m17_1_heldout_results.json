@@ -1,0 +1,433 @@
+{
+  "audit": {
+    "budget_checks": 864,
+    "budget_incomplete": 476,
+    "cases": 48,
+    "changed": 24,
+    "exhaustive_parity": 144,
+    "existential_parity": 144,
+    "oracle_proofs": 30,
+    "positive": 24,
+    "reorder": 48,
+    "updates": 48
+  },
+  "coverage": {
+    "128": {
+      "breadth": {
+        "absent": 12,
+        "incomplete": 22,
+        "witnessed": 14,
+        "work": 5726
+      },
+      "graph": {
+        "incomplete": 26,
+        "witnessed": 22,
+        "work": 4771
+      },
+      "learned": {
+        "incomplete": 26,
+        "witnessed": 22,
+        "work": 4787
+      }
+    },
+    "16": {
+      "breadth": {
+        "incomplete": 48,
+        "work": 768
+      },
+      "graph": {
+        "incomplete": 48,
+        "work": 768
+      },
+      "learned": {
+        "incomplete": 48,
+        "work": 768
+      }
+    },
+    "256": {
+      "breadth": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6569
+      },
+      "graph": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6100
+      },
+      "learned": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6142
+      }
+    },
+    "32": {
+      "breadth": {
+        "incomplete": 48,
+        "work": 1536
+      },
+      "graph": {
+        "incomplete": 48,
+        "work": 1536
+      },
+      "learned": {
+        "incomplete": 48,
+        "work": 1536
+      }
+    },
+    "512": {
+      "breadth": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6569
+      },
+      "graph": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6100
+      },
+      "learned": {
+        "absent": 24,
+        "witnessed": 24,
+        "work": 6142
+      }
+    },
+    "64": {
+      "breadth": {
+        "incomplete": 48,
+        "work": 3072
+      },
+      "graph": {
+        "incomplete": 33,
+        "witnessed": 15,
+        "work": 2902
+      },
+      "learned": {
+        "incomplete": 33,
+        "witnessed": 15,
+        "work": 2911
+      }
+    }
+  },
+  "gate": {
+    "budget": true,
+    "coverage_128": true,
+    "exhaustive_exact": true,
+    "existential_exact": true,
+    "latency_vs_graph": false,
+    "positive_work_vs_graph": false,
+    "reorder": true,
+    "strata": true,
+    "temporal": true,
+    "work_vs_breadth": true,
+    "work_vs_graph": false
+  },
+  "pass_gate": false,
+  "phase": "test",
+  "policy_sha256": "71467567792ad61082fbfbb09b1dd426ab7191c759535d3454207c11dd0efc3c",
+  "protocol": "mcn-m17.1-navigation-v1",
+  "provider_calls": 0,
+  "raw_sha256": "57c6630428053a99a623c9868b97ebec0917138c9ef28a00fd35d3741cecc0b2",
+  "source_sha256": "3fccff6ea39bfc4afdee979cef4cd97dc414bf11684c00539ec5c3b226512865",
+  "strata": {
+    "alternate": {
+      "breadth": {
+        "edge_reads": 213,
+        "frontier_pop": 115,
+        "frontier_push": 181,
+        "node_opens": 115,
+        "ns": 1204847,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 630
+      },
+      "graph": {
+        "edge_reads": 202,
+        "frontier_pop": 123,
+        "frontier_push": 154,
+        "node_opens": 123,
+        "ns": 1176758,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "rarity_counts": 148,
+        "work": 756
+      },
+      "learned": {
+        "edge_reads": 202,
+        "frontier_pop": 123,
+        "frontier_push": 154,
+        "node_opens": 123,
+        "ns": 1453180,
+        "policy_reads": 154,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 762
+      }
+    },
+    "conflict": {
+      "breadth": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1657897,
+        "proofs": 0,
+        "work": 888
+      },
+      "graph": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1732570,
+        "proofs": 0,
+        "rarity_counts": 198,
+        "work": 1086
+      },
+      "learned": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 2260262,
+        "policy_reads": 204,
+        "proofs": 0,
+        "work": 1092
+      }
+    },
+    "decoy": {
+      "breadth": {
+        "edge_reads": 294,
+        "frontier_pop": 210,
+        "frontier_push": 210,
+        "node_opens": 210,
+        "ns": 1571553,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 930
+      },
+      "graph": {
+        "edge_reads": 102,
+        "frontier_pop": 30,
+        "frontier_push": 90,
+        "node_opens": 30,
+        "ns": 481514,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "rarity_counts": 84,
+        "work": 342
+      },
+      "learned": {
+        "edge_reads": 102,
+        "frontier_pop": 30,
+        "frontier_push": 90,
+        "node_opens": 30,
+        "ns": 495101,
+        "policy_reads": 90,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 348
+      }
+    },
+    "familiar": {
+      "breadth": {
+        "edge_reads": 205,
+        "frontier_pop": 108,
+        "frontier_push": 168,
+        "node_opens": 108,
+        "ns": 1013769,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 595
+      },
+      "graph": {
+        "edge_reads": 90,
+        "frontier_pop": 18,
+        "frontier_push": 78,
+        "node_opens": 18,
+        "ns": 469477,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "rarity_counts": 78,
+        "work": 288
+      },
+      "learned": {
+        "edge_reads": 90,
+        "frontier_pop": 18,
+        "frontier_push": 78,
+        "node_opens": 18,
+        "ns": 591758,
+        "policy_reads": 78,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 288
+      }
+    },
+    "foreign": {
+      "breadth": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 2613688,
+        "proofs": 0,
+        "work": 888
+      },
+      "graph": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1589225,
+        "proofs": 0,
+        "rarity_counts": 198,
+        "work": 1086
+      },
+      "learned": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1939156,
+        "policy_reads": 204,
+        "proofs": 0,
+        "work": 1092
+      }
+    },
+    "historical": {
+      "breadth": {
+        "edge_reads": 282,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1769680,
+        "proofs": 0,
+        "work": 894
+      },
+      "graph": {
+        "edge_reads": 282,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1690144,
+        "proofs": 0,
+        "rarity_counts": 198,
+        "work": 1092
+      },
+      "learned": {
+        "edge_reads": 282,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1908371,
+        "policy_reads": 204,
+        "proofs": 0,
+        "work": 1098
+      }
+    },
+    "merge": {
+      "breadth": {
+        "edge_reads": 274,
+        "frontier_pop": 177,
+        "frontier_push": 222,
+        "node_opens": 177,
+        "ns": 1454541,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 856
+      },
+      "graph": {
+        "edge_reads": 106,
+        "frontier_pop": 29,
+        "frontier_push": 100,
+        "node_opens": 29,
+        "ns": 471523,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "rarity_counts": 94,
+        "work": 364
+      },
+      "learned": {
+        "edge_reads": 106,
+        "frontier_pop": 29,
+        "frontier_push": 100,
+        "node_opens": 29,
+        "ns": 625121,
+        "policy_reads": 100,
+        "proof_emissions": 6,
+        "proofs": 6,
+        "work": 370
+      }
+    },
+    "missing": {
+      "breadth": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 2600341,
+        "proofs": 0,
+        "work": 888
+      },
+      "graph": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 1784145,
+        "proofs": 0,
+        "rarity_counts": 198,
+        "work": 1086
+      },
+      "learned": {
+        "edge_reads": 276,
+        "frontier_pop": 204,
+        "frontier_push": 204,
+        "node_opens": 204,
+        "ns": 2034060,
+        "policy_reads": 204,
+        "proofs": 0,
+        "work": 1092
+      }
+    }
+  },
+  "summary": {
+    "breadth": {
+      "edge_reads": 2096,
+      "frontier_pop": 1426,
+      "frontier_push": 1597,
+      "node_opens": 1426,
+      "ns": 12898808,
+      "proof_emissions": 24,
+      "work": 6569
+    },
+    "graph": {
+      "edge_reads": 1610,
+      "frontier_pop": 1016,
+      "frontier_push": 1238,
+      "node_opens": 1016,
+      "ns": 9395356,
+      "proof_emissions": 24,
+      "rarity_counts": 1196,
+      "work": 6100
+    },
+    "learned": {
+      "edge_reads": 1610,
+      "frontier_pop": 1016,
+      "frontier_push": 1238,
+      "node_opens": 1016,
+      "ns": 10698463,
+      "policy_reads": 1238,
+      "proof_emissions": 24,
+      "work": 6142
+    }
+  },
+  "test_seeds": [
+    171201,
+    171202,
+    171203,
+    171204,
+    171205,
+    171206
+  ]
+}
