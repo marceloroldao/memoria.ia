@@ -366,7 +366,77 @@ def recovery_summary(rows):
     return report
 
 
-def evaluate(entry, encoder, model, recovery=False, replication=False, rare_trial=False):
+QA_ARMS = ("dense14", "rare_capped")
+VALID1_INDICES = "bee3161a192949254636a114b43a23775cc7f0f4a7f66756ac5d8cc8c9b72eaf"
+
+
+def qa_digest(rows):
+    selections = {r["question_id"]:[r["arms"][a]["indices"] for a in QA_ARMS] for r in rows}
+    return hashlib.sha256(json.dumps(selections,sort_keys=True).encode()).hexdigest()
+
+
+def read_pair(prepared, arms, model):
+    cache = {}
+    for name in QA_ARMS:
+        _, payload, tokens = prepared[name]
+        reused = payload in cache
+        if not reused:
+            cache[payload] = model.generate(READER_PROMPT, payload, READER_MAX_NEW)
+        reply = cache[payload]
+        if reply.input_tokens != tokens:
+            raise ValueError("reader token mismatch")
+        arms[name].update(hypothesis=reply.text, reader_output_tokens=reply.output_tokens,
+                          reused_identical_input=reused,
+                          payload_sha256=hashlib.sha256(payload.encode()).hexdigest())
+
+
+def literal(text):
+    return " ".join(str(text).casefold().replace("’", "'").split()).rstrip(".!?")
+
+
+def qa_summary(rows, references):
+    # Only after generation. Exact agreement is a diagnostic, not semantic grading.
+    summary = {}
+    for abstain, label in ((False,"answerable"),(True,"abstention")):
+        group = [r for r in rows if r["is_abstention"] == abstain]
+        def score(r,a):
+            pred = literal(r["arms"][a]["hypothesis"])
+            return pred == "i don't know" if abstain else bool(pred) and pred == literal(references[r["question_id"]])
+        pairs = [(score(r,QA_ARMS[0]),score(r,QA_ARMS[1])) for r in group]
+        summary[label] = dict(n=len(group), metric="literal_refusal" if abstain else "literal_match",
+            dense14=sum(x for x,y in pairs), rare_capped=sum(y for x,y in pairs),
+            wins=sum(y>x for x,y in pairs), losses=sum(y<x for x,y in pairs),
+            changed_answers=sum(literal(r["arms"]["dense14"]["hypothesis"]) !=
+                                literal(r["arms"]["rare_capped"]["hypothesis"]) for r in group),
+            literal_refusals={a:sum(literal(r["arms"][a]["hypothesis"])=="i don't know"
+                                    for r in group) for a in QA_ARMS})
+    return summary
+
+
+def qa_test():
+    from types import SimpleNamespace
+    class Probe:
+        calls = 0
+        def generate(self, instructions, payload, cap):
+            self.calls += 1
+            return SimpleNamespace(input_tokens=5,output_tokens=1,text=payload)
+    model = Probe()
+    arms = {a:{} for a in QA_ARMS}
+    prepared = {a:([], "I don't know.", 5) for a in QA_ARMS}
+    read_pair(prepared, arms, model)
+    assert model.calls == 1 and arms["rare_capped"]["reused_identical_input"]
+    rows = [dict(is_abstention=True,arms=arms)]
+    other = {a:{} for a in QA_ARMS}
+    prepared["rare_capped"] = ([], "Blue.", 5)
+    read_pair(prepared, other, model)
+    rows.append(dict(is_abstention=False,question_id="q",arms=other))
+    result = qa_summary(rows,{"q":"blue"})
+    assert model.calls==3 and result["answerable"]["wins"]==1
+    assert result["abstention"]["rare_capped"]==1
+    print("PASS: identical input reuse, different contexts and separate refusal metrics")
+
+
+def evaluate(entry, encoder, model, recovery=False, replication=False, rare_trial=False, qa=False):
     from .agent import run_agent
     from .evidence_path import RefinedNavigator
     from .m1 import Dispatcher
@@ -458,6 +528,8 @@ def evaluate(entry, encoder, model, recovery=False, replication=False, rare_tria
         assert reply.input_tokens == tokens
         arms[arm] = {"indices": indices, "reader_tokens": tokens, "reader_output_tokens": reply.output_tokens,
                      "reader_ns":perf_counter_ns()-t, "hypothesis":reply.text}
+    if qa:
+        read_pair(prepared, arms, model)
     assert index.snapshot()==snapshot and hashlib.sha256(json.dumps(raw.ordered_from(),sort_keys=True).encode()).hexdigest()==before
     # Only here access labels. No answer is used anywhere in the pilot.
     gt={j for j,(si,ti,sid) in enumerate(mapping)
@@ -503,7 +575,8 @@ def run(source, out):
     from .longmemeval_dense_gate import Encoder, MODEL, MODEL_REV
     with source.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==SHA256
-    validation = os.getenv("MCN_RECOVERY") == "valid1"
+    qa = os.getenv("MCN_RECOVERY") == "qa1"
+    validation = qa or os.getenv("MCN_RECOVERY") == "valid1"
     rare_trial = validation or os.getenv("MCN_RECOVERY") == "rare1"
     replication = rare_trial or os.getenv("MCN_RECOVERY") == "rep1"
     recovery = replication or os.getenv("MCN_RECOVERY") == "1"
@@ -515,26 +588,49 @@ def run(source, out):
     if rare_trial and not validation:
         cases = recovery_sample(data) + cases
         assert len({r["question_id"] for r in cases}) == len(cases) == 144
+    if qa:
+        from .longmemeval_shortlist_gate import id_hash
+        negatives = [r for r in data if r["question_id"].endswith("_abs") and id_hash(r) not in blocked]
+        negatives.sort(key=lambda r:hashlib.sha256(("mcn-qa1:"+r["question_id"]).encode()).digest())
+        cases += negatives[:12]
+        assert len(cases) == len({r["question_id"] for r in cases}) == 108
     del data
     out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(0);torch.use_deterministic_algorithms(True)
     encoder=Encoder()
     model=LocalModel()
-    manifest={"protocol":PROTOCOL + ("-valid1" if validation else "-rare1" if rare_trial else "-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
+    manifest={"protocol":PROTOCOL + ("-qa1" if qa else "-valid1" if validation else "-rare1" if rare_trial else "-rep1" if replication else "-recovery1" if recovery else "-menu1" if os.getenv("MCN_MENU")=="1" else ""),"dataset_revision":REV,"dataset_sha256":SHA256,
               "encoder":MODEL,"encoder_revision":MODEL_REV,"reader_model":model.name,
               "reader_revision":model.revision,"question_ids":[r["question_id"] for r in cases],
               "provider_calls":0,"pool":POOL,"reader_input_cap":READER_INPUT_CAP}
     if validation:
         manifest["excluded_hashes"] = blocked
         manifest["primary"] = "rare_capped_vs_dense14"
+    if qa:
+        manifest.update(primary="paired_reader_diagnostics", valid1_indices=VALID1_INDICES,
+                        reader_max_new=READER_MAX_NEW, reader_prompt=READER_PROMPT)
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     rows=[]
     for i,case in enumerate(cases):
-        row=evaluate(case,encoder,model,recovery,replication,rare_trial)
+        row=evaluate(case,encoder,model,recovery,replication,rare_trial,qa)
         rows.append(row)
         (out/f"case-{i:02d}.json").write_text(json.dumps(row,ensure_ascii=False,sort_keys=True))
         print(json.dumps({"case":i,"type":row["question_type"],"nav":row["nav_status"],"reads":len(row["nav_witnesses"]),
                           "hits":{a:v["turn_hit"] for a,v in row["arms"].items()}},sort_keys=True),flush=True)
+    if qa:
+        if qa_digest(rows[:96]) != VALID1_INDICES:
+            raise ValueError("contexts diverged from valid1")
+        summary = {"retrieval":validation_report(rows[:96]),
+                   "diagnostic_not_official_QA":qa_summary(rows,{c["question_id"]:c["answer"]
+                                               for c in cases[:96]})}
+        for arm in QA_ARMS:
+            with (out/f"{arm}-hypotheses.jsonl").open("x") as f:
+                for row in rows:
+                    f.write(json.dumps({"question_id":row["question_id"],
+                                        "hypothesis":row["arms"][arm]["hypothesis"]},ensure_ascii=False)+"\n")
+        (out/"summary.json").write_text(json.dumps(summary,indent=2))
+        print(json.dumps(summary,sort_keys=True))
+        return
     if recovery:
         summary = summarize(rows)
         summary["paired"] = recovery_summary(rows)
@@ -557,6 +653,7 @@ def run(source, out):
 
 
 def self_test():
+    qa_test()
     menu_test()
     texts = ["x"]*48
     texts[30] = "long"*100
