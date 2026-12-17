@@ -1,0 +1,163 @@
+{
+  "checksum": "72fb5332694a7dfb918445e7bf26c4fab945da8e4bf1dfd2432f809771bbfaa3",
+  "policy": {
+    "rules": [
+      {
+        "marker": "as",
+        "side": "left",
+        "support": 4,
+        "width": 1
+      },
+      {
+        "marker": "os",
+        "side": "left",
+        "support": 4,
+        "width": 1
+      },
+      {
+        "marker": "the",
+        "side": "right",
+        "support": 4,
+        "width": 1
+      },
+      {
+        "marker": "the",
+        "side": "right",
+        "support": 4,
+        "width": 2
+      },
+      {
+        "marker": "those",
+        "side": "right",
+        "support": 4,
+        "width": 1
+      },
+      {
+        "marker": "aqueles",
+        "side": "left",
+        "support": 3,
+        "width": 1
+      },
+      {
+        "marker": "esses",
+        "side": "left",
+        "support": 3,
+        "width": 1
+      },
+      {
+        "marker": "minhas",
+        "side": "left",
+        "support": 3,
+        "width": 1
+      },
+      {
+        "marker": "my",
+        "side": "right",
+        "support": 3,
+        "width": 1
+      },
+      {
+        "marker": "these",
+        "side": "right",
+        "support": 3,
+        "width": 1
+      }
+    ]
+  },
+  "state": {
+    "evidence": {
+      "06b3afc8d9ecb4d6c27703fe2cd4db6c7fe077169776790300d23a2b9459ad72": {
+        "head_hash": "39ee69b5f99d9515b898a850f37e5b0bf521f39a91bf363aa5afc8a68af110c3",
+        "marker": "these",
+        "pair_hash": "9c59cdd70a6ce955dbf7fb0d69bab25f44f4ddee29676d5494d3327e2ce8e90a",
+        "side": "right"
+      },
+      "11210874fe78cbef8bd2fd481de722a546a2e0fcfe3cb040bdb2d213cfe593e7": {
+        "head_hash": "ed5e0db3c6af63b6d66b2d4e6501281e9571f94b97fc65b3cd24ff1a676c476f",
+        "marker": "my",
+        "pair_hash": "23a361ece29eca7d136b7c56bcc13f2eaf6bbed15cb5c9d343afbc305c4010fa",
+        "side": "right"
+      },
+      "27cbf91c0b0676cf32639c7727a5247a315bf67f6ce614fa234b726107453b78": {
+        "head_hash": "1385b5a5b9c84fde0ce8a28880b633a9a0d3065b07ee9529aa62aa8119070d25",
+        "marker": "minhas",
+        "pair_hash": "5aaaf879036f03370721b50d22579f602e3eb5ec6988d452485d5b2bd128fda3",
+        "side": "left"
+      },
+      "2e213ff52ad8e5cb7dee393d26217f70f4a24beeed8c175041fcba31e8c59ed6": {
+        "head_hash": "a5a9823327c27e700b53f4e8924bce6299573279869bf2c6b98fcac6249f73ac",
+        "marker": "my",
+        "pair_hash": "7ead09c8c4f1ec976a82d99174e1a8d65e765bbc3d9e7335a5db0f681b3563be",
+        "side": "right"
+      },
+      "2edd64e3d189b07f0d70216b21f7727f19c1d75056f01fc92010fe05ace5c527": {
+        "head_hash": "16db88aafc3a68f024c75492b21e3a5f9054fec7e5c3faaa298da2b574e6e9bb",
+        "marker": "minhas",
+        "pair_hash": "7cd45f6988450ef322af97010b990030ee0836e7673bd71cd53ee7b71f88016e",
+        "side": "left"
+      },
+      "32993dfb3976bf34774790b8739d418784e9a68a5e2a0a1ac7dd3b1148a130c2": {
+        "head_hash": "3b69457fcc0a682a49e97ff994841cfa5fac412fa12152a0ddd0a23a11ea1dd3",
+        "marker": "aqueles",
+        "pair_hash": "f295658c1c166293fee3ed88b9239452fdf0016daf9e58e83e6097e53408ac31",
+        "side": "left"
+      },
+      "3ae1b8796e3ecfaa466ebedc2a1819025fdd949d033e55ada55e1db05d5cd0b4": {
+        "head_hash": "9da2b414d0c434bf4eb17ff32651ddd7dd114e67d3ffbe8eca5dd28c39ff5773",
+        "marker": "these",
+        "pair_hash": "cab1e6bfc910b9bfa06d231ae2fe15f2c5055f6b52be54d90b833539dc33f0cd",
+        "side": "right"
+      },
+      "4ad84f22bb4421e900756851669eed907e699bd044bd3c675c611c59eb2d6ee1": {
+        "head_hash": "7200fd9ad7709c73242dc21118d0b96dc5540f076f377c74f0026776e84c718e",
+        "marker": "esses",
+        "pair_hash": "4b1beda7b37240a84489578dab9480ef0207c3dd2999a410bfccf4d0435edb10",
+        "side": "left"
+      },
+      "5140c973981225c92bf7d138f9b07e2a632314ab28091b28019a612944287708": {
+        "head_hash": "cebc22220bcc69b8a26fc93274062d2b18b6ceaf6229cf8bf1ba6bcced1df303",
+        "marker": "esses",
+        "pair_hash": "58accc139c2275973aacf7b010ab5197998ec2ba1c1087ecb2f672552839328d",
+        "side": "left"
+      },
+      "8b7323dc37e226a49da3b54aa8bf574aecbf313db24d2ff5ea455668bee6afb0": {
+        "head_hash": "2b2386cc0e307373397e72285a4c19449eb96212ea14da61e14cc7155e9da2bc",
+        "marker": "these",
+        "pair_hash": "55addb9b36569e78eb1cd7f2e35ec0028abcab9ab736866495bc8bf3cff04e3e",
+        "side": "right"
+      },
+      "cbd22fe5789d5f7a1930dbc680931f8dc8b066e7391180e11a590428706e6a9e": {
+        "head_hash": "cf215df34a20c51cb0d72e594d2f388471136e6fe31c2d41e436ebc6e1fe517a",
+        "marker": "minhas",
+        "pair_hash": "0d6d873bbdc3ef4a9392419605c284ad4cdb470860df68807ccf48522800d7b4",
+        "side": "left"
+      },
+      "df5cd00b5190ec1fd1b312adaf7bb4b14efc302cf1221a26f6c059eb81c1973f": {
+        "head_hash": "d3f1888429b1b680c04f78b5ed0050033b6a1b0ee6a831d54f71a87b4fbdb95c",
+        "marker": "aqueles",
+        "pair_hash": "ce291d93b1639fe7751505db54643a3f7f65129ce98bb9c599da617d9710300d",
+        "side": "left"
+      },
+      "df7b2050d4c2f95e2ec2bf5e5f3e252d9e48268e06eaa488280fa9cda76738c4": {
+        "head_hash": "1a2db19ef51eb524833e9110e8b3392ada9d8e8a41fc660d8070232db579631a",
+        "marker": "my",
+        "pair_hash": "b20107974168b172b2c4e00319a5e57d38a2cfa1552d2c2aefbaa65cd86c19be",
+        "side": "right"
+      },
+      "f27f690fa04bb5a4eb697f62477476fbb729e4b0d204d1928d4ad682c36a18be": {
+        "head_hash": "0632157a3d487e323b9f73d76dba18ca217ecc049c10e7344b4fe6aa260430bb",
+        "marker": "aqueles",
+        "pair_hash": "a45d2a8b06818c7385cca08892c4b03809a657112fdbffc203049602358142c6",
+        "side": "left"
+      },
+      "f33191eb7b2846865a105e7f8bf63b4f5132b8c1c45e163838885858901767d1": {
+        "head_hash": "ed13f55be8385f82a20d65eaab0d434190037963b5543a541d50d1c460e2e81c",
+        "marker": "esses",
+        "pair_hash": "bce703713e354aa116f7a68ddea45019625f47e6b602ba09e08b6a986f90922c",
+        "side": "left"
+      }
+    },
+    "parent": "5ad59ae9731e6b5f699c5f83761b986c8f2c7598e6fcb5660ff5e1b9a47d5a5d",
+    "version": 2
+  }
+}

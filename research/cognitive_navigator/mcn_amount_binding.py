@@ -111,7 +111,11 @@ def run(source,qa,pair,out):
     out.mkdir(parents=True,exist_ok=False)
     from .mcn_package_trail import evaluate
     from .mcn_reference_memory import restore, trace
+    from .mcn_reference_growth import restore as restore_growth
+    from .mcn_reference_memory import words
     memory = restore()
+    expanded = restore_growth()
+    added = {r["marker"] for r in expanded["rules"]} - {r["marker"] for r in memory["rules"]}
     results = []
     with zipfile.ZipFile(qa) as z, zipfile.ZipFile(pair) as p:
         for i in range(108):
@@ -126,11 +130,22 @@ def run(source,qa,pair,out):
                 indices = case["arms"][arm]["indices"]
                 src = [(j,turns[j]["role"],turns[j]["content"]) for j in indices]
                 result = bind(state,entry["question"],src)
+                # Coverage only. Do not infer a product from an unlabeled word.
+                markers = []
+                for j,role,body in src:
+                    if role!="user":
+                        continue
+                    w = words(body)
+                    for k in range(len(w)-2):
+                        if w[k] in added and w[k+1].isalpha() and w[k+2] in ("is","are","was","were","cost","costs","custam","custou","são"):
+                            markers.append([j,k,w[k]])
+                result["new_marker_positions"] = markers
                 if result["status"]=="missing_or_ambiguous":
                     scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
                     labels = items(entry["question"])
                     result["trails"] = evaluate(labels,scoped)
                     result["learned_links"] = trace(memory,labels,scoped)
+                    result["growth_links"] = trace(expanded,labels,scoped)
                     result["empty_links"] = trace({"rules":[]},labels,scoped)
                     result["baseline_links"] = trace({"rules":[dict(marker="the",side="right",width=1)]},labels,scoped)
                 check = prediction["audit"][arm]

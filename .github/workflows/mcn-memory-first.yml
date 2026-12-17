@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/mcn-longmemeval-stage1']
     paths:
+      - 'research/cognitive_navigator/reference_growth_probe.py'
       - 'research/cognitive_navigator/mcn_reference*'
       - 'research/cognitive_navigator/mcn_package_trail.py'
       - 'research/cognitive_navigator/mcn_amount_binding.py'
@@ -45,6 +46,11 @@ jobs:
         run: python -m research.cognitive_navigator.mcn_package_trail
       - name: Reload reference snapshot and verify unseen product names
         run: python -m research.cognitive_navigator.mcn_reference_memory
+      - name: Restore V2 in separate processes and check transfer
+        run: |
+          python -m research.cognitive_navigator.mcn_reference_growth
+          python -m research.cognitive_navigator.reference_growth_probe
+          python -m research.cognitive_navigator.reference_transfer_probe
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -104,6 +110,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-reference-108
+          name: mcn-growth-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn
