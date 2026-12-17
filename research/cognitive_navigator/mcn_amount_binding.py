@@ -36,6 +36,7 @@ def bind(state,question,sources):
     if not labels:
         return dict(status="no_closed_list")
     links = {label:[] for label in labels}
+    qualified = set()
     for idx,role,text in sources:
         if role!="user":
             continue
@@ -50,14 +51,24 @@ def bind(state,question,sources):
                     gap = text[b:start] if b<=start else text[end:a]
                     if len(gap)>65 or "$" in gap or re.search(r"[.!?;\n]",gap):
                         continue
-                    if VETO.search(sentence):
-                        return dict(status="qualified_or_negated")
+
                     if b<=start:
                         ok = re.fullmatch(r"[\s,:()\-]*(?:(?:which |it |that )?(?:costs?|was|for|came to|priced at|set me back)(?: me)?\s*)?",gap,re.I)
                     else:
                         ok = re.fullmatch(r"\s+(?:(?:on|for) )?(?:(?:a|an|the|new) )*",gap,re.I)
+                        # Prices preceding a noun must be adjacent to it.
+                    if b<=start and not ok and not re.search(r"\b(and|or|with|without)\b",gap,re.I):
+                        ok = re.fullmatch(
+                            r"\s+(?:from [a-z]+(?: [a-z]+){0,6} for|for [a-z]+(?: recently)?, which (?:was|cost))\s+",
+                            gap,re.I)
                     if ok:
+                        if VETO.search(sentence) or re.match(r"\s+(?:a|an|per|each)\b",text[end:],re.I):
+                            qualified.add(label)
+                            continue
                         links[label].append([idx,a,b,start,end,proc.amounts(amount.group())[0]])
+    if qualified:
+        return dict(status="qualified_or_negated",items=sorted(qualified),
+                    counts={k:len(v) for k,v in links.items()})
     if any(len(v)!=1 for v in links.values()):
         return dict(status="missing_or_ambiguous",counts={k:len(v) for k,v in links.items()})
     witnesses = {k:v[0] for k,v in links.items()}
@@ -82,6 +93,11 @@ def test():
             assert bind(state,q,bad)["status"]!="candidate"
             count+=1
     assert bind(state,"How much did I spend in total?",src)["status"]=="no_closed_list"
+    richer = [(1,"user","A router from the local store for $25, an optical cable from Acme for $8."),
+              (2,"user","I got a power supply for Ana recently, which was $12.")]
+    assert bind(state,q,richer)["total"]==45
+    assert bind(state,q,richer[:1]+[(2,"user","The power supply cost $12 a pack.")])["status"]=="qualified_or_negated"
+    assert bind(state,q,richer[:1]+[(2,"user","The power supply was $12 per unit.")])["status"]=="qualified_or_negated"
     print("PASS: 24 synthetic variations, empty control,",count,"negative checks and open list")
 
 
