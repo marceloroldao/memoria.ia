@@ -109,6 +109,7 @@ def run(source,qa,pair,out):
     state = proc.restore()
     data = {x["question_id"]:x for x in json.loads(source.read_bytes())}
     out.mkdir(parents=True,exist_ok=False)
+    from .mcn_package_trail import evaluate
     results = []
     with zipfile.ZipFile(qa) as z, zipfile.ZipFile(pair) as p:
         for i in range(108):
@@ -118,10 +119,14 @@ def run(source,qa,pair,out):
             assert prediction["question_id"]==qid
             entry = data[qid]
             turns = [t for session in entry["haystack_sessions"] for t in session]
+            session_by_turn = [si for si,session in enumerate(entry["haystack_sessions"]) for _ in session]
             for arm in ("dense14","rare_capped"):
                 indices = case["arms"][arm]["indices"]
                 src = [(j,turns[j]["role"],turns[j]["content"]) for j in indices]
                 result = bind(state,entry["question"],src)
+                if result["status"]=="missing_or_ambiguous":
+                    scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
+                    result["trails"] = evaluate(items(entry["question"]),scoped)
                 check = prediction["audit"][arm]
                 if "computed" in check:
                     result["proposal_sum"] = check["computed"]

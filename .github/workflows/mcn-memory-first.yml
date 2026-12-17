@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/mcn-longmemeval-stage1']
     paths:
+      - 'research/cognitive_navigator/mcn_package_trail.py'
       - 'research/cognitive_navigator/mcn_amount_binding.py'
       - 'research/cognitive_navigator/longmemeval_session_pair.py'
       - 'research/cognitive_navigator/mcn_arithmetic*'
@@ -39,6 +40,8 @@ jobs:
         run: python -m research.cognitive_navigator.mcn_arithmetic
       - name: Test item and price binding
         run: python -m research.cognitive_navigator.mcn_amount_binding self-test
+      - name: Check session scope, quantities and abbreviated references
+        run: python -m research.cognitive_navigator.mcn_package_trail
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -98,6 +101,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-amount-binding-108
+          name: mcn-package-trails-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn
