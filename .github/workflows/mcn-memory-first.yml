@@ -68,6 +68,9 @@ jobs:
           python -m research.cognitive_navigator.continuity_witness_probe
           python -m research.cognitive_navigator.continuity_witness_scale
           python -m research.cognitive_navigator.mcn_object_history_trails
+          python -m research.cognitive_navigator.episode_clock_probe
+          python -m research.cognitive_navigator.episode_clock_audit
+          python -m research.cognitive_navigator.mcn_object_history_pause_scan
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -132,6 +135,8 @@ jobs:
         run: python -m research.cognitive_navigator.mcn_object_history_trails "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" benchmark-results/mcn-memory-first/trails.json
       - name: Extract user sentences for event replay
         run: python -m research.cognitive_navigator.mcn_object_history_event_packets "$RUNNER_TEMP/longmemeval.json" benchmark-results/mcn-memory-first/trails.json benchmark-results/mcn-memory-first/events.json
+      - name: Compare explicit pause vocabulary across complete user histories
+        run: python -m research.cognitive_navigator.mcn_object_history_pause_scan "$RUNNER_TEMP/longmemeval.json" benchmark-results/mcn-memory-first/events.json benchmark-results/mcn-memory-first/pauses.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
