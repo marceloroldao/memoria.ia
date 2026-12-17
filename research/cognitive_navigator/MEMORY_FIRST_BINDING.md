@@ -42,3 +42,9 @@ Teste local com 24 variações numéricas de uma mesma lista, inclusive preços 
 [Execução 50087032708](https://github.com/marceloroldao/memoria.ia/actions/runs/50087032708), revisão 9762b2d. Os 216 contextos produziram 188 casos sem rota de soma, 26 sem lista fechada e dois sem vínculos completos. São duas seleções da mesma pergunta 85fa3a3f. A primeira gramática encontrou zero dos quatro vínculos. Loja, destinatário, menção abreviada e preço por pacote dificultaram a associação.
 
 A revisão seguinte admite alguns complementos de loja e destinatário, com controles sintéticos adicionais. Não completa uma lista com sinônimo sem confirmação nem transforma preço unitário em despesa total. A pergunta conhecida serve para diagnóstico de desenvolvimento. Repetir com os mesmos contextos não estabelece generalização.
+
+## Repetição com complementos
+
+[Execução 50087551352](https://github.com/marceloroldao/memoria.ia/actions/runs/50087551352), revisão 1ecc47a. Testes estruturais, BDR e repetição concluídos. SHA-256 do artefato ba50d1aaf49ae7d9fbdc4e6706468d384013c1f116208a6015ee4f8180c6c5ce.
+
+Nos dois contextos da mesma pergunta, a regra passou de zero para três vínculos únicos entre quatro itens. Reconheceu tigela, copo medidor e coleira. O texto abrevia dental chews para chews e informa US$ 10 por pacote. O código não estabeleceu o quarto vínculo nem confirmou quantidade comprada. Nenhum candidato completo entre as 216 seleções. Nenhuma resposta foi substituída. Para a próxima etapa, testar referências abreviadas e quantidade explícita, com casos de item concorrente, pacote repetido e quantidade ausente.
