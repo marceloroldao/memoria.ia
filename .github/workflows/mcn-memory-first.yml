@@ -59,6 +59,8 @@ jobs:
         run: python -m research.cognitive_navigator.mcn_identity_probe
       - name: Object identity and property transitions
         run: python -m research.cognitive_navigator.mcn_object_history_probe
+      - name: Check structured continuity without persistent object IDs
+        run: python -m research.cognitive_navigator.mcn_object_history_continuity_probe
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
