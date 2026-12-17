@@ -110,6 +110,8 @@ def run(source,qa,pair,out):
     data = {x["question_id"]:x for x in json.loads(source.read_bytes())}
     out.mkdir(parents=True,exist_ok=False)
     from .mcn_package_trail import evaluate
+    from .mcn_reference_memory import restore, trace
+    memory = restore()
     results = []
     with zipfile.ZipFile(qa) as z, zipfile.ZipFile(pair) as p:
         for i in range(108):
@@ -126,7 +128,11 @@ def run(source,qa,pair,out):
                 result = bind(state,entry["question"],src)
                 if result["status"]=="missing_or_ambiguous":
                     scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
-                    result["trails"] = evaluate(items(entry["question"]),scoped)
+                    labels = items(entry["question"])
+                    result["trails"] = evaluate(labels,scoped)
+                    result["learned_links"] = trace(memory,labels,scoped)
+                    result["empty_links"] = trace({"rules":[]},labels,scoped)
+                    result["baseline_links"] = trace({"rules":[dict(marker="the",side="right",width=1)]},labels,scoped)
                 check = prediction["audit"][arm]
                 if "computed" in check:
                     result["proposal_sum"] = check["computed"]

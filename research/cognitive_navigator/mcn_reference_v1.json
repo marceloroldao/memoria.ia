@@ -1,0 +1,37 @@
+{
+  "examples": 20,
+  "rules": [
+    {
+      "marker": "as",
+      "side": "left",
+      "support": 4,
+      "width": 1
+    },
+    {
+      "marker": "os",
+      "side": "left",
+      "support": 4,
+      "width": 1
+    },
+    {
+      "marker": "the",
+      "side": "right",
+      "support": 4,
+      "width": 1
+    },
+    {
+      "marker": "the",
+      "side": "right",
+      "support": 4,
+      "width": 2
+    },
+    {
+      "marker": "those",
+      "side": "right",
+      "support": 4,
+      "width": 1
+    }
+  ],
+  "training_sha256": "e040fee2c76fd6f938faf6e3d0469f33644da11c0c9ac6a54f9a1969fb21b4ca",
+  "version": 1
+}
