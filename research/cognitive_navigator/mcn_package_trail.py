@@ -26,12 +26,22 @@ def trail(label,labels,rows):
     if sum(x.split()[-1]==head for x in labels)!=1:
         return dict(status="competing_names")
     anchors = defaultdict(list)
+    adjustments = defaultdict(list)
+    package_mentions = defaultdict(list)
     prices, quantities, conflicts = [],[],[]
     for session,j,role,text in sorted(rows):
         if role!="user":
             continue
         raw = list(tokens(text))
         ws = [x[0] for x in raw]
+        # Conservative veto for anaphoric corrections outside the original sentence.
+        if {"return","returned","refunded","refund","cancelled","canceled","correction",
+            "mistake","exchanged","actually","instead"} & set(ws):
+            adjustments[session].append(j)
+        for k,w in enumerate(ws):
+            unit = "box" if w=="boxes" else w.removesuffix("s")
+            if unit in UNITS:
+                package_mentions[session,unit].append((j,raw[k][1]))
         for k,w in enumerate(ws):
             if w != head:
                 continue
@@ -57,7 +67,7 @@ def trail(label,labels,rows):
                 qty = NUMBERS.get(n,int(n) if n.isdigit() and n.isascii() and len(n)<=4 else 0)
                 unit = "box" if unit=="boxes" else unit.removesuffix("s")
                 if unit in UNITS and qty>0 and ref:
-                    quantities.append((session,unit,qty,[j,raw[pos-5][1],raw[k][2]]))
+                    quantities.append((session,unit,qty,[j,raw[pos-5][1],raw[k][2]],raw[pos-2][1]))
             after = ws[k+1:]
             if len(after)<5 or after[0] not in ("are","is","cost","costs","were","was") or after[1]!="$":
                 continue
@@ -81,7 +91,13 @@ def trail(label,labels,rows):
         return dict(status="quantity_missing",**p)
     if len(quantities)!=1 or quantities[0][:2]!=(p["session"],p["unit"]):
         return dict(status="quantity_conflict",**p)
-    _,_,qty,span = quantities[0]
+    _,_,qty,span,unit_position = quantities[0]
+    if adjustments[p["session"]]:
+        return dict(status="possible_adjustment",turns=adjustments[p["session"]],**p)
+    j,_,end = p["price_span"]
+    expected = {(span[0],unit_position),(j,end-len(p["unit"]))}
+    if set(package_mentions[p["session"],p["unit"]])!=expected:
+        return dict(status="extra_package_mention",**p)
     return dict(status="subtotal_candidate",quantity=qty,quantity_span=span,subtotal=qty*p["price"],**p)
 
 
@@ -112,6 +128,10 @@ def test():
                         check("I never bought 2 packs of "+item+".",b)):
                 assert "subtotal" not in bad
             assert trail(item,[item,"other "+head],[])["status"]=="competing_names"
+            assert check(a+" I returned one.",b)["status"]=="possible_adjustment"
+            assert check(a,b,extra=[(0,3,"user","I bought another pack.")])["status"]=="extra_package_mention"
+            assert check(a,b,extra=[(1,3,"user","I returned one.")])["subtotal"]==qty*12
+            assert check(a,b,extra=[(0,3,"assistant","I returned one.")])["subtotal"]==qty*12
             n+=1
     print("PASS",n,"package scenarios with negative and ordering controls")
 
