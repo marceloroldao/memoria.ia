@@ -114,7 +114,9 @@ def run(source,qa,pair,out):
     from .mcn_reference_growth import restore as restore_growth
     from .mcn_reference_memory import words
     memory = restore()
+    from .mcn_reference_composition import restore as restore_composition, coverage
     expanded = restore_growth()
+    composed = restore_composition()
     added = {r["marker"] for r in expanded["rules"]} - {r["marker"] for r in memory["rules"]}
     results = []
     with zipfile.ZipFile(qa) as z, zipfile.ZipFile(pair) as p:
@@ -140,8 +142,10 @@ def run(source,qa,pair,out):
                         if w[k] in added and w[k+1].isalpha() and w[k+2] in ("is","are","was","were","cost","costs","custam","custou","são"):
                             markers.append([j,k,w[k]])
                 result["new_marker_positions"] = markers
+                scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
+                result["composition_frames"] = coverage(composed,scoped)
                 if result["status"]=="missing_or_ambiguous":
-                    scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
+                    result["composition_links"] = trace(composed,items(entry["question"]),scoped)
                     labels = items(entry["question"])
                     result["trails"] = evaluate(labels,scoped)
                     result["learned_links"] = trace(memory,labels,scoped)

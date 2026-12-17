@@ -1,0 +1,57 @@
+{
+  "inferred": [
+    {
+      "inferred": true,
+      "marker": "my",
+      "paths": [
+        {
+          "donor": "the",
+          "support_path": [
+            3,
+            4,
+            4
+          ]
+        }
+      ],
+      "side": "right",
+      "support": 0,
+      "width": 2
+    },
+    {
+      "inferred": true,
+      "marker": "these",
+      "paths": [
+        {
+          "donor": "the",
+          "support_path": [
+            3,
+            4,
+            4
+          ]
+        }
+      ],
+      "side": "right",
+      "support": 0,
+      "width": 2
+    },
+    {
+      "inferred": true,
+      "marker": "those",
+      "paths": [
+        {
+          "donor": "the",
+          "support_path": [
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "side": "right",
+      "support": 0,
+      "width": 2
+    }
+  ],
+  "parent": "c9e0308fa20fd0d743a75d3b9aaaaf773679546bd832ac3c7e6e05e1f273c238",
+  "version": 3
+}

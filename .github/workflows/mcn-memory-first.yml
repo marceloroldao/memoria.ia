@@ -51,6 +51,8 @@ jobs:
           python -m research.cognitive_navigator.mcn_reference_growth
           python -m research.cognitive_navigator.reference_growth_probe
           python -m research.cognitive_navigator.reference_transfer_probe
+      - name: Verify frozen composition and controls
+        run: python -m research.cognitive_navigator.mcn_reference_composition
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -110,6 +112,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-growth-108
+          name: mcn-composition-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn
