@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/mcn-longmemeval-stage1']
     paths:
+      - 'research/cognitive_navigator/longmemeval_reader_diagnostic.py'
       - 'research/cognitive_navigator/longmemeval_mcn_reader_gate.py'
       - '.github/workflows/mcn-memory-first.yml'
   workflow_dispatch:
@@ -26,6 +27,8 @@ jobs:
         run: python -m pytest -q research/cognitive_navigator/tests
       - name: New adapter boundary
         run: python -m research.cognitive_navigator.longmemeval_mcn_reader_gate self-test
+      - name: Frozen reader boundary
+        run: python -m research.cognitive_navigator.longmemeval_reader_diagnostic self-test
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -51,11 +54,13 @@ jobs:
           MCN_REQUIRE_BDR: '1'
         run: python -m pytest -q tests/test_persistent_structural_trajectory_v2.py research/cognitive_navigator/tests
   pilot:
+    permissions:
+      contents: read
+      actions: read
     needs: [structural, native-bdr]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      MCN_RECOVERY: 'qa1'
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
       TOKENIZERS_PARALLELISM: 'false'
@@ -74,11 +79,17 @@ jobs:
         run: |
           curl --fail --location --retry 2 --max-time 600 --output "$RUNNER_TEMP/longmemeval.json" 'https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json'
           echo 'd6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442  '"$RUNNER_TEMP/longmemeval.json" | sha256sum -c -
-      - name: Paired reader on 96 questions and 12 abstentions
-        run: python -u -m research.cognitive_navigator.longmemeval_mcn_reader_gate run "$RUNNER_TEMP/longmemeval.json" benchmark-results/mcn-memory-first
+      - name: Download pinned QA1 predictions and context indices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17070355061/zip" > "$RUNNER_TEMP/qa1.zip"
+          echo '49910fc3c04042703d2868a2532949397e94c78cc71a99a329163e126d1d230a  '"$RUNNER_TEMP/qa1.zip" | sha256sum -c -
+      - name: Frozen context reader diagnostics
+        run: python -u -m research.cognitive_navigator.longmemeval_reader_diagnostic "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" benchmark-results/mcn-memory-first
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-qa1-108
+          name: mcn-reader-diagnostic-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn
