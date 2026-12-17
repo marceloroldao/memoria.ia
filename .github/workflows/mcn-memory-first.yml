@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/mcn-longmemeval-stage1']
     paths:
+      - 'research/cognitive_navigator/mcn_identity_probe.py'
       - 'research/cognitive_navigator/reference_growth_probe.py'
       - 'research/cognitive_navigator/mcn_reference*'
       - 'research/cognitive_navigator/mcn_package_trail.py'
@@ -53,6 +54,8 @@ jobs:
           python -m research.cognitive_navigator.reference_transfer_probe
       - name: Verify frozen composition and controls
         run: python -m research.cognitive_navigator.mcn_reference_composition
+      - name: Check identity review scope
+        run: python -m research.cognitive_navigator.mcn_identity_probe
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -112,6 +115,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-composition-108
+          name: mcn-identity-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn

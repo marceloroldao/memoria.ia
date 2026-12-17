@@ -116,6 +116,7 @@ def run(source,qa,pair,out):
     memory = restore()
     from .mcn_reference_composition import restore as restore_composition, coverage
     expanded = restore_growth()
+    from .mcn_identity_probe import inspect_frames
     composed = restore_composition()
     added = {r["marker"] for r in expanded["rules"]} - {r["marker"] for r in memory["rules"]}
     results = []
@@ -144,6 +145,7 @@ def run(source,qa,pair,out):
                 result["new_marker_positions"] = markers
                 scoped = [(session_by_turn[j],j,role,body) for j,role,body in src]
                 result["composition_frames"] = coverage(composed,scoped)
+                result["identity_review"] = inspect_frames(scoped,result["composition_frames"])
                 if result["status"]=="missing_or_ambiguous":
                     result["composition_links"] = trace(composed,items(entry["question"]),scoped)
                     labels = items(entry["question"])
