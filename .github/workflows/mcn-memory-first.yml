@@ -65,6 +65,9 @@ jobs:
         run: |
           python -m research.cognitive_navigator.continuity_stress
           python -m research.cognitive_navigator.mcn_object_history_transfer_probe
+          python -m research.cognitive_navigator.continuity_witness_probe
+          python -m research.cognitive_navigator.continuity_witness_scale
+          python -m research.cognitive_navigator.mcn_object_history_trails
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -125,6 +128,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17130858487/zip" > "$RUNNER_TEMP/pair.zip"
       - name: Check standalone procedure against both frozen selections
         run: python -m research.cognitive_navigator.mcn_amount_binding "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" "$RUNNER_TEMP/pair.zip" benchmark-results/mcn-memory-first
+      - name: Audit cross-session clues with fixed contexts
+        run: python -m research.cognitive_navigator.mcn_object_history_trails "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" benchmark-results/mcn-memory-first/trails.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
