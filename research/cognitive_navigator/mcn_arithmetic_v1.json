@@ -1,0 +1,28 @@
+{
+  "cues": {
+    "combined": {
+      "op": "sum",
+      "support": 6
+    },
+    "difference": {
+      "op": "range",
+      "support": 6
+    },
+    "maximum": {
+      "op": "max",
+      "support": 6
+    },
+    "minimum": {
+      "op": "min",
+      "support": 6
+    },
+    "total": {
+      "op": "sum",
+      "support": 6
+    }
+  },
+  "examples": 30,
+  "source": "synthetic-v1",
+  "source_sha256": "f7a59e5b0a14d35092ac89c5eb23b380628d028e4265ab0a6adc1fb4c3be6b2c",
+  "version": 1
+}
