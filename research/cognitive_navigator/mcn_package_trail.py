@@ -49,13 +49,13 @@ def trail(label,labels,rows):
             full = start>=0 and ws[start:k+1]==name
             short = not full and k>0 and ws[k-1]=="the"
             if not full and not short:
-                conflicts.append(j)
+                conflicts.append((j,"other_name"))
                 continue
             pos = start if full else k-1
             left = max([i+1 for i in range(pos) if ws[i] in ".!?;"]+[0])
             right = next((i for i in range(k+1,len(ws)) if ws[i] in ".!?;"),len(ws))
             if NEGATIVE.intersection(ws[left:right]) or ws[right:right+1]==["?"]:
-                conflicts.append(j)
+                conflicts.append((j,"qualifier_or_question"))
                 continue
             if full:
                 anchors[session].append([j,raw[pos][1],raw[k][2]])
@@ -73,15 +73,16 @@ def trail(label,labels,rows):
                 continue
             value,rate,unit = after[2:5]
             if not (value.isascii() and value.isdigit() and len(value)<=6 and rate in ("a","per") and unit in UNITS):
-                conflicts.append(j)
+                conflicts.append((j,"unsupported_price"))
                 continue
             if after[5:] and after[5] not in (".","!",";"):
-                conflicts.append(j)
+                conflicts.append((j,"qualified_rate"))
                 continue
             prices.append(dict(session=session,unit=unit,price=int(value),anchor=ref,
                                mention=[j,raw[pos][1],raw[k][2]],price_span=[j,raw[k+2][1],raw[k+5][2]]))
     if conflicts:
-        return dict(status="ambiguous_or_qualified",turns=sorted(set(conflicts)))
+        return dict(status="ambiguous_or_qualified",conflicts=sorted(set(conflicts)),
+                    observed_rates=prices,explicit_purchase_count=len(quantities))
     if len(prices)!=1:
         return dict(status="no_unique_price",count=len(prices))
     p = prices[0]
@@ -132,6 +133,8 @@ def test():
             assert check(a,b,extra=[(0,3,"user","I bought another pack.")])["status"]=="extra_package_mention"
             assert check(a,b,extra=[(1,3,"user","I returned one.")])["subtotal"]==qty*12
             assert check(a,b,extra=[(0,3,"assistant","I returned one.")])["subtotal"]==qty*12
+            blocked = check(a,b,extra=[(0,3,"user","What if I need more "+item+"?")])
+            assert "subtotal" not in blocked and blocked["observed_rates"][0]["price"]==12
             n+=1
     print("PASS",n,"package scenarios with negative and ordering controls")
 
