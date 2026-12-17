@@ -3,6 +3,7 @@ on:
   push:
     branches: ['research/mcn-longmemeval-stage1']
     paths:
+      - 'research/cognitive_navigator/longmemeval_session_reader.py'
       - 'research/cognitive_navigator/longmemeval_reader_diagnostic.py'
       - 'research/cognitive_navigator/longmemeval_mcn_reader_gate.py'
       - '.github/workflows/mcn-memory-first.yml'
@@ -29,6 +30,8 @@ jobs:
         run: python -m research.cognitive_navigator.longmemeval_mcn_reader_gate self-test
       - name: Frozen reader boundary
         run: python -m research.cognitive_navigator.longmemeval_reader_diagnostic self-test
+      - name: Session grouping checks
+        run: python -m research.cognitive_navigator.longmemeval_session_reader self-test
   native-bdr:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -85,11 +88,11 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17070355061/zip" > "$RUNNER_TEMP/qa1.zip"
           echo '49910fc3c04042703d2868a2532949397e94c78cc71a99a329163e126d1d230a  '"$RUNNER_TEMP/qa1.zip" | sha256sum -c -
-      - name: Frozen context reader diagnostics
-        run: python -u -m research.cognitive_navigator.longmemeval_reader_diagnostic "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" benchmark-results/mcn-memory-first
+      - name: Paired session presentation diagnostics
+        run: python -u -m research.cognitive_navigator.longmemeval_session_reader "$RUNNER_TEMP/longmemeval.json" "$RUNNER_TEMP/qa1.zip" benchmark-results/mcn-memory-first
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mcn-reader-diagnostic-108
+          name: mcn-session-reader-108
           path: benchmark-results/mcn-memory-first/
           if-no-files-found: warn
